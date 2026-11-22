@@ -8,4 +8,4 @@
 - Keep sourced audience questions and research limitations in typed content for the planning page; section-level citations travel with article sections so claims keep their evidence.
 - Related guides must come from the current article's cluster so supporting answers remain connected to their hub.
 - Per-page head tags come from `pageHead()` in `src/lib/seo.ts`; sitewide Organization/WebSite JSON-LD lives in `src/routes/__root.tsx`.
-- `public/sitemap.xml` and `public/llms.txt` are hand-maintained; `src/test/content-structure.test.ts` fails when a content page is missing from either.
+- `public/sitemap.xml` and `public/llms.txt` are hand-maintained; `src/test/content-structure.test.ts` fails when an app, topic or article page is missing from the sitemap, or an app or article page is missing from llms.txt.

@@ -11,3 +11,4 @@
 - [x] Research real audience questions and deepen the vibe-engineering cluster with practical examples, trade-offs and verified sources.
 - [ ] Collect beta requests: the form needs a backend before it can save emails.
 - [ ] Write the first CRM cluster guides once the app's actual capabilities are confirmed.
+- [ ] Upgrade the post-quantum copy from positioning to a stated capability once quantum-resistant cryptography is confirmed as shipped.

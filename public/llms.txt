@@ -9,6 +9,7 @@ Key facts:
 - Clients: client-agnostic. Works with the agentic client a team prefers, such as Codex, Claude Code, OpenCode or OpenClaw.
 - Users: people and AI agents are both first-class users of the same apps.
 - Data: fully owned by the company that builds on Talva.
+- Security: built for the post-quantum era, so systems made today stay trustworthy as cryptography changes.
 - Use cases: small or large internal company apps (including CRM and DAM), entire legacy-app refactoring, company knowledge graphs and a semantic access layer above existing databases.
 - Semantic access: controlled MCP (Model Context Protocol) access for agents with granular control over existing databases.
 - Status: private beta.

@@ -47,6 +47,8 @@ function About() {
             change, and let any client, human or AI, use their apps with the same controls. See the{" "}
             <Link to="/platform">platform overview</Link> and <Link to="/apps">what teams build on Talva</Link>.
           </p>
+          <h2>Built for the post-quantum era</h2>
+          <p>{talva.postQuantum}</p>
           <h2>Where to find Talva</h2>
           <p>
             Talva lives at <a href={SITE_URL}>talva.dev</a>. The website source is on{" "}

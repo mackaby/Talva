@@ -16,14 +16,15 @@ const faq = [
   { q: "Who owns the data in apps built on Talva?", a: "Your company does. Data in apps built on Talva stays fully owned by you." },
   { q: "Is Talva a CRM or a graph database?", a: "Neither. Talva is the platform underneath. A CRM or a company knowledge graph are examples of apps you can build on it." },
   { q: "Is Talva available?", a: "Talva is in private beta. You can request access on this page." },
+  { q: "What does post-quantum mean for Talva?", a: talva.postQuantum },
 ];
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
-      title: "Talva — the platform for AI-native software",
+      title: "Talva — the post-quantum platform for AI-native software",
       description:
-        "Talva is the platform for building, running, evolving and using AI-native software: one consistent foundation for the internal apps people and AI agents build. Private beta.",
+        "Talva is the post-quantum platform for building, running, evolving and using AI-native software: one consistent foundation for the internal apps people and AI agents build. Private beta.",
       path: "/",
       jsonLd: [faqLd(faq)],
     }),
@@ -60,7 +61,8 @@ function Home() {
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
             <strong className="font-medium text-foreground">Talva</strong> is the platform for building, running, evolving and
             using AI-native software. When people and agents across your company build apps, Talva keeps them consistent,
-            controlled and secure, and your data stays yours.
+            controlled and secure, and your data stays yours. It is built for the post-quantum era, so the systems you make
+            today are ready for the cryptography of the next decade.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Button size="lg" asChild className="gap-2">
@@ -159,6 +161,7 @@ function Home() {
               ["Works with", `Any agentic client, including ${talva.clients.join(", ")}`],
               ["Users", "People and AI agents, as first-class users of the same apps"],
               ["Data", "Fully owned by your company"],
+              ["Security", "Built for the post-quantum era"],
               ["Status", talva.status],
             ].map(([k, v]) => (
               <div key={k} className="grid gap-1 p-5 sm:grid-cols-[140px_1fr] sm:gap-6">

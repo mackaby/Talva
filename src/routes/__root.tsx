@@ -51,7 +51,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "google-site-verification", content: "DFZ_oqcYf7tkch1iCiZmqDI3h1FmmAbx1VpsrhQevBg" },
-      { title: "Talva — the platform for AI-native software" },
+      { title: "Talva — the post-quantum platform for AI-native software" },
       { name: "description", content: talva.definition },
       { name: "author", content: "Talva" },
       { name: "theme-color", content: "#0b0f1a" },

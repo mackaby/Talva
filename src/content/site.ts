@@ -8,6 +8,8 @@ export const talva = {
     "Talva is the platform for building, running, evolving and using AI-native software.",
   shortDefinition: "The platform for AI-native software.",
   status: "Private beta",
+  postQuantum:
+    "Talva is built for the post-quantum era: the systems a company makes today should still be trustworthy when today's cryptography no longer holds.",
   audience:
     "Engineering and platform teams at companies where many people and AI agents are building internal apps at the same time.",
   clients: ["Codex", "Claude Code", "OpenCode", "OpenClaw"],

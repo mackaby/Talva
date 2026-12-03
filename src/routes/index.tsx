@@ -32,16 +32,16 @@ export const Route = createFileRoute("/")({
 });
 
 const pillars = [
-  { icon: Hammer, title: "Build", body: "Every app starts on the same foundation." },
-  { icon: Activity, title: "Run", body: "One platform, one place to look." },
-  { icon: GitBranch, title: "Evolve", body: "Swap models and clients without rebuilding." },
-  { icon: Bot, title: "Use", body: "People and agents share the same apps and rules." },
+  { icon: Hammer, title: "Build", body: "Start every app on the same foundation instead of assembling a new stack each time." },
+  { icon: Activity, title: "Run", body: "Operate every app on one platform, with predictable behaviour and one place to look." },
+  { icon: GitBranch, title: "Evolve", body: "Change models and agentic clients without rebuilding the apps underneath." },
+  { icon: Bot, title: "Use", body: "People and AI agents use the same apps, with the same data and the same controls." },
 ];
 
 const problems = [
-  { icon: Copy, title: "Every app keeps its own copy", body: "Records drift apart across apps." },
-  { icon: KeyRound, title: "Every app has its own rules", body: "Access depends on which app you ask." },
-  { icon: ScrollText, title: "Nobody can see the full history", body: "Agent changes are hard to trace." },
+  { icon: Copy, title: "Every app keeps its own copy", body: "Each new AI-built app stores company data its own way, so records drift apart." },
+  { icon: KeyRound, title: "Every app has its own rules", body: "Who may see or change what depends on which app, and which agent, you ask." },
+  { icon: ScrollText, title: "Nobody can see the full history", body: "Changes made by agents are hard to trace across dozens of separate apps." },
 ];
 
 function Home() {
@@ -58,11 +58,11 @@ function Home() {
           <h1 className="max-w-4xl text-5xl font-bold leading-[1.05] text-foreground sm:text-6xl lg:text-7xl">
             The platform for <span className="text-primary">AI-native software</span>
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            One foundation for every app your people and agents build. Consistent, controlled, and your data stays yours.
-          </p>
-          <p className="mt-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-primary">
-            <span className="h-px w-6 bg-primary" /> Built for the post-quantum era
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+            <strong className="font-medium text-foreground">Talva</strong> is the platform for building, running, evolving and
+            using AI-native software. When people and agents across your company build apps, Talva keeps them consistent,
+            controlled and secure, and your data stays yours. It is built for the post-quantum era, so the systems you make
+            today are ready for the cryptography of the next decade.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Button size="lg" asChild className="gap-2">
@@ -87,8 +87,12 @@ function Home() {
       <section className="mx-auto max-w-6xl px-6 py-24">
         <Eyebrow>The problem</Eyebrow>
         <h2 className="max-w-3xl text-3xl font-bold text-foreground sm:text-4xl">
-          Building apps got easy. Keeping them consistent didn't.
+          AI made building internal apps easy. Keeping them consistent got hard.
         </h2>
+        <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
+          Teams and agents now build apps in many different ways. Without a shared platform, the same company ends up with
+          dozens of apps that disagree with each other.
+        </p>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {problems.map((p) => (
             <div key={p.title} className="rounded-xl border border-border/60 bg-card/50 p-6">
@@ -134,7 +138,7 @@ function Home() {
               className="group rounded-xl border border-border/60 bg-card/50 p-6 transition-all hover:border-primary/40 hover:shadow-glow"
             >
               <h3 className="mb-2 text-lg font-semibold text-foreground">{a.label}</h3>
-              <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{a.definition}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">{a.definition}</p>
               <p className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
                 {a.label} on Talva <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </p>

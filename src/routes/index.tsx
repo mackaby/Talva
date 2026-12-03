@@ -75,6 +75,7 @@ function Home() {
           </p>
           <h1 className="max-w-4xl text-5xl font-bold leading-[1.05] text-foreground sm:text-6xl lg:text-7xl">
             The platform for <span className="text-primary">AI-native software</span>
+            <span className="mt-3 block w-fit bg-primary/15 px-3 py-1.5 text-primary">in a post-quantum era</span>
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
             <strong className="font-medium text-foreground">Talva</strong> is the platform for building, running, evolving and

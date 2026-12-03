@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Activity, ArrowRight, Bot, Copy, GitBranch, Hammer, KeyRound, ScrollText } from "lucide-react";
+import { Activity, ArrowRight, Bot, Copy, GitBranch, Hammer, History, KeyRound, ScrollText, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteLayout } from "@/components/SiteLayout";
 import { BetaForm } from "@/components/BetaForm";
@@ -42,6 +42,24 @@ const problems = [
   { icon: Copy, title: "Every app keeps its own copy", body: "Each new AI-built app stores company data its own way, so records drift apart." },
   { icon: KeyRound, title: "Every app has its own rules", body: "Who may see or change what depends on which app, and which agent, you ask." },
   { icon: ScrollText, title: "Nobody can see the full history", body: "Changes made by agents are hard to trace across dozens of separate apps." },
+];
+
+const postQuantumPoints = [
+  {
+    icon: ShieldCheck,
+    title: "Trust that outlasts today's crypto",
+    body: "Records, access rules and history made now should still hold up when quantum computers change what is safe.",
+  },
+  {
+    icon: KeyRound,
+    title: "One place to protect data",
+    body: "One foundation means protection can be updated in one place instead of app by app.",
+  },
+  {
+    icon: History,
+    title: "A history that keeps its meaning",
+    body: "Who changed what, and when, stays traceable as models, clients and cryptography change.",
+  },
 ];
 
 function Home() {
@@ -170,6 +188,32 @@ function Home() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* Post-quantum security: positioning, not a claim about shipped cryptography. */}
+      <section className="mx-auto max-w-6xl px-6 py-24">
+        <div className="rounded-2xl border border-border/60 bg-card/50 p-8 sm:p-12">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+            <div>
+              <Eyebrow>Security</Eyebrow>
+              <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
+                Built for the post-quantum era
+              </h2>
+              <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{talva.postQuantum}</p>
+            </div>
+            <ul className="space-y-6">
+              {postQuantumPoints.map((p) => (
+                <li key={p.title} className="flex gap-4">
+                  <p.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                  <div>
+                    <h3 className="mb-1 font-semibold text-foreground">{p.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{p.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

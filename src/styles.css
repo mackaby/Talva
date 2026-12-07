@@ -166,4 +166,38 @@
   & li { margin-bottom: 0.45rem; padding-left: 0.25rem; }
   & strong { color: var(--color-foreground); font-weight: 600; }
   & a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+  & :is(h2, h3, h4, h5, h6)[id] { scroll-margin-top: 6rem; }
+  & h2#short-answer { font-size: 1.15rem; margin-top: 0; }
+  & #short-answer + p {
+    background: color-mix(in oklab, var(--color-primary) 5%, var(--color-background));
+    border: 1px solid color-mix(in oklab, var(--color-primary) 25%, var(--color-border));
+    border-radius: 0.75rem;
+    color: var(--color-foreground);
+    padding: 1rem 1.25rem;
+  }
+  & blockquote {
+    border-inline-start: 3px solid var(--color-primary);
+    margin-bottom: 1.15rem;
+    padding-inline-start: 1rem;
+  }
+  & :not(pre) > code {
+    background: var(--color-card);
+    border-radius: 0.25rem;
+    padding: 0.1em 0.35em;
+  }
+  & pre {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    margin-bottom: 1.15rem;
+    overflow-x: auto;
+    padding: 1rem;
+  }
+  & :is(pre, code) { font-family: var(--font-mono); }
+  & .guide-table { margin-bottom: 1.15rem; overflow-x: auto; }
+  & table { width: 100%; border-collapse: collapse; }
+  & :is(th, td) { border: 1px solid var(--color-border); padding: 0.5rem 0.75rem; text-align: start; }
+  & th { background: var(--color-card); color: var(--color-foreground); }
+  & .footnotes { font-size: 0.9rem; }
+  & hr { border-color: var(--color-border); margin-block: 1.25rem; }
 }

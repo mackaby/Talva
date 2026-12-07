@@ -1,11 +1,17 @@
 # Agent notes
 
 - The site runs on TanStack Start with server rendering, so crawlers and AI fetchers get full page text and per-page metadata in the first HTML response.
-- All site copy and facts live as typed data in `src/content/` (site facts, apps, topics, articles, glossary); routes only render it, so wording stays consistent across pages.
+- Site facts, apps, topics and glossary live in `src/content/`. Published guides live in `src/content/guides/` as plain Markdown with validated YAML front matter. The filename provides the slug. Guides default to `/blog/<slug>`. A pillar or platform reference can specify its section and use a dedicated route.
+- Each guide declares `status: published`, title, description, publication and updated dates, reading time, one cluster, and author IDs. Use contributor IDs from `src/content/contributors.ts` for authors and reviewers. Credit reviewers after review. Keep drafts and planning under the ignored `.lovable/project-files/` folder. Publish only approved guides in the public guide directory.
 - Every article belongs to exactly one cluster: an app slug (app landing page = cluster hub) or a topic slug.
 - Use `appUseCases` for primary app navigation and cards; retain example records in `apps` for existing URLs and article links so taxonomy changes do not break content clusters.
-- Store each guide's product connection, remaining company responsibilities and app links in its typed article record so advice stays contextual and links can be validated.
-- Keep sourced audience questions and research limitations in typed content for the planning page; section-level citations travel with article sections so claims keep their evidence.
-- Related guides must come from the current article's cluster so supporting answers remain connected to their hub.
+- Start the guide body at heading level two. Put the direct answer first, keep citations next to the claims they support, and use reference links or footnotes where useful. Use Markdown tables for comparisons and keep published section headings stable where others link to them. Raw HTML is disabled.
+- Keep each guide's product connection, remaining company responsibilities and app links in its `## Where Talva fits` section. If a guide has FAQs, use `## Frequently asked questions` and level-three question headings. Answers in that section supply the FAQ structured data.
+- Related guides must come from the current article's cluster. An article can list applicable next steps in its optional `next` field using published guide slugs.
 - Per-page head tags come from `pageHead()` in `src/lib/seo.ts`; sitewide Organization/WebSite JSON-LD lives in `src/routes/__root.tsx`.
 - `public/sitemap.xml` and `public/llms.txt` are hand-maintained; `src/test/content-structure.test.ts` fails when an app, topic or article page is missing from the sitemap, or an app or article page is missing from llms.txt.
+
+## Frontend design
+
+- For visual design work, use the installed `impeccable` skill for hierarchy and responsive refinement, `design-taste-frontend` for composition and product-specific visuals, and `emil-design-eng` for interaction and motion. Apply the relevant guidance through Talva's existing components, type and colour tokens, and verified product facts.
+- Verify the changed surface in a browser at desktop and mobile widths. Check keyboard focus and reduced motion when changing interactions.

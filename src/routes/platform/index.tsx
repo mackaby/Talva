@@ -61,6 +61,11 @@ function PlatformPage() {
             Your teams can use the agentic client they prefer, and change it later. Read more about{" "}
             <Link to="/platform/agent-native">why the client should be swappable</Link>.
           </p>
+          <h2>Post-quantum security</h2>
+          <p>
+            See the <Link to="/platform/post-quantum-security">documented post-quantum controls in Talva</Link> and
+            the checks that apply to your deployment.
+          </p>
           <h2>What teams build on Talva</h2>
           <ul>
             {apps.map((a) => (

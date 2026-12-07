@@ -28,7 +28,7 @@ export function pageHead({ title, description, path, type = "website", jsonLd = 
     links: [{ rel: "canonical", href: url }],
     scripts: jsonLd.map((ld) => ({
       type: "application/ld+json",
-      children: JSON.stringify(ld),
+      children: JSON.stringify(ld).replace(/</g, "\\u003c"),
     })),
   };
 }

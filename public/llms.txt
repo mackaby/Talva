@@ -45,3 +45,18 @@ Key facts:
 - [The new shadow IT: what happens when everyone can build apps](https://talva.dev/blog/shadow-it-vibe-coding-era)
 - [Glossary](https://talva.dev/glossary): Definitions of AI-native software terms.
 - [Content index](https://talva.dev/content): A complete index of every page on the site, with one-line summaries.
+
+## Post-quantum migration
+
+- [How to migrate internal systems to post-quantum cryptography](https://talva.dev/topics/post-quantum-migration)
+- [Talva post-quantum security](https://talva.dev/platform/post-quantum-security)
+- [Cryptographic inventory template for internal apps](https://talva.dev/blog/cryptographic-inventory-template)
+- [Designing a first post-quantum migration pilot](https://talva.dev/blog/first-post-quantum-migration-pilot)
+- [What hybrid post-quantum TLS protects](https://talva.dev/blog/hybrid-post-quantum-tls-boundaries)
+- [What the December 2 NSA post-quantum advisory means for enterprise IT](https://talva.dev/blog/nsa-post-quantum-advisory-december-2026)
+- [Post-quantum migration for an internal AI agent](https://talva.dev/blog/post-quantum-internal-ai-agent-migration)
+- [Should you upgrade, isolate, replatform, or replace a legacy app for PQC?](https://talva.dev/blog/post-quantum-legacy-app-decision)
+- [How to assess a post-quantum migration platform](https://talva.dev/blog/post-quantum-migration-platform-evaluation)
+- [How to migrate an OAuth or OIDC token path to ML-DSA](https://talva.dev/blog/post-quantum-oauth-oidc-token-migration)
+- [A post-quantum cutover plan for a purchase-approval app](https://talva.dev/blog/post-quantum-purchase-approval-migration)
+- [How to verify post-quantum release signing](https://talva.dev/blog/post-quantum-release-signing)

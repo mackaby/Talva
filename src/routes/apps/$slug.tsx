@@ -116,6 +116,11 @@ function AppPage() {
             ))}
           </div>
         </section>
+        {app.slug === "legacy-modernization" && (
+          <p className="mt-8 text-muted-foreground">
+            Planning a cryptography upgrade? Read the <Link to="/topics/post-quantum-migration" className="text-primary underline underline-offset-4">post-quantum migration guide</Link>.
+          </p>
+        )}
         <BetaCta title={`Build your ${app.noun} on Talva`} />
       </article>
     </SiteLayout>

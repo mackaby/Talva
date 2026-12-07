@@ -202,6 +202,10 @@ function Home() {
                 Built for the post-quantum era
               </h2>
               <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{talva.postQuantum}</p>
+              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-primary">
+                <Link to="/platform/post-quantum-security" className="underline underline-offset-4">Talva’s security coverage</Link>
+                <Link to="/topics/post-quantum-migration" className="underline underline-offset-4">Post-quantum migration guide</Link>
+              </div>
             </div>
             <ul className="space-y-6">
               {postQuantumPoints.map((p) => (

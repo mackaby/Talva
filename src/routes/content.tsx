@@ -58,6 +58,10 @@ function ContentIndex() {
                 <IndexLink to="/platform/agent-native">Any agentic client</IndexLink>
                 <p className="mt-1 text-sm text-muted-foreground">Why the client is swappable and the platform is the fixed point.</p>
               </li>
+              <li>
+                <IndexLink to="/platform/post-quantum-security">Talva post-quantum security</IndexLink>
+                <p className="mt-1 text-sm text-muted-foreground">Documented post-quantum signing and transport controls and what each deployment needs to verify.</p>
+              </li>
             </ul>
           </section>
 

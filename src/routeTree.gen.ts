@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContentRouteImport } from './routes/content'
-import { Route as ContentPlanningRouteImport } from './routes/content-planning'
 import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as AppsIndexRouteImport } from './routes/apps/index'
 import { Route as AppsSlugRouteImport } from './routes/apps/$slug'
@@ -20,7 +19,9 @@ import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as PlatformIndexRouteImport } from './routes/platform/index'
 import { Route as PlatformAgentNativeRouteImport } from './routes/platform/agent-native'
+import { Route as PlatformPostQuantumSecurityRouteImport } from './routes/platform/post-quantum-security'
 import { Route as TopicsSlugRouteImport } from './routes/topics/$slug'
+import { Route as TopicsPostQuantumMigrationRouteImport } from './routes/topics/post-quantum-migration'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,11 +36,6 @@ const AboutRoute = AboutRouteImport.update({
 const ContentRoute = ContentRouteImport.update({
   id: '/content',
   path: '/content',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContentPlanningRoute = ContentPlanningRouteImport.update({
-  id: '/content-planning',
-  path: '/content-planning',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GlossaryRoute = GlossaryRouteImport.update({
@@ -77,22 +73,35 @@ const PlatformAgentNativeRoute = PlatformAgentNativeRouteImport.update({
   path: '/platform/agent-native',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlatformPostQuantumSecurityRoute =
+  PlatformPostQuantumSecurityRouteImport.update({
+    id: '/platform/post-quantum-security',
+    path: '/platform/post-quantum-security',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TopicsSlugRoute = TopicsSlugRouteImport.update({
   id: '/topics/$slug',
   path: '/topics/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TopicsPostQuantumMigrationRoute =
+  TopicsPostQuantumMigrationRouteImport.update({
+    id: '/topics/post-quantum-migration',
+    path: '/topics/post-quantum-migration',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/content': typeof ContentRoute
-  '/content-planning': typeof ContentPlanningRoute
   '/glossary': typeof GlossaryRoute
   '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/platform/agent-native': typeof PlatformAgentNativeRoute
+  '/platform/post-quantum-security': typeof PlatformPostQuantumSecurityRoute
   '/topics/$slug': typeof TopicsSlugRoute
+  '/topics/post-quantum-migration': typeof TopicsPostQuantumMigrationRoute
   '/apps/': typeof AppsIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/platform/': typeof PlatformIndexRoute
@@ -101,12 +110,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/content': typeof ContentRoute
-  '/content-planning': typeof ContentPlanningRoute
   '/glossary': typeof GlossaryRoute
   '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/platform/agent-native': typeof PlatformAgentNativeRoute
+  '/platform/post-quantum-security': typeof PlatformPostQuantumSecurityRoute
   '/topics/$slug': typeof TopicsSlugRoute
+  '/topics/post-quantum-migration': typeof TopicsPostQuantumMigrationRoute
   '/apps': typeof AppsIndexRoute
   '/blog': typeof BlogIndexRoute
   '/platform': typeof PlatformIndexRoute
@@ -116,12 +126,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/content': typeof ContentRoute
-  '/content-planning': typeof ContentPlanningRoute
   '/glossary': typeof GlossaryRoute
   '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/platform/agent-native': typeof PlatformAgentNativeRoute
+  '/platform/post-quantum-security': typeof PlatformPostQuantumSecurityRoute
   '/topics/$slug': typeof TopicsSlugRoute
+  '/topics/post-quantum-migration': typeof TopicsPostQuantumMigrationRoute
   '/apps/': typeof AppsIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/platform/': typeof PlatformIndexRoute
@@ -132,12 +143,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/content'
-    | '/content-planning'
     | '/glossary'
     | '/apps/$slug'
     | '/blog/$slug'
     | '/platform/agent-native'
+    | '/platform/post-quantum-security'
     | '/topics/$slug'
+    | '/topics/post-quantum-migration'
     | '/apps/'
     | '/blog/'
     | '/platform/'
@@ -146,12 +158,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/content'
-    | '/content-planning'
     | '/glossary'
     | '/apps/$slug'
     | '/blog/$slug'
     | '/platform/agent-native'
+    | '/platform/post-quantum-security'
     | '/topics/$slug'
+    | '/topics/post-quantum-migration'
     | '/apps'
     | '/blog'
     | '/platform'
@@ -160,12 +173,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/content'
-    | '/content-planning'
     | '/glossary'
     | '/apps/$slug'
     | '/blog/$slug'
     | '/platform/agent-native'
+    | '/platform/post-quantum-security'
     | '/topics/$slug'
+    | '/topics/post-quantum-migration'
     | '/apps/'
     | '/blog/'
     | '/platform/'
@@ -175,12 +189,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContentRoute: typeof ContentRoute
-  ContentPlanningRoute: typeof ContentPlanningRoute
   GlossaryRoute: typeof GlossaryRoute
   AppsSlugRoute: typeof AppsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
   PlatformAgentNativeRoute: typeof PlatformAgentNativeRoute
+  PlatformPostQuantumSecurityRoute: typeof PlatformPostQuantumSecurityRoute
   TopicsSlugRoute: typeof TopicsSlugRoute
+  TopicsPostQuantumMigrationRoute: typeof TopicsPostQuantumMigrationRoute
   AppsIndexRoute: typeof AppsIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   PlatformIndexRoute: typeof PlatformIndexRoute
@@ -207,13 +222,6 @@ declare module '@tanstack/react-router' {
       path: '/content'
       fullPath: '/content'
       preLoaderRoute: typeof ContentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/content-planning': {
-      id: '/content-planning'
-      path: '/content-planning'
-      fullPath: '/content-planning'
-      preLoaderRoute: typeof ContentPlanningRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/glossary': {
@@ -265,11 +273,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlatformAgentNativeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/platform/post-quantum-security': {
+      id: '/platform/post-quantum-security'
+      path: '/platform/post-quantum-security'
+      fullPath: '/platform/post-quantum-security'
+      preLoaderRoute: typeof PlatformPostQuantumSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/topics/$slug': {
       id: '/topics/$slug'
       path: '/topics/$slug'
       fullPath: '/topics/$slug'
       preLoaderRoute: typeof TopicsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/topics/post-quantum-migration': {
+      id: '/topics/post-quantum-migration'
+      path: '/topics/post-quantum-migration'
+      fullPath: '/topics/post-quantum-migration'
+      preLoaderRoute: typeof TopicsPostQuantumMigrationRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -279,12 +301,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContentRoute: ContentRoute,
-  ContentPlanningRoute: ContentPlanningRoute,
   GlossaryRoute: GlossaryRoute,
   AppsSlugRoute: AppsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
   PlatformAgentNativeRoute: PlatformAgentNativeRoute,
+  PlatformPostQuantumSecurityRoute: PlatformPostQuantumSecurityRoute,
   TopicsSlugRoute: TopicsSlugRoute,
+  TopicsPostQuantumMigrationRoute: TopicsPostQuantumMigrationRoute,
   AppsIndexRoute: AppsIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   PlatformIndexRoute: PlatformIndexRoute,

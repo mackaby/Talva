@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/toaster";
+import { SignupProvider } from "@/components/SignupDialog";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { SiteLayout } from "@/components/SiteLayout";
@@ -105,7 +106,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Outlet />
+        <SignupProvider>
+          <Outlet />
+        </SignupProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

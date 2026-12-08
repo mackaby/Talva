@@ -17,6 +17,35 @@ export const talva = {
     "Talva (talva.dev) is a software platform. It is not related to other organisations named Talva in recruiting, accounting or energy.",
 } as const;
 
+// The beta signup dialog. Links to /#beta open it.
+export const betaAccess = {
+  hash: "beta",
+  label: "Request beta access",
+  dialogTitle: "Join the Talva beta waitlist",
+  dialogDescription:
+    "We let teams in a few at a time. It takes less than a minute.",
+  submit: "Join the waitlist",
+  doneTitle: "You're on the waitlist",
+  // Sent as the Sites field webinar_invite (true or false).
+  webinarInvite:
+    "Also invite me to a live webinar: see Talva in 30 minutes and ask questions",
+  webinarDone: "We'll also send you an invitation to the next webinar.",
+  confirmation: "We'll email you when your team's spot opens.",
+  // PLACEHOLDER (owner): the consent sentence shown beside the checkbox; add a privacy-policy link once one exists.
+  consentText:
+    "I agree that Talva may store these details to contact me about Talva.",
+  sending: "Sending…",
+  failure: "Your request could not be sent. Please try again in a moment.",
+  // Must match the company_size values declared by the Talva Sites app; other values are refused.
+  companySizes: [
+    { value: "size_1_10", label: "1–10 employees" },
+    { value: "size_11_50", label: "11–50 employees" },
+    { value: "size_51_200", label: "51–200 employees" },
+    { value: "size_201_1000", label: "201–1,000 employees" },
+    { value: "size_1001_plus", label: "More than 1,000 employees" },
+  ],
+} as const;
+
 export interface FaqItem {
   q: string;
   a: string;

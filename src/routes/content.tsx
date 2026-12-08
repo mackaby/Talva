@@ -4,6 +4,7 @@ import { Breadcrumbs, Eyebrow } from "@/components/content";
 import { apps } from "@/content/apps";
 import { articles } from "@/content/articles";
 import { glossary } from "@/content/glossary";
+import { pqcRegions } from "@/content/pqc-index";
 import { topics } from "@/content/topics";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
 
@@ -92,6 +93,26 @@ function ContentIndex() {
                     {t.name}
                   </Link>
                   <p className="mt-1 text-sm text-muted-foreground">{t.definition}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="mb-5 text-xl font-bold text-foreground">Post-Quantum Readiness Index</h2>
+            <ul className="space-y-4">
+              <li>
+                <IndexLink to="/pqc-index">Regional Post-Quantum Readiness Index</IndexLink>
+                <p className="mt-1 text-sm text-muted-foreground">Live OpenSSL 4.1 TLS 1.3 + ML-KEM benchmarks across 12 European and US regions plus canonical region coverage lookup.</p>
+              </li>
+              {pqcRegions.map((r) => (
+                <li key={r.slug}>
+                  <Link to="/pqc-index/$region" params={{ region: r.slug }} className="font-medium text-foreground hover:text-primary hover:underline">
+                    {r.displayNameEn} PQC Readiness Report
+                  </Link>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Regional TLS 1.3 + ML-KEM data (n={r.summary.reachable}{r.operationalSummary ? `, +${r.operationalSummary.reachable} operational endpoints` : ""}) with press SVG/PNG charts.
+                  </p>
                 </li>
               ))}
             </ul>

@@ -1,0 +1,190 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { QueryClient } from "@tanstack/react-query";
+import { createRouter, rootRouteId } from "@tanstack/react-router";
+import { describe, expect, it } from "vitest";
+import {
+  findGeoUnitByCode,
+  pqcCountries,
+  pqcGeoCatalogMeta,
+  pqcSubnationalRegions,
+} from "@/content/pqc-geo-catalog";
+import {
+  getPqcRegion,
+  pqcDatasetMeta,
+  pqcGlobalStats,
+  pqcRegions,
+} from "@/content/pqc-index";
+import {
+  computeConfidence95,
+  computeProjectedTargetMoe95,
+  computeTargetSampleSize,
+} from "@/lib/pqc-stats";
+import {
+  buildTalvaRegionRequestPayload,
+  DEFAULT_TALVA_PQC_FORM_SUBMIT_URL,
+  regionRequestSchema,
+} from "@/lib/pqc-request";
+import { routeTree } from "@/routeTree.gen";
+
+const sitemap = readFileSync(
+  resolve(__dirname, "../../public/sitemap.xml"),
+  "utf8",
+);
+const llms = readFileSync(resolve(__dirname, "../../public/llms.txt"), "utf8");
+const rawJson = readFileSync(
+  resolve(__dirname, "../content/pqc-index-data.json"),
+  "utf8",
+);
+const rawGeoCatalog = readFileSync(
+  resolve(__dirname, "../content/pqc-geo-catalog.json"),
+  "utf8",
+);
+
+describe("PQC Readiness Index dataset & privacy", () => {
+  it("loads all 12 regional editions with aggregate-only verification", () => {
+    expect(pqcDatasetMeta.aggregateOnlyVerified).toBe(true);
+    expect(pqcRegions).toHaveLength(12);
+    expect(pqcGlobalStats.totalHomepages).toBeGreaterThan(350);
+  });
+
+  it("never leaks individual organization domains, registry IDs, or endpoint rows in public dataset JSON", () => {
+    expect(rawJson).not.toContain('"endpoints"');
+    expect(rawJson).not.toContain('"probed_host"');
+    expect(rawJson).not.toContain('"registry_id"');
+    expect(rawJson).not.toContain('"org_name"');
+    expect(rawJson).not.toContain("sparbankenskane.se");
+    expect(rawJson).not.toContain("axis.com");
+    expect(rawJson).not.toContain("malmo.se");
+    for (const r of pqcRegions) {
+      expect(
+        r.samplingMetadata.cohortFingerprint.length,
+        r.slug,
+      ).toBeGreaterThanOrEqual(16);
+    }
+  });
+
+  it("includes Skåne & Öresund n=500 stratified probability dataset and press charts on disk", () => {
+    const skane = getPqcRegion("skane-oresund");
+    expect(skane).toBeDefined();
+    expect(skane?.hasDualLayer).toBe(true);
+    expect(skane?.samplingMetadata.samplingMethod).toBe(
+      "stratified_probability",
+    );
+    expect(skane?.samplingMetadata.sampledN).toBe(500);
+    expect(skane?.summary.reachable).toBeGreaterThanOrEqual(400);
+    expect(skane?.operationalSummary?.reachable).toBeGreaterThanOrEqual(200);
+    expect(skane?.tiers).toHaveLength(3);
+    expect(skane?.operationalCategories).toHaveLength(5);
+
+    for (const region of pqcRegions) {
+      for (const locale of region.locales) {
+        const assets = region.charts[locale];
+        expect(assets?.svg, `${region.slug}:${locale} svg`).toBeTruthy();
+        expect(assets?.png, `${region.slug}:${locale} png`).toBeTruthy();
+        expect(
+          existsSync(resolve(__dirname, "../../public", assets!.svg!.slice(1))),
+          `missing ${assets!.svg}`,
+        ).toBe(true);
+        expect(
+          existsSync(resolve(__dirname, "../../public", assets!.png!.slice(1))),
+          `missing ${assets!.png}`,
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("lists /pqc-index and every regional deep-link in sitemap.xml and llms.txt", () => {
+    expect(sitemap).toContain("<loc>https://talva.dev/pqc-index</loc>");
+    expect(llms).toContain("https://talva.dev/pqc-index");
+
+    for (const r of pqcRegions) {
+      expect(sitemap).toContain(
+        `<loc>https://talva.dev/pqc-index/${r.slug}</loc>`,
+      );
+      expect(llms).toContain(`https://talva.dev/pqc-index/${r.slug}`);
+    }
+  });
+});
+
+describe("PQC statistical confidence & scaling rules", () => {
+  it("computes Wilson 95% confidence intervals with finite-population correction", () => {
+    const ci = computeConfidence95(83, 134, 900);
+    expect(ci.lowerPct).toBeGreaterThan(50);
+    expect(ci.upperPct).toBeLessThan(72);
+    expect(ci.moePct).toBeGreaterThan(6);
+    expect(ci.moePct).toBeLessThan(9);
+    expect(ci.fpc).toBeLessThan(1);
+  });
+
+  it("applies the 500-company or 50%-of-local-firms scaling rule", () => {
+    expect(computeTargetSampleSize(4000)).toBe(500);
+    expect(computeTargetSampleSize(900)).toBe(450);
+    expect(computeTargetSampleSize(640)).toBe(320);
+    expect(computeProjectedTargetMoe95(500, 4500)).toBeLessThanOrEqual(4.4);
+  });
+});
+
+describe("PQC canonical geo catalog", () => {
+  it("loads verified ISO/NUTS codes from the 3.92M index without leaking private company data", () => {
+    expect(pqcGeoCatalogMeta.totalIndexedOrgs).toBeGreaterThan(3_000_000);
+    expect(pqcCountries.length).toBeGreaterThanOrEqual(100);
+    expect(pqcSubnationalRegions.length).toBeGreaterThanOrEqual(80);
+
+    const skane = findGeoUnitByCode("SE224");
+    expect(skane?.publishedSlug).toBe("skane-oresund");
+    expect(skane?.frameSizeN).toBeGreaterThan(1000);
+
+    const stockholm = findGeoUnitByCode("SE110");
+    expect(stockholm?.publishedSlug).toBeNull();
+    expect(stockholm?.plannedSampleN).toBe(500);
+
+    expect(rawGeoCatalog).not.toContain('"domain"');
+    expect(rawGeoCatalog).not.toContain('"state_matches"');
+    expect(rawGeoCatalog).not.toContain("sparbankenskane.se");
+  });
+
+  it("validates region request inputs and formats canonical Talva payloads", () => {
+    const parsed = regionRequestSchema.parse({
+      geoCode: "SE110",
+      publicationName: "Dagens Industri",
+      requesterEmail: "reporter@di.se",
+    });
+    const stockholm = findGeoUnitByCode(parsed.geoCode)!;
+    const payload = buildTalvaRegionRequestPayload(stockholm, parsed);
+    expect(payload.geo_code).toBe("SE110");
+    expect(payload.country_code).toBe("SE");
+    expect(payload.requested_area).toBe("Stockholm (SE110)");
+    expect(payload.requester_email).toBe("reporter@di.se");
+    expect(payload.notes).toContain("Planned n=500");
+
+    expect(DEFAULT_TALVA_PQC_FORM_SUBMIT_URL).toMatch(
+      /^https:\/\/.+\/_talva\/capabilities\/form_submit\/request_region$/,
+    );
+
+    expect(() =>
+      regionRequestSchema.parse({
+        geoCode: "SE110;DROP TABLE",
+        requesterEmail: "reporter@di.se",
+      }),
+    ).toThrow();
+  });
+});
+
+describe("PQC Index routing", () => {
+  it("matches /pqc-index and regional deep-links", () => {
+    const router = createRouter({
+      routeTree,
+      context: { queryClient: new QueryClient() },
+    });
+    for (const path of [
+      "/pqc-index",
+      "/pqc-index/skane-oresund",
+      "/pqc-index/de-munich",
+      "/pqc-index/us-massachusetts",
+    ]) {
+      const matches = router.matchRoutes(path);
+      expect(matches.at(-1)?.routeId, path).not.toBe(rootRouteId);
+    }
+  });
+});

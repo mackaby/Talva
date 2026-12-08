@@ -60,3 +60,19 @@ Key facts:
 - [How to migrate an OAuth or OIDC token path to ML-DSA](https://talva.dev/blog/post-quantum-oauth-oidc-token-migration)
 - [A post-quantum cutover plan for a purchase-approval app](https://talva.dev/blog/post-quantum-purchase-approval-migration)
 - [How to verify post-quantum release signing](https://talva.dev/blog/post-quantum-release-signing)
+
+## Post-Quantum Readiness Index
+
+- [Post-Quantum Readiness Index](https://talva.dev/pqc-index): Regional OpenSSL 4.1 TLS 1.3 + ML-KEM readiness benchmarks across 12 European and US markets, plus a canonical ISO/NUTS regional coverage lookup and report request tool.
+- [Skåne & Öresund PQC Readiness Report](https://talva.dev/pqc-index/skane-oresund): Stratified probability dual-layer study (n=500 sample, 439 reachable homepages, 306 operational endpoints) in Swedish and English with press SVG/PNG charts.
+- [Sweden National PQC Readiness Report](https://talva.dev/pqc-index/sweden-national)
+- [Scotland PQC Readiness Report](https://talva.dev/pqc-index/uk-scotland)
+- [Munich & Bavaria PQC Readiness Report](https://talva.dev/pqc-index/de-munich)
+- [Massachusetts PQC Readiness Report](https://talva.dev/pqc-index/us-massachusetts)
+- [Colorado PQC Readiness Report](https://talva.dev/pqc-index/us-colorado)
+- [Maryland PQC Readiness Report](https://talva.dev/pqc-index/us-maryland)
+- [Washington State PQC Readiness Report](https://talva.dev/pqc-index/us-washington)
+- [South Florida PQC Readiness Report](https://talva.dev/pqc-index/us-florida)
+- [Illinois & Chicago PQC Readiness Report](https://talva.dev/pqc-index/us-illinois)
+- [New York Capital Region PQC Readiness Report](https://talva.dev/pqc-index/us-new-york)
+- [Central Texas & Austin PQC Readiness Report](https://talva.dev/pqc-index/us-texas)

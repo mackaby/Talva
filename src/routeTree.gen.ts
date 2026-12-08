@@ -20,6 +20,8 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as PlatformIndexRouteImport } from './routes/platform/index'
 import { Route as PlatformAgentNativeRouteImport } from './routes/platform/agent-native'
 import { Route as PlatformPostQuantumSecurityRouteImport } from './routes/platform/post-quantum-security'
+import { Route as PqcIndexIndexRouteImport } from './routes/pqc-index/index'
+import { Route as PqcIndexRegionRouteImport } from './routes/pqc-index/$region'
 import { Route as TopicsSlugRouteImport } from './routes/topics/$slug'
 import { Route as TopicsPostQuantumMigrationRouteImport } from './routes/topics/post-quantum-migration'
 
@@ -79,6 +81,16 @@ const PlatformPostQuantumSecurityRoute =
     path: '/platform/post-quantum-security',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PqcIndexIndexRoute = PqcIndexIndexRouteImport.update({
+  id: '/pqc-index/',
+  path: '/pqc-index/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PqcIndexRegionRoute = PqcIndexRegionRouteImport.update({
+  id: '/pqc-index/$region',
+  path: '/pqc-index/$region',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TopicsSlugRoute = TopicsSlugRouteImport.update({
   id: '/topics/$slug',
   path: '/topics/$slug',
@@ -100,11 +112,13 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/platform/agent-native': typeof PlatformAgentNativeRoute
   '/platform/post-quantum-security': typeof PlatformPostQuantumSecurityRoute
+  '/pqc-index/$region': typeof PqcIndexRegionRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/topics/post-quantum-migration': typeof TopicsPostQuantumMigrationRoute
   '/apps/': typeof AppsIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/platform/': typeof PlatformIndexRoute
+  '/pqc-index/': typeof PqcIndexIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -115,11 +129,13 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/platform/agent-native': typeof PlatformAgentNativeRoute
   '/platform/post-quantum-security': typeof PlatformPostQuantumSecurityRoute
+  '/pqc-index/$region': typeof PqcIndexRegionRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/topics/post-quantum-migration': typeof TopicsPostQuantumMigrationRoute
   '/apps': typeof AppsIndexRoute
   '/blog': typeof BlogIndexRoute
   '/platform': typeof PlatformIndexRoute
+  '/pqc-index': typeof PqcIndexIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -131,11 +147,13 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/platform/agent-native': typeof PlatformAgentNativeRoute
   '/platform/post-quantum-security': typeof PlatformPostQuantumSecurityRoute
+  '/pqc-index/$region': typeof PqcIndexRegionRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/topics/post-quantum-migration': typeof TopicsPostQuantumMigrationRoute
   '/apps/': typeof AppsIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/platform/': typeof PlatformIndexRoute
+  '/pqc-index/': typeof PqcIndexIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -148,11 +166,13 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/platform/agent-native'
     | '/platform/post-quantum-security'
+    | '/pqc-index/$region'
     | '/topics/$slug'
     | '/topics/post-quantum-migration'
     | '/apps/'
     | '/blog/'
     | '/platform/'
+    | '/pqc-index/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -163,11 +183,13 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/platform/agent-native'
     | '/platform/post-quantum-security'
+    | '/pqc-index/$region'
     | '/topics/$slug'
     | '/topics/post-quantum-migration'
     | '/apps'
     | '/blog'
     | '/platform'
+    | '/pqc-index'
   id:
     | '__root__'
     | '/'
@@ -178,11 +200,13 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/platform/agent-native'
     | '/platform/post-quantum-security'
+    | '/pqc-index/$region'
     | '/topics/$slug'
     | '/topics/post-quantum-migration'
     | '/apps/'
     | '/blog/'
     | '/platform/'
+    | '/pqc-index/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -194,11 +218,13 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   PlatformAgentNativeRoute: typeof PlatformAgentNativeRoute
   PlatformPostQuantumSecurityRoute: typeof PlatformPostQuantumSecurityRoute
+  PqcIndexRegionRoute: typeof PqcIndexRegionRoute
   TopicsSlugRoute: typeof TopicsSlugRoute
   TopicsPostQuantumMigrationRoute: typeof TopicsPostQuantumMigrationRoute
   AppsIndexRoute: typeof AppsIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   PlatformIndexRoute: typeof PlatformIndexRoute
+  PqcIndexIndexRoute: typeof PqcIndexIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -280,6 +306,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlatformPostQuantumSecurityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pqc-index/': {
+      id: '/pqc-index/'
+      path: '/pqc-index'
+      fullPath: '/pqc-index/'
+      preLoaderRoute: typeof PqcIndexIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pqc-index/$region': {
+      id: '/pqc-index/$region'
+      path: '/pqc-index/$region'
+      fullPath: '/pqc-index/$region'
+      preLoaderRoute: typeof PqcIndexRegionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/topics/$slug': {
       id: '/topics/$slug'
       path: '/topics/$slug'
@@ -306,11 +346,13 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   PlatformAgentNativeRoute: PlatformAgentNativeRoute,
   PlatformPostQuantumSecurityRoute: PlatformPostQuantumSecurityRoute,
+  PqcIndexRegionRoute: PqcIndexRegionRoute,
   TopicsSlugRoute: TopicsSlugRoute,
   TopicsPostQuantumMigrationRoute: TopicsPostQuantumMigrationRoute,
   AppsIndexRoute: AppsIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   PlatformIndexRoute: PlatformIndexRoute,
+  PqcIndexIndexRoute: PqcIndexIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

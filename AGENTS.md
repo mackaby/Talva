@@ -13,5 +13,7 @@
 
 ## Frontend design
 
+- SignupProvider owns separate beta and webinar modes; shared payload/delivery helpers live in src/lib/signup.ts. Each mode uses its own public Talva form URL and webinars never fall back to beta, so webinar interest cannot silently become a beta application.
+
 - For visual design work, use the installed `impeccable` skill for hierarchy and responsive refinement, `design-taste-frontend` for composition and product-specific visuals, and `emil-design-eng` for interaction and motion. Apply the relevant guidance through Talva's existing components, type and colour tokens, and verified product facts.
 - Verify the changed surface in a browser at desktop and mobile widths. Check keyboard focus and reduced motion when changing interactions.

@@ -18,8 +18,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { betaAccess } from "@/content/site";
+import { betaAccess, webinar } from "@/content/site";
 import { cn } from "@/lib/utils";
+import {
+  buildSignupPayload,
+  submitTalvaSignup,
+  type SignupKind,
+} from "@/lib/signup";
 
 // The signup goes straight from the browser to Talva's public form endpoint (the Talva Sites app's
 // `beta_access` form). Talva checks the origin, the allowed and required fields and the
@@ -29,22 +34,25 @@ import { cn } from "@/lib/utils";
 //   https://<public runtime host>/talva-dev/_talva/capabilities/form_submit/beta_access
 const SIGNUP_URL = import.meta.env["VITE_TALVA_BETA_SIGNUP_URL"] as
   string | undefined;
+const WEBINAR_URL = import.meta.env["VITE_TALVA_WEBINAR_SIGNUP_URL"] as
+  string | undefined;
 // A person needs a few seconds to fill in the form; a script posting at once is dropped.
 const MINIMUM_FILL_MS = 3000;
 
 type SignupOptions = { webinar?: boolean };
 
-const SignupContext = createContext<(options?: SignupOptions) => void>(() => {});
+const SignupContext = createContext<(options?: SignupOptions) => void>(
+  () => {},
+);
 
-/** Opens the signup dialog from anywhere on the site. Pass `{ webinar: true }` to
-    pre-tick the webinar checkbox, the way the webinar banner does. */
+/** Pass `{ webinar: true }` for webinar-only interest; otherwise open beta access. */
 export const useSignup = () => useContext(SignupContext);
 
 export function SignupProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [webinarPreset, setWebinarPreset] = useState(false);
+  const [kind, setKind] = useState<SignupKind>("beta");
   const openSignup = useCallback((options?: SignupOptions) => {
-    setWebinarPreset(Boolean(options?.webinar));
+    setKind(options?.webinar ? "webinar" : "beta");
     setOpen(true);
   }, []);
   const hash = useRouterState({ select: (state) => state.location.hash });
@@ -58,11 +66,23 @@ export function SignupProvider({ children }: { children: ReactNode }) {
   // Clicking a #beta link on the site opens the dialog in place, without scrolling the page.
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
       const link = (event.target as Element | null)?.closest?.("a[href]");
       if (!(link instanceof HTMLAnchorElement)) return;
       const url = new URL(link.href, window.location.href);
-      if (url.hash !== `#${betaAccess.hash}` || url.origin !== window.location.origin) return;
+      if (
+        url.hash !== `#${betaAccess.hash}` ||
+        url.origin !== window.location.origin
+      )
+        return;
       event.preventDefault();
       openSignup();
     };
@@ -82,7 +102,7 @@ export function SignupProvider({ children }: { children: ReactNode }) {
       {children}
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="max-h-[92vh] overflow-y-auto border-border/60 bg-background sm:max-w-md">
-          {open && <SignupForm webinarPreset={webinarPreset} />}
+          {open && <SignupForm key={kind} kind={kind} />}
         </DialogContent>
       </Dialog>
     </SignupContext.Provider>
@@ -101,12 +121,15 @@ const emptyForm = {
 };
 const fieldClass = "border-border/60 bg-card";
 
-function SignupForm({ webinarPreset = false }: { webinarPreset?: boolean }) {
+function SignupForm({ kind }: { kind: SignupKind }) {
+  const isBeta = kind === "beta";
+  const copy = isBeta ? betaAccess : webinar;
   const [form, setForm] = useState(emptyForm);
-  const [webinarInvite, setWebinarInvite] = useState(webinarPreset);
+  const [webinarInvite, setWebinarInvite] = useState(false);
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const [tooFast, setTooFast] = useState(false);
   const startedAt = useRef(Date.now());
 
   const set =
@@ -117,40 +140,31 @@ function SignupForm({ webinarPreset = false }: { webinarPreset?: boolean }) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (status === "sending") return;
-    // A bot that fills the hidden field or posts at once sees the same answer; nothing is sent.
-    if (website !== "" || Date.now() - startedAt.current < MINIMUM_FILL_MS)
-      return setStatus("done");
-    if (!SIGNUP_URL) return setStatus("failed");
+    // A filled honeypot is silently dropped, but a fast human must never see false success.
+    if (website !== "") return setStatus("done");
+    if (Date.now() - startedAt.current < MINIMUM_FILL_MS) {
+      setTooFast(true);
+      return;
+    }
+    setTooFast(false);
+    if (!consent) return;
     setStatus("sending");
     const params = new URLSearchParams(window.location.search);
-    try {
-      const response = await fetch(SIGNUP_URL, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          submitted_at: new Date().toISOString(),
-          visitor_name: form.name.trim(),
-          email: form.email.trim().toLowerCase(),
-          company: form.company.trim(),
-          company_size: form.companySize,
-          job_title: form.role.trim(),
-          phone: form.phone.trim(),
-          webinar_invite: webinarInvite,
-          consent: true,
-          landing_url: window.location.href,
-          referrer: document.referrer,
-          utm_source: params.get("utm_source") ?? "",
-          utm_medium: params.get("utm_medium") ?? "",
-          utm_campaign: params.get("utm_campaign") ?? "",
-          utm_content: params.get("utm_content") ?? "",
-          utm_term: params.get("utm_term") ?? "",
-        }),
-      });
-      if (response.status !== 202) return setStatus("failed");
-    } catch {
-      return setStatus("failed");
-    }
-    setStatus("done");
+    const payload = buildSignupPayload(kind, form, webinarInvite, {
+      submitted_at: new Date().toISOString(),
+      landing_url: window.location.href,
+      referrer: document.referrer,
+      utm_source: params.get("utm_source") ?? "",
+      utm_medium: params.get("utm_medium") ?? "",
+      utm_campaign: params.get("utm_campaign") ?? "",
+      utm_content: params.get("utm_content") ?? "",
+      utm_term: params.get("utm_term") ?? "",
+    });
+    const received = await submitTalvaSignup(
+      isBeta ? SIGNUP_URL : WEBINAR_URL,
+      payload,
+    );
+    setStatus(received ? "done" : "failed");
   };
 
   if (status === "done") {
@@ -159,10 +173,10 @@ function SignupForm({ webinarPreset = false }: { webinarPreset?: boolean }) {
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary">
           <Check className="h-6 w-6" aria-hidden />
         </div>
-        <DialogTitle className="text-xl">{betaAccess.doneTitle}</DialogTitle>
+        <DialogTitle className="text-xl">{copy.doneTitle}</DialogTitle>
         <DialogDescription className="mt-2">
-          {betaAccess.confirmation}
-          {webinarInvite && ` ${betaAccess.webinarDone}`}
+          {copy.confirmation}
+          {isBeta && webinarInvite && ` ${betaAccess.webinarDone}`}
         </DialogDescription>
       </div>
     );
@@ -171,8 +185,8 @@ function SignupForm({ webinarPreset = false }: { webinarPreset?: boolean }) {
   return (
     <>
       <DialogHeader>
-        <DialogTitle className="text-xl">{betaAccess.dialogTitle}</DialogTitle>
-        <DialogDescription>{betaAccess.dialogDescription}</DialogDescription>
+        <DialogTitle className="text-xl">{copy.dialogTitle}</DialogTitle>
+        <DialogDescription>{copy.dialogDescription}</DialogDescription>
       </DialogHeader>
       <form onSubmit={handleSubmit} className="relative flex flex-col gap-3">
         <label className="sr-only" htmlFor="signup-name">
@@ -189,12 +203,12 @@ function SignupForm({ webinarPreset = false }: { webinarPreset?: boolean }) {
           className={fieldClass}
         />
         <label className="sr-only" htmlFor="signup-email">
-          Work email
+          {isBeta ? "Work email" : "Email"}
         </label>
         <Input
           id="signup-email"
           type="email"
-          placeholder="you@company.com"
+          placeholder={isBeta ? "you@company.com" : "Your email"}
           autoComplete="email"
           required
           maxLength={240}
@@ -202,70 +216,76 @@ function SignupForm({ webinarPreset = false }: { webinarPreset?: boolean }) {
           onChange={set("email")}
           className={fieldClass}
         />
-        <label className="sr-only" htmlFor="signup-company">
-          Company
-        </label>
-        <Input
-          id="signup-company"
-          placeholder="Company"
-          autoComplete="organization"
-          required
-          maxLength={200}
-          value={form.company}
-          onChange={set("company")}
-          className={fieldClass}
-        />
-        <div className="grid grid-cols-2 gap-3">
-          <label className="sr-only" htmlFor="signup-company-size">
-            Number of employees
-          </label>
-          <select
-            id="signup-company-size"
-            required
-            value={form.companySize}
-            onChange={set("companySize")}
-            className={cn(
-              "flex h-10 w-full rounded-md border px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-              fieldClass,
-              form.companySize ? "text-foreground" : "text-muted-foreground",
-            )}
-          >
-            <option value="" disabled>
-              Employees
-            </option>
-            {betaAccess.companySizes.map((size) => (
-              <option key={size.value} value={size.value}>
-                {size.label}
-              </option>
-            ))}
-          </select>
-          <label className="sr-only" htmlFor="signup-role">
-            Your role
-          </label>
-          <Input
-            id="signup-role"
-            placeholder="Your role"
-            autoComplete="organization-title"
-            required
-            maxLength={160}
-            value={form.role}
-            onChange={set("role")}
-            className={fieldClass}
-          />
-        </div>
-        <label className="sr-only" htmlFor="signup-phone">
-          Phone (optional)
-        </label>
-        <Input
-          id="signup-phone"
-          type="tel"
-          placeholder="Phone (optional)"
-          autoComplete="tel"
-          maxLength={40}
-          value={form.phone}
-          onChange={set("phone")}
-          className={fieldClass}
-        />
+        {isBeta && (
+          <>
+            <label className="sr-only" htmlFor="signup-company">
+              Company
+            </label>
+            <Input
+              id="signup-company"
+              placeholder="Company"
+              autoComplete="organization"
+              required
+              maxLength={200}
+              value={form.company}
+              onChange={set("company")}
+              className={fieldClass}
+            />
+            <div className="grid grid-cols-2 gap-3">
+              <label className="sr-only" htmlFor="signup-company-size">
+                Number of employees
+              </label>
+              <select
+                id="signup-company-size"
+                required
+                value={form.companySize}
+                onChange={set("companySize")}
+                className={cn(
+                  "flex h-10 w-full rounded-md border px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                  fieldClass,
+                  form.companySize
+                    ? "text-foreground"
+                    : "text-muted-foreground",
+                )}
+              >
+                <option value="" disabled>
+                  Employees
+                </option>
+                {betaAccess.companySizes.map((size) => (
+                  <option key={size.value} value={size.value}>
+                    {size.label}
+                  </option>
+                ))}
+              </select>
+              <label className="sr-only" htmlFor="signup-role">
+                Your role
+              </label>
+              <Input
+                id="signup-role"
+                placeholder="Your role"
+                autoComplete="organization-title"
+                required
+                maxLength={160}
+                value={form.role}
+                onChange={set("role")}
+                className={fieldClass}
+              />
+            </div>
+            <label className="sr-only" htmlFor="signup-phone">
+              Phone (optional)
+            </label>
+            <Input
+              id="signup-phone"
+              type="tel"
+              placeholder="Phone (optional)"
+              autoComplete="tel"
+              maxLength={40}
+              value={form.phone}
+              onChange={set("phone")}
+              className={fieldClass}
+            />
+          </>
+        )}
 
         {/* Honeypot: hidden from people and screen readers. */}
         <div
@@ -283,15 +303,17 @@ function SignupForm({ webinarPreset = false }: { webinarPreset?: boolean }) {
             onChange={(e) => setWebsite(e.target.value)}
           />
         </div>
-        <label className="mt-1 flex items-start gap-2 text-left text-sm text-foreground">
-          <input
-            type="checkbox"
-            checked={webinarInvite}
-            onChange={(e) => setWebinarInvite(e.target.checked)}
-            className="mt-1"
-          />
-          <span>{betaAccess.webinarInvite}</span>
-        </label>
+        {isBeta && (
+          <label className="mt-1 flex items-start gap-2 text-left text-sm text-foreground">
+            <input
+              type="checkbox"
+              checked={webinarInvite}
+              onChange={(e) => setWebinarInvite(e.target.checked)}
+              className="mt-1"
+            />
+            <span>{betaAccess.webinarInvite}</span>
+          </label>
+        )}
         <label className="flex items-start gap-2 text-left text-xs text-muted-foreground">
           <input
             type="checkbox"
@@ -300,7 +322,7 @@ function SignupForm({ webinarPreset = false }: { webinarPreset?: boolean }) {
             onChange={(e) => setConsent(e.target.checked)}
             className="mt-0.5"
           />
-          <span>{betaAccess.consentText}</span>
+          <span>{copy.consentText}</span>
         </label>
         <Button
           type="submit"
@@ -308,12 +330,17 @@ function SignupForm({ webinarPreset = false }: { webinarPreset?: boolean }) {
           className="mt-1 w-full gap-2"
           disabled={status === "sending"}
         >
-          {status === "sending" ? betaAccess.sending : betaAccess.submit}
+          {status === "sending" ? betaAccess.sending : copy.submit}
           <ArrowRight className="h-4 w-4" aria-hidden />
         </Button>
         {status === "failed" && (
           <p role="alert" className="text-sm text-destructive">
-            {betaAccess.failure}
+            {copy.failure}
+          </p>
+        )}
+        {tooFast && (
+          <p role="alert" className="text-sm text-muted-foreground">
+            Please take a moment to review your details, then submit again.
           </p>
         )}
       </form>

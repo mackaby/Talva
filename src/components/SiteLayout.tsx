@@ -149,8 +149,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
 const WEBINAR_BANNER_KEY = "talva-webinar-banner-dismissed";
 
-/** Site-wide webinar promotion. The call to action opens the signup dialog with the webinar
-    checkbox already ticked; the checkbox itself stays the single place interest is recorded. */
+/** Site-wide promotion opens the webinar-only form, not a beta application. */
 function WebinarBanner() {
   const openSignup = useSignup();
   const [hidden, setHidden] = useState(false);

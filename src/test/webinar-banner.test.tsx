@@ -26,7 +26,7 @@ describe("Webinar banner", () => {
     render(<RouterProvider router={router} />);
 
     await screen.findByText("See Talva in 30 minutes");
-    expect(screen.getByRole("button", { name: /Save my spot/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Get a webinar invitation/ })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Dismiss this banner" }));
 

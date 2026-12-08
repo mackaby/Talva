@@ -46,14 +46,20 @@ export const betaAccess = {
   ],
 } as const;
 
-// The webinar promotion shown as a site-wide banner. The banner opens the same signup dialog,
-// where the webinar checkbox (betaAccess.webinarInvite) records the interest.
+// Webinar interest is separate from a beta application. No date has been announced yet.
 export const webinar = {
   label: "Live webinar",
   headline: "See Talva in 30 minutes",
   body: "A live walkthrough of the platform, with time for your questions.",
-  cta: "Save my spot",
+  cta: "Get a webinar invitation",
   dismiss: "Dismiss this banner",
+  dialogTitle: "Get a Talva webinar invitation",
+  dialogDescription: "Leave your details and we'll invite you when the next live walkthrough is scheduled. This doesn't put you on the beta waitlist.",
+  submit: "Request an invitation",
+  doneTitle: "Your webinar request is received",
+  confirmation: "We'll email you when the next webinar is scheduled. You haven't joined the beta waitlist.",
+  failure: "Your webinar request could not be sent. Please try again in a moment.",
+  consentText: "I agree that Talva may store my name and email to contact me about the webinar.",
 } as const;
 
 export interface FaqItem {

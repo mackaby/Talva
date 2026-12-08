@@ -32,14 +32,21 @@ const SIGNUP_URL = import.meta.env["VITE_TALVA_BETA_SIGNUP_URL"] as
 // A person needs a few seconds to fill in the form; a script posting at once is dropped.
 const MINIMUM_FILL_MS = 3000;
 
-const SignupContext = createContext<() => void>(() => {});
+type SignupOptions = { webinar?: boolean };
 
-/** Opens the signup dialog from anywhere on the site. */
+const SignupContext = createContext<(options?: SignupOptions) => void>(() => {});
+
+/** Opens the signup dialog from anywhere on the site. Pass `{ webinar: true }` to
+    pre-tick the webinar checkbox, the way the webinar banner does. */
 export const useSignup = () => useContext(SignupContext);
 
 export function SignupProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const openSignup = useCallback(() => setOpen(true), []);
+  const [webinarPreset, setWebinarPreset] = useState(false);
+  const openSignup = useCallback((options?: SignupOptions) => {
+    setWebinarPreset(Boolean(options?.webinar));
+    setOpen(true);
+  }, []);
   const hash = useRouterState({ select: (state) => state.location.hash });
   const navigate = useNavigate();
 
@@ -75,7 +82,7 @@ export function SignupProvider({ children }: { children: ReactNode }) {
       {children}
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="max-h-[92vh] overflow-y-auto border-border/60 bg-background sm:max-w-md">
-          {open && <SignupForm />}
+          {open && <SignupForm webinarPreset={webinarPreset} />}
         </DialogContent>
       </Dialog>
     </SignupContext.Provider>
@@ -94,9 +101,9 @@ const emptyForm = {
 };
 const fieldClass = "border-border/60 bg-card";
 
-function SignupForm() {
+function SignupForm({ webinarPreset = false }: { webinarPreset?: boolean }) {
   const [form, setForm] = useState(emptyForm);
-  const [webinarInvite, setWebinarInvite] = useState(false);
+  const [webinarInvite, setWebinarInvite] = useState(webinarPreset);
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>("idle");

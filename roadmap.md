@@ -9,6 +9,7 @@
 - [x] Document evidence and growth strategy (Project Files).
 - [x] Connect each guide to Talva's confirmed positioning, relevant app pages and remaining company responsibilities.
 - [x] Research real audience questions and deepen the vibe-engineering cluster with practical examples, trade-offs and verified sources.
+- [x] Promote the webinar in a site-wide banner; keep the webinar checkbox in the waitlist form.
 - [ ] Collect beta requests: the form needs a backend before it can save emails.
 - [ ] Write the first CRM cluster guides once the app's actual capabilities are confirmed.
 - [ ] Upgrade the post-quantum copy from positioning to a stated capability once quantum-resistant cryptography is confirmed as shipped.

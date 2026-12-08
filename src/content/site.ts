@@ -46,6 +46,16 @@ export const betaAccess = {
   ],
 } as const;
 
+// The webinar promotion shown as a site-wide banner. The banner opens the same signup dialog,
+// where the webinar checkbox (betaAccess.webinarInvite) records the interest.
+export const webinar = {
+  label: "Live webinar",
+  headline: "See Talva in 30 minutes",
+  body: "A live walkthrough of the platform, with time for your questions.",
+  cta: "Save my spot",
+  dismiss: "Dismiss this banner",
+} as const;
+
 export interface FaqItem {
   q: string;
   a: string;

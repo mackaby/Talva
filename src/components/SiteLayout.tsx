@@ -1,9 +1,11 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Github } from "lucide-react";
+import { ArrowRight, Github, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useSignup } from "@/components/SignupDialog";
 import { appUseCases } from "@/content/apps";
 import { topics } from "@/content/topics";
-import { GITHUB_URL, talva } from "@/content/site";
+import { GITHUB_URL, talva, webinar } from "@/content/site";
 
 const nav = [
   { to: "/platform", label: "Platform" },
@@ -28,15 +30,34 @@ function Logo() {
 }
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
+  const headerRef = useRef<HTMLElement>(null);
+  const [headerHeight, setHeaderHeight] = useState(112);
+
+  // The page's top padding follows the real header height, so the webinar banner can be shown
+  // or dismissed without content ending up underneath the fixed header.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const measure = () => setHeaderHeight(header.getBoundingClientRect().height);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="min-h-screen bg-background">
+    <div
+      className="min-h-screen bg-background"
+      style={{ "--header-h": `${headerHeight}px` } as React.CSSProperties}
+    >
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
       >
         Skip to content
       </a>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl">
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl">
+        <WebinarBanner />
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3.5">
           <Logo />
           <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
@@ -75,7 +96,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         </nav>
       </header>
 
-      <main id="content" className="pt-28 md:pt-16">{children}</main>
+      <main id="content" className="pt-[var(--header-h)]">{children}</main>
 
       <footer className="border-t border-border/60 bg-card/30">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
@@ -122,6 +143,67 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+    </div>
+  );
+}
+
+const WEBINAR_BANNER_KEY = "talva-webinar-banner-dismissed";
+
+/** Site-wide webinar promotion. The call to action opens the signup dialog with the webinar
+    checkbox already ticked; the checkbox itself stays the single place interest is recorded. */
+function WebinarBanner() {
+  const openSignup = useSignup();
+  const [hidden, setHidden] = useState(false);
+
+  // The dismissal lives in browser storage, so it is read after mount: the server render and the
+  // first client render both show the banner.
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(WEBINAR_BANNER_KEY) === "1") setHidden(true);
+    } catch {
+      // Storage unavailable: keep the banner visible.
+    }
+  }, []);
+
+  if (hidden) return null;
+
+  const dismiss = () => {
+    setHidden(true);
+    try {
+      window.sessionStorage.setItem(WEBINAR_BANNER_KEY, "1");
+    } catch {
+      // Storage unavailable: the banner simply returns on the next load.
+    }
+  };
+
+  return (
+    <div className="border-b border-primary/25 bg-primary/10">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-6 py-2">
+        <span className="hidden shrink-0 rounded-full border border-primary/40 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-widest text-primary sm:inline">
+          {webinar.label}
+        </span>
+        <p className="min-w-0 flex-1 truncate text-sm text-foreground">
+          <span className="font-medium">{webinar.headline}</span>
+          <span className="hidden text-muted-foreground sm:inline"> — {webinar.body}</span>
+        </p>
+        <Button
+          size="sm"
+          variant="link"
+          className="h-auto shrink-0 gap-1.5 p-0 text-primary"
+          onClick={() => openSignup({ webinar: true })}
+        >
+          {webinar.cta}
+          <ArrowRight aria-hidden />
+        </Button>
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label={webinar.dismiss}
+          className="shrink-0 rounded p-1 text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <X className="h-4 w-4" aria-hidden />
+        </button>
+      </div>
     </div>
   );
 }

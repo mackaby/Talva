@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { findGeoUnitByCode, type PqcGeoUnit } from "@/content/pqc-geo-catalog";
+import { TURNSTILE_TOKEN_MAX_LENGTH, withTalvaProof } from "@/lib/turnstile";
 
 export const regionRequestSchema = z.object({
   geoCode: z
@@ -11,6 +12,8 @@ export const regionRequestSchema = z.object({
     .regex(/^[A-Z0-9-]+$/i, "Invalid canonical geo_code"),
   publicationName: z.string().trim().max(160).optional().default(""),
   requesterEmail: z.string().trim().email("Valid work email required").max(200),
+  // The browser's Cloudflare Turnstile token, passed on to Talva, which verifies it.
+  proof: z.string().max(TURNSTILE_TOKEN_MAX_LENGTH).optional(),
 });
 
 export type RegionRequestInput = z.infer<typeof regionRequestSchema>;
@@ -32,14 +35,17 @@ export function buildTalvaRegionRequestPayload(
   unit: PqcGeoUnit,
   input: RegionRequestInput,
 ) {
-  return {
-    requested_area: `${unit.label} (${unit.geoCode})`,
-    geo_code: unit.geoCode,
-    country_code: unit.countryCode,
-    publication_name: input.publicationName,
-    requester_email: input.requesterEmail,
-    notes: `Canonical geo_code=${unit.geoCode} | Country=${unit.countryCode} | Level=${unit.geoLevel} | Frame N=${unit.frameSizeN} | Planned n=${unit.plannedSampleN}`,
-  };
+  return withTalvaProof(
+    {
+      requested_area: `${unit.label} (${unit.geoCode})`,
+      geo_code: unit.geoCode,
+      country_code: unit.countryCode,
+      publication_name: input.publicationName,
+      requester_email: input.requesterEmail,
+      notes: `Canonical geo_code=${unit.geoCode} | Country=${unit.countryCode} | Level=${unit.geoLevel} | Frame N=${unit.frameSizeN} | Planned n=${unit.plannedSampleN}`,
+    },
+    input.proof,
+  );
 }
 
 const CREATE_REGION_REQUEST_MUTATION = `

@@ -11,6 +11,8 @@ import {
   submitPqcRegionRequest,
   type RegionRequestResult,
 } from "@/lib/pqc-request";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
+import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 
 export function RegionRequestPicker() {
   const countrySelectId = useId();
@@ -24,6 +26,8 @@ export function RegionRequestPicker() {
   const [email, setEmail] = useState<string>("");
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [result, setResult] = useState<RegionRequestResult | null>(null);
+  const [proof, setProof] = useState<string | null>(null);
+  const [proofReset, setProofReset] = useState(0);
 
   const selectedCountry = useMemo(
     () =>
@@ -67,6 +71,7 @@ export function RegionRequestPicker() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedUnit || selectedUnit.publishedSlug) return;
+    if (TURNSTILE_SITE_KEY && !proof) return;
 
     setSubmitting(true);
     setResult(null);
@@ -76,6 +81,7 @@ export function RegionRequestPicker() {
           geoCode: selectedUnit.geoCode,
           publicationName: publication.trim(),
           requesterEmail: email.trim(),
+          ...(proof ? { proof } : {}),
         },
       });
       setResult(response);
@@ -90,6 +96,8 @@ export function RegionRequestPicker() {
       });
     } finally {
       setSubmitting(false);
+      // A Turnstile token is good for one submit.
+      setProofReset((n) => n + 1);
     }
   };
 
@@ -297,9 +305,10 @@ export function RegionRequestPicker() {
                 className="mt-1 w-full rounded-md border border-border/70 bg-background px-3 py-1.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none"
               />
             </div>
+            <TurnstileWidget onToken={setProof} resetKey={proofReset} />
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || (!!TURNSTILE_SITE_KEY && !proof)}
               className="inline-flex h-[34px] items-center justify-center gap-1.5 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {submitting ? "Queueing…" : `Request ${selectedUnit.geoCode}`}

@@ -18,13 +18,16 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { betaAccess } from "@/content/site";
+import { TURNSTILE_SITE_KEY, withTalvaProof } from "@/lib/turnstile";
 import { cn } from "@/lib/utils";
 
 // The signup goes straight from the browser to Talva's public form endpoint (the Talva Sites app's
 // `beta_access` form). Talva checks the origin, the allowed and required fields and the
 // company-size values, and limits requests per IP; it stores the signup as a form submission.
-// No secret is involved.
+// No secret is involved. With VITE_TURNSTILE_SITE_KEY set, the form also carries a Cloudflare
+// Turnstile token, which Talva verifies with Cloudflare before it stores anything.
 // VITE_TALVA_BETA_SIGNUP_URL is a public URL, safe in the browser bundle, e.g.
 //   https://<public runtime host>/talva-dev/_talva/capabilities/form_submit/beta_access
 const SIGNUP_URL = import.meta.env["VITE_TALVA_BETA_SIGNUP_URL"] as
@@ -51,11 +54,23 @@ export function SignupProvider({ children }: { children: ReactNode }) {
   // Clicking a #beta link on the site opens the dialog in place, without scrolling the page.
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
       const link = (event.target as Element | null)?.closest?.("a[href]");
       if (!(link instanceof HTMLAnchorElement)) return;
       const url = new URL(link.href, window.location.href);
-      if (url.hash !== `#${betaAccess.hash}` || url.origin !== window.location.origin) return;
+      if (
+        url.hash !== `#${betaAccess.hash}` ||
+        url.origin !== window.location.origin
+      )
+        return;
       event.preventDefault();
       openSignup();
     };
@@ -100,12 +115,20 @@ function SignupForm() {
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const [proof, setProof] = useState<string | null>(null);
+  const [proofReset, setProofReset] = useState(0);
   const startedAt = useRef(Date.now());
 
   const set =
     (key: keyof typeof emptyForm) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
       setForm((current) => ({ ...current, [key]: e.target.value }));
+
+  // A Turnstile token is good for one submit; a retry needs a fresh one.
+  const failed = () => {
+    setStatus("failed");
+    setProofReset((n) => n + 1);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,34 +137,40 @@ function SignupForm() {
     if (website !== "" || Date.now() - startedAt.current < MINIMUM_FILL_MS)
       return setStatus("done");
     if (!SIGNUP_URL) return setStatus("failed");
+    if (TURNSTILE_SITE_KEY && !proof) return;
     setStatus("sending");
     const params = new URLSearchParams(window.location.search);
     try {
       const response = await fetch(SIGNUP_URL, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          submitted_at: new Date().toISOString(),
-          visitor_name: form.name.trim(),
-          email: form.email.trim().toLowerCase(),
-          company: form.company.trim(),
-          company_size: form.companySize,
-          job_title: form.role.trim(),
-          phone: form.phone.trim(),
-          webinar_invite: webinarInvite,
-          consent: true,
-          landing_url: window.location.href,
-          referrer: document.referrer,
-          utm_source: params.get("utm_source") ?? "",
-          utm_medium: params.get("utm_medium") ?? "",
-          utm_campaign: params.get("utm_campaign") ?? "",
-          utm_content: params.get("utm_content") ?? "",
-          utm_term: params.get("utm_term") ?? "",
-        }),
+        body: JSON.stringify(
+          withTalvaProof(
+            {
+              submitted_at: new Date().toISOString(),
+              visitor_name: form.name.trim(),
+              email: form.email.trim().toLowerCase(),
+              company: form.company.trim(),
+              company_size: form.companySize,
+              job_title: form.role.trim(),
+              phone: form.phone.trim(),
+              webinar_invite: webinarInvite,
+              consent: true,
+              landing_url: window.location.href,
+              referrer: document.referrer,
+              utm_source: params.get("utm_source") ?? "",
+              utm_medium: params.get("utm_medium") ?? "",
+              utm_campaign: params.get("utm_campaign") ?? "",
+              utm_content: params.get("utm_content") ?? "",
+              utm_term: params.get("utm_term") ?? "",
+            },
+            proof,
+          ),
+        ),
       });
-      if (response.status !== 202) return setStatus("failed");
+      if (response.status !== 202) return failed();
     } catch {
-      return setStatus("failed");
+      return failed();
     }
     setStatus("done");
   };
@@ -295,11 +324,12 @@ function SignupForm() {
           />
           <span>{betaAccess.consentText}</span>
         </label>
+        <TurnstileWidget onToken={setProof} resetKey={proofReset} />
         <Button
           type="submit"
           size="lg"
           className="mt-1 w-full gap-2"
-          disabled={status === "sending"}
+          disabled={status === "sending" || (!!TURNSTILE_SITE_KEY && !proof)}
         >
           {status === "sending" ? betaAccess.sending : betaAccess.submit}
           <ArrowRight className="h-4 w-4" aria-hidden />

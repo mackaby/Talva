@@ -48,6 +48,21 @@ export function SignupProvider({ children }: { children: ReactNode }) {
     if (hash === betaAccess.hash) openSignup();
   }, [hash, openSignup]);
 
+  // Clicking a #beta link on the site opens the dialog in place, without scrolling the page.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.hash !== `#${betaAccess.hash}` || url.origin !== window.location.origin) return;
+      event.preventDefault();
+      openSignup();
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [openSignup]);
+
   const onOpenChange = (next: boolean) => {
     setOpen(next);
     // Drop the hash on close, so the next link to /#beta opens the dialog again.

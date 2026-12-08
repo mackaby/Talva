@@ -251,7 +251,7 @@ function Home() {
           <Eyebrow>Private beta</Eyebrow>
           <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">Get early access</h2>
           <p className="mb-10 text-muted-foreground">
-            We're opening Talva to a small group of teams. Leave your email and we'll be in touch.
+            We're opening Talva to a small group of teams. Join the waitlist and we'll be in touch.
           </p>
           <BetaForm />
         </div>

@@ -6,7 +6,7 @@
 - Share one research report template between latest and dated pages. Lead with the exact local result, measurement date, sample type, numerator/denominator, tested protocol, and an exploratory label where applicable.
 - Add permanent citations, chart captions with scope, release archives, correction support, direct aggregate CSV downloads, existing SVG/PNG chart downloads, reuse terms, methodology, and an accurate Talva Research publisher note.
 - Generate unique localized metadata, self-referencing canonicals, crawlable language links, Dataset structured data, sitemap entries, and share images from the same release data.
-- Extend the regional sync/generation process so future measurements retain prior releases and produce the same research assets automatically.
+- Extend the regional sync/generation process so future measurements retain prior releases and produce the same research assets automatically. Accept a public, versioned aggregate JSON bundle and stable chart assets from the owner's hosted service at generation time; the published website remains static and has no runtime API or Supabase dependency.
 
 ## Verification
 

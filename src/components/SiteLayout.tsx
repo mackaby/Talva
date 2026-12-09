@@ -10,7 +10,7 @@ import { GITHUB_URL, talva, webinar } from "@/content/site";
 const nav = [
   { to: "/platform", label: "Platform" },
   { to: "/apps", label: "Apps" },
-  { to: "/pqc-index", label: "PQC Index" },
+  { to: "/research", label: "Research" },
   { to: "/blog", label: "Guides" },
   { to: "/glossary", label: "Glossary" },
   { to: "/about", label: "About" },
@@ -121,6 +121,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             ))}
           </FooterColumn>
           <FooterColumn title="Learn">
+            <FooterLink to="/research">Research</FooterLink>
             <FooterLink to="/pqc-index">PQC Readiness Index</FooterLink>
             <FooterLink to="/blog">All guides</FooterLink>
             {topics.map((t) => (
@@ -218,7 +219,7 @@ function FooterColumn({ title, children }: { title: string; children: React.Reac
   );
 }
 
-function FooterLink({ to, children }: { to: "/platform" | "/platform/agent-native" | "/about" | "/apps" | "/blog" | "/glossary" | "/content" | "/pqc-index"; children: React.ReactNode }) {
+function FooterLink({ to, children }: { to: "/platform" | "/platform/agent-native" | "/about" | "/apps" | "/blog" | "/glossary" | "/content" | "/pqc-index" | "/research"; children: React.ReactNode }) {
   return (
     <li>
       <Link to={to} className="text-sm text-muted-foreground hover:text-foreground">

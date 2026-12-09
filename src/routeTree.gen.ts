@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContentRouteImport } from './routes/content'
 import { Route as GlossaryRouteImport } from './routes/glossary'
+import { Route as ResearchRouteImport } from './routes/research'
 import { Route as AppsIndexRouteImport } from './routes/apps/index'
 import { Route as AppsSlugRouteImport } from './routes/apps/$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
@@ -44,6 +45,11 @@ const ContentRoute = ContentRouteImport.update({
 const GlossaryRoute = GlossaryRouteImport.update({
   id: '/glossary',
   path: '/glossary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchRoute = ResearchRouteImport.update({
+  id: '/research',
+  path: '/research',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppsIndexRoute = AppsIndexRouteImport.update({
@@ -115,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/content': typeof ContentRoute
   '/glossary': typeof GlossaryRoute
+  '/research': typeof ResearchRoute
   '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/platform/agent-native': typeof PlatformAgentNativeRoute
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/content': typeof ContentRoute
   '/glossary': typeof GlossaryRoute
+  '/research': typeof ResearchRoute
   '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/platform/agent-native': typeof PlatformAgentNativeRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/content': typeof ContentRoute
   '/glossary': typeof GlossaryRoute
+  '/research': typeof ResearchRoute
   '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/platform/agent-native': typeof PlatformAgentNativeRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/content'
     | '/glossary'
+    | '/research'
     | '/apps/$slug'
     | '/blog/$slug'
     | '/platform/agent-native'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/content'
     | '/glossary'
+    | '/research'
     | '/apps/$slug'
     | '/blog/$slug'
     | '/platform/agent-native'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/content'
     | '/glossary'
+    | '/research'
     | '/apps/$slug'
     | '/blog/$slug'
     | '/platform/agent-native'
@@ -227,6 +239,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContentRoute: typeof ContentRoute
   GlossaryRoute: typeof GlossaryRoute
+  ResearchRoute: typeof ResearchRoute
   AppsSlugRoute: typeof AppsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
   PlatformAgentNativeRoute: typeof PlatformAgentNativeRoute
@@ -269,6 +282,13 @@ declare module '@tanstack/react-router' {
       path: '/glossary'
       fullPath: '/glossary'
       preLoaderRoute: typeof GlossaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research': {
+      id: '/research'
+      path: '/research'
+      fullPath: '/research'
+      preLoaderRoute: typeof ResearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apps/': {
@@ -363,6 +383,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContentRoute: ContentRoute,
   GlossaryRoute: GlossaryRoute,
+  ResearchRoute: ResearchRoute,
   AppsSlugRoute: AppsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
   PlatformAgentNativeRoute: PlatformAgentNativeRoute,

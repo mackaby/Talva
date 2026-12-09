@@ -63,6 +63,7 @@ Key facts:
 
 ## Post-Quantum Readiness Index
 
+- [Talva Research](https://talva.dev/research): Newsroom for dated, citable post-quantum readiness findings by region, with press desk, citation guidance, charts, CSV data and release archive.
 - [Post-Quantum Readiness Index](https://talva.dev/pqc-index): Regional OpenSSL 4.1 TLS 1.3 + ML-KEM readiness benchmarks across 12 European and US markets, plus a canonical ISO/NUTS regional coverage lookup and report request tool.
 - [Skåne & Öresund PQC Readiness Report](https://talva.dev/pqc-index/skane-oresund): Stratified probability dual-layer study (n=500 sampled, 457 reachable homepages, 249 operational endpoints) in Swedish and English with press SVG/PNG charts. Cite the permanent 2026-12-07 dated release.
 - [Sweden National PQC Readiness Report](https://talva.dev/pqc-index/sweden-national)

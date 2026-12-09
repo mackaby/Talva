@@ -17,6 +17,7 @@
 - [x] Ingest versioned aggregate JSON and chart assets from the owner's hosted service at generation time; keep the website static and preserve prior dated releases without Supabase or a runtime API dependency.
 - [x] Name the Talva Research editorial team and existing research@talva.dev contact on every PQC release.
 - [x] Accept multiple dated measurements in one PQC JSON feed and show publishers the change from each previous measurement.
+- [x] Give PQC research its own newsroom-style /research section with lead finding, regional findings, press desk and monthly archive.
 - [ ] After publishing and indexing, repeat AI extraction using only the public dated URL and test natural-language discovery without a URL.
 - [ ] Beta form targets the Talva beta_access URL; confirm a real submission arrives. Webinar form still needs its own Talva URL.
 - [ ] Write the first CRM cluster guides once the app's actual capabilities are confirmed.

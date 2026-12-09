@@ -3,7 +3,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import sharp from "sharp";
-import { pqcRegions, type PqcChartAssets } from "../src/content/pqc-index";
+import {
+  pqcSourceMeasurements,
+  type PqcChartAssets,
+} from "../src/content/pqc-index";
 import {
   buildPqcReleaseCsv,
   createReleaseRecord,
@@ -123,7 +126,7 @@ async function main() {
   const byId = new Map(existing.map((release) => [release.releaseId, release]));
   const generated: PqcReleaseRecord[] = [];
 
-  for (const region of pqcRegions) {
+  for (const region of pqcSourceMeasurements) {
     safePart(region.slug, "region slug");
     const base = createReleaseRecord(region);
     safePart(base.releaseDate, "release date");

@@ -10,19 +10,25 @@ Host one public HTTPS JSON document, for example:
 https://research.talva.dev/pqc-index/releases.json
 ```
 
-The document uses the same shape as `src/content/pqc-index-data.json`:
+The document uses the same regional measurement shape as `src/content/pqc-index-data.json`. For monthly reporting, put every available dated measurement in `releases`; the importer selects the newest measurement per region for the interactive index:
 
 ```json
 {
-  "generatedAtUtc": "2026-12-09T12:00:00Z",
+  "schemaVersion": 1,
+  "generatedAtUtc": "2027-01-09T12:00:00Z",
   "aggregateOnlyVerified": true,
-  "regions": []
+  "releases": [
+    { "slug": "austin", "scannedAtUtc": "2026-12-07T16:00:00Z" },
+    { "slug": "austin", "scannedAtUtc": "2027-01-07T16:00:00Z" }
+  ]
 }
 ```
 
-Each `regions` item contains the aggregate regional record used by the existing generator: slug, names, country, locales, measurement timestamp, sampling metadata, homepage and operational totals, breakdowns, and chart URLs. Chart URLs may be absolute HTTPS URLs. Do not include organization names, domains, registry IDs, endpoint rows, or other non-aggregate data.
+The abbreviated records above illustrate the history structure only. Each real `releases` item must contain the complete aggregate regional record: slug, names, country, locales, measurement timestamp, sampling metadata, homepage and operational totals, breakdowns, and chart URLs. Chart URLs may be absolute HTTPS URLs. Do not include organization names, domains, registry IDs, endpoint rows, or other non-aggregate data.
 
-A measurement's permanent ID is `<slug>/<YYYY-MM-DD>`, derived from `scannedAtUtc`. To publish a correction without changing the historical finding, add a `corrections` entry to the existing archived release in `src/content/pqc-releases.json` with `correctedAt` and localized `note` values. A new measurement receives a new dated URL.
+The older `regions`-only format remains supported. If both fields are present, `regions` supplies the current regional records and `releases` supplies the history. With `releases` alone, one overwriting JSON document is enough: retain prior monthly records in its array and append each new measurement.
+
+A measurement's permanent ID is `<slug>/<YYYY-MM-DD>`, derived from `scannedAtUtc`. Each release page compares its headline result with the preceding dated measurement and preserves every archive entry. To publish a correction without changing the historical finding, add a `corrections` entry to the existing archived release in `src/content/pqc-releases.json` with `correctedAt` and localized `note` values. A new measurement receives a new dated URL.
 
 ## Generate the static site data
 

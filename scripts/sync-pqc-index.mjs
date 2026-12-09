@@ -140,6 +140,21 @@ function assertAggregateOnly(value, path = "bundle") {
   }
 }
 
+function measurementId(region) {
+  return `${region.slug}/${String(region.scannedAtUtc).slice(0, 10)}`;
+}
+
+function latestMeasurements(regions) {
+  const latest = new Map();
+  for (const region of regions) {
+    const current = latest.get(region.slug);
+    if (!current || String(region.scannedAtUtc) > String(current.scannedAtUtc)) {
+      latest.set(region.slug, region);
+    }
+  }
+  return [...latest.values()];
+}
+
 async function syncRemoteBundle() {
   const sourceUrl = process.env.TALVA_PQC_SOURCE_URL;
   if (!sourceUrl || !sourceUrl.startsWith("https://")) {
@@ -151,25 +166,46 @@ async function syncRemoteBundle() {
   if (!response.ok)
     throw new Error(`PQC source returned HTTP ${response.status}`);
   const payload = await response.json();
+  const hasCurrentRegions = Array.isArray(payload.regions);
+  const hasReleaseHistory = Array.isArray(payload.releases);
   if (
     payload.aggregateOnlyVerified !== true ||
-    !Array.isArray(payload.regions)
+    (!hasCurrentRegions && !hasReleaseHistory)
   ) {
     throw new Error(
-      "PQC source must be an aggregate-only regional release bundle",
+      "PQC source must be an aggregate-only bundle with regions or releases",
     );
   }
   assertAggregateOnly(payload);
-  for (const region of payload.regions) {
+  const suppliedReleases = hasReleaseHistory
+    ? payload.releases
+    : payload.regions;
+  const suppliedCurrent = hasCurrentRegions
+    ? payload.regions
+    : latestMeasurements(suppliedReleases);
+  for (const region of [...suppliedReleases, ...suppliedCurrent]) {
     if (!/^[a-z0-9-]+$/.test(String(region.slug)))
       throw new Error("Invalid region slug");
     if (!/^\d{4}-\d{2}-\d{2}T/.test(String(region.scannedAtUtc))) {
       throw new Error(`Missing measurement timestamp for ${region.slug}`);
     }
   }
-  writeFileSync(DEST_DATA, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+  const releasesById = new Map(
+    suppliedReleases.map((region) => [measurementId(region), region]),
+  );
+  for (const region of suppliedCurrent) {
+    releasesById.set(measurementId(region), region);
+  }
+  const normalized = {
+    schemaVersion: 1,
+    generatedAtUtc: payload.generatedAtUtc,
+    aggregateOnlyVerified: true,
+    regions: suppliedCurrent,
+    releases: [...releasesById.values()],
+  };
+  writeFileSync(DEST_DATA, `${JSON.stringify(normalized, null, 2)}\n`, "utf8");
   console.log(
-    `Downloaded ${payload.regions.length} aggregate-only regions -> ${DEST_DATA}`,
+    `Downloaded ${normalized.regions.length} current regions and ${normalized.releases.length} dated measurements -> ${DEST_DATA}`,
   );
   runReleaseGenerator();
 }
@@ -338,9 +374,11 @@ async function main() {
   }
 
   const payload = {
+    schemaVersion: 1,
     generatedAtUtc: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
     aggregateOnlyVerified: true,
     regions: exportedRegions,
+    releases: exportedRegions,
   };
 
   writeFileSync(DEST_DATA, `${JSON.stringify(payload, null, 2)}\n`, "utf8");

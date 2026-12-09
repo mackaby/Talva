@@ -4,6 +4,7 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import {
   buildPqcReleaseCsv,
+  comparePqcReleases,
   getLatestPqcRelease,
   getPqcRelease,
   getPqcReleaseFinding,
@@ -147,6 +148,50 @@ describe("permanent PQC research releases", () => {
       [{ ...current, corrections: [] }],
     );
     expect(regenerated[0]?.corrections).toEqual(previous.corrections);
+  });
+
+  it("shows the exact monthly change against the preceding comparable measurement", () => {
+    const current = requiredRelease("us-texas");
+    const currentOperational = current.region.operationalSummary;
+    if (!currentOperational) throw new Error("Missing Austin operational data");
+    const previous: PqcReleaseRecord = {
+      ...current,
+      releaseId: "us-texas/2026-11-07",
+      releaseDate: "2026-11-07",
+      region: {
+        ...current.region,
+        scannedAtUtc: "2026-11-07T16:00:00Z",
+        operationalSummary: {
+          ...currentOperational,
+          hybrid_pqc: 20,
+          not_pqc_ready_pct: 53.5,
+        },
+      },
+    };
+    const change = comparePqcReleases(current, previous);
+    expect(change.notReadyPctChange).toBe(-14);
+    expect(change.notReadyCountChange).toBe(-6);
+    expect(change.sampleSizeChange).toBe(0);
+    expect(change.sameLayer).toBe(true);
+    expect(change.sameSamplingMethod).toBe(true);
+    expect(change.sameCohort).toBe(true);
+  });
+
+  it("withholds a direct comparison when the sampling method changes", () => {
+    const current = requiredRelease("us-texas");
+    const previous: PqcReleaseRecord = {
+      ...current,
+      releaseId: "us-texas/2026-11-07",
+      releaseDate: "2026-11-07",
+      region: {
+        ...current.region,
+        samplingMetadata: {
+          ...current.region.samplingMetadata,
+          samplingMethod: "stratified_probability",
+        },
+      },
+    };
+    expect(comparePqcReleases(current, previous).sameSamplingMethod).toBe(false);
   });
 
   it("creates share cards at the required social-preview size", async () => {

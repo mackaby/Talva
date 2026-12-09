@@ -85,16 +85,66 @@ export function getPqcRelease(
 }
 
 export function getLatestPqcRelease(region: PqcRegionRecord): PqcReleaseRecord {
-  return (
-    getPqcRelease(region.slug, releaseDateFor(region)) ??
-    createReleaseRecord(region)
-  );
+  return getPqcReleaseHistory(region.slug)[0] ?? createReleaseRecord(region);
 }
 
 export function getPqcReleaseHistory(slug: string): PqcReleaseRecord[] {
   return pqcReleases
     .filter((release) => release.region.slug === slug)
     .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
+}
+
+export function getPreviousPqcRelease(
+  release: PqcReleaseRecord,
+): PqcReleaseRecord | undefined {
+  return getPqcReleaseHistory(release.region.slug).find(
+    (candidate) => candidate.releaseDate < release.releaseDate,
+  );
+}
+
+export interface PqcReleaseChange {
+  previous: PqcReleaseRecord;
+  notReadyPctChange: number;
+  notReadyCountChange: number;
+  sampleSizeChange: number;
+  sameLayer: boolean;
+  sameSamplingMethod: boolean;
+  sameCohort: boolean;
+}
+
+/** Compares the same headline layer in two dated measurements. */
+export function comparePqcReleases(
+  release: PqcReleaseRecord,
+  previous: PqcReleaseRecord,
+): PqcReleaseChange {
+  const currentFinding = getPqcReleaseFinding(release, "en");
+  const previousFinding = getPqcReleaseFinding(previous, "en");
+  const percentagePointChange =
+    Math.round(
+      (currentFinding.notReadyPct - previousFinding.notReadyPct) * 10,
+    ) / 10;
+  return {
+    previous,
+    notReadyPctChange:
+      percentagePointChange === 0 ? 0 : percentagePointChange,
+    notReadyCountChange:
+      currentFinding.notReadyCount - previousFinding.notReadyCount,
+    sampleSizeChange: currentFinding.sampleSize - previousFinding.sampleSize,
+    sameLayer: currentFinding.layer === previousFinding.layer,
+    sameSamplingMethod:
+      release.region.samplingMetadata.samplingMethod ===
+      previous.region.samplingMetadata.samplingMethod,
+    sameCohort:
+      release.region.samplingMetadata.cohortFingerprint ===
+      previous.region.samplingMetadata.cohortFingerprint,
+  };
+}
+
+export function getPqcReleaseChange(
+  release: PqcReleaseRecord,
+): PqcReleaseChange | null {
+  const previous = getPreviousPqcRelease(release);
+  return previous ? comparePqcReleases(release, previous) : null;
 }
 
 export function pqcReleasePath(

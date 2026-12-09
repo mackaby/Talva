@@ -7,6 +7,7 @@ import {
   ReadinessLegend,
 } from "@/components/pqc/ReadinessBar";
 import {
+  getPqcReleaseChange,
   getPqcReleaseHistory,
   getPqcReleaseFinding,
   pqcReleasePath,
@@ -26,6 +27,13 @@ import {
   TIER_LABELS,
   type PqcLocale,
 } from "@/lib/pqc-stats";
+
+function formatSignedNumber(value: number, locale: PqcLocale): string {
+  return new Intl.NumberFormat(
+    locale === "sv" ? "sv-SE" : locale === "de" ? "de-DE" : "en-US",
+    { maximumFractionDigits: 1, signDisplay: "exceptZero" },
+  ).format(value);
+}
 
 interface DataTableRow {
   key: string;
@@ -165,6 +173,10 @@ export function PqcReleaseReport({
     region.charts[region.defaultLocale] ??
     region.charts.en;
   const history = getPqcReleaseHistory(region.slug);
+  const change = getPqcReleaseChange(release);
+  const previousFinding = change
+    ? getPqcReleaseFinding(change.previous, locale)
+    : null;
   const otherRegions = pqcRegions.filter((item) => item.slug !== region.slug);
   const permanentPath = pqcReleasePath(release, locale);
   const regulatoryAnchor =
@@ -292,6 +304,99 @@ export function PqcReleaseReport({
             </dd>
           </div>
         </dl>
+
+        <section
+          className="mb-10 border-y border-border/60 py-6"
+          aria-labelledby="release-change-heading"
+        >
+          <h2
+            id="release-change-heading"
+            className="text-lg font-semibold text-foreground"
+          >
+            Change from the previous measurement
+          </h2>
+          {change && previousFinding ? (
+            change.sameLayer && change.sameSamplingMethod ? (
+              <div className="mt-4">
+                <div className="grid gap-5 sm:grid-cols-3">
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                      Not-hybrid rate
+                    </p>
+                    <p className="mt-2 font-mono text-2xl font-medium tabular-nums text-foreground">
+                      {formatSignedNumber(change.notReadyPctChange, locale)} pp
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {change.notReadyPctChange === 0
+                        ? "No percentage-point change"
+                        : change.notReadyPctChange < 0
+                          ? "Fewer systems were not hybrid"
+                          : "More systems were not hybrid"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                      Previous result
+                    </p>
+                    <p className="mt-2 font-mono text-sm text-foreground">
+                      {previousFinding.notReadyCount} /{" "}
+                      {previousFinding.sampleSize} ·{" "}
+                      {formatDecimalPct(previousFinding.notReadyPct, locale)}
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {change.previous.releaseDate}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                      Sample size change
+                    </p>
+                    <p className="mt-2 font-mono text-sm text-foreground">
+                      {formatSignedNumber(change.sampleSizeChange, locale)}{" "}
+                      systems
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {previousFinding.sampleSize} → {finding.sampleSize}
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  Compared with the{" "}
+                  <Link
+                    to="/pqc-index/$region/$date/{-$locale}"
+                    params={{
+                      region: change.previous.region.slug,
+                      date: change.previous.releaseDate,
+                      locale:
+                        locale === change.previous.region.defaultLocale ||
+                        !change.previous.region.locales.includes(locale)
+                          ? undefined
+                          : locale,
+                    }}
+                    className="text-primary hover:underline"
+                  >
+                    {change.previous.releaseDate} release
+                  </Link>
+                  . This is an observed percentage-point difference, not proof
+                  of a statistically significant trend.
+                  {!change.sameCohort &&
+                    " The sampled cohort changed, so check the scope before interpreting the movement."}
+                </p>
+              </div>
+            ) : (
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                The {change.previous.releaseDate} release used a different
+                primary layer or sampling method, so no direct change is shown.
+                Both dated findings remain available in the archive.
+              </p>
+            )
+          ) : (
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              This is the first published measurement for {displayName}. The
+              next dated release will add a percentage-point comparison here.
+            </p>
+          )}
+        </section>
 
         <section
           aria-labelledby="citation-heading"
@@ -712,35 +817,85 @@ export function PqcReleaseReport({
           >
             Release archive
           </h2>
-          <ul className="mt-4 space-y-3">
-            {history.map((item) => (
-              <li
-                key={item.releaseId}
-                className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm"
-              >
-                <Link
-                  to="/pqc-index/$region/$date/{-$locale}"
-                  params={{
-                    region: item.region.slug,
-                    date: item.releaseDate,
-                    locale:
-                      locale === item.region.defaultLocale ? undefined : locale,
-                  }}
-                  className="font-mono text-primary hover:underline"
-                >
-                  {item.releaseDate}
-                </Link>
-                <span className="text-muted-foreground">
-                  {getPqcReleaseFinding(item, locale).headline}
-                </span>
-                {item.releaseId === release.releaseId && (
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    This release
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Return to any dated release to compare the result, sample and scope
+            with the preceding measurement.
+          </p>
+          <div className="mt-4 overflow-x-auto border-y border-border/60">
+            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-border/60 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <th scope="col" className="py-2.5 pr-4 font-medium">
+                    Measured
+                  </th>
+                  <th scope="col" className="px-4 py-2.5 font-medium">
+                    Not hybrid
+                  </th>
+                  <th scope="col" className="px-4 py-2.5 font-medium">
+                    Change
+                  </th>
+                  <th scope="col" className="py-2.5 pl-4 font-medium">
+                    Finding
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/50">
+                {history.map((item, index) => {
+                  const itemFinding = getPqcReleaseFinding(item, locale);
+                  const itemChange = getPqcReleaseChange(item);
+                  const itemLocale = item.region.locales.includes(locale)
+                    ? locale
+                    : item.region.defaultLocale;
+                  return (
+                    <tr key={item.releaseId}>
+                      <td className="whitespace-nowrap py-3 pr-4 align-top">
+                        <Link
+                          to="/pqc-index/$region/$date/{-$locale}"
+                          params={{
+                            region: item.region.slug,
+                            date: item.releaseDate,
+                            locale:
+                              itemLocale === item.region.defaultLocale
+                                ? undefined
+                                : itemLocale,
+                          }}
+                          className="font-mono text-primary hover:underline"
+                        >
+                          {item.releaseDate}
+                        </Link>
+                        <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                          {item.releaseId === release.releaseId
+                            ? "This release"
+                            : index === 0
+                              ? "Latest"
+                              : ""}
+                        </span>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 align-top font-mono text-xs tabular-nums text-foreground">
+                        {itemFinding.notReadyCount} / {itemFinding.sampleSize} ·{" "}
+                        {formatDecimalPct(itemFinding.notReadyPct, locale)}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 align-top font-mono text-xs text-muted-foreground">
+                        {itemChange ? (
+                          itemChange.sameLayer &&
+                          itemChange.sameSamplingMethod ? (
+                            `${formatSignedNumber(itemChange.notReadyPctChange, locale)} pp`
+                          ) : (
+                            "Scope changed"
+                          )
+                        ) : (
+                          "Baseline"
+                        )}
+                      </td>
+                      <td className="max-w-md py-3 pl-4 align-top text-xs leading-relaxed text-muted-foreground">
+                        {itemFinding.headline}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
           {mode === "dated" && (
             <p className="mt-4 text-sm text-muted-foreground">
               <Link

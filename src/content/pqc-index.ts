@@ -95,9 +95,11 @@ export interface PqcRegionRecord {
 }
 
 interface RawDataset {
+  schemaVersion?: 1;
   generatedAtUtc: string;
   aggregateOnlyVerified: boolean;
   regions: PqcRegionRecord[];
+  releases?: PqcRegionRecord[];
 }
 
 const dataset = rawData as RawDataset;
@@ -108,6 +110,10 @@ export const pqcDatasetMeta = {
 };
 
 export const pqcRegions: PqcRegionRecord[] = dataset.regions;
+
+/** All source measurements, including prior months when supplied by the feed. */
+export const pqcSourceMeasurements: PqcRegionRecord[] =
+  dataset.releases ?? dataset.regions;
 
 export function getPqcRegion(slug: string): PqcRegionRecord | undefined {
   return pqcRegions.find((r) => r.slug === slug);

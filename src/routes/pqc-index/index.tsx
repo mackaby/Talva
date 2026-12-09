@@ -10,6 +10,7 @@ import {
   getLatestPqcRelease,
   getPqcReleaseFinding,
   pqcReleasePath,
+  pqcReleases,
 } from "@/lib/pqc-release";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
 
@@ -28,13 +29,13 @@ const datasetLd = {
   measurementTechnique:
     "Passive TLS 1.3 + hybrid ML-KEM (X25519MLKEM768 / SecP256r1MLKEM768 / SecP384r1MLKEM1024) ClientHello probing with wildcard DNS filtering.",
   publisher: { "@id": `${SITE_URL}/#organization` },
-  distribution: latestReleases.map((release) => ({
+  distribution: pqcReleases.map((release) => ({
     "@type": "DataDownload",
     name: `${release.region.displayNameEn} ${release.releaseDate} aggregate CSV`,
     contentUrl: `${SITE_URL}${release.csvPath}`,
     encodingFormat: "text/csv",
   })),
-  hasPart: latestReleases.map((release) => ({
+  hasPart: pqcReleases.map((release) => ({
     "@type": "Dataset",
     name: `${release.region.displayNameEn} Post-Quantum Readiness Index — ${release.releaseDate}`,
     url: `${SITE_URL}${pqcReleasePath(release, "en")}`,

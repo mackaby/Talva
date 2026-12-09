@@ -10,7 +10,7 @@ import { GITHUB_URL, talva, webinar } from "@/content/site";
 const nav = [
   { to: "/platform", label: "Platform" },
   { to: "/apps", label: "Apps" },
-  { to: "/research", label: "Research" },
+  { to: "/pqc-index", label: "PQC Index" },
   { to: "/blog", label: "Guides" },
   { to: "/glossary", label: "Glossary" },
   { to: "/about", label: "About" },

@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import {
@@ -12,7 +12,14 @@ import {
   type RegionRequestResult,
 } from "@/lib/pqc-request";
 
-export function RegionRequestPicker() {
+export interface RegionRequestPreset {
+  countryCode: string;
+  geoCode: string;
+  /** Changes on every map click so the same area can be re-applied. */
+  nonce: number;
+}
+
+export function RegionRequestPicker({ preset }: { preset?: RegionRequestPreset | null } = {}) {
   const countrySelectId = useId();
   const regionSelectId = useId();
   const publicationInputId = useId();
@@ -24,6 +31,13 @@ export function RegionRequestPicker() {
   const [email, setEmail] = useState<string>("");
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [result, setResult] = useState<RegionRequestResult | null>(null);
+
+  useEffect(() => {
+    if (!preset) return;
+    setCountryCode(preset.countryCode);
+    setSelectedGeoCode(preset.geoCode);
+    setResult(null);
+  }, [preset]);
 
   const selectedCountry = useMemo(
     () =>

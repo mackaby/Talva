@@ -18,3 +18,4 @@
 
 - For visual design work, use the installed `impeccable` skill for hierarchy and responsive refinement, `design-taste-frontend` for composition and product-specific visuals, and `emil-design-eng` for interaction and motion. Apply the relevant guidance through Talva's existing components, type and colour tokens, and verified product facts.
 - Verify the changed surface in a browser at desktop and mobile widths. Check keyboard focus and reduced motion when changing interactions.
+- The PQC Index map uses static vector boundaries in `public/pqc-index/geo/` (Eurostat NUTS 2016 levels 0–3, US states); report-to-area links live in `src/lib/pqc-map-areas.ts`, so add an entry there for every new published region.

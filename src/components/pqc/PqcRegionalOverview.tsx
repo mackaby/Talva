@@ -2,13 +2,16 @@ import { useCallback, useState } from "react";
 import type { PqcRegionRecord } from "@/content/pqc-index";
 import type { PqcLayer } from "@/lib/pqc-explorer";
 import { PqcIndexExplorer } from "@/components/pqc/PqcIndexExplorer";
-import { PqcVectorMap } from "@/components/pqc/PqcVectorMap";
+import { PqcAreaMap } from "@/components/pqc/PqcAreaMap";
+import type { RegionRequestPreset } from "@/components/pqc/RegionRequestPicker";
 import { VisitorRegionCard } from "@/components/pqc/VisitorRegionCard";
 
 export function PqcRegionalOverview({
   regions,
+  onRequest,
 }: {
   regions: PqcRegionRecord[];
+  onRequest: (preset: RegionRequestPreset) => void;
 }) {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [layer, setLayer] = useState<PqcLayer>("homepages");
@@ -22,13 +25,7 @@ export function PqcRegionalOverview({
         selectedSlug={selectedSlug}
         onSelect={selectRegion}
       />
-      <PqcVectorMap
-        regions={regions}
-        layer={layer}
-        onLayerChange={setLayer}
-        selectedSlug={selectedSlug}
-        onSelect={selectRegion}
-      />
+      <PqcAreaMap regions={regions} onRequest={onRequest} />
       <PqcIndexExplorer
         regions={regions}
         layer={layer}

@@ -10,6 +10,10 @@
  * Usage:
  *   npm run sync:pqc
  *   TALVA_REGIONAL_CHARTS_DIR=/path/to/regional_charts node scripts/sync-pqc-index.mjs
+ *   TALVA_PQC_SOURCE_URL=https://research.example/releases.json npm run sync:pqc
+ *
+ * Remote source bundles use the public aggregate pqc-index-data.json contract.
+ * Generation archives dated releases and assets; the published site makes no runtime API calls.
  */
 
 import {
@@ -21,6 +25,7 @@ import {
 } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = resolve(__dirname, "..");
@@ -105,7 +110,75 @@ function sanitizeBucket(bucket) {
   };
 }
 
-function main() {
+function runReleaseGenerator() {
+  const result = spawnSync("bun", ["scripts/generate-pqc-releases.ts"], {
+    cwd: WEB_ROOT,
+    stdio: "inherit",
+  });
+  if (result.status !== 0) throw new Error("PQC release generation failed");
+}
+
+function assertAggregateOnly(value, path = "bundle") {
+  const forbidden = new Set([
+    "endpoints",
+    "probed_host",
+    "registry_id",
+    "org_name",
+    "domain",
+  ]);
+  if (Array.isArray(value)) {
+    value.forEach((item, index) =>
+      assertAggregateOnly(item, `${path}[${index}]`),
+    );
+    return;
+  }
+  if (!value || typeof value !== "object") return;
+  for (const [key, child] of Object.entries(value)) {
+    if (forbidden.has(key))
+      throw new Error(`Non-aggregate field rejected at ${path}.${key}`);
+    assertAggregateOnly(child, `${path}.${key}`);
+  }
+}
+
+async function syncRemoteBundle() {
+  const sourceUrl = process.env.TALVA_PQC_SOURCE_URL;
+  if (!sourceUrl || !sourceUrl.startsWith("https://")) {
+    throw new Error("TALVA_PQC_SOURCE_URL must be a public HTTPS URL");
+  }
+  const response = await fetch(sourceUrl, {
+    headers: { accept: "application/json" },
+  });
+  if (!response.ok)
+    throw new Error(`PQC source returned HTTP ${response.status}`);
+  const payload = await response.json();
+  if (
+    payload.aggregateOnlyVerified !== true ||
+    !Array.isArray(payload.regions)
+  ) {
+    throw new Error(
+      "PQC source must be an aggregate-only regional release bundle",
+    );
+  }
+  assertAggregateOnly(payload);
+  for (const region of payload.regions) {
+    if (!/^[a-z0-9-]+$/.test(String(region.slug)))
+      throw new Error("Invalid region slug");
+    if (!/^\d{4}-\d{2}-\d{2}T/.test(String(region.scannedAtUtc))) {
+      throw new Error(`Missing measurement timestamp for ${region.slug}`);
+    }
+  }
+  writeFileSync(DEST_DATA, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+  console.log(
+    `Downloaded ${payload.regions.length} aggregate-only regions -> ${DEST_DATA}`,
+  );
+  runReleaseGenerator();
+}
+
+async function main() {
+  if (process.env.TALVA_PQC_SOURCE_URL) {
+    await syncRemoteBundle();
+    return;
+  }
   if (!existsSync(REGIONS_JSON)) {
     throw new Error(`Could not find regions.json at ${REGIONS_JSON}`);
   }
@@ -275,6 +348,10 @@ function main() {
     `Synced ${exportedRegions.length} regions (aggregate-only) -> ${DEST_DATA}`,
   );
   console.log(`Copied press SVG/PNG charts -> ${DEST_CHARTS}`);
+  runReleaseGenerator();
 }
 
-main();
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

@@ -53,4 +53,21 @@
   <url><loc>https://talva.dev/pqc-index/us-illinois</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/us-new-york</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/us-texas</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<!-- PQC_RELEASES_START -->
+  <url><loc>https://talva.dev/pqc-index/de-munich/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/de-munich/2026-12-07/en</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/skane-oresund/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/skane-oresund/2026-12-07/en</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/sweden-national/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/sweden-national/2026-12-07/en</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/uk-scotland/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/us-colorado/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/us-florida/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/us-illinois/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/us-maryland/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/us-massachusetts/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/us-new-york/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/us-texas/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/us-washington/2026-12-07</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+<!-- PQC_RELEASES_END -->
 </urlset>

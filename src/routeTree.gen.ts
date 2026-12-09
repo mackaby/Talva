@@ -24,6 +24,7 @@ import { Route as PqcIndexIndexRouteImport } from './routes/pqc-index/index'
 import { Route as PqcIndexRegionRouteImport } from './routes/pqc-index/$region'
 import { Route as TopicsSlugRouteImport } from './routes/topics/$slug'
 import { Route as TopicsPostQuantumMigrationRouteImport } from './routes/topics/post-quantum-migration'
+import { Route as PqcIndexRegionDateChar123LocaleChar125RouteImport } from './routes/pqc-index/$region_.$date.{-$locale}'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -102,6 +103,12 @@ const TopicsPostQuantumMigrationRoute =
     path: '/topics/post-quantum-migration',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PqcIndexRegionDateChar123LocaleChar125Route =
+  PqcIndexRegionDateChar123LocaleChar125RouteImport.update({
+    id: '/pqc-index/$region_/$date/{-$locale}',
+    path: '/pqc-index/$region/$date/{-$locale}',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/platform/': typeof PlatformIndexRoute
   '/pqc-index/': typeof PqcIndexIndexRoute
+  '/pqc-index/$region/$date/{-$locale}': typeof PqcIndexRegionDateChar123LocaleChar125Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -136,6 +144,7 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/platform': typeof PlatformIndexRoute
   '/pqc-index': typeof PqcIndexIndexRoute
+  '/pqc-index/$region/$date/{-$locale}': typeof PqcIndexRegionDateChar123LocaleChar125Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -154,6 +163,7 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/platform/': typeof PlatformIndexRoute
   '/pqc-index/': typeof PqcIndexIndexRoute
+  '/pqc-index/$region_/$date/{-$locale}': typeof PqcIndexRegionDateChar123LocaleChar125Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/platform/'
     | '/pqc-index/'
+    | '/pqc-index/$region/$date/{-$locale}'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -190,6 +201,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/platform'
     | '/pqc-index'
+    | '/pqc-index/$region/$date/{-$locale}'
   id:
     | '__root__'
     | '/'
@@ -207,6 +219,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/platform/'
     | '/pqc-index/'
+    | '/pqc-index/$region_/$date/{-$locale}'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -225,6 +238,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   PlatformIndexRoute: typeof PlatformIndexRoute
   PqcIndexIndexRoute: typeof PqcIndexIndexRoute
+  PqcIndexRegionDateChar123LocaleChar125Route: typeof PqcIndexRegionDateChar123LocaleChar125Route
 }
 
 declare module '@tanstack/react-router' {
@@ -334,6 +348,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TopicsPostQuantumMigrationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pqc-index/$region_/$date/{-$locale}': {
+      id: '/pqc-index/$region_/$date/{-$locale}'
+      path: '/pqc-index/$region/$date/{-$locale}'
+      fullPath: '/pqc-index/$region/$date/{-$locale}'
+      preLoaderRoute: typeof PqcIndexRegionDateChar123LocaleChar125RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -353,6 +374,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   PlatformIndexRoute: PlatformIndexRoute,
   PqcIndexIndexRoute: PqcIndexIndexRoute,
+  PqcIndexRegionDateChar123LocaleChar125Route:
+    PqcIndexRegionDateChar123LocaleChar125Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

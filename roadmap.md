@@ -13,9 +13,10 @@
 - [x] Separate webinar invitation interest from beta applications; keep the beta form's optional webinar checkbox.
 - [x] Make the PQC index an interactive, paginated regional explorer with comparison and filtered CSV export.
 - [x] Add a vector world map and approximate visitor-location panel to the PQC index, without Google Maps.
-- [ ] Generate permanent dated PQC research releases with exact findings, citations, reusable downloads, localized metadata, archives, and correction records; verify Skåne & Öresund and Central Texas/Austin.
-- [ ] Ingest versioned aggregate JSON and chart assets from the owner's hosted service at generation time; keep the website static and preserve prior dated releases without Supabase or a runtime API dependency.
-- [ ] Add the confirmed named research/press contact to every PQC release.
+- [x] Generate permanent dated PQC research releases with exact findings, citations, reusable downloads, localized metadata, archives, and correction records; verify Skåne & Öresund and Central Texas/Austin.
+- [x] Ingest versioned aggregate JSON and chart assets from the owner's hosted service at generation time; keep the website static and preserve prior dated releases without Supabase or a runtime API dependency.
+- [x] Name the Talva Research editorial team and existing research@talva.dev contact on every PQC release.
+- [ ] After publishing and indexing, repeat AI extraction using only the public dated URL and test natural-language discovery without a URL.
 - [ ] Beta form targets the Talva beta_access URL; confirm a real submission arrives. Webinar form still needs its own Talva URL.
 - [ ] Write the first CRM cluster guides once the app's actual capabilities are confirmed.
 - [ ] Upgrade the post-quantum copy from positioning to a stated capability once quantum-resistant cryptography is confirmed as shipped.

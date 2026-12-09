@@ -5,8 +5,15 @@ import { PqcRegionalOverview } from "@/components/pqc/PqcRegionalOverview";
 import { RegionRequestPicker } from "@/components/pqc/RegionRequestPicker";
 import { pqcGlobalStats, pqcRegions } from "@/content/pqc-index";
 import { SITE_URL } from "@/content/site";
-import { computeProjectedTargetMoe95 } from "@/lib/pqc-stats";
+import { computeProjectedTargetMoe95, formatDecimalPct } from "@/lib/pqc-stats";
+import {
+  getLatestPqcRelease,
+  getPqcReleaseFinding,
+  pqcReleasePath,
+} from "@/lib/pqc-release";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
+
+const latestReleases = pqcRegions.map(getLatestPqcRelease);
 
 const datasetLd = {
   "@context": "https://schema.org",
@@ -20,6 +27,18 @@ const datasetLd = {
   isAccessibleForFree: true,
   measurementTechnique:
     "Passive TLS 1.3 + hybrid ML-KEM (X25519MLKEM768 / SecP256r1MLKEM768 / SecP384r1MLKEM1024) ClientHello probing with wildcard DNS filtering.",
+  publisher: { "@id": `${SITE_URL}/#organization` },
+  distribution: latestReleases.map((release) => ({
+    "@type": "DataDownload",
+    name: `${release.region.displayNameEn} ${release.releaseDate} aggregate CSV`,
+    contentUrl: `${SITE_URL}${release.csvPath}`,
+    encodingFormat: "text/csv",
+  })),
+  hasPart: latestReleases.map((release) => ({
+    "@type": "Dataset",
+    name: `${release.region.displayNameEn} Post-Quantum Readiness Index — ${release.releaseDate}`,
+    url: `${SITE_URL}${pqcReleasePath(release, "en")}`,
+  })),
 };
 
 export const Route = createFileRoute("/pqc-index/")({
@@ -86,6 +105,95 @@ function PqcIndexPage() {
         </header>
 
         <PqcRegionalOverview regions={pqcRegions} />
+
+        <section className="mt-12" aria-labelledby="latest-releases-heading">
+          <div className="mb-5 max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+              Permanent research releases
+            </p>
+            <h2
+              id="latest-releases-heading"
+              className="mt-2 text-xl font-semibold text-foreground"
+            >
+              Citable findings with preserved samples and scope
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Each dated release preserves its own data, charts, citation and
+              corrections. Regional URLs continue to show the latest
+              measurement.
+            </p>
+          </div>
+          <div className="overflow-x-auto border-y border-border/60">
+            <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-border/60 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <th scope="col" className="py-3 pr-4 font-medium">
+                    Region and finding
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-medium">
+                    Measured
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-medium">
+                    Sampling
+                  </th>
+                  <th scope="col" className="py-3 pl-4 text-right font-medium">
+                    Data
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/50">
+                {latestReleases.map((release) => {
+                  const finding = getPqcReleaseFinding(release, "en");
+                  return (
+                    <tr key={release.releaseId}>
+                      <th
+                        scope="row"
+                        className="max-w-xl py-4 pr-4 font-normal"
+                      >
+                        <Link
+                          to="/pqc-index/$region/$date/{-$locale}"
+                          params={{
+                            region: release.region.slug,
+                            date: release.releaseDate,
+                            locale:
+                              release.region.defaultLocale === "en"
+                                ? undefined
+                                : "en",
+                          }}
+                          className="font-medium text-foreground hover:text-primary"
+                        >
+                          {finding.headline}
+                        </Link>
+                        <span className="mt-1 block text-xs text-muted-foreground">
+                          Source: Talva Research · {finding.notReadyCount}/
+                          {finding.sampleSize} ·{" "}
+                          {formatDecimalPct(finding.notReadyPct, "en")}
+                        </span>
+                      </th>
+                      <td className="whitespace-nowrap px-4 py-4 font-mono text-xs text-muted-foreground">
+                        {release.releaseDate}
+                      </td>
+                      <td className="px-4 py-4 text-xs text-muted-foreground">
+                        {finding.exploratory
+                          ? "Exploratory snapshot"
+                          : "Stratified probability"}
+                      </td>
+                      <td className="whitespace-nowrap py-4 pl-4 text-right font-mono text-xs">
+                        <a
+                          href={release.csvPath}
+                          download
+                          className="text-primary hover:underline"
+                        >
+                          CSV
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         <RegionRequestPicker />
 

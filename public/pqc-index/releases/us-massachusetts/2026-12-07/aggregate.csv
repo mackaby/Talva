@@ -1,0 +1,23 @@
+# Source: Talva Research. Exploratory snapshot, measured 2026-12-07: 22 of 44 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (50.0%).
+release_id,region,measurement_date,sampling_method,layer,segment,sampled,reachable,hybrid_pqc,not_hybrid_pqc,not_hybrid_pqc_pct,ci95_lower_pct,ci95_upper_pct,source,permanent_url
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,public_homepages,All sampled organizations' reachable homepages,23,23,13,10,43.5,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,All sampled reachable operational endpoints,44,44,22,22,50,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,public_homepages,Size: enterprise,15,15,11,4,26.7,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,Size: enterprise,25,25,17,8,32,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,public_homepages,Size: public,8,8,2,6,75,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,Size: public,19,19,5,14,73.7,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,System: Auth & Login,14,14,9,5,35.7,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,System: Portals & E-Services,8,8,5,3,37.5,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,System: APIs & Apps,9,9,5,4,44.4,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,System: VPN & Remote Access,5,5,0,5,100,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,System: Webmail & Exchange,8,8,3,5,62.5,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,public_homepages,Sector: Public & Municipal,4,4,1,3,75,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Public & Municipal,6,6,3,3,50,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,public_homepages,Sector: Healthcare & Life Science,6,6,5,1,16.7,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Healthcare & Life Science,4,4,0,4,100,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,public_homepages,Sector: Finance & Insurance,4,4,2,2,50,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Finance & Insurance,9,9,5,4,44.4,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,public_homepages,Sector: Tech & Industry,5,5,4,1,20,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Tech & Industry,12,12,12,0,0,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,public_homepages,Sector: Higher Education & Research,4,4,1,3,75,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07
+us-massachusetts/2026-12-07,Massachusetts,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Higher Education & Research,13,13,2,11,84.6,,,Talva Research,https://talva.dev/pqc-index/us-massachusetts/2026-12-07

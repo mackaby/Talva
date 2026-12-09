@@ -64,7 +64,7 @@ Key facts:
 ## Post-Quantum Readiness Index
 
 - [Post-Quantum Readiness Index](https://talva.dev/pqc-index): Regional OpenSSL 4.1 TLS 1.3 + ML-KEM readiness benchmarks across 12 European and US markets, plus a canonical ISO/NUTS regional coverage lookup and report request tool.
-- [Skåne & Öresund PQC Readiness Report](https://talva.dev/pqc-index/skane-oresund): Stratified probability dual-layer study (n=500 sample, 439 reachable homepages, 306 operational endpoints) in Swedish and English with press SVG/PNG charts.
+- [Skåne & Öresund PQC Readiness Report](https://talva.dev/pqc-index/skane-oresund): Stratified probability dual-layer study (n=500 sampled, 457 reachable homepages, 249 operational endpoints) in Swedish and English with press SVG/PNG charts. Cite the permanent 2026-12-07 dated release.
 - [Sweden National PQC Readiness Report](https://talva.dev/pqc-index/sweden-national)
 - [Scotland PQC Readiness Report](https://talva.dev/pqc-index/uk-scotland)
 - [Munich & Bavaria PQC Readiness Report](https://talva.dev/pqc-index/de-munich)
@@ -76,3 +76,18 @@ Key facts:
 - [Illinois & Chicago PQC Readiness Report](https://talva.dev/pqc-index/us-illinois)
 - [New York Capital Region PQC Readiness Report](https://talva.dev/pqc-index/us-new-york)
 - [Central Texas & Austin PQC Readiness Report](https://talva.dev/pqc-index/us-texas)
+
+<!-- PQC_RELEASES_START -->
+- [Munich & Bavaria — 2026-12-07](https://talva.dev/pqc-index/de-munich/2026-12-07/en): Exploratory snapshot, measured 2026-12-07: 24 of 43 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (55.8%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/de-munich/2026-12-07/aggregate.csv).
+- [Skåne & Öresund — 2026-12-07](https://talva.dev/pqc-index/skane-oresund/2026-12-07/en): Stratified probability study, measured 2026-12-07: 149 of 249 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (59.8%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/skane-oresund/2026-12-07/aggregate.csv).
+- [Sweden — 2026-12-07](https://talva.dev/pqc-index/sweden-national/2026-12-07/en): Exploratory snapshot, measured 2026-12-07: 53 of 70 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (75.7%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/sweden-national/2026-12-07/aggregate.csv).
+- [Scotland — 2026-12-07](https://talva.dev/pqc-index/uk-scotland/2026-12-07): Exploratory snapshot, measured 2026-12-07: 16 of 21 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (76.2%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/uk-scotland/2026-12-07/aggregate.csv).
+- [Colorado — 2026-12-07](https://talva.dev/pqc-index/us-colorado/2026-12-07): Exploratory snapshot, measured 2026-12-07: 24 of 35 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (68.6%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/us-colorado/2026-12-07/aggregate.csv).
+- [South Florida — 2026-12-07](https://talva.dev/pqc-index/us-florida/2026-12-07): Exploratory snapshot, measured 2026-12-07: 25 of 44 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (56.8%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/us-florida/2026-12-07/aggregate.csv).
+- [Illinois & Chicago — 2026-12-07](https://talva.dev/pqc-index/us-illinois/2026-12-07): Exploratory snapshot, measured 2026-12-07: 30 of 46 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (65.2%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/us-illinois/2026-12-07/aggregate.csv).
+- [Maryland — 2026-12-07](https://talva.dev/pqc-index/us-maryland/2026-12-07): Exploratory snapshot, measured 2026-12-07: 19 of 34 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (55.9%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/us-maryland/2026-12-07/aggregate.csv).
+- [Massachusetts — 2026-12-07](https://talva.dev/pqc-index/us-massachusetts/2026-12-07): Exploratory snapshot, measured 2026-12-07: 22 of 44 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (50.0%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/us-massachusetts/2026-12-07/aggregate.csv).
+- [New York Capital Region — 2026-12-07](https://talva.dev/pqc-index/us-new-york/2026-12-07): Exploratory snapshot, measured 2026-12-07: 13 of 18 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (72.2%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/us-new-york/2026-12-07/aggregate.csv).
+- [Central Texas & Austin — 2026-12-07](https://talva.dev/pqc-index/us-texas/2026-12-07): Exploratory snapshot, measured 2026-12-07: 17 of 43 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (39.5%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/us-texas/2026-12-07/aggregate.csv).
+- [Washington State — 2026-12-07](https://talva.dev/pqc-index/us-washington/2026-12-07): Exploratory snapshot, measured 2026-12-07: 28 of 51 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (54.9%). Source: Talva Research. [Aggregate CSV](https://talva.dev/pqc-index/releases/us-washington/2026-12-07/aggregate.csv).
+<!-- PQC_RELEASES_END -->

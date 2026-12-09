@@ -1,0 +1,23 @@
+# Source: Talva Research. Exploratory snapshot, measured 2026-12-07: 13 of 18 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (72.2%).
+release_id,region,measurement_date,sampling_method,layer,segment,sampled,reachable,hybrid_pqc,not_hybrid_pqc,not_hybrid_pqc_pct,ci95_lower_pct,ci95_upper_pct,source,permanent_url
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,public_homepages,All sampled organizations' reachable homepages,21,21,15,6,28.6,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,All sampled reachable operational endpoints,18,18,5,13,72.2,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,public_homepages,Size: enterprise,13,13,9,4,30.8,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,Size: enterprise,8,8,4,4,50,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,public_homepages,Size: public,8,8,6,2,25,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,Size: public,10,10,1,9,90,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,System: Auth & Login,4,4,1,3,75,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,System: Portals & E-Services,2,2,0,2,100,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,System: APIs & Apps,7,7,4,3,42.9,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,System: VPN & Remote Access,2,2,0,2,100,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,System: Webmail & Exchange,3,3,0,3,100,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,public_homepages,Sector: Public & Municipal,4,4,2,2,50,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Public & Municipal,7,7,1,6,85.7,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,public_homepages,Sector: Healthcare & Life Science,4,4,2,2,50,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Healthcare & Life Science,2,2,0,2,100,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,public_homepages,Sector: Finance & Insurance,3,3,3,0,0,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Finance & Insurance,1,1,1,0,0,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,public_homepages,Sector: Tech & Industry,6,6,4,2,33.3,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Tech & Industry,5,5,3,2,40,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,public_homepages,Sector: Higher Education & Research,4,4,4,0,0,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07
+us-new-york/2026-12-07,New York Capital Region,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Higher Education & Research,3,3,0,3,100,,,Talva Research,https://talva.dev/pqc-index/us-new-york/2026-12-07

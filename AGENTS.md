@@ -9,7 +9,8 @@
 - Keep each guide's product connection, remaining company responsibilities and app links in its `## Where Talva fits` section. If a guide has FAQs, use `## Frequently asked questions` and level-three question headings. Answers in that section supply the FAQ structured data.
 - Related guides must come from the current article's cluster. An article can list applicable next steps in its optional `next` field using published guide slugs.
 - Per-page head tags come from `pageHead()` in `src/lib/seo.ts`; sitewide Organization/WebSite JSON-LD lives in `src/routes/__root.tsx`.
-- `public/sitemap.xml` and `public/llms.txt` are hand-maintained; `src/test/content-structure.test.ts` fails when an app, topic or article page is missing from the sitemap, or an app or article page is missing from llms.txt.
+- `public/sitemap.xml` and `public/llms.txt` are hand-maintained except for their marked PQC release blocks; `src/test/content-structure.test.ts` fails when an app, topic or article page is missing from the sitemap, or an app or article page is missing from llms.txt.
+- PQC measurements are static aggregate JSON downloaded at generation time from the owner's hosted service or a local export. `sync:pqc` preserves dated release snapshots and assets; never add a runtime source-API dependency or non-aggregate organization data.
 
 ## Frontend design
 

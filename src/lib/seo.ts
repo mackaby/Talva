@@ -8,11 +8,25 @@ interface PageHeadInput {
   path: string;
   type?: "website" | "article";
   jsonLd?: JsonLd[];
+  image?: string;
+  locale?: "en" | "sv" | "de";
+  languageAlternates?: { locale: "en" | "sv" | "de"; path: string }[];
 }
 
 /** Builds the per-route head (title, description, canonical, social tags, JSON-LD). */
-export function pageHead({ title, description, path, type = "website", jsonLd = [] }: PageHeadInput) {
+export function pageHead({
+  title,
+  description,
+  path,
+  type = "website",
+  jsonLd = [],
+  image,
+  locale,
+  languageAlternates = [],
+}: PageHeadInput) {
   const url = `${SITE_URL}${path}`;
+  const openGraphLocale =
+    locale === "sv" ? "sv_SE" : locale === "de" ? "de_DE" : "en_US";
   return {
     meta: [
       { title },
@@ -21,11 +35,34 @@ export function pageHead({ title, description, path, type = "website", jsonLd = 
       { property: "og:description", content: description },
       { property: "og:url", content: url },
       { property: "og:type", content: type },
+      { property: "og:locale", content: openGraphLocale },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      ...(image
+        ? [
+            { property: "og:image", content: image },
+            { name: "twitter:image", content: image },
+          ]
+        : []),
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: [
+      { rel: "canonical", href: url },
+      ...languageAlternates.map((alternate) => ({
+        rel: "alternate",
+        hrefLang: alternate.locale,
+        href: `${SITE_URL}${alternate.path}`,
+      })),
+      ...(languageAlternates.length > 0
+        ? [
+            {
+              rel: "alternate",
+              hrefLang: "x-default",
+              href: `${SITE_URL}${languageAlternates[0]!.path}`,
+            },
+          ]
+        : []),
+    ],
     scripts: jsonLd.map((ld) => ({
       type: "application/ld+json",
       children: JSON.stringify(ld).replace(/</g, "\\u003c"),

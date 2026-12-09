@@ -1,0 +1,200 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import sharp from "sharp";
+import { describe, expect, it } from "vitest";
+import {
+  buildPqcReleaseCsv,
+  getLatestPqcRelease,
+  getPqcRelease,
+  getPqcReleaseFinding,
+  getPqcReleaseHistory,
+  mergePqcReleaseArchive,
+  pqcReleaseDatasetLd,
+  pqcReleasePath,
+  pqcReleases,
+  pqcReleaseUrl,
+  type PqcReleaseRecord,
+} from "@/lib/pqc-release";
+import { getPqcRegion } from "@/content/pqc-index";
+
+const publicFile = (path: string) =>
+  resolve(__dirname, "../../public", path.slice(1));
+const sitemap = readFileSync(
+  resolve(__dirname, "../../public/sitemap.xml"),
+  "utf8",
+);
+const llms = readFileSync(resolve(__dirname, "../../public/llms.txt"), "utf8");
+
+function requiredRelease(slug: string, date = "2026-12-07"): PqcReleaseRecord {
+  const release = getPqcRelease(slug, date);
+  if (!release) throw new Error(`Missing ${slug}/${date}`);
+  return release;
+}
+
+describe("permanent PQC research releases", () => {
+  it("keeps Austin's exploratory finding, numerator, denominator and scope intact", () => {
+    const release = requiredRelease("us-texas");
+    const finding = getPqcReleaseFinding(release, "en");
+    expect(finding.exploratory).toBe(true);
+    expect(finding.notReadyCount).toBe(17);
+    expect(finding.sampleSize).toBe(43);
+    expect(finding.notReadyPct).toBe(39.5);
+    expect(finding.confidence).toBeNull();
+    expect(finding.headline).toBe(
+      "40% of 43 sampled operational endpoints in Central Texas & Austin did not negotiate hybrid post-quantum TLS",
+    );
+    expect(finding.opening).toContain(
+      "Exploratory snapshot, measured 2026-12-07: 17 of 43 operational endpoints",
+    );
+    expect(finding.chartCaption).toContain("Exploratory snapshot");
+    expect(finding.description).toContain("numerator 17, denominator 43");
+    expect(finding.citation).toContain(pqcReleaseUrl(release, "en"));
+    expect(finding.citation).toContain("Source: Talva Research");
+  });
+
+  it("uses the exact Skåne operational result and attaches its own confidence interval", () => {
+    const finding = getPqcReleaseFinding(
+      requiredRelease("skane-oresund"),
+      "en",
+    );
+    expect(finding.notReadyCount).toBe(149);
+    expect(finding.sampleSize).toBe(249);
+    expect(finding.notReadyPct).toBe(59.8);
+    expect(finding.exploratory).toBe(false);
+    expect(finding.confidence).not.toBeNull();
+    expect(finding.chartCaption).toContain("95% CI");
+    expect(pqcReleasePath(requiredRelease("skane-oresund"), "sv")).toBe(
+      "/pqc-index/skane-oresund/2026-12-07",
+    );
+    expect(pqcReleasePath(requiredRelease("skane-oresund"), "en")).toBe(
+      "/pqc-index/skane-oresund/2026-12-07/en",
+    );
+  });
+
+  it("creates one dated snapshot for every current regional measurement", () => {
+    expect(pqcReleases).toHaveLength(12);
+    for (const release of pqcReleases) {
+      const current = getPqcRegion(release.region.slug);
+      expect(current).toBeDefined();
+      expect(getLatestPqcRelease(current!).releaseId).toBe(release.releaseId);
+      expect(getPqcReleaseHistory(release.region.slug)[0]?.releaseId).toBe(
+        release.releaseId,
+      );
+      expect(existsSync(publicFile(release.csvPath))).toBe(true);
+      expect(existsSync(publicFile(release.shareImage))).toBe(true);
+      for (const locale of release.region.locales) {
+        expect(sitemap).toContain(
+          `<loc>https://talva.dev${pqcReleasePath(release, locale)}</loc>`,
+        );
+        expect(
+          existsSync(publicFile(release.region.charts[locale]!.svg!)),
+        ).toBe(true);
+        expect(
+          existsSync(publicFile(release.region.charts[locale]!.png!)),
+        ).toBe(true);
+      }
+      expect(llms).toContain(
+        `https://talva.dev${pqcReleasePath(release, "en")}`,
+      );
+    }
+  });
+
+  it("generates every aggregate CSV byte-for-byte from its dated release snapshot", () => {
+    for (const release of pqcReleases) {
+      expect(readFileSync(publicFile(release.csvPath), "utf8")).toBe(
+        buildPqcReleaseCsv(release),
+      );
+    }
+    const austin = readFileSync(
+      publicFile(requiredRelease("us-texas").csvPath),
+      "utf8",
+    );
+    expect(austin).toContain(
+      "us-texas/2026-12-07,Central Texas & Austin,2026-12-07,exploratory_snapshot,operational_endpoints",
+    );
+    expect(austin).toContain(
+      ",43,26,17,39.5,,,Talva Research,https://talva.dev/pqc-index/us-texas/2026-12-07",
+    );
+  });
+
+  it("retains earlier dated releases and correction records during regeneration", () => {
+    const current = requiredRelease("us-texas");
+    const previous: PqcReleaseRecord = {
+      ...current,
+      releaseId: "us-texas/2026-11-01",
+      releaseDate: "2026-11-01",
+      corrections: [
+        {
+          correctedAt: "2026-11-02",
+          note: { en: "Clarified the exploratory scope." },
+        },
+      ],
+    };
+    const merged = mergePqcReleaseArchive(
+      [previous, current],
+      [{ ...current, corrections: [] }],
+    );
+    expect(merged.map((release) => release.releaseId)).toEqual([
+      "us-texas/2026-11-01",
+      "us-texas/2026-12-07",
+    ]);
+    expect(
+      merged.find((release) => release.releaseId === current.releaseId)
+        ?.corrections,
+    ).toEqual(current.corrections);
+    const regenerated = mergePqcReleaseArchive(
+      [{ ...current, corrections: previous.corrections }],
+      [{ ...current, corrections: [] }],
+    );
+    expect(regenerated[0]?.corrections).toEqual(previous.corrections);
+  });
+
+  it("creates share cards at the required social-preview size", async () => {
+    for (const release of pqcReleases) {
+      const metadata = await sharp(publicFile(release.shareImage)).metadata();
+      expect(metadata.width).toBe(1200);
+      expect(metadata.height).toBe(630);
+    }
+  });
+
+  it("connects Dataset metadata to the dated URL, geography, measurement date and direct CSV", () => {
+    const release = requiredRelease("us-texas");
+    const ld = pqcReleaseDatasetLd(release, "en");
+    expect(ld.url).toBe("https://talva.dev/pqc-index/us-texas/2026-12-07");
+    expect(ld.temporalCoverage).toBe("2026-12-07");
+    expect(ld.publisher).toEqual({ "@id": "https://talva.dev/#organization" });
+    expect(ld.distribution.contentUrl).toBe(
+      "https://talva.dev/pqc-index/releases/us-texas/2026-12-07/aggregate.csv",
+    );
+    expect(ld.description).toContain("Exploratory snapshot");
+
+    const corrected = {
+      ...release,
+      corrections: [
+        {
+          correctedAt: "2026-12-10",
+          note: { en: "Corrected the sample label." },
+        },
+      ],
+    };
+    expect(pqcReleaseDatasetLd(corrected, "en").dateModified).toBe(
+      "2026-12-10",
+    );
+  });
+
+  it("keeps the public archive aggregate-only", () => {
+    const raw = readFileSync(
+      resolve(__dirname, "../content/pqc-releases.json"),
+      "utf8",
+    );
+    for (const forbidden of [
+      '"endpoints"',
+      '"probed_host"',
+      '"registry_id"',
+      '"org_name"',
+      '"domain"',
+    ]) {
+      expect(raw).not.toContain(forbidden);
+    }
+  });
+});

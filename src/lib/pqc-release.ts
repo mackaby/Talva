@@ -1,0 +1,397 @@
+import rawReleases from "@/content/pqc-releases.json";
+import type { PqcBucket, PqcRegionRecord } from "@/content/pqc-index";
+import { SITE_URL } from "@/content/site";
+import {
+  computeConfidence95,
+  formatDecimalPct,
+  type ConfidenceStats,
+  type PqcLocale,
+} from "@/lib/pqc-stats";
+
+export interface PqcCorrection {
+  correctedAt: string;
+  note: Partial<Record<PqcLocale, string>>;
+}
+
+export interface PqcReleaseRecord {
+  releaseId: string;
+  releaseDate: string;
+  region: PqcRegionRecord;
+  csvPath: string;
+  shareImage: string;
+  corrections: PqcCorrection[];
+}
+
+interface PqcReleaseArchive {
+  schemaVersion: 1;
+  releases: PqcReleaseRecord[];
+}
+
+const archive = rawReleases as PqcReleaseArchive;
+
+export const pqcReleases = archive.releases;
+
+/** Retains historical releases and preserves correction records when a release is regenerated. */
+export function mergePqcReleaseArchive(
+  existing: PqcReleaseRecord[],
+  generated: PqcReleaseRecord[],
+): PqcReleaseRecord[] {
+  const merged = new Map(
+    existing.map((release) => [release.releaseId, release]),
+  );
+  for (const release of generated) {
+    const previous = merged.get(release.releaseId);
+    merged.set(release.releaseId, {
+      ...release,
+      corrections:
+        release.corrections.length > 0
+          ? release.corrections
+          : (previous?.corrections ?? []),
+    });
+  }
+  return [...merged.values()].sort((a, b) =>
+    a.releaseId.localeCompare(b.releaseId),
+  );
+}
+
+export function releaseDateFor(region: PqcRegionRecord): string {
+  return region.scannedAtUtc.slice(0, 10);
+}
+
+export function releaseIdFor(region: PqcRegionRecord): string {
+  return `${region.slug}/${releaseDateFor(region)}`;
+}
+
+export function createReleaseRecord(region: PqcRegionRecord): PqcReleaseRecord {
+  const releaseDate = releaseDateFor(region);
+  const basePath = `/pqc-index/releases/${region.slug}/${releaseDate}`;
+  return {
+    releaseId: releaseIdFor(region),
+    releaseDate,
+    region,
+    csvPath: `${basePath}/aggregate.csv`,
+    shareImage: `${basePath}/share.png`,
+    corrections: [],
+  };
+}
+
+export function getPqcRelease(
+  slug: string,
+  date: string,
+): PqcReleaseRecord | undefined {
+  return pqcReleases.find(
+    (release) => release.region.slug === slug && release.releaseDate === date,
+  );
+}
+
+export function getLatestPqcRelease(region: PqcRegionRecord): PqcReleaseRecord {
+  return (
+    getPqcRelease(region.slug, releaseDateFor(region)) ??
+    createReleaseRecord(region)
+  );
+}
+
+export function getPqcReleaseHistory(slug: string): PqcReleaseRecord[] {
+  return pqcReleases
+    .filter((release) => release.region.slug === slug)
+    .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
+}
+
+export function pqcReleasePath(
+  release: PqcReleaseRecord,
+  locale?: PqcLocale,
+): string {
+  const base = `/pqc-index/${release.region.slug}/${release.releaseDate}`;
+  return locale && locale !== release.region.defaultLocale
+    ? `${base}/${locale}`
+    : base;
+}
+
+export function pqcReleaseUrl(
+  release: PqcReleaseRecord,
+  locale?: PqcLocale,
+): string {
+  return `${SITE_URL}${pqcReleasePath(release, locale)}`;
+}
+
+export interface PqcReleaseFinding {
+  layer: "homepages" | "operational";
+  bucket: PqcBucket;
+  sampleSize: number;
+  notReadyCount: number;
+  notReadyPct: number;
+  exploratory: boolean;
+  headline: string;
+  opening: string;
+  chartCaption: string;
+  citation: string;
+  description: string;
+  confidence: ConfidenceStats | null;
+}
+
+function layerLabels(locale: PqcLocale, operational: boolean) {
+  if (locale === "sv") {
+    return operational
+      ? { sampled: "utvalda operativa tjänster", short: "operativa tjänster" }
+      : { sampled: "utvalda publika huvudsidor", short: "publika huvudsidor" };
+  }
+  if (locale === "de") {
+    return operational
+      ? {
+          sampled: "ausgewählte operative Endpunkte",
+          short: "operative Endpunkte",
+        }
+      : {
+          sampled: "ausgewählte öffentliche Hauptseiten",
+          short: "öffentliche Hauptseiten",
+        };
+  }
+  return operational
+    ? {
+        sampled: "sampled operational endpoints",
+        short: "operational endpoints",
+      }
+    : { sampled: "sampled public homepages", short: "public homepages" };
+}
+
+export function getPqcReleaseFinding(
+  release: PqcReleaseRecord,
+  locale: PqcLocale = "en",
+): PqcReleaseFinding {
+  const { region } = release;
+  const operational = Boolean(region.operationalSummary);
+  const bucket = region.operationalSummary ?? region.summary;
+  const sampleSize = bucket.reachable;
+  const notReadyCount = sampleSize - bucket.hybrid_pqc;
+  const notReadyPct = bucket.not_pqc_ready_pct;
+  const exploratory =
+    region.samplingMetadata.samplingMethod === "exploratory_snapshot";
+  const displayName =
+    locale === "en" ? region.displayNameEn : region.displayName;
+  const labels = layerLabels(locale, operational);
+  const roundedPct =
+    locale === "en"
+      ? `${Math.round(notReadyPct)}%`
+      : `${Math.round(notReadyPct)} %`;
+  const exactPct = formatDecimalPct(notReadyPct, locale);
+
+  let headline: string;
+  if (locale === "sv") {
+    headline = `${roundedPct} av ${sampleSize} ${labels.sampled} i ${displayName} förhandlade inte fram hybrid postkvant-TLS`;
+  } else if (locale === "de") {
+    headline = `${roundedPct} von ${sampleSize} ${labels.sampled} in ${displayName} handelten kein hybrides Post-Quanten-TLS aus`;
+  } else {
+    headline = `${roundedPct} of ${sampleSize} ${labels.sampled} in ${displayName} did not negotiate hybrid post-quantum TLS`;
+  }
+
+  const studyType = exploratory
+    ? locale === "sv"
+      ? "Utforskande ögonblicksbild"
+      : locale === "de"
+        ? "Explorative Momentaufnahme"
+        : "Exploratory snapshot"
+    : locale === "sv"
+      ? "Stratifierat sannolikhetsurval"
+      : locale === "de"
+        ? "Stratifizierte Wahrscheinlichkeitsstichprobe"
+        : "Stratified probability study";
+
+  const opening =
+    locale === "sv"
+      ? `${studyType}, mätt ${release.releaseDate}: ${notReadyCount} av ${sampleSize} ${labels.short} förhandlade inte fram TLS 1.3 med hybrid ML-KEM-nyckelutbyte (${exactPct}).`
+      : locale === "de"
+        ? `${studyType}, gemessen am ${release.releaseDate}: ${notReadyCount} von ${sampleSize} ${labels.short} handelten kein TLS 1.3 mit hybride ML-KEM-Schlüsselaustausch aus (${exactPct}).`
+        : `${studyType}, measured ${release.releaseDate}: ${notReadyCount} of ${sampleSize} ${labels.short} did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (${exactPct}).`;
+
+  const confidence = exploratory
+    ? null
+    : computeConfidence95(
+        notReadyCount,
+        sampleSize,
+        operational ? undefined : region.samplingMetadata.frameSizeN,
+      );
+  const confidenceText = confidence
+    ? locale === "sv"
+      ? ` 95 % KI [${confidence.lowerPct.toFixed(1)}–${confidence.upperPct.toFixed(1)} %].`
+      : locale === "de"
+        ? ` 95-%-KI [${confidence.lowerPct.toFixed(1)}–${confidence.upperPct.toFixed(1)} %].`
+        : ` 95% CI [${confidence.lowerPct.toFixed(1)}–${confidence.upperPct.toFixed(1)}%].`
+    : "";
+  const source =
+    locale === "sv" ? "Källa" : locale === "de" ? "Quelle" : "Source";
+  const chartCaption = `${opening}${confidenceText} ${source}: Talva Research.`;
+  const title = `${displayName} Post-Quantum Readiness Index — ${release.releaseDate}`;
+  const citation = `Talva Research. “${title}.” ${release.releaseDate}. ${opening}${confidenceText} ${source}: Talva Research. ${pqcReleaseUrl(release, locale)}`;
+  const description = `${studyType}: ${headline}. Measured ${release.releaseDate}; numerator ${notReadyCount}, denominator ${sampleSize}. Source: Talva Research.`;
+
+  return {
+    layer: operational ? "operational" : "homepages",
+    bucket,
+    sampleSize,
+    notReadyCount,
+    notReadyPct,
+    exploratory,
+    headline,
+    opening,
+    chartCaption,
+    citation,
+    description,
+    confidence,
+  };
+}
+
+function csvCell(value: string | number): string {
+  const text = String(value);
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+interface CsvRow {
+  layer: string;
+  segment: string;
+  bucket: PqcBucket;
+  confidence?: ConfidenceStats | null;
+}
+
+/** Builds the public aggregate CSV exclusively from the dated release snapshot. */
+export function buildPqcReleaseCsv(release: PqcReleaseRecord): string {
+  const { region } = release;
+  const finding = getPqcReleaseFinding(release, "en");
+  const rows: CsvRow[] = [
+    {
+      layer: "public_homepages",
+      segment: "All sampled organizations' reachable homepages",
+      bucket: region.summary,
+      confidence: exploratoryConfidence(release, region.summary, false),
+    },
+  ];
+  if (region.operationalSummary) {
+    rows.push({
+      layer: "operational_endpoints",
+      segment: "All sampled reachable operational endpoints",
+      bucket: region.operationalSummary,
+      confidence: exploratoryConfidence(
+        release,
+        region.operationalSummary,
+        true,
+      ),
+    });
+  }
+  for (const tier of region.tiers) {
+    rows.push({
+      layer: "public_homepages",
+      segment: `Size: ${tier.tier}`,
+      bucket: tier,
+    });
+    if (tier.operational)
+      rows.push({
+        layer: "operational_endpoints",
+        segment: `Size: ${tier.tier}`,
+        bucket: tier.operational,
+      });
+  }
+  for (const category of region.operationalCategories)
+    rows.push({
+      layer: "operational_endpoints",
+      segment: `System: ${category.category}`,
+      bucket: category,
+    });
+  for (const sector of region.sectors) {
+    rows.push({
+      layer: "public_homepages",
+      segment: `Sector: ${sector.sector}`,
+      bucket: sector,
+    });
+    if (sector.operational)
+      rows.push({
+        layer: "operational_endpoints",
+        segment: `Sector: ${sector.sector}`,
+        bucket: sector.operational,
+      });
+  }
+
+  const header = [
+    "release_id",
+    "region",
+    "measurement_date",
+    "sampling_method",
+    "layer",
+    "segment",
+    "sampled",
+    "reachable",
+    "hybrid_pqc",
+    "not_hybrid_pqc",
+    "not_hybrid_pqc_pct",
+    "ci95_lower_pct",
+    "ci95_upper_pct",
+    "source",
+    "permanent_url",
+  ];
+  const dataRows = rows.map((row) => [
+    release.releaseId,
+    region.displayNameEn,
+    release.releaseDate,
+    region.samplingMetadata.samplingMethod,
+    row.layer,
+    row.segment,
+    row.bucket.sampled,
+    row.bucket.reachable,
+    row.bucket.hybrid_pqc,
+    row.bucket.reachable - row.bucket.hybrid_pqc,
+    row.bucket.not_pqc_ready_pct,
+    row.confidence?.lowerPct ?? "",
+    row.confidence?.upperPct ?? "",
+    "Talva Research",
+    pqcReleaseUrl(release, "en"),
+  ]);
+  return `# Source: Talva Research. ${finding.opening}\n${[header, ...dataRows]
+    .map((row) => row.map(csvCell).join(","))
+    .join("\n")}\n`;
+}
+
+function exploratoryConfidence(
+  release: PqcReleaseRecord,
+  bucket: PqcBucket,
+  operational: boolean,
+): ConfidenceStats | null {
+  if (release.region.samplingMetadata.samplingMethod === "exploratory_snapshot")
+    return null;
+  return computeConfidence95(
+    bucket.reachable - bucket.hybrid_pqc,
+    bucket.reachable,
+    operational ? undefined : release.region.samplingMetadata.frameSizeN,
+  );
+}
+
+export function pqcReleaseDatasetLd(
+  release: PqcReleaseRecord,
+  locale: PqcLocale,
+) {
+  const finding = getPqcReleaseFinding(release, locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": `${pqcReleaseUrl(release, locale)}#dataset`,
+    name: `${release.region.displayNameEn} Post-Quantum Readiness Index — ${release.releaseDate}`,
+    description: finding.description,
+    url: pqcReleaseUrl(release, locale),
+    datePublished: release.releaseDate,
+    dateModified:
+      release.corrections.at(-1)?.correctedAt ?? release.releaseDate,
+    temporalCoverage: release.releaseDate,
+    spatialCoverage: {
+      "@type": "Place",
+      name: `${release.region.displayNameEn}, ${release.region.country}`,
+    },
+    creator: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    isAccessibleForFree: true,
+    measurementTechnique:
+      "Passive TLS 1.3 ClientHello probing to determine whether hybrid ML-KEM key exchange is negotiated.",
+    citation: finding.citation,
+    distribution: {
+      "@type": "DataDownload",
+      contentUrl: `${SITE_URL}${release.csvPath}`,
+      encodingFormat: "text/csv",
+    },
+  };
+}

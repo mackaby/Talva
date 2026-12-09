@@ -1,0 +1,23 @@
+# Source: Talva Research. Exploratory snapshot, measured 2026-12-07: 24 of 43 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (55.8%).
+release_id,region,measurement_date,sampling_method,layer,segment,sampled,reachable,hybrid_pqc,not_hybrid_pqc,not_hybrid_pqc_pct,ci95_lower_pct,ci95_upper_pct,source,permanent_url
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,public_homepages,All sampled organizations' reachable homepages,25,25,14,11,44,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,All sampled reachable operational endpoints,43,43,19,24,55.8,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,public_homepages,Size: enterprise,17,17,10,7,41.2,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,Size: enterprise,27,27,12,15,55.6,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,public_homepages,Size: public,8,8,4,4,50,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,Size: public,16,16,7,9,56.2,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,System: Auth & Login,16,16,6,10,62.5,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,System: Portals & E-Services,8,8,3,5,62.5,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,System: APIs & Apps,12,12,8,4,33.3,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,System: VPN & Remote Access,4,4,2,2,50,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,System: Webmail & Exchange,3,3,0,3,100,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,public_homepages,Sector: Public & Municipal,4,4,2,2,50,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Public & Municipal,7,7,3,4,57.1,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,public_homepages,Sector: Healthcare & Life Science,4,4,1,3,75,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Healthcare & Life Science,4,4,1,3,75,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,public_homepages,Sector: Finance & Insurance,5,5,2,3,60,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Finance & Insurance,6,6,3,3,50,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,public_homepages,Sector: Tech & Industry,8,8,7,1,12.5,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Tech & Industry,17,17,8,9,52.9,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,public_homepages,Sector: Higher Education & Research,4,4,2,2,50,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en
+de-munich/2026-12-07,Munich & Bavaria,2026-12-07,exploratory_snapshot,operational_endpoints,Sector: Higher Education & Research,9,9,4,5,55.6,,,Talva Research,https://talva.dev/pqc-index/de-munich/2026-12-07/en

@@ -1,0 +1,4193 @@
+{
+  "schemaVersion": 1,
+  "releases": [
+    {
+      "releaseId": "de-munich/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "de-munich",
+        "displayName": "München & Bayern",
+        "displayNameEn": "Munich & Bavaria",
+        "country": "Germany",
+        "continent": "europe",
+        "defaultLocale": "de",
+        "locales": [
+          "de",
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "de": "der NSA-Warnung vom 2. Dezember sowie den BSI-Empfehlungen zur Post-Quanten-Kryptografie",
+          "en": "the Dec 2 NSA advisory and Germany's BSI post-quantum migration guidance"
+        },
+        "localAngle": {
+          "de": "Regionale Stichprobe aus München und Bayern zeigt, wie viele öffentliche Stellen, Versicherer, Industrie- und Tech-Unternehmen bereits hybrides Post-Quanten-TLS unterstützen.",
+          "en": "Regional Munich & Bavaria snapshot measuring how many public bodies, insurers, industrial leaders, and universities support hybrid post-quantum TLS."
+        },
+        "scannedAtUtc": "2026-12-07T16:21:51+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "exploratory_snapshot",
+          "geoCode": "de-munich",
+          "frameSources": [
+            "regions.json (curated exploratory frame)"
+          ],
+          "frameSizeN": 25,
+          "sampledN": 25,
+          "domainsResolved": 25,
+          "cohortFingerprint": "b5ee03459c8f80eccaedc8fc",
+          "orgLevelOperationalNotReadyPct": 65,
+          "stratifiedHomepageEstimate": null
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "b5ee03459c8f80eccaedc8fc",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 44,
+            "operationalNotReadyPct": 55.8
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 3200,
+          "targetSampleSize": 500,
+          "targetRule": "500 organizations (from ~3,200 in scope)"
+        },
+        "summary": {
+          "sampled": 25,
+          "reachable": 25,
+          "hybrid_pqc": 14,
+          "classical_tls13": 10,
+          "legacy_tls": 1,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 56,
+          "classical_tls13_pct": 40,
+          "legacy_tls_pct": 4,
+          "not_pqc_ready_pct": 44
+        },
+        "operationalSummary": {
+          "sampled": 43,
+          "reachable": 43,
+          "hybrid_pqc": 19,
+          "classical_tls13": 19,
+          "legacy_tls": 5,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 44.2,
+          "classical_tls13_pct": 44.2,
+          "legacy_tls_pct": 11.6,
+          "not_pqc_ready_pct": 55.8,
+          "orgs_with_operational": 20
+        },
+        "combinedSummary": {
+          "sampled": 68,
+          "reachable": 68,
+          "hybrid_pqc": 33,
+          "classical_tls13": 29,
+          "legacy_tls": 6,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 48.5,
+          "classical_tls13_pct": 42.6,
+          "legacy_tls_pct": 8.8,
+          "not_pqc_ready_pct": 51.5
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 17,
+            "reachable": 17,
+            "hybrid_pqc": 10,
+            "classical_tls13": 6,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 58.8,
+            "classical_tls13_pct": 35.3,
+            "legacy_tls_pct": 5.9,
+            "not_pqc_ready_pct": 41.2,
+            "operational": {
+              "sampled": 27,
+              "reachable": 27,
+              "hybrid_pqc": 12,
+              "classical_tls13": 13,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 44.4,
+              "classical_tls13_pct": 48.1,
+              "legacy_tls_pct": 7.4,
+              "not_pqc_ready_pct": 55.6
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 4,
+            "classical_tls13": 4,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 16,
+              "reachable": 16,
+              "hybrid_pqc": 7,
+              "classical_tls13": 6,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 43.8,
+              "classical_tls13_pct": 37.5,
+              "legacy_tls_pct": 18.8,
+              "not_pqc_ready_pct": 56.2
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 16,
+            "reachable": 16,
+            "hybrid_pqc": 6,
+            "classical_tls13": 7,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 37.5,
+            "classical_tls13_pct": 43.8,
+            "legacy_tls_pct": 18.8,
+            "not_pqc_ready_pct": 62.5
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 3,
+            "classical_tls13": 5,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 37.5,
+            "classical_tls13_pct": 62.5,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 62.5
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 12,
+            "reachable": 12,
+            "hybrid_pqc": 8,
+            "classical_tls13": 3,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 66.7,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 8.3,
+            "not_pqc_ready_pct": 33.3
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 2,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 50
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 3,
+            "reachable": 3,
+            "hybrid_pqc": 0,
+            "classical_tls13": 3,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 100,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 100
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 2,
+            "classical_tls13": 2,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 7,
+              "reachable": 7,
+              "hybrid_pqc": 3,
+              "classical_tls13": 2,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 42.9,
+              "classical_tls13_pct": 28.6,
+              "legacy_tls_pct": 28.6,
+              "not_pqc_ready_pct": 57.1
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 1,
+            "classical_tls13": 2,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 25,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 75,
+            "operational": {
+              "sampled": 4,
+              "reachable": 4,
+              "hybrid_pqc": 1,
+              "classical_tls13": 2,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 25,
+              "classical_tls13_pct": 50,
+              "legacy_tls_pct": 25,
+              "not_pqc_ready_pct": 75
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 2,
+            "classical_tls13": 3,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 40,
+            "classical_tls13_pct": 60,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 60,
+            "operational": {
+              "sampled": 6,
+              "reachable": 6,
+              "hybrid_pqc": 3,
+              "classical_tls13": 2,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 50,
+              "classical_tls13_pct": 33.3,
+              "legacy_tls_pct": 16.7,
+              "not_pqc_ready_pct": 50
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 7,
+            "classical_tls13": 1,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 87.5,
+            "classical_tls13_pct": 12.5,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 12.5,
+            "operational": {
+              "sampled": 17,
+              "reachable": 17,
+              "hybrid_pqc": 8,
+              "classical_tls13": 9,
+              "legacy_tls": 0,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 47.1,
+              "classical_tls13_pct": 52.9,
+              "legacy_tls_pct": 0,
+              "not_pqc_ready_pct": 52.9
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 2,
+            "classical_tls13": 2,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 9,
+              "reachable": 9,
+              "hybrid_pqc": 4,
+              "classical_tls13": 4,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 44.4,
+              "classical_tls13_pct": 44.4,
+              "legacy_tls_pct": 11.1,
+              "not_pqc_ready_pct": 55.6
+            }
+          }
+        ],
+        "charts": {
+          "de": {
+            "svg": "/pqc-index/releases/de-munich/2026-12-07/chart_de.svg",
+            "png": "/pqc-index/releases/de-munich/2026-12-07/chart_de.png"
+          },
+          "en": {
+            "svg": "/pqc-index/releases/de-munich/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/de-munich/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/de-munich/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/de-munich/2026-12-07/share.png",
+      "corrections": []
+    },
+    {
+      "releaseId": "skane-oresund/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "skane-oresund",
+        "displayName": "Skåne & Öresund",
+        "displayNameEn": "Skåne & Öresund",
+        "country": "Sweden / Denmark",
+        "continent": "europe",
+        "defaultLocale": "sv",
+        "locales": [
+          "sv",
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "sv": "NSA:s rådgivning (2 dec) och svenska NCSC:s uppmaning om påskyndad övergång till kvantsäker kryptering",
+          "en": "the Dec 2 NSA advisory and Sweden's NCSC call to accelerate post-quantum cryptography migration"
+        },
+        "localAngle": {
+          "sv": "Malmöbaserade Talva har på kort tid gått från smygläge till globalt tryck på betaanmälningar efter veckans kvantvarningar — samtidigt visar mätningen hur stor andel av regionens egna organisationer som fortfarande saknar hybrid kvantsäker TLS.",
+          "en": "Malmö-based Talva went from semi-stealth to a global wave of beta requests after this week's post-quantum warnings—while this regional snapshot shows how many local Skåne & Öresund organizations still lack hybrid post-quantum TLS."
+        },
+        "scannedAtUtc": "2026-12-07T20:56:49+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "stratified_probability",
+          "geoCode": "SE224",
+          "frameSources": [
+            "BigPicture Global Company Dataset (2023-Q4, ODC-By, min_employees=11)"
+          ],
+          "frameSizeN": 1096,
+          "sampledN": 500,
+          "domainsResolved": 500,
+          "cohortFingerprint": "acb6febed0fce60d8c312aff",
+          "orgLevelOperationalNotReadyPct": 67.1,
+          "stratifiedHomepageEstimate": {
+            "weighted_not_ready_pct": 43.6,
+            "weighted_hybrid_pqc_pct": 56.4,
+            "se_pct": 1.96,
+            "moe95_pct": 3.8,
+            "ci95_lower_pct": 39.7,
+            "ci95_upper_pct": 47.4
+          }
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "761c45b0e18d3f4be568db03",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 38.1,
+            "operationalNotReadyPct": 71.7
+          },
+          {
+            "waveId": "2026-Q4",
+            "cohortFingerprint": "acb6febed0fce60d8c312aff",
+            "scannedAtUtc": "2026-12-07T20:56:49+00:00",
+            "homepageNotReadyPct": 43.3,
+            "operationalNotReadyPct": 59.8
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 900,
+          "targetSampleSize": 450,
+          "targetRule": "50% of local in-scope organizations (450 of ~900)"
+        },
+        "summary": {
+          "sampled": 500,
+          "reachable": 457,
+          "hybrid_pqc": 259,
+          "classical_tls13": 177,
+          "legacy_tls": 21,
+          "unreachable": 43,
+          "hybrid_pqc_pct": 56.7,
+          "classical_tls13_pct": 38.7,
+          "legacy_tls_pct": 4.6,
+          "not_pqc_ready_pct": 43.3
+        },
+        "operationalSummary": {
+          "sampled": 249,
+          "reachable": 249,
+          "hybrid_pqc": 100,
+          "classical_tls13": 106,
+          "legacy_tls": 43,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 40.2,
+          "classical_tls13_pct": 42.6,
+          "legacy_tls_pct": 17.3,
+          "not_pqc_ready_pct": 59.8,
+          "orgs_with_operational": 146
+        },
+        "combinedSummary": {
+          "sampled": 706,
+          "reachable": 706,
+          "hybrid_pqc": 359,
+          "classical_tls13": 283,
+          "legacy_tls": 64,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 50.8,
+          "classical_tls13_pct": 40.1,
+          "legacy_tls_pct": 9.1,
+          "not_pqc_ready_pct": 49.2
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 18,
+            "reachable": 17,
+            "hybrid_pqc": 9,
+            "classical_tls13": 5,
+            "legacy_tls": 3,
+            "unreachable": 1,
+            "hybrid_pqc_pct": 52.9,
+            "classical_tls13_pct": 29.4,
+            "legacy_tls_pct": 17.6,
+            "not_pqc_ready_pct": 47.1,
+            "operational": {
+              "sampled": 9,
+              "reachable": 9,
+              "hybrid_pqc": 6,
+              "classical_tls13": 2,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 66.7,
+              "classical_tls13_pct": 22.2,
+              "legacy_tls_pct": 11.1,
+              "not_pqc_ready_pct": 33.3
+            }
+          },
+          {
+            "tier": "sme",
+            "sampled": 355,
+            "reachable": 324,
+            "hybrid_pqc": 183,
+            "classical_tls13": 125,
+            "legacy_tls": 16,
+            "unreachable": 31,
+            "hybrid_pqc_pct": 56.5,
+            "classical_tls13_pct": 38.6,
+            "legacy_tls_pct": 4.9,
+            "not_pqc_ready_pct": 43.5,
+            "operational": {
+              "sampled": 169,
+              "reachable": 169,
+              "hybrid_pqc": 70,
+              "classical_tls13": 67,
+              "legacy_tls": 32,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 41.4,
+              "classical_tls13_pct": 39.6,
+              "legacy_tls_pct": 18.9,
+              "not_pqc_ready_pct": 58.6
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 127,
+            "reachable": 116,
+            "hybrid_pqc": 67,
+            "classical_tls13": 47,
+            "legacy_tls": 2,
+            "unreachable": 11,
+            "hybrid_pqc_pct": 57.8,
+            "classical_tls13_pct": 40.5,
+            "legacy_tls_pct": 1.7,
+            "not_pqc_ready_pct": 42.2,
+            "operational": {
+              "sampled": 71,
+              "reachable": 71,
+              "hybrid_pqc": 24,
+              "classical_tls13": 37,
+              "legacy_tls": 10,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 33.8,
+              "classical_tls13_pct": 52.1,
+              "legacy_tls_pct": 14.1,
+              "not_pqc_ready_pct": 66.2
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 15,
+            "reachable": 15,
+            "hybrid_pqc": 8,
+            "classical_tls13": 3,
+            "legacy_tls": 4,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 53.3,
+            "classical_tls13_pct": 20,
+            "legacy_tls_pct": 26.7,
+            "not_pqc_ready_pct": 46.7
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 35,
+            "reachable": 35,
+            "hybrid_pqc": 13,
+            "classical_tls13": 15,
+            "legacy_tls": 7,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 37.1,
+            "classical_tls13_pct": 42.9,
+            "legacy_tls_pct": 20,
+            "not_pqc_ready_pct": 62.9
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 40,
+            "reachable": 40,
+            "hybrid_pqc": 22,
+            "classical_tls13": 12,
+            "legacy_tls": 6,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 55,
+            "classical_tls13_pct": 30,
+            "legacy_tls_pct": 15,
+            "not_pqc_ready_pct": 45
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 30,
+            "reachable": 30,
+            "hybrid_pqc": 7,
+            "classical_tls13": 15,
+            "legacy_tls": 8,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 23.3,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 26.7,
+            "not_pqc_ready_pct": 76.7
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 129,
+            "reachable": 129,
+            "hybrid_pqc": 50,
+            "classical_tls13": 61,
+            "legacy_tls": 18,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 38.8,
+            "classical_tls13_pct": 47.3,
+            "legacy_tls_pct": 14,
+            "not_pqc_ready_pct": 61.2
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 40,
+            "reachable": 38,
+            "hybrid_pqc": 21,
+            "classical_tls13": 16,
+            "legacy_tls": 1,
+            "unreachable": 2,
+            "hybrid_pqc_pct": 55.3,
+            "classical_tls13_pct": 42.1,
+            "legacy_tls_pct": 2.6,
+            "not_pqc_ready_pct": 44.7,
+            "operational": {
+              "sampled": 25,
+              "reachable": 25,
+              "hybrid_pqc": 8,
+              "classical_tls13": 13,
+              "legacy_tls": 4,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 32,
+              "classical_tls13_pct": 52,
+              "legacy_tls_pct": 16,
+              "not_pqc_ready_pct": 68
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 38,
+            "reachable": 34,
+            "hybrid_pqc": 17,
+            "classical_tls13": 14,
+            "legacy_tls": 3,
+            "unreachable": 4,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 41.2,
+            "legacy_tls_pct": 8.8,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 13,
+              "reachable": 13,
+              "hybrid_pqc": 10,
+              "classical_tls13": 3,
+              "legacy_tls": 0,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 76.9,
+              "classical_tls13_pct": 23.1,
+              "legacy_tls_pct": 0,
+              "not_pqc_ready_pct": 23.1
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 17,
+            "reachable": 16,
+            "hybrid_pqc": 10,
+            "classical_tls13": 6,
+            "legacy_tls": 0,
+            "unreachable": 1,
+            "hybrid_pqc_pct": 62.5,
+            "classical_tls13_pct": 37.5,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 37.5,
+            "operational": {
+              "sampled": 16,
+              "reachable": 16,
+              "hybrid_pqc": 6,
+              "classical_tls13": 8,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 37.5,
+              "classical_tls13_pct": 50,
+              "legacy_tls_pct": 12.5,
+              "not_pqc_ready_pct": 62.5
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 318,
+            "reachable": 291,
+            "hybrid_pqc": 165,
+            "classical_tls13": 110,
+            "legacy_tls": 16,
+            "unreachable": 27,
+            "hybrid_pqc_pct": 56.7,
+            "classical_tls13_pct": 37.8,
+            "legacy_tls_pct": 5.5,
+            "not_pqc_ready_pct": 43.3,
+            "operational": {
+              "sampled": 149,
+              "reachable": 149,
+              "hybrid_pqc": 60,
+              "classical_tls13": 58,
+              "legacy_tls": 31,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 40.3,
+              "classical_tls13_pct": 38.9,
+              "legacy_tls_pct": 20.8,
+              "not_pqc_ready_pct": 59.7
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 87,
+            "reachable": 78,
+            "hybrid_pqc": 46,
+            "classical_tls13": 31,
+            "legacy_tls": 1,
+            "unreachable": 9,
+            "hybrid_pqc_pct": 59,
+            "classical_tls13_pct": 39.7,
+            "legacy_tls_pct": 1.3,
+            "not_pqc_ready_pct": 41,
+            "operational": {
+              "sampled": 46,
+              "reachable": 46,
+              "hybrid_pqc": 16,
+              "classical_tls13": 24,
+              "legacy_tls": 6,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 34.8,
+              "classical_tls13_pct": 52.2,
+              "legacy_tls_pct": 13,
+              "not_pqc_ready_pct": 65.2
+            }
+          }
+        ],
+        "charts": {
+          "sv": {
+            "svg": "/pqc-index/releases/skane-oresund/2026-12-07/chart_sv.svg",
+            "png": "/pqc-index/releases/skane-oresund/2026-12-07/chart_sv.png"
+          },
+          "en": {
+            "svg": "/pqc-index/releases/skane-oresund/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/skane-oresund/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/skane-oresund/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/skane-oresund/2026-12-07/share.png",
+      "corrections": []
+    },
+    {
+      "releaseId": "sweden-national/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "sweden-national",
+        "displayName": "Sverige",
+        "displayNameEn": "Sweden",
+        "country": "Sweden",
+        "continent": "europe",
+        "defaultLocale": "sv",
+        "locales": [
+          "sv",
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "sv": "svenska NCSC:s uppmaning om påskyndad övergång och NSA:s rådgivning (2 dec)",
+          "en": "Sweden's NCSC call to accelerate transition and the Dec 2 NSA advisory"
+        },
+        "localAngle": {
+          "sv": "Svensk nulägesbild inför 2027: hur stor andel av svenska myndigheter, banker och industribolag kör redan hybrid kvantsäker TLS 1.3.",
+          "en": "Swedish baseline snapshot ahead of 2027: share of major Swedish agencies, banks, and industrial firms running hybrid post-quantum TLS 1.3."
+        },
+        "scannedAtUtc": "2026-12-07T16:20:48+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "exploratory_snapshot",
+          "geoCode": "sweden-national",
+          "frameSources": [
+            "regions.json (curated exploratory frame)"
+          ],
+          "frameSizeN": 36,
+          "sampledN": 36,
+          "domainsResolved": 36,
+          "cohortFingerprint": "6db07a7bcb9d5afcf021dc3e",
+          "orgLevelOperationalNotReadyPct": 90,
+          "stratifiedHomepageEstimate": null
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "6db07a7bcb9d5afcf021dc3e",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 55.6,
+            "operationalNotReadyPct": 75.7
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 4500,
+          "targetSampleSize": 500,
+          "targetRule": "500 organizations (from ~4,500 in scope)"
+        },
+        "summary": {
+          "sampled": 36,
+          "reachable": 36,
+          "hybrid_pqc": 16,
+          "classical_tls13": 14,
+          "legacy_tls": 6,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 44.4,
+          "classical_tls13_pct": 38.9,
+          "legacy_tls_pct": 16.7,
+          "not_pqc_ready_pct": 55.6
+        },
+        "operationalSummary": {
+          "sampled": 70,
+          "reachable": 70,
+          "hybrid_pqc": 17,
+          "classical_tls13": 32,
+          "legacy_tls": 21,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 24.3,
+          "classical_tls13_pct": 45.7,
+          "legacy_tls_pct": 30,
+          "not_pqc_ready_pct": 75.7,
+          "orgs_with_operational": 30
+        },
+        "combinedSummary": {
+          "sampled": 106,
+          "reachable": 106,
+          "hybrid_pqc": 33,
+          "classical_tls13": 46,
+          "legacy_tls": 27,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 31.1,
+          "classical_tls13_pct": 43.4,
+          "legacy_tls_pct": 25.5,
+          "not_pqc_ready_pct": 68.9
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 22,
+            "reachable": 22,
+            "hybrid_pqc": 13,
+            "classical_tls13": 4,
+            "legacy_tls": 5,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 59.1,
+            "classical_tls13_pct": 18.2,
+            "legacy_tls_pct": 22.7,
+            "not_pqc_ready_pct": 40.9,
+            "operational": {
+              "sampled": 36,
+              "reachable": 36,
+              "hybrid_pqc": 14,
+              "classical_tls13": 11,
+              "legacy_tls": 11,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 38.9,
+              "classical_tls13_pct": 30.6,
+              "legacy_tls_pct": 30.6,
+              "not_pqc_ready_pct": 61.1
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 14,
+            "reachable": 14,
+            "hybrid_pqc": 3,
+            "classical_tls13": 10,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 21.4,
+            "classical_tls13_pct": 71.4,
+            "legacy_tls_pct": 7.1,
+            "not_pqc_ready_pct": 78.6,
+            "operational": {
+              "sampled": 34,
+              "reachable": 34,
+              "hybrid_pqc": 3,
+              "classical_tls13": 21,
+              "legacy_tls": 10,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 8.8,
+              "classical_tls13_pct": 61.8,
+              "legacy_tls_pct": 29.4,
+              "not_pqc_ready_pct": 91.2
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 16,
+            "reachable": 16,
+            "hybrid_pqc": 3,
+            "classical_tls13": 7,
+            "legacy_tls": 6,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 18.8,
+            "classical_tls13_pct": 43.8,
+            "legacy_tls_pct": 37.5,
+            "not_pqc_ready_pct": 81.2
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 18,
+            "reachable": 18,
+            "hybrid_pqc": 5,
+            "classical_tls13": 9,
+            "legacy_tls": 4,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 27.8,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 22.2,
+            "not_pqc_ready_pct": 72.2
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 16,
+            "reachable": 16,
+            "hybrid_pqc": 7,
+            "classical_tls13": 6,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 43.8,
+            "classical_tls13_pct": 37.5,
+            "legacy_tls_pct": 18.8,
+            "not_pqc_ready_pct": 56.2
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 10,
+            "reachable": 10,
+            "hybrid_pqc": 2,
+            "classical_tls13": 4,
+            "legacy_tls": 4,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 20,
+            "classical_tls13_pct": 40,
+            "legacy_tls_pct": 40,
+            "not_pqc_ready_pct": 80
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 10,
+            "reachable": 10,
+            "hybrid_pqc": 0,
+            "classical_tls13": 6,
+            "legacy_tls": 4,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 60,
+            "legacy_tls_pct": 40,
+            "not_pqc_ready_pct": 100
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 1,
+            "classical_tls13": 6,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 12.5,
+            "classical_tls13_pct": 75,
+            "legacy_tls_pct": 12.5,
+            "not_pqc_ready_pct": 87.5,
+            "operational": {
+              "sampled": 18,
+              "reachable": 18,
+              "hybrid_pqc": 0,
+              "classical_tls13": 13,
+              "legacy_tls": 5,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 0,
+              "classical_tls13_pct": 72.2,
+              "legacy_tls_pct": 27.8,
+              "not_pqc_ready_pct": 100
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 6,
+            "reachable": 6,
+            "hybrid_pqc": 3,
+            "classical_tls13": 1,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 16.7,
+            "legacy_tls_pct": 33.3,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 11,
+              "reachable": 11,
+              "hybrid_pqc": 2,
+              "classical_tls13": 3,
+              "legacy_tls": 6,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 18.2,
+              "classical_tls13_pct": 27.3,
+              "legacy_tls_pct": 54.5,
+              "not_pqc_ready_pct": 81.8
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 7,
+            "reachable": 7,
+            "hybrid_pqc": 5,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 71.4,
+            "classical_tls13_pct": 14.3,
+            "legacy_tls_pct": 14.3,
+            "not_pqc_ready_pct": 28.6,
+            "operational": {
+              "sampled": 10,
+              "reachable": 10,
+              "hybrid_pqc": 4,
+              "classical_tls13": 2,
+              "legacy_tls": 4,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 40,
+              "classical_tls13_pct": 20,
+              "legacy_tls_pct": 40,
+              "not_pqc_ready_pct": 60
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 9,
+            "reachable": 9,
+            "hybrid_pqc": 5,
+            "classical_tls13": 2,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 55.6,
+            "classical_tls13_pct": 22.2,
+            "legacy_tls_pct": 22.2,
+            "not_pqc_ready_pct": 44.4,
+            "operational": {
+              "sampled": 15,
+              "reachable": 15,
+              "hybrid_pqc": 8,
+              "classical_tls13": 6,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 53.3,
+              "classical_tls13_pct": 40,
+              "legacy_tls_pct": 6.7,
+              "not_pqc_ready_pct": 46.7
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 6,
+            "reachable": 6,
+            "hybrid_pqc": 2,
+            "classical_tls13": 4,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 33.3,
+            "classical_tls13_pct": 66.7,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 66.7,
+            "operational": {
+              "sampled": 16,
+              "reachable": 16,
+              "hybrid_pqc": 3,
+              "classical_tls13": 8,
+              "legacy_tls": 5,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 18.8,
+              "classical_tls13_pct": 50,
+              "legacy_tls_pct": 31.2,
+              "not_pqc_ready_pct": 81.2
+            }
+          }
+        ],
+        "charts": {
+          "sv": {
+            "svg": "/pqc-index/releases/sweden-national/2026-12-07/chart_sv.svg",
+            "png": "/pqc-index/releases/sweden-national/2026-12-07/chart_sv.png"
+          },
+          "en": {
+            "svg": "/pqc-index/releases/sweden-national/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/sweden-national/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/sweden-national/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/sweden-national/2026-12-07/share.png",
+      "corrections": []
+    },
+    {
+      "releaseId": "uk-scotland/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "uk-scotland",
+        "displayName": "Scotland",
+        "displayNameEn": "Scotland",
+        "country": "United Kingdom",
+        "continent": "europe",
+        "defaultLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "en": "the UK NCSC's urgent migration guidance and the Dec 2 NSA post-quantum advisory"
+        },
+        "localAngle": {
+          "en": "Snapshot of Scottish public bodies, financial institutions, energy firms, and universities following the UK NCSC and NSA warnings."
+        },
+        "scannedAtUtc": "2026-12-07T16:21:26+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "exploratory_snapshot",
+          "geoCode": "uk-scotland",
+          "frameSources": [
+            "regions.json (curated exploratory frame)"
+          ],
+          "frameSizeN": 25,
+          "sampledN": 25,
+          "domainsResolved": 25,
+          "cohortFingerprint": "ebfa7c0c0a9086d97d1c8674",
+          "orgLevelOperationalNotReadyPct": 76.9,
+          "stratifiedHomepageEstimate": null
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "ebfa7c0c0a9086d97d1c8674",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 39.1,
+            "operationalNotReadyPct": 76.2
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 1400,
+          "targetSampleSize": 500,
+          "targetRule": "500 organizations (from ~1,400 in scope)"
+        },
+        "summary": {
+          "sampled": 25,
+          "reachable": 23,
+          "hybrid_pqc": 14,
+          "classical_tls13": 6,
+          "legacy_tls": 3,
+          "unreachable": 2,
+          "hybrid_pqc_pct": 60.9,
+          "classical_tls13_pct": 26.1,
+          "legacy_tls_pct": 13,
+          "not_pqc_ready_pct": 39.1
+        },
+        "operationalSummary": {
+          "sampled": 21,
+          "reachable": 21,
+          "hybrid_pqc": 5,
+          "classical_tls13": 12,
+          "legacy_tls": 4,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 23.8,
+          "classical_tls13_pct": 57.1,
+          "legacy_tls_pct": 19,
+          "not_pqc_ready_pct": 76.2,
+          "orgs_with_operational": 13
+        },
+        "combinedSummary": {
+          "sampled": 44,
+          "reachable": 44,
+          "hybrid_pqc": 19,
+          "classical_tls13": 18,
+          "legacy_tls": 7,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 43.2,
+          "classical_tls13_pct": 40.9,
+          "legacy_tls_pct": 15.9,
+          "not_pqc_ready_pct": 56.8
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 15,
+            "reachable": 15,
+            "hybrid_pqc": 13,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 86.7,
+            "classical_tls13_pct": 6.7,
+            "legacy_tls_pct": 6.7,
+            "not_pqc_ready_pct": 13.3,
+            "operational": {
+              "sampled": 8,
+              "reachable": 8,
+              "hybrid_pqc": 5,
+              "classical_tls13": 1,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 62.5,
+              "classical_tls13_pct": 12.5,
+              "legacy_tls_pct": 25,
+              "not_pqc_ready_pct": 37.5
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 10,
+            "reachable": 8,
+            "hybrid_pqc": 1,
+            "classical_tls13": 5,
+            "legacy_tls": 2,
+            "unreachable": 2,
+            "hybrid_pqc_pct": 12.5,
+            "classical_tls13_pct": 62.5,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 87.5,
+            "operational": {
+              "sampled": 13,
+              "reachable": 13,
+              "hybrid_pqc": 0,
+              "classical_tls13": 11,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 0,
+              "classical_tls13_pct": 84.6,
+              "legacy_tls_pct": 15.4,
+              "not_pqc_ready_pct": 100
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 1,
+            "classical_tls13": 2,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 20,
+            "classical_tls13_pct": 40,
+            "legacy_tls_pct": 40,
+            "not_pqc_ready_pct": 80
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 0,
+            "classical_tls13": 5,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 100,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 100
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 9,
+            "reachable": 9,
+            "hybrid_pqc": 4,
+            "classical_tls13": 4,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 44.4,
+            "classical_tls13_pct": 44.4,
+            "legacy_tls_pct": 11.1,
+            "not_pqc_ready_pct": 55.6
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 1,
+            "reachable": 1,
+            "hybrid_pqc": 0,
+            "classical_tls13": 1,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 100,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 100
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 1,
+            "reachable": 1,
+            "hybrid_pqc": 0,
+            "classical_tls13": 0,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 100,
+            "not_pqc_ready_pct": 100
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 1,
+            "classical_tls13": 2,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 20,
+            "classical_tls13_pct": 40,
+            "legacy_tls_pct": 40,
+            "not_pqc_ready_pct": 80,
+            "operational": {
+              "sampled": 4,
+              "reachable": 4,
+              "hybrid_pqc": 0,
+              "classical_tls13": 4,
+              "legacy_tls": 0,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 0,
+              "classical_tls13_pct": 100,
+              "legacy_tls_pct": 0,
+              "not_pqc_ready_pct": 100
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 4,
+            "classical_tls13": 0,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 100,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 0,
+            "operational": {
+              "sampled": 2,
+              "reachable": 2,
+              "hybrid_pqc": 0,
+              "classical_tls13": 1,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 0,
+              "classical_tls13_pct": 50,
+              "legacy_tls_pct": 50,
+              "not_pqc_ready_pct": 100
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 5,
+            "classical_tls13": 0,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 100,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 0,
+            "operational": {
+              "sampled": 2,
+              "reachable": 2,
+              "hybrid_pqc": 1,
+              "classical_tls13": 0,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 50,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 50,
+              "not_pqc_ready_pct": 50
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 6,
+            "reachable": 6,
+            "hybrid_pqc": 4,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 66.7,
+            "classical_tls13_pct": 16.7,
+            "legacy_tls_pct": 16.7,
+            "not_pqc_ready_pct": 33.3,
+            "operational": {
+              "sampled": 4,
+              "reachable": 4,
+              "hybrid_pqc": 4,
+              "classical_tls13": 0,
+              "legacy_tls": 0,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 100,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 0,
+              "not_pqc_ready_pct": 0
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 5,
+            "reachable": 3,
+            "hybrid_pqc": 0,
+            "classical_tls13": 3,
+            "legacy_tls": 0,
+            "unreachable": 2,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 100,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 100,
+            "operational": {
+              "sampled": 9,
+              "reachable": 9,
+              "hybrid_pqc": 0,
+              "classical_tls13": 7,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 0,
+              "classical_tls13_pct": 77.8,
+              "legacy_tls_pct": 22.2,
+              "not_pqc_ready_pct": 100
+            }
+          }
+        ],
+        "charts": {
+          "en": {
+            "svg": "/pqc-index/releases/uk-scotland/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/uk-scotland/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/uk-scotland/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/uk-scotland/2026-12-07/share.png",
+      "corrections": []
+    },
+    {
+      "releaseId": "us-colorado/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "us-colorado",
+        "displayName": "Colorado",
+        "displayNameEn": "Colorado",
+        "country": "United States",
+        "continent": "north-america",
+        "defaultLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "en": "the Dec 2 NSA post-quantum advisory and CNSA 2.0 federal supply-chain milestones"
+        },
+        "localAngle": {
+          "en": "Colorado is a major US quantum research and aerospace hub—yet many regional public, healthcare, and enterprise endpoints still rely on classical-only TLS."
+        },
+        "scannedAtUtc": "2026-12-07T16:22:37+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "exploratory_snapshot",
+          "geoCode": "us-colorado",
+          "frameSources": [
+            "regions.json (curated exploratory frame)"
+          ],
+          "frameSizeN": 22,
+          "sampledN": 22,
+          "domainsResolved": 22,
+          "cohortFingerprint": "574fb5946a498f8ee53b6d90",
+          "orgLevelOperationalNotReadyPct": 87.5,
+          "stratifiedHomepageEstimate": null
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "574fb5946a498f8ee53b6d90",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 42.9,
+            "operationalNotReadyPct": 68.6
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 1500,
+          "targetSampleSize": 500,
+          "targetRule": "500 organizations (from ~1,500 in scope)"
+        },
+        "summary": {
+          "sampled": 22,
+          "reachable": 21,
+          "hybrid_pqc": 12,
+          "classical_tls13": 4,
+          "legacy_tls": 5,
+          "unreachable": 1,
+          "hybrid_pqc_pct": 57.1,
+          "classical_tls13_pct": 19,
+          "legacy_tls_pct": 23.8,
+          "not_pqc_ready_pct": 42.9
+        },
+        "operationalSummary": {
+          "sampled": 35,
+          "reachable": 35,
+          "hybrid_pqc": 11,
+          "classical_tls13": 11,
+          "legacy_tls": 13,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 31.4,
+          "classical_tls13_pct": 31.4,
+          "legacy_tls_pct": 37.1,
+          "not_pqc_ready_pct": 68.6,
+          "orgs_with_operational": 16
+        },
+        "combinedSummary": {
+          "sampled": 56,
+          "reachable": 56,
+          "hybrid_pqc": 23,
+          "classical_tls13": 15,
+          "legacy_tls": 18,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 41.1,
+          "classical_tls13_pct": 26.8,
+          "legacy_tls_pct": 32.1,
+          "not_pqc_ready_pct": 58.9
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 14,
+            "reachable": 13,
+            "hybrid_pqc": 9,
+            "classical_tls13": 2,
+            "legacy_tls": 2,
+            "unreachable": 1,
+            "hybrid_pqc_pct": 69.2,
+            "classical_tls13_pct": 15.4,
+            "legacy_tls_pct": 15.4,
+            "not_pqc_ready_pct": 30.8,
+            "operational": {
+              "sampled": 18,
+              "reachable": 18,
+              "hybrid_pqc": 9,
+              "classical_tls13": 3,
+              "legacy_tls": 6,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 50,
+              "classical_tls13_pct": 16.7,
+              "legacy_tls_pct": 33.3,
+              "not_pqc_ready_pct": 50
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 3,
+            "classical_tls13": 2,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 37.5,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 37.5,
+            "not_pqc_ready_pct": 62.5,
+            "operational": {
+              "sampled": 17,
+              "reachable": 17,
+              "hybrid_pqc": 2,
+              "classical_tls13": 8,
+              "legacy_tls": 7,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 11.8,
+              "classical_tls13_pct": 47.1,
+              "legacy_tls_pct": 41.2,
+              "not_pqc_ready_pct": 88.2
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 6,
+            "reachable": 6,
+            "hybrid_pqc": 1,
+            "classical_tls13": 3,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 16.7,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 33.3,
+            "not_pqc_ready_pct": 83.3
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 7,
+            "reachable": 7,
+            "hybrid_pqc": 3,
+            "classical_tls13": 0,
+            "legacy_tls": 4,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 42.9,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 57.1,
+            "not_pqc_ready_pct": 57.1
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 9,
+            "reachable": 9,
+            "hybrid_pqc": 6,
+            "classical_tls13": 0,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 66.7,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 33.3,
+            "not_pqc_ready_pct": 33.3
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 1,
+            "classical_tls13": 4,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 12.5,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 37.5,
+            "not_pqc_ready_pct": 87.5
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 0,
+            "classical_tls13": 4,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 80,
+            "legacy_tls_pct": 20,
+            "not_pqc_ready_pct": 100
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 2,
+            "classical_tls13": 0,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 50,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 8,
+              "reachable": 8,
+              "hybrid_pqc": 0,
+              "classical_tls13": 6,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 0,
+              "classical_tls13_pct": 75,
+              "legacy_tls_pct": 25,
+              "not_pqc_ready_pct": 100
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 3,
+            "classical_tls13": 1,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 75,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 25,
+            "operational": {
+              "sampled": 7,
+              "reachable": 7,
+              "hybrid_pqc": 3,
+              "classical_tls13": 2,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 42.9,
+              "classical_tls13_pct": 28.6,
+              "legacy_tls_pct": 28.6,
+              "not_pqc_ready_pct": 57.1
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 4,
+            "reachable": 3,
+            "hybrid_pqc": 2,
+            "classical_tls13": 0,
+            "legacy_tls": 1,
+            "unreachable": 1,
+            "hybrid_pqc_pct": 66.7,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 33.3,
+            "not_pqc_ready_pct": 33.3,
+            "operational": {
+              "sampled": 1,
+              "reachable": 1,
+              "hybrid_pqc": 1,
+              "classical_tls13": 0,
+              "legacy_tls": 0,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 100,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 0,
+              "not_pqc_ready_pct": 0
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 6,
+            "reachable": 6,
+            "hybrid_pqc": 4,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 66.7,
+            "classical_tls13_pct": 16.7,
+            "legacy_tls_pct": 16.7,
+            "not_pqc_ready_pct": 33.3,
+            "operational": {
+              "sampled": 10,
+              "reachable": 10,
+              "hybrid_pqc": 5,
+              "classical_tls13": 1,
+              "legacy_tls": 4,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 50,
+              "classical_tls13_pct": 10,
+              "legacy_tls_pct": 40,
+              "not_pqc_ready_pct": 50
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 1,
+            "classical_tls13": 2,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 25,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 75,
+            "operational": {
+              "sampled": 9,
+              "reachable": 9,
+              "hybrid_pqc": 2,
+              "classical_tls13": 2,
+              "legacy_tls": 5,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 22.2,
+              "classical_tls13_pct": 22.2,
+              "legacy_tls_pct": 55.6,
+              "not_pqc_ready_pct": 77.8
+            }
+          }
+        ],
+        "charts": {
+          "en": {
+            "svg": "/pqc-index/releases/us-colorado/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/us-colorado/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/us-colorado/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/us-colorado/2026-12-07/share.png",
+      "corrections": []
+    },
+    {
+      "releaseId": "us-florida/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "us-florida",
+        "displayName": "South Florida",
+        "displayNameEn": "South Florida",
+        "country": "United States",
+        "continent": "north-america",
+        "defaultLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "en": "the Dec 2 NSA post-quantum advisory and federal guidance on protecting long-lived financial and health records"
+        },
+        "localAngle": {
+          "en": "Readiness snapshot across South Florida healthcare networks, regional employers, utilities, local governments, and universities."
+        },
+        "scannedAtUtc": "2026-12-07T16:23:51+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "exploratory_snapshot",
+          "geoCode": "us-florida",
+          "frameSources": [
+            "regions.json (curated exploratory frame)"
+          ],
+          "frameSizeN": 23,
+          "sampledN": 23,
+          "domainsResolved": 23,
+          "cohortFingerprint": "7c004b8bf6ffca93f1c2ba50",
+          "orgLevelOperationalNotReadyPct": 86.7,
+          "stratifiedHomepageEstimate": null
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "7c004b8bf6ffca93f1c2ba50",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 43.5,
+            "operationalNotReadyPct": 56.8
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 2100,
+          "targetSampleSize": 500,
+          "targetRule": "500 organizations (from ~2,100 in scope)"
+        },
+        "summary": {
+          "sampled": 23,
+          "reachable": 23,
+          "hybrid_pqc": 13,
+          "classical_tls13": 6,
+          "legacy_tls": 4,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 56.5,
+          "classical_tls13_pct": 26.1,
+          "legacy_tls_pct": 17.4,
+          "not_pqc_ready_pct": 43.5
+        },
+        "operationalSummary": {
+          "sampled": 44,
+          "reachable": 44,
+          "hybrid_pqc": 19,
+          "classical_tls13": 14,
+          "legacy_tls": 11,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 43.2,
+          "classical_tls13_pct": 31.8,
+          "legacy_tls_pct": 25,
+          "not_pqc_ready_pct": 56.8,
+          "orgs_with_operational": 15
+        },
+        "combinedSummary": {
+          "sampled": 67,
+          "reachable": 67,
+          "hybrid_pqc": 32,
+          "classical_tls13": 20,
+          "legacy_tls": 15,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 47.8,
+          "classical_tls13_pct": 29.9,
+          "legacy_tls_pct": 22.4,
+          "not_pqc_ready_pct": 52.2
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 15,
+            "reachable": 15,
+            "hybrid_pqc": 11,
+            "classical_tls13": 2,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 73.3,
+            "classical_tls13_pct": 13.3,
+            "legacy_tls_pct": 13.3,
+            "not_pqc_ready_pct": 26.7,
+            "operational": {
+              "sampled": 25,
+              "reachable": 25,
+              "hybrid_pqc": 13,
+              "classical_tls13": 6,
+              "legacy_tls": 6,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 52,
+              "classical_tls13_pct": 24,
+              "legacy_tls_pct": 24,
+              "not_pqc_ready_pct": 48
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 2,
+            "classical_tls13": 4,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 25,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 75,
+            "operational": {
+              "sampled": 19,
+              "reachable": 19,
+              "hybrid_pqc": 6,
+              "classical_tls13": 8,
+              "legacy_tls": 5,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 31.6,
+              "classical_tls13_pct": 42.1,
+              "legacy_tls_pct": 26.3,
+              "not_pqc_ready_pct": 68.4
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 12,
+            "reachable": 12,
+            "hybrid_pqc": 8,
+            "classical_tls13": 1,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 66.7,
+            "classical_tls13_pct": 8.3,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 33.3
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 4,
+            "classical_tls13": 1,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 12.5,
+            "legacy_tls_pct": 37.5,
+            "not_pqc_ready_pct": 50
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 12,
+            "reachable": 12,
+            "hybrid_pqc": 5,
+            "classical_tls13": 6,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 41.7,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 8.3,
+            "not_pqc_ready_pct": 58.3
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 6,
+            "reachable": 6,
+            "hybrid_pqc": 2,
+            "classical_tls13": 2,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 33.3,
+            "classical_tls13_pct": 33.3,
+            "legacy_tls_pct": 33.3,
+            "not_pqc_ready_pct": 66.7
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 6,
+            "reachable": 6,
+            "hybrid_pqc": 0,
+            "classical_tls13": 4,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 66.7,
+            "legacy_tls_pct": 33.3,
+            "not_pqc_ready_pct": 100
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 1,
+            "classical_tls13": 3,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 25,
+            "classical_tls13_pct": 75,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 75,
+            "operational": {
+              "sampled": 5,
+              "reachable": 5,
+              "hybrid_pqc": 2,
+              "classical_tls13": 0,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 40,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 60,
+              "not_pqc_ready_pct": 60
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 2,
+            "classical_tls13": 0,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 50,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 5,
+              "reachable": 5,
+              "hybrid_pqc": 2,
+              "classical_tls13": 0,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 40,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 60,
+              "not_pqc_ready_pct": 60
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 3,
+            "reachable": 3,
+            "hybrid_pqc": 2,
+            "classical_tls13": 1,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 66.7,
+            "classical_tls13_pct": 33.3,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 33.3,
+            "operational": {
+              "sampled": 3,
+              "reachable": 3,
+              "hybrid_pqc": 3,
+              "classical_tls13": 0,
+              "legacy_tls": 0,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 100,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 0,
+              "not_pqc_ready_pct": 0
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 7,
+            "classical_tls13": 1,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 87.5,
+            "classical_tls13_pct": 12.5,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 12.5,
+            "operational": {
+              "sampled": 17,
+              "reachable": 17,
+              "hybrid_pqc": 8,
+              "classical_tls13": 6,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 47.1,
+              "classical_tls13_pct": 35.3,
+              "legacy_tls_pct": 17.6,
+              "not_pqc_ready_pct": 52.9
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 1,
+            "classical_tls13": 1,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 25,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 50,
+            "not_pqc_ready_pct": 75,
+            "operational": {
+              "sampled": 14,
+              "reachable": 14,
+              "hybrid_pqc": 4,
+              "classical_tls13": 8,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 28.6,
+              "classical_tls13_pct": 57.1,
+              "legacy_tls_pct": 14.3,
+              "not_pqc_ready_pct": 71.4
+            }
+          }
+        ],
+        "charts": {
+          "en": {
+            "svg": "/pqc-index/releases/us-florida/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/us-florida/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/us-florida/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/us-florida/2026-12-07/share.png",
+      "corrections": []
+    },
+    {
+      "releaseId": "us-illinois/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "us-illinois",
+        "displayName": "Illinois & Chicago",
+        "displayNameEn": "Illinois & Chicago",
+        "country": "United States",
+        "continent": "north-america",
+        "defaultLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "en": "the Dec 2 NSA post-quantum advisory and financial/critical-infrastructure transition timelines"
+        },
+        "localAngle": {
+          "en": "While Chicago invests heavily in its quantum campus, how ready are Illinois financial exchanges, hospital networks, manufacturers, and public systems today?"
+        },
+        "scannedAtUtc": "2026-12-07T16:24:16+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "exploratory_snapshot",
+          "geoCode": "us-illinois",
+          "frameSources": [
+            "regions.json (curated exploratory frame)"
+          ],
+          "frameSizeN": 22,
+          "sampledN": 22,
+          "domainsResolved": 22,
+          "cohortFingerprint": "bd1184e32ba3be5bf4927786",
+          "orgLevelOperationalNotReadyPct": 87.5,
+          "stratifiedHomepageEstimate": null
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "bd1184e32ba3be5bf4927786",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 54.5,
+            "operationalNotReadyPct": 65.2
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 3600,
+          "targetSampleSize": 500,
+          "targetRule": "500 organizations (from ~3,600 in scope)"
+        },
+        "summary": {
+          "sampled": 22,
+          "reachable": 22,
+          "hybrid_pqc": 10,
+          "classical_tls13": 7,
+          "legacy_tls": 5,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 45.5,
+          "classical_tls13_pct": 31.8,
+          "legacy_tls_pct": 22.7,
+          "not_pqc_ready_pct": 54.5
+        },
+        "operationalSummary": {
+          "sampled": 46,
+          "reachable": 46,
+          "hybrid_pqc": 16,
+          "classical_tls13": 9,
+          "legacy_tls": 21,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 34.8,
+          "classical_tls13_pct": 19.6,
+          "legacy_tls_pct": 45.7,
+          "not_pqc_ready_pct": 65.2,
+          "orgs_with_operational": 16
+        },
+        "combinedSummary": {
+          "sampled": 68,
+          "reachable": 68,
+          "hybrid_pqc": 26,
+          "classical_tls13": 16,
+          "legacy_tls": 26,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 38.2,
+          "classical_tls13_pct": 23.5,
+          "legacy_tls_pct": 38.2,
+          "not_pqc_ready_pct": 61.8
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 14,
+            "reachable": 14,
+            "hybrid_pqc": 8,
+            "classical_tls13": 4,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 57.1,
+            "classical_tls13_pct": 28.6,
+            "legacy_tls_pct": 14.3,
+            "not_pqc_ready_pct": 42.9,
+            "operational": {
+              "sampled": 25,
+              "reachable": 25,
+              "hybrid_pqc": 13,
+              "classical_tls13": 3,
+              "legacy_tls": 9,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 52,
+              "classical_tls13_pct": 12,
+              "legacy_tls_pct": 36,
+              "not_pqc_ready_pct": 48
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 2,
+            "classical_tls13": 3,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 25,
+            "classical_tls13_pct": 37.5,
+            "legacy_tls_pct": 37.5,
+            "not_pqc_ready_pct": 75,
+            "operational": {
+              "sampled": 21,
+              "reachable": 21,
+              "hybrid_pqc": 3,
+              "classical_tls13": 6,
+              "legacy_tls": 12,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 14.3,
+              "classical_tls13_pct": 28.6,
+              "legacy_tls_pct": 57.1,
+              "not_pqc_ready_pct": 85.7
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 10,
+            "reachable": 10,
+            "hybrid_pqc": 5,
+            "classical_tls13": 1,
+            "legacy_tls": 4,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 10,
+            "legacy_tls_pct": 40,
+            "not_pqc_ready_pct": 50
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 10,
+            "reachable": 10,
+            "hybrid_pqc": 1,
+            "classical_tls13": 1,
+            "legacy_tls": 8,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 10,
+            "classical_tls13_pct": 10,
+            "legacy_tls_pct": 80,
+            "not_pqc_ready_pct": 90
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 15,
+            "reachable": 15,
+            "hybrid_pqc": 8,
+            "classical_tls13": 5,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 53.3,
+            "classical_tls13_pct": 33.3,
+            "legacy_tls_pct": 13.3,
+            "not_pqc_ready_pct": 46.7
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 7,
+            "reachable": 7,
+            "hybrid_pqc": 1,
+            "classical_tls13": 1,
+            "legacy_tls": 5,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 14.3,
+            "classical_tls13_pct": 14.3,
+            "legacy_tls_pct": 71.4,
+            "not_pqc_ready_pct": 85.7
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 1,
+            "classical_tls13": 1,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 25,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 50,
+            "not_pqc_ready_pct": 75
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 2,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 5,
+              "reachable": 5,
+              "hybrid_pqc": 1,
+              "classical_tls13": 2,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 20,
+              "classical_tls13_pct": 40,
+              "legacy_tls_pct": 40,
+              "not_pqc_ready_pct": 80
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 1,
+            "classical_tls13": 3,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 20,
+            "classical_tls13_pct": 60,
+            "legacy_tls_pct": 20,
+            "not_pqc_ready_pct": 80,
+            "operational": {
+              "sampled": 6,
+              "reachable": 6,
+              "hybrid_pqc": 1,
+              "classical_tls13": 2,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 16.7,
+              "classical_tls13_pct": 33.3,
+              "legacy_tls_pct": 50,
+              "not_pqc_ready_pct": 83.3
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 2,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 10,
+              "reachable": 10,
+              "hybrid_pqc": 5,
+              "classical_tls13": 1,
+              "legacy_tls": 4,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 50,
+              "classical_tls13_pct": 10,
+              "legacy_tls_pct": 40,
+              "not_pqc_ready_pct": 50
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 5,
+            "classical_tls13": 0,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 100,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 0,
+            "operational": {
+              "sampled": 9,
+              "reachable": 9,
+              "hybrid_pqc": 7,
+              "classical_tls13": 0,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 77.8,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 22.2,
+              "not_pqc_ready_pct": 22.2
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 0,
+            "classical_tls13": 2,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 50,
+            "not_pqc_ready_pct": 100,
+            "operational": {
+              "sampled": 16,
+              "reachable": 16,
+              "hybrid_pqc": 2,
+              "classical_tls13": 4,
+              "legacy_tls": 10,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 12.5,
+              "classical_tls13_pct": 25,
+              "legacy_tls_pct": 62.5,
+              "not_pqc_ready_pct": 87.5
+            }
+          }
+        ],
+        "charts": {
+          "en": {
+            "svg": "/pqc-index/releases/us-illinois/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/us-illinois/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/us-illinois/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/us-illinois/2026-12-07/share.png",
+      "corrections": []
+    },
+    {
+      "releaseId": "us-maryland/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "us-maryland",
+        "displayName": "Maryland",
+        "displayNameEn": "Maryland",
+        "country": "United States",
+        "continent": "north-america",
+        "defaultLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "en": "the Dec 2 NSA advisory (from Fort Meade, Maryland) and CNSA 2.0 procurement deadlines"
+        },
+        "localAngle": {
+          "en": "Home to Fort Meade, NIST, and dense federal/defense suppliers—making Maryland the epicenter of immediate CNSA 2.0 post-quantum transition pressure."
+        },
+        "scannedAtUtc": "2026-12-07T16:22:58+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "exploratory_snapshot",
+          "geoCode": "us-maryland",
+          "frameSources": [
+            "regions.json (curated exploratory frame)"
+          ],
+          "frameSizeN": 22,
+          "sampledN": 22,
+          "domainsResolved": 22,
+          "cohortFingerprint": "81bc21c04131353c0f7e17c0",
+          "orgLevelOperationalNotReadyPct": 75,
+          "stratifiedHomepageEstimate": null
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "81bc21c04131353c0f7e17c0",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 22.7,
+            "operationalNotReadyPct": 55.9
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 1900,
+          "targetSampleSize": 500,
+          "targetRule": "500 organizations (from ~1,900 in scope)"
+        },
+        "summary": {
+          "sampled": 22,
+          "reachable": 22,
+          "hybrid_pqc": 17,
+          "classical_tls13": 3,
+          "legacy_tls": 2,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 77.3,
+          "classical_tls13_pct": 13.6,
+          "legacy_tls_pct": 9.1,
+          "not_pqc_ready_pct": 22.7
+        },
+        "operationalSummary": {
+          "sampled": 34,
+          "reachable": 34,
+          "hybrid_pqc": 15,
+          "classical_tls13": 8,
+          "legacy_tls": 11,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 44.1,
+          "classical_tls13_pct": 23.5,
+          "legacy_tls_pct": 32.4,
+          "not_pqc_ready_pct": 55.9,
+          "orgs_with_operational": 16
+        },
+        "combinedSummary": {
+          "sampled": 56,
+          "reachable": 56,
+          "hybrid_pqc": 32,
+          "classical_tls13": 11,
+          "legacy_tls": 13,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 57.1,
+          "classical_tls13_pct": 19.6,
+          "legacy_tls_pct": 23.2,
+          "not_pqc_ready_pct": 42.9
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 14,
+            "reachable": 14,
+            "hybrid_pqc": 11,
+            "classical_tls13": 2,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 78.6,
+            "classical_tls13_pct": 14.3,
+            "legacy_tls_pct": 7.1,
+            "not_pqc_ready_pct": 21.4,
+            "operational": {
+              "sampled": 20,
+              "reachable": 20,
+              "hybrid_pqc": 13,
+              "classical_tls13": 2,
+              "legacy_tls": 5,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 65,
+              "classical_tls13_pct": 10,
+              "legacy_tls_pct": 25,
+              "not_pqc_ready_pct": 35
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 6,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 75,
+            "classical_tls13_pct": 12.5,
+            "legacy_tls_pct": 12.5,
+            "not_pqc_ready_pct": 25,
+            "operational": {
+              "sampled": 14,
+              "reachable": 14,
+              "hybrid_pqc": 2,
+              "classical_tls13": 6,
+              "legacy_tls": 6,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 14.3,
+              "classical_tls13_pct": 42.9,
+              "legacy_tls_pct": 42.9,
+              "not_pqc_ready_pct": 85.7
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 7,
+            "reachable": 7,
+            "hybrid_pqc": 5,
+            "classical_tls13": 0,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 71.4,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 28.6,
+            "not_pqc_ready_pct": 28.6
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 7,
+            "reachable": 7,
+            "hybrid_pqc": 4,
+            "classical_tls13": 2,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 57.1,
+            "classical_tls13_pct": 28.6,
+            "legacy_tls_pct": 14.3,
+            "not_pqc_ready_pct": 42.9
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 3,
+            "classical_tls13": 4,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 37.5,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 12.5,
+            "not_pqc_ready_pct": 62.5
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 7,
+            "reachable": 7,
+            "hybrid_pqc": 2,
+            "classical_tls13": 2,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 28.6,
+            "classical_tls13_pct": 28.6,
+            "legacy_tls_pct": 42.9,
+            "not_pqc_ready_pct": 71.4
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 1,
+            "classical_tls13": 0,
+            "legacy_tls": 4,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 20,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 80,
+            "not_pqc_ready_pct": 80
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 4,
+            "classical_tls13": 0,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 100,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 0,
+            "operational": {
+              "sampled": 6,
+              "reachable": 6,
+              "hybrid_pqc": 2,
+              "classical_tls13": 1,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 33.3,
+              "classical_tls13_pct": 16.7,
+              "legacy_tls_pct": 50,
+              "not_pqc_ready_pct": 66.7
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 4,
+            "classical_tls13": 0,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 100,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 0,
+            "operational": {
+              "sampled": 2,
+              "reachable": 2,
+              "hybrid_pqc": 2,
+              "classical_tls13": 0,
+              "legacy_tls": 0,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 100,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 0,
+              "not_pqc_ready_pct": 0
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 3,
+            "reachable": 3,
+            "hybrid_pqc": 2,
+            "classical_tls13": 0,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 66.7,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 33.3,
+            "not_pqc_ready_pct": 33.3,
+            "operational": {
+              "sampled": 3,
+              "reachable": 3,
+              "hybrid_pqc": 1,
+              "classical_tls13": 1,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 33.3,
+              "classical_tls13_pct": 33.3,
+              "legacy_tls_pct": 33.3,
+              "not_pqc_ready_pct": 66.7
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 7,
+            "reachable": 7,
+            "hybrid_pqc": 5,
+            "classical_tls13": 2,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 71.4,
+            "classical_tls13_pct": 28.6,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 28.6,
+            "operational": {
+              "sampled": 15,
+              "reachable": 15,
+              "hybrid_pqc": 10,
+              "classical_tls13": 1,
+              "legacy_tls": 4,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 66.7,
+              "classical_tls13_pct": 6.7,
+              "legacy_tls_pct": 26.7,
+              "not_pqc_ready_pct": 33.3
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 2,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 8,
+              "reachable": 8,
+              "hybrid_pqc": 0,
+              "classical_tls13": 5,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 0,
+              "classical_tls13_pct": 62.5,
+              "legacy_tls_pct": 37.5,
+              "not_pqc_ready_pct": 100
+            }
+          }
+        ],
+        "charts": {
+          "en": {
+            "svg": "/pqc-index/releases/us-maryland/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/us-maryland/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/us-maryland/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/us-maryland/2026-12-07/share.png",
+      "corrections": []
+    },
+    {
+      "releaseId": "us-massachusetts/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "us-massachusetts",
+        "displayName": "Massachusetts",
+        "displayNameEn": "Massachusetts",
+        "country": "United States",
+        "continent": "north-america",
+        "defaultLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "en": "the Dec 2 NSA post-quantum advisory and CNSA 2.0 acquisition deadlines starting January 2027"
+        },
+        "localAngle": {
+          "en": "Massachusetts combines biotech, hospitals, asset managers, defense suppliers, and major universities—all holding long-retention data exposed to harvest-now-decrypt-later risk."
+        },
+        "scannedAtUtc": "2026-12-07T16:22:12+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "exploratory_snapshot",
+          "geoCode": "us-massachusetts",
+          "frameSources": [
+            "regions.json (curated exploratory frame)"
+          ],
+          "frameSizeN": 23,
+          "sampledN": 23,
+          "domainsResolved": 23,
+          "cohortFingerprint": "194f7a017c086e779801b524",
+          "orgLevelOperationalNotReadyPct": 61.1,
+          "stratifiedHomepageEstimate": null
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "194f7a017c086e779801b524",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 43.5,
+            "operationalNotReadyPct": 50
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 2800,
+          "targetSampleSize": 500,
+          "targetRule": "500 organizations (from ~2,800 in scope)"
+        },
+        "summary": {
+          "sampled": 23,
+          "reachable": 23,
+          "hybrid_pqc": 13,
+          "classical_tls13": 3,
+          "legacy_tls": 7,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 56.5,
+          "classical_tls13_pct": 13,
+          "legacy_tls_pct": 30.4,
+          "not_pqc_ready_pct": 43.5
+        },
+        "operationalSummary": {
+          "sampled": 44,
+          "reachable": 44,
+          "hybrid_pqc": 22,
+          "classical_tls13": 11,
+          "legacy_tls": 11,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 50,
+          "classical_tls13_pct": 25,
+          "legacy_tls_pct": 25,
+          "not_pqc_ready_pct": 50,
+          "orgs_with_operational": 18
+        },
+        "combinedSummary": {
+          "sampled": 67,
+          "reachable": 67,
+          "hybrid_pqc": 35,
+          "classical_tls13": 14,
+          "legacy_tls": 18,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 52.2,
+          "classical_tls13_pct": 20.9,
+          "legacy_tls_pct": 26.9,
+          "not_pqc_ready_pct": 47.8
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 15,
+            "reachable": 15,
+            "hybrid_pqc": 11,
+            "classical_tls13": 1,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 73.3,
+            "classical_tls13_pct": 6.7,
+            "legacy_tls_pct": 20,
+            "not_pqc_ready_pct": 26.7,
+            "operational": {
+              "sampled": 25,
+              "reachable": 25,
+              "hybrid_pqc": 17,
+              "classical_tls13": 3,
+              "legacy_tls": 5,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 68,
+              "classical_tls13_pct": 12,
+              "legacy_tls_pct": 20,
+              "not_pqc_ready_pct": 32
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 2,
+            "classical_tls13": 2,
+            "legacy_tls": 4,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 25,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 50,
+            "not_pqc_ready_pct": 75,
+            "operational": {
+              "sampled": 19,
+              "reachable": 19,
+              "hybrid_pqc": 5,
+              "classical_tls13": 8,
+              "legacy_tls": 6,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 26.3,
+              "classical_tls13_pct": 42.1,
+              "legacy_tls_pct": 31.6,
+              "not_pqc_ready_pct": 73.7
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 14,
+            "reachable": 14,
+            "hybrid_pqc": 9,
+            "classical_tls13": 2,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 64.3,
+            "classical_tls13_pct": 14.3,
+            "legacy_tls_pct": 21.4,
+            "not_pqc_ready_pct": 35.7
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 5,
+            "classical_tls13": 1,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 62.5,
+            "classical_tls13_pct": 12.5,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 37.5
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 9,
+            "reachable": 9,
+            "hybrid_pqc": 5,
+            "classical_tls13": 2,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 55.6,
+            "classical_tls13_pct": 22.2,
+            "legacy_tls_pct": 22.2,
+            "not_pqc_ready_pct": 44.4
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 0,
+            "classical_tls13": 3,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 60,
+            "legacy_tls_pct": 40,
+            "not_pqc_ready_pct": 100
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 3,
+            "classical_tls13": 3,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 37.5,
+            "classical_tls13_pct": 37.5,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 62.5
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 1,
+            "classical_tls13": 1,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 25,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 50,
+            "not_pqc_ready_pct": 75,
+            "operational": {
+              "sampled": 6,
+              "reachable": 6,
+              "hybrid_pqc": 3,
+              "classical_tls13": 2,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 50,
+              "classical_tls13_pct": 33.3,
+              "legacy_tls_pct": 16.7,
+              "not_pqc_ready_pct": 50
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 6,
+            "reachable": 6,
+            "hybrid_pqc": 5,
+            "classical_tls13": 0,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 83.3,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 16.7,
+            "not_pqc_ready_pct": 16.7,
+            "operational": {
+              "sampled": 4,
+              "reachable": 4,
+              "hybrid_pqc": 0,
+              "classical_tls13": 2,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 0,
+              "classical_tls13_pct": 50,
+              "legacy_tls_pct": 50,
+              "not_pqc_ready_pct": 100
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 2,
+            "classical_tls13": 0,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 50,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 9,
+              "reachable": 9,
+              "hybrid_pqc": 5,
+              "classical_tls13": 1,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 55.6,
+              "classical_tls13_pct": 11.1,
+              "legacy_tls_pct": 33.3,
+              "not_pqc_ready_pct": 44.4
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 4,
+            "classical_tls13": 1,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 80,
+            "classical_tls13_pct": 20,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 20,
+            "operational": {
+              "sampled": 12,
+              "reachable": 12,
+              "hybrid_pqc": 12,
+              "classical_tls13": 0,
+              "legacy_tls": 0,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 100,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 0,
+              "not_pqc_ready_pct": 0
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 1,
+            "classical_tls13": 1,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 25,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 50,
+            "not_pqc_ready_pct": 75,
+            "operational": {
+              "sampled": 13,
+              "reachable": 13,
+              "hybrid_pqc": 2,
+              "classical_tls13": 6,
+              "legacy_tls": 5,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 15.4,
+              "classical_tls13_pct": 46.2,
+              "legacy_tls_pct": 38.5,
+              "not_pqc_ready_pct": 84.6
+            }
+          }
+        ],
+        "charts": {
+          "en": {
+            "svg": "/pqc-index/releases/us-massachusetts/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/us-massachusetts/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/us-massachusetts/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/us-massachusetts/2026-12-07/share.png",
+      "corrections": []
+    },
+    {
+      "releaseId": "us-new-york/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "us-new-york",
+        "displayName": "New York Capital Region",
+        "displayNameEn": "New York Capital Region",
+        "country": "United States",
+        "continent": "north-america",
+        "defaultLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "en": "the Dec 2 NSA post-quantum advisory and NY public-sector & semiconductor supply-chain requirements"
+        },
+        "localAngle": {
+          "en": "Measuring post-quantum TLS readiness across New York state agencies, Capital Region hospitals, universities, and semiconductor/energy employers."
+        },
+        "scannedAtUtc": "2026-12-07T16:24:55+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "exploratory_snapshot",
+          "geoCode": "us-new-york",
+          "frameSources": [
+            "regions.json (curated exploratory frame)"
+          ],
+          "frameSizeN": 21,
+          "sampledN": 21,
+          "domainsResolved": 21,
+          "cohortFingerprint": "19f8ce8a8ea325827f0ccb2c",
+          "orgLevelOperationalNotReadyPct": 72.7,
+          "stratifiedHomepageEstimate": null
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "19f8ce8a8ea325827f0ccb2c",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 28.6,
+            "operationalNotReadyPct": 72.2
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 640,
+          "targetSampleSize": 320,
+          "targetRule": "50% of local in-scope organizations (320 of ~640)"
+        },
+        "summary": {
+          "sampled": 21,
+          "reachable": 21,
+          "hybrid_pqc": 15,
+          "classical_tls13": 3,
+          "legacy_tls": 3,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 71.4,
+          "classical_tls13_pct": 14.3,
+          "legacy_tls_pct": 14.3,
+          "not_pqc_ready_pct": 28.6
+        },
+        "operationalSummary": {
+          "sampled": 18,
+          "reachable": 18,
+          "hybrid_pqc": 5,
+          "classical_tls13": 4,
+          "legacy_tls": 9,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 27.8,
+          "classical_tls13_pct": 22.2,
+          "legacy_tls_pct": 50,
+          "not_pqc_ready_pct": 72.2,
+          "orgs_with_operational": 11
+        },
+        "combinedSummary": {
+          "sampled": 39,
+          "reachable": 39,
+          "hybrid_pqc": 20,
+          "classical_tls13": 7,
+          "legacy_tls": 12,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 51.3,
+          "classical_tls13_pct": 17.9,
+          "legacy_tls_pct": 30.8,
+          "not_pqc_ready_pct": 48.7
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 13,
+            "reachable": 13,
+            "hybrid_pqc": 9,
+            "classical_tls13": 2,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 69.2,
+            "classical_tls13_pct": 15.4,
+            "legacy_tls_pct": 15.4,
+            "not_pqc_ready_pct": 30.8,
+            "operational": {
+              "sampled": 8,
+              "reachable": 8,
+              "hybrid_pqc": 4,
+              "classical_tls13": 1,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 50,
+              "classical_tls13_pct": 12.5,
+              "legacy_tls_pct": 37.5,
+              "not_pqc_ready_pct": 50
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 6,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 75,
+            "classical_tls13_pct": 12.5,
+            "legacy_tls_pct": 12.5,
+            "not_pqc_ready_pct": 25,
+            "operational": {
+              "sampled": 10,
+              "reachable": 10,
+              "hybrid_pqc": 1,
+              "classical_tls13": 3,
+              "legacy_tls": 6,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 10,
+              "classical_tls13_pct": 30,
+              "legacy_tls_pct": 60,
+              "not_pqc_ready_pct": 90
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 1,
+            "classical_tls13": 1,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 25,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 50,
+            "not_pqc_ready_pct": 75
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 2,
+            "reachable": 2,
+            "hybrid_pqc": 0,
+            "classical_tls13": 0,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 100,
+            "not_pqc_ready_pct": 100
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 7,
+            "reachable": 7,
+            "hybrid_pqc": 4,
+            "classical_tls13": 1,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 57.1,
+            "classical_tls13_pct": 14.3,
+            "legacy_tls_pct": 28.6,
+            "not_pqc_ready_pct": 42.9
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 2,
+            "reachable": 2,
+            "hybrid_pqc": 0,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 50,
+            "not_pqc_ready_pct": 100
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 3,
+            "reachable": 3,
+            "hybrid_pqc": 0,
+            "classical_tls13": 1,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 33.3,
+            "legacy_tls_pct": 66.7,
+            "not_pqc_ready_pct": 100
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 2,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 7,
+              "reachable": 7,
+              "hybrid_pqc": 1,
+              "classical_tls13": 3,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 14.3,
+              "classical_tls13_pct": 42.9,
+              "legacy_tls_pct": 42.9,
+              "not_pqc_ready_pct": 85.7
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 2,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 25,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 50,
+            "operational": {
+              "sampled": 2,
+              "reachable": 2,
+              "hybrid_pqc": 0,
+              "classical_tls13": 1,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 0,
+              "classical_tls13_pct": 50,
+              "legacy_tls_pct": 50,
+              "not_pqc_ready_pct": 100
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 3,
+            "reachable": 3,
+            "hybrid_pqc": 3,
+            "classical_tls13": 0,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 100,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 0,
+            "operational": {
+              "sampled": 1,
+              "reachable": 1,
+              "hybrid_pqc": 1,
+              "classical_tls13": 0,
+              "legacy_tls": 0,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 100,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 0,
+              "not_pqc_ready_pct": 0
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 6,
+            "reachable": 6,
+            "hybrid_pqc": 4,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 66.7,
+            "classical_tls13_pct": 16.7,
+            "legacy_tls_pct": 16.7,
+            "not_pqc_ready_pct": 33.3,
+            "operational": {
+              "sampled": 5,
+              "reachable": 5,
+              "hybrid_pqc": 3,
+              "classical_tls13": 0,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 60,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 40,
+              "not_pqc_ready_pct": 40
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 4,
+            "classical_tls13": 0,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 100,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 0,
+            "operational": {
+              "sampled": 3,
+              "reachable": 3,
+              "hybrid_pqc": 0,
+              "classical_tls13": 0,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 0,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 100,
+              "not_pqc_ready_pct": 100
+            }
+          }
+        ],
+        "charts": {
+          "en": {
+            "svg": "/pqc-index/releases/us-new-york/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/us-new-york/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/us-new-york/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/us-new-york/2026-12-07/share.png",
+      "corrections": []
+    },
+    {
+      "releaseId": "us-texas/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "us-texas",
+        "displayName": "Central Texas & Austin",
+        "displayNameEn": "Central Texas & Austin",
+        "country": "United States",
+        "continent": "north-america",
+        "defaultLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "en": "the Dec 2 NSA post-quantum advisory and protection of long-lived public, student, and enterprise records"
+        },
+        "localAngle": {
+          "en": "Post-quantum readiness across Central Texas school districts, universities, state agencies, and Austin technology employers."
+        },
+        "scannedAtUtc": "2026-12-07T16:25:21+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "exploratory_snapshot",
+          "geoCode": "us-texas",
+          "frameSources": [
+            "regions.json (curated exploratory frame)"
+          ],
+          "frameSizeN": 24,
+          "sampledN": 24,
+          "domainsResolved": 24,
+          "cohortFingerprint": "653a0b9a4cfbd8d24503ae96",
+          "orgLevelOperationalNotReadyPct": 68.8,
+          "stratifiedHomepageEstimate": null
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "653a0b9a4cfbd8d24503ae96",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 20.8,
+            "operationalNotReadyPct": 39.5
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 1600,
+          "targetSampleSize": 500,
+          "targetRule": "500 organizations (from ~1,600 in scope)"
+        },
+        "summary": {
+          "sampled": 24,
+          "reachable": 24,
+          "hybrid_pqc": 19,
+          "classical_tls13": 3,
+          "legacy_tls": 2,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 79.2,
+          "classical_tls13_pct": 12.5,
+          "legacy_tls_pct": 8.3,
+          "not_pqc_ready_pct": 20.8
+        },
+        "operationalSummary": {
+          "sampled": 43,
+          "reachable": 43,
+          "hybrid_pqc": 26,
+          "classical_tls13": 10,
+          "legacy_tls": 7,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 60.5,
+          "classical_tls13_pct": 23.3,
+          "legacy_tls_pct": 16.3,
+          "not_pqc_ready_pct": 39.5,
+          "orgs_with_operational": 16
+        },
+        "combinedSummary": {
+          "sampled": 67,
+          "reachable": 67,
+          "hybrid_pqc": 45,
+          "classical_tls13": 13,
+          "legacy_tls": 9,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 67.2,
+          "classical_tls13_pct": 19.4,
+          "legacy_tls_pct": 13.4,
+          "not_pqc_ready_pct": 32.8
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 15,
+            "reachable": 15,
+            "hybrid_pqc": 13,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 86.7,
+            "classical_tls13_pct": 6.7,
+            "legacy_tls_pct": 6.7,
+            "not_pqc_ready_pct": 13.3,
+            "operational": {
+              "sampled": 31,
+              "reachable": 31,
+              "hybrid_pqc": 21,
+              "classical_tls13": 6,
+              "legacy_tls": 4,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 67.7,
+              "classical_tls13_pct": 19.4,
+              "legacy_tls_pct": 12.9,
+              "not_pqc_ready_pct": 32.3
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 9,
+            "reachable": 9,
+            "hybrid_pqc": 6,
+            "classical_tls13": 2,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 66.7,
+            "classical_tls13_pct": 22.2,
+            "legacy_tls_pct": 11.1,
+            "not_pqc_ready_pct": 33.3,
+            "operational": {
+              "sampled": 12,
+              "reachable": 12,
+              "hybrid_pqc": 5,
+              "classical_tls13": 4,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 41.7,
+              "classical_tls13_pct": 33.3,
+              "legacy_tls_pct": 25,
+              "not_pqc_ready_pct": 58.3
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 11,
+            "reachable": 11,
+            "hybrid_pqc": 7,
+            "classical_tls13": 1,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 63.6,
+            "classical_tls13_pct": 9.1,
+            "legacy_tls_pct": 27.3,
+            "not_pqc_ready_pct": 36.4
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 13,
+            "reachable": 13,
+            "hybrid_pqc": 8,
+            "classical_tls13": 5,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 61.5,
+            "classical_tls13_pct": 38.5,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 38.5
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 11,
+            "reachable": 11,
+            "hybrid_pqc": 8,
+            "classical_tls13": 1,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 72.7,
+            "classical_tls13_pct": 9.1,
+            "legacy_tls_pct": 18.2,
+            "not_pqc_ready_pct": 27.3
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 6,
+            "reachable": 6,
+            "hybrid_pqc": 2,
+            "classical_tls13": 2,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 33.3,
+            "classical_tls13_pct": 33.3,
+            "legacy_tls_pct": 33.3,
+            "not_pqc_ready_pct": 66.7
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 2,
+            "reachable": 2,
+            "hybrid_pqc": 1,
+            "classical_tls13": 1,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 50,
+            "classical_tls13_pct": 50,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 50
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 3,
+            "classical_tls13": 0,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 75,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 25,
+            "operational": {
+              "sampled": 6,
+              "reachable": 6,
+              "hybrid_pqc": 4,
+              "classical_tls13": 1,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 66.7,
+              "classical_tls13_pct": 16.7,
+              "legacy_tls_pct": 16.7,
+              "not_pqc_ready_pct": 33.3
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 4,
+            "classical_tls13": 0,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 100,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 0,
+            "operational": {
+              "sampled": 8,
+              "reachable": 8,
+              "hybrid_pqc": 5,
+              "classical_tls13": 2,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 62.5,
+              "classical_tls13_pct": 25,
+              "legacy_tls_pct": 12.5,
+              "not_pqc_ready_pct": 37.5
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 3,
+            "reachable": 3,
+            "hybrid_pqc": 3,
+            "classical_tls13": 0,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 100,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 0,
+            "operational": {
+              "sampled": 4,
+              "reachable": 4,
+              "hybrid_pqc": 3,
+              "classical_tls13": 1,
+              "legacy_tls": 0,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 75,
+              "classical_tls13_pct": 25,
+              "legacy_tls_pct": 0,
+              "not_pqc_ready_pct": 25
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 8,
+            "reachable": 8,
+            "hybrid_pqc": 6,
+            "classical_tls13": 1,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 75,
+            "classical_tls13_pct": 12.5,
+            "legacy_tls_pct": 12.5,
+            "not_pqc_ready_pct": 25,
+            "operational": {
+              "sampled": 19,
+              "reachable": 19,
+              "hybrid_pqc": 13,
+              "classical_tls13": 3,
+              "legacy_tls": 3,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 68.4,
+              "classical_tls13_pct": 15.8,
+              "legacy_tls_pct": 15.8,
+              "not_pqc_ready_pct": 31.6
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 3,
+            "classical_tls13": 2,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 60,
+            "classical_tls13_pct": 40,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 40,
+            "operational": {
+              "sampled": 6,
+              "reachable": 6,
+              "hybrid_pqc": 1,
+              "classical_tls13": 3,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 16.7,
+              "classical_tls13_pct": 50,
+              "legacy_tls_pct": 33.3,
+              "not_pqc_ready_pct": 83.3
+            }
+          }
+        ],
+        "charts": {
+          "en": {
+            "svg": "/pqc-index/releases/us-texas/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/us-texas/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/us-texas/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/us-texas/2026-12-07/share.png",
+      "corrections": []
+    },
+    {
+      "releaseId": "us-washington/2026-12-07",
+      "releaseDate": "2026-12-07",
+      "region": {
+        "slug": "us-washington",
+        "displayName": "Washington State",
+        "displayNameEn": "Washington State",
+        "country": "United States",
+        "continent": "north-america",
+        "defaultLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "regulatoryAnchor": {
+          "en": "the Dec 2 NSA post-quantum advisory and joint major-tech PQC acceleration statements"
+        },
+        "localAngle": {
+          "en": "Comparing Pacific Northwest cloud leaders against regional public, healthcare, retail, and aerospace infrastructure."
+        },
+        "scannedAtUtc": "2026-12-07T16:23:22+00:00",
+        "opensslVersion": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+        "probeGroups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+        "hasDualLayer": true,
+        "samplingMetadata": {
+          "samplingMethod": "exploratory_snapshot",
+          "geoCode": "us-washington",
+          "frameSources": [
+            "regions.json (curated exploratory frame)"
+          ],
+          "frameSizeN": 24,
+          "sampledN": 24,
+          "domainsResolved": 24,
+          "cohortFingerprint": "9598b5437085b172ba1442ca",
+          "orgLevelOperationalNotReadyPct": 73.7,
+          "stratifiedHomepageEstimate": null
+        },
+        "waves": [
+          {
+            "waveId": "2026-12-07",
+            "cohortFingerprint": "9598b5437085b172ba1442ca",
+            "scannedAtUtc": "2026-12-07T18:00:31+00:00",
+            "homepageNotReadyPct": 52.2,
+            "operationalNotReadyPct": 54.9
+          }
+        ],
+        "samplingFrame": {
+          "estimatedFirmsInScope": 2200,
+          "targetSampleSize": 500,
+          "targetRule": "500 organizations (from ~2,200 in scope)"
+        },
+        "summary": {
+          "sampled": 24,
+          "reachable": 23,
+          "hybrid_pqc": 11,
+          "classical_tls13": 10,
+          "legacy_tls": 2,
+          "unreachable": 1,
+          "hybrid_pqc_pct": 47.8,
+          "classical_tls13_pct": 43.5,
+          "legacy_tls_pct": 8.7,
+          "not_pqc_ready_pct": 52.2
+        },
+        "operationalSummary": {
+          "sampled": 51,
+          "reachable": 51,
+          "hybrid_pqc": 23,
+          "classical_tls13": 15,
+          "legacy_tls": 13,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 45.1,
+          "classical_tls13_pct": 29.4,
+          "legacy_tls_pct": 25.5,
+          "not_pqc_ready_pct": 54.9,
+          "orgs_with_operational": 19
+        },
+        "combinedSummary": {
+          "sampled": 74,
+          "reachable": 74,
+          "hybrid_pqc": 34,
+          "classical_tls13": 25,
+          "legacy_tls": 15,
+          "unreachable": 0,
+          "hybrid_pqc_pct": 45.9,
+          "classical_tls13_pct": 33.8,
+          "legacy_tls_pct": 20.3,
+          "not_pqc_ready_pct": 54.1
+        },
+        "tiers": [
+          {
+            "tier": "enterprise",
+            "sampled": 16,
+            "reachable": 16,
+            "hybrid_pqc": 10,
+            "classical_tls13": 5,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 62.5,
+            "classical_tls13_pct": 31.2,
+            "legacy_tls_pct": 6.2,
+            "not_pqc_ready_pct": 37.5,
+            "operational": {
+              "sampled": 39,
+              "reachable": 39,
+              "hybrid_pqc": 20,
+              "classical_tls13": 12,
+              "legacy_tls": 7,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 51.3,
+              "classical_tls13_pct": 30.8,
+              "legacy_tls_pct": 17.9,
+              "not_pqc_ready_pct": 48.7
+            }
+          },
+          {
+            "tier": "public",
+            "sampled": 8,
+            "reachable": 7,
+            "hybrid_pqc": 1,
+            "classical_tls13": 5,
+            "legacy_tls": 1,
+            "unreachable": 1,
+            "hybrid_pqc_pct": 14.3,
+            "classical_tls13_pct": 71.4,
+            "legacy_tls_pct": 14.3,
+            "not_pqc_ready_pct": 85.7,
+            "operational": {
+              "sampled": 12,
+              "reachable": 12,
+              "hybrid_pqc": 3,
+              "classical_tls13": 3,
+              "legacy_tls": 6,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 25,
+              "classical_tls13_pct": 25,
+              "legacy_tls_pct": 50,
+              "not_pqc_ready_pct": 75
+            }
+          }
+        ],
+        "operationalCategories": [
+          {
+            "category": "Auth & Login",
+            "sampled": 17,
+            "reachable": 17,
+            "hybrid_pqc": 9,
+            "classical_tls13": 3,
+            "legacy_tls": 5,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 52.9,
+            "classical_tls13_pct": 17.6,
+            "legacy_tls_pct": 29.4,
+            "not_pqc_ready_pct": 47.1
+          },
+          {
+            "category": "Portals & E-Services",
+            "sampled": 15,
+            "reachable": 15,
+            "hybrid_pqc": 8,
+            "classical_tls13": 5,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 53.3,
+            "classical_tls13_pct": 33.3,
+            "legacy_tls_pct": 13.3,
+            "not_pqc_ready_pct": 46.7
+          },
+          {
+            "category": "APIs & Apps",
+            "sampled": 11,
+            "reachable": 11,
+            "hybrid_pqc": 6,
+            "classical_tls13": 3,
+            "legacy_tls": 2,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 54.5,
+            "classical_tls13_pct": 27.3,
+            "legacy_tls_pct": 18.2,
+            "not_pqc_ready_pct": 45.5
+          },
+          {
+            "category": "VPN & Remote Access",
+            "sampled": 5,
+            "reachable": 5,
+            "hybrid_pqc": 0,
+            "classical_tls13": 2,
+            "legacy_tls": 3,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 40,
+            "legacy_tls_pct": 60,
+            "not_pqc_ready_pct": 100
+          },
+          {
+            "category": "Webmail & Exchange",
+            "sampled": 3,
+            "reachable": 3,
+            "hybrid_pqc": 0,
+            "classical_tls13": 2,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 66.7,
+            "legacy_tls_pct": 33.3,
+            "not_pqc_ready_pct": 100
+          }
+        ],
+        "sectors": [
+          {
+            "sector": "Public & Municipal",
+            "sampled": 4,
+            "reachable": 3,
+            "hybrid_pqc": 1,
+            "classical_tls13": 2,
+            "legacy_tls": 0,
+            "unreachable": 1,
+            "hybrid_pqc_pct": 33.3,
+            "classical_tls13_pct": 66.7,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 66.7,
+            "operational": {
+              "sampled": 5,
+              "reachable": 5,
+              "hybrid_pqc": 2,
+              "classical_tls13": 1,
+              "legacy_tls": 2,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 40,
+              "classical_tls13_pct": 20,
+              "legacy_tls_pct": 40,
+              "not_pqc_ready_pct": 60
+            }
+          },
+          {
+            "sector": "Healthcare & Life Science",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 0,
+            "classical_tls13": 3,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 75,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 100,
+            "operational": {
+              "sampled": 7,
+              "reachable": 7,
+              "hybrid_pqc": 2,
+              "classical_tls13": 4,
+              "legacy_tls": 1,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 28.6,
+              "classical_tls13_pct": 57.1,
+              "legacy_tls_pct": 14.3,
+              "not_pqc_ready_pct": 71.4
+            }
+          },
+          {
+            "sector": "Finance & Insurance",
+            "sampled": 3,
+            "reachable": 3,
+            "hybrid_pqc": 3,
+            "classical_tls13": 0,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 100,
+            "classical_tls13_pct": 0,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 0,
+            "operational": {
+              "sampled": 3,
+              "reachable": 3,
+              "hybrid_pqc": 3,
+              "classical_tls13": 0,
+              "legacy_tls": 0,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 100,
+              "classical_tls13_pct": 0,
+              "legacy_tls_pct": 0,
+              "not_pqc_ready_pct": 0
+            }
+          },
+          {
+            "sector": "Tech & Industry",
+            "sampled": 9,
+            "reachable": 9,
+            "hybrid_pqc": 7,
+            "classical_tls13": 2,
+            "legacy_tls": 0,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 77.8,
+            "classical_tls13_pct": 22.2,
+            "legacy_tls_pct": 0,
+            "not_pqc_ready_pct": 22.2,
+            "operational": {
+              "sampled": 29,
+              "reachable": 29,
+              "hybrid_pqc": 15,
+              "classical_tls13": 8,
+              "legacy_tls": 6,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 51.7,
+              "classical_tls13_pct": 27.6,
+              "legacy_tls_pct": 20.7,
+              "not_pqc_ready_pct": 48.3
+            }
+          },
+          {
+            "sector": "Higher Education & Research",
+            "sampled": 4,
+            "reachable": 4,
+            "hybrid_pqc": 0,
+            "classical_tls13": 3,
+            "legacy_tls": 1,
+            "unreachable": 0,
+            "hybrid_pqc_pct": 0,
+            "classical_tls13_pct": 75,
+            "legacy_tls_pct": 25,
+            "not_pqc_ready_pct": 100,
+            "operational": {
+              "sampled": 7,
+              "reachable": 7,
+              "hybrid_pqc": 1,
+              "classical_tls13": 2,
+              "legacy_tls": 4,
+              "unreachable": 0,
+              "hybrid_pqc_pct": 14.3,
+              "classical_tls13_pct": 28.6,
+              "legacy_tls_pct": 57.1,
+              "not_pqc_ready_pct": 85.7
+            }
+          }
+        ],
+        "charts": {
+          "en": {
+            "svg": "/pqc-index/releases/us-washington/2026-12-07/chart_en.svg",
+            "png": "/pqc-index/releases/us-washington/2026-12-07/chart_en.png"
+          }
+        }
+      },
+      "csvPath": "/pqc-index/releases/us-washington/2026-12-07/aggregate.csv",
+      "shareImage": "/pqc-index/releases/us-washington/2026-12-07/share.png",
+      "corrections": []
+    }
+  ]
+}

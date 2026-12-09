@@ -13,14 +13,17 @@ const details = {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Separate Talva signups", () => {
-  it("webinar interest contains contact details, not a beta application", () => {
+  it("webinar invitations collect the same details as beta access", () => {
     const payload = buildSignupPayload("webinar", details, true, {});
     expect(payload).toEqual({
       visitor_name: "Test Visitor",
       email: "visitor@example.com",
       consent: true,
+      company: "Example Company",
+      company_size: "size_1_10",
+      job_title: "Owner",
+      phone: "",
     });
-    expect(payload).not.toHaveProperty("company");
     expect(payload).not.toHaveProperty("webinar_invite");
   });
 

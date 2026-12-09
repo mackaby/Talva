@@ -9,7 +9,7 @@ interface SignupFields {
   phone: string;
 }
 
-/** Keep company/application fields out of webinar-only requests. */
+/** Both forms collect the same details; only beta carries the webinar checkbox. */
 export function buildSignupPayload(
   kind: SignupKind,
   form: SignupFields,
@@ -22,16 +22,16 @@ export function buildSignupPayload(
     email: form.email.trim().toLowerCase(),
     consent: true,
   };
+  const details = {
+    ...contact,
+    company: form.company.trim(),
+    company_size: form.companySize,
+    job_title: form.role.trim(),
+    phone: form.phone.trim(),
+  };
   return kind === "webinar"
-    ? contact
-    : {
-        ...contact,
-        company: form.company.trim(),
-        company_size: form.companySize,
-        job_title: form.role.trim(),
-        phone: form.phone.trim(),
-        webinar_invite: webinarInvite,
-      };
+    ? details
+    : { ...details, webinar_invite: webinarInvite };
 }
 
 /** Each form needs its own confirmed public Talva endpoint. Never fall back to beta for webinars. */

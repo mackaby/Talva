@@ -204,12 +204,12 @@ function SignupForm({ kind }: { kind: SignupKind }) {
           className={fieldClass}
         />
         <label className="sr-only" htmlFor="signup-email">
-          {isBeta ? "Work email" : "Email"}
+          Work email
         </label>
         <Input
           id="signup-email"
           type="email"
-          placeholder={isBeta ? "you@company.com" : "Your email"}
+          placeholder="you@company.com"
           autoComplete="email"
           required
           maxLength={240}
@@ -217,76 +217,72 @@ function SignupForm({ kind }: { kind: SignupKind }) {
           onChange={set("email")}
           className={fieldClass}
         />
-        {isBeta && (
-          <>
-            <label className="sr-only" htmlFor="signup-company">
-              Company
+        <>
+          <label className="sr-only" htmlFor="signup-company">
+            Company
+          </label>
+          <Input
+            id="signup-company"
+            placeholder="Company"
+            autoComplete="organization"
+            required
+            maxLength={200}
+            value={form.company}
+            onChange={set("company")}
+            className={fieldClass}
+          />
+          <div className="grid grid-cols-2 gap-3">
+            <label className="sr-only" htmlFor="signup-company-size">
+              Number of employees
             </label>
-            <Input
-              id="signup-company"
-              placeholder="Company"
-              autoComplete="organization"
+            <select
+              id="signup-company-size"
               required
-              maxLength={200}
-              value={form.company}
-              onChange={set("company")}
-              className={fieldClass}
-            />
-            <div className="grid grid-cols-2 gap-3">
-              <label className="sr-only" htmlFor="signup-company-size">
-                Number of employees
-              </label>
-              <select
-                id="signup-company-size"
-                required
-                value={form.companySize}
-                onChange={set("companySize")}
-                className={cn(
-                  "flex h-10 w-full rounded-md border px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                  fieldClass,
-                  form.companySize
-                    ? "text-foreground"
-                    : "text-muted-foreground",
-                )}
-              >
-                <option value="" disabled>
-                  Employees
+              value={form.companySize}
+              onChange={set("companySize")}
+              className={cn(
+                "flex h-10 w-full rounded-md border px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                fieldClass,
+                form.companySize ? "text-foreground" : "text-muted-foreground",
+              )}
+            >
+              <option value="" disabled>
+                Employees
+              </option>
+              {betaAccess.companySizes.map((size) => (
+                <option key={size.value} value={size.value}>
+                  {size.label}
                 </option>
-                {betaAccess.companySizes.map((size) => (
-                  <option key={size.value} value={size.value}>
-                    {size.label}
-                  </option>
-                ))}
-              </select>
-              <label className="sr-only" htmlFor="signup-role">
-                Your role
-              </label>
-              <Input
-                id="signup-role"
-                placeholder="Your role"
-                autoComplete="organization-title"
-                required
-                maxLength={160}
-                value={form.role}
-                onChange={set("role")}
-                className={fieldClass}
-              />
-            </div>
-            <label className="sr-only" htmlFor="signup-phone">
-              Phone (optional)
+              ))}
+            </select>
+            <label className="sr-only" htmlFor="signup-role">
+              Your role
             </label>
             <Input
-              id="signup-phone"
-              type="tel"
-              placeholder="Phone (optional)"
-              autoComplete="tel"
-              maxLength={40}
-              value={form.phone}
-              onChange={set("phone")}
+              id="signup-role"
+              placeholder="Your role"
+              autoComplete="organization-title"
+              required
+              maxLength={160}
+              value={form.role}
+              onChange={set("role")}
               className={fieldClass}
             />
-          </>
-        )}
+          </div>
+          <label className="sr-only" htmlFor="signup-phone">
+            Phone (optional)
+          </label>
+          <Input
+            id="signup-phone"
+            type="tel"
+            placeholder="Phone (optional)"
+            autoComplete="tel"
+            maxLength={40}
+            value={form.phone}
+            onChange={set("phone")}
+            className={fieldClass}
+          />
+        </>
 
         {/* Honeypot: hidden from people and screen readers. */}
         <div

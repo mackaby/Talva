@@ -9,13 +9,13 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 
-// The webinar banner is the site-wide promotion; the waitlist modal keeps the webinar checkbox.
+// Banner is hidden for now (SHOW_WEBINAR_BANNER); re-enable this test when it returns.
 describe("Webinar banner", () => {
   beforeEach(() => {
     window.sessionStorage.clear();
   });
 
-  it("promotes the webinar and can be dismissed for the rest of the visit", async () => {
+  it.skip("promotes the webinar and can be dismissed for the rest of the visit", async () => {
     const router = createRouter({
       routeTree,
       history: createMemoryHistory({ initialEntries: ["/"] }),

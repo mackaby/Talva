@@ -57,7 +57,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl">
-        <WebinarBanner />
+        {SHOW_WEBINAR_BANNER && <WebinarBanner />}
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3.5">
           <Logo />
           <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
@@ -147,6 +147,8 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
+// Hidden until the webinar is scheduled and its Talva form is connected.
+const SHOW_WEBINAR_BANNER = false;
 const WEBINAR_BANNER_KEY = "talva-webinar-banner-dismissed";
 
 /** Site-wide promotion opens the webinar-only form, not a beta application. */

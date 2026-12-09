@@ -11,6 +11,7 @@
 - [x] Research real audience questions and deepen the vibe-engineering cluster with practical examples, trade-offs and verified sources.
 - [x] Promote the webinar in a site-wide banner; keep the webinar checkbox in the waitlist form.
 - [x] Separate webinar invitation interest from beta applications; keep the beta form's optional webinar checkbox.
+- [x] Make the PQC index an interactive, paginated regional explorer with comparison and filtered CSV export.
 - [ ] Beta form targets the Talva beta_access URL; confirm a real submission arrives. Webinar form still needs its own Talva URL.
 - [ ] Write the first CRM cluster guides once the app's actual capabilities are confirmed.
 - [ ] Upgrade the post-quantum copy from positioning to a stated capability once quantum-resistant cryptography is confirmed as shipped.

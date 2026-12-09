@@ -113,7 +113,7 @@ export function RegionRequestPicker() {
 
   return (
     <section
-      className="mt-4 border-t border-border/60 pt-8"
+      className="mt-4 scroll-mt-28 border-t border-border/60 pt-8"
       aria-labelledby="request-region-heading"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">

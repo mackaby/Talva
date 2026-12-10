@@ -208,8 +208,8 @@ function layerLabels(locale: PqcLocale, operational: boolean) {
 /** Publisher boilerplate that newsrooms can append to a story. Positioning only: no shipped controls. */
 export const TALVA_ABOUT: Record<PqcLocale, string> = {
   en: "About Talva: Talva (talva.dev) is a post-quantum app platform for AI-native software and the publisher of Talva Research, which tracks how organisations adopt post-quantum cryptography across regions.",
-  sv: "Om Talva: Talva (talva.dev) är en appplattform för AI-nativ mjukvara, byggd för den postkvantiska eran, och ger ut Talva Research, som följer hur organisationer i olika regioner inför postkvantkryptografi.",
-  de: "Über Talva: Talva (talva.dev) ist eine Post-Quanten-App-Plattform für KI-native Software und Herausgeber von Talva Research, das verfolgt, wie Organisationen in verschiedenen Regionen Post-Quanten-Kryptografie einführen.",
+  sv: "Om Talva: Talva (talva.dev) är en appplattform för AI-nativ mjukvara med fokus på postkvantsäkerhet. Företaget ger ut Talva Research, som följer hur snabbt organisationer i olika regioner går över till kvantsäker kryptering.",
+  de: "Über Talva: Talva (talva.dev) ist eine App-Plattform für KI-native Software mit Schwerpunkt auf Post-Quanten-Sicherheit. Das Unternehmen gibt Talva Research heraus, das verfolgt, wie schnell Organisationen in verschiedenen Regionen auf quantensichere Verschlüsselung umstellen.",
 };
 
 function formatReleaseDate(date: string, locale: PqcLocale): string {
@@ -245,9 +245,9 @@ export function getPqcReleaseFinding(
 
   let headline: string;
   if (locale === "sv") {
-    headline = `${roundedPct} av ${sampleSize} ${labels.sampled} i ${displayName} använder ännu inte kvantsäker kryptering`;
+    headline = `${Math.round(notReadyPct)} procent av de undersökta ${operational ? "tjänsterna" : "webbplatserna"} i ${displayName} saknar kvantsäker kryptering`;
   } else if (locale === "de") {
-    headline = `${roundedPct} von ${sampleSize} ${labels.sampled} in ${displayName} nutzen noch keine quantensichere Verschlüsselung`;
+    headline = `${Math.round(notReadyPct)} Prozent der untersuchten ${operational ? "Dienste" : "Websites"} in ${displayName} sind noch nicht quantensicher verschlüsselt`;
   } else {
     headline = `${roundedPct} of ${sampleSize} ${labels.sampled} in ${displayName} do not yet use quantum-safe encryption`;
   }
@@ -267,9 +267,9 @@ export function getPqcReleaseFinding(
   const when = formatReleaseDate(release.releaseDate, locale);
   const opening =
     locale === "sv"
-      ? `I en ${exploratory ? "utforskande stickprovsmätning" : "stratifierad sannolikhetsundersökning"} från Talva Research den ${when} förhandlade ${notReadyCount} av ${sampleSize} ${labels.short} (${exactPct}) inte fram TLS 1.3 med hybridnyckelutbyte via ML-KEM, det postkvantiska skyddet mot framtida kvantdatorattacker.`
+      ? `Talva Research undersökte ${sampleSize} ${operational ? "tjänster" : "webbplatser"} i ${displayName} den ${when}. ${notReadyCount} av dem (${exactPct}) använder ännu inte hybridkryptering med ML-KEM, som skyddar trafiken mot framtidens kvantdatorer. ${exploratory ? "Mätningen är en utforskande stickprovsundersökning och går inte att räkna upp till hela regionen." : "Undersökningen bygger på ett stratifierat slumpmässigt urval."}`
       : locale === "de"
-        ? `In einer ${exploratory ? "explorativen Momentaufnahme" : "geschichteten Wahrscheinlichkeitsstichprobe"} von Talva Research vom ${when} handelten ${notReadyCount} von ${sampleSize} ${labels.short} (${exactPct}) kein TLS 1.3 mit hybridem ML-KEM-Schlüsselaustausch aus – dem Post-Quanten-Schutz gegen künftige Angriffe mit Quantencomputern.`
+        ? `Talva Research hat ${sampleSize} ${operational ? "Dienste" : "Websites"} in ${displayName} untersucht (Stand: ${when}). ${notReadyCount} davon (${exactPct}) nutzen noch keinen hybriden Schlüsselaustausch mit ML-KEM, der den Datenverkehr vor künftigen Quantencomputern schützt. ${exploratory ? "Es handelt sich um eine explorative Stichprobe; die Ergebnisse lassen sich nicht auf die gesamte Region hochrechnen." : "Grundlage ist eine geschichtete Zufallsstichprobe."}`
         : `In a Talva Research ${exploratory ? "exploratory snapshot" : "stratified probability study"} measured on ${when}, ${notReadyCount} of ${sampleSize} ${labels.short} (${exactPct}) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`;
 
   const confidence = exploratory
@@ -289,7 +289,12 @@ export function getPqcReleaseFinding(
   const source =
     locale === "sv" ? "Källa" : locale === "de" ? "Quelle" : "Source";
   const chartCaption = `${opening}${confidenceText} ${source}: Talva Research.`;
-  const title = `${displayName} Post-Quantum Readiness Index — ${release.releaseDate}`;
+  const title =
+    locale === "sv"
+      ? `Postkvantindex för ${displayName} — ${release.releaseDate}`
+      : locale === "de"
+        ? `Post-Quanten-Index für ${displayName} — ${release.releaseDate}`
+        : `${displayName} Post-Quantum Readiness Index — ${release.releaseDate}`;
   const citation = `Talva Research. “${title}.” ${release.releaseDate}. ${opening}${confidenceText} ${source}: Talva Research. ${pqcReleaseUrl(release, locale)} ${TALVA_ABOUT[locale]}`;
   const description = `${studyType}: ${headline}. Measured ${release.releaseDate}; numerator ${notReadyCount}, denominator ${sampleSize}. Source: Talva Research.`;
 

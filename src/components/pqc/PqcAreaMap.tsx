@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { geoConicConformal, geoAlbersUsa, geoPath, type GeoProjection } from "d3-geo";
+import { geoConicConformal, geoAlbersUsa, geoMercator, geoPath, type GeoProjection } from "d3-geo";
 import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
 import { select } from "d3-selection";
 import { feature } from "topojson-client";
@@ -15,7 +15,7 @@ import type { RegionRequestPreset } from "@/components/pqc/RegionRequestPicker";
 
 type View = "europe" | "us";
 type Level = 0 | 1 | 2 | 3;
-type UsLevel = "nation" | "regions" | "divisions" | "states" | "metros" | "counties";
+type UsLevel = "nation" | "regions" | "divisions" | "states" | "metros";
 
 interface Area {
   code: string;
@@ -29,7 +29,7 @@ const W = 960;
 const H = 620;
 const NUTS_URL = "/pqc-index/geo/nuts-2016.topo.json";
 const US_URL = "/pqc-index/geo/us-areas.topo.json";
-const US_COUNTIES_URL = "/pqc-index/geo/us-counties.topo.json";
+const US_CBSA_URL = "/pqc-index/geo/us-cbsas.topo.json";
 
 const LEVELS: { level: Level; label: string }[] = [
   { level: 0, label: "Countries" },
@@ -43,8 +43,7 @@ const US_LEVELS: { level: UsLevel; label: string }[] = [
   { level: "regions", label: "Regions" },
   { level: "divisions", label: "Divisions" },
   { level: "states", label: "States" },
-  { level: "metros", label: "Metro areas" },
-  { level: "counties", label: "Counties" },
+  { level: "metros", label: "Metro & micro areas" },
 ];
 
 type Topo = Parameters<typeof feature>[0];
@@ -91,7 +90,7 @@ export function PqcAreaMap({
     setSelected(null);
     const url = view === "europe" ? NUTS_URL : US_URL;
     const levelUrl =
-      view === "us" && (usLevel === "counties" || usLevel === "metros") ? US_COUNTIES_URL : url;
+      view === "us" && usLevel === "metros" ? US_CBSA_URL : url;
     void Promise.all([loadTopo(url), loadTopo(levelUrl)]).then(([base, topo]) => {
       if (!alive) return;
       const baseObjects = (base as unknown as { objects: Record<string, unknown> }).objects;
@@ -107,6 +106,12 @@ export function PqcAreaMap({
         projection = geoAlbersUsa().fitSize([W, H], all as never) as unknown as GeoProjection;
       }
       const path = geoPath(projection);
+      // Albers USA omits Puerto Rico. Give its official CBSAs their own inset.
+      const puertoRico = fc.features.filter((f) => f.properties?.["name"]?.includes(", PR "));
+      const prPath = puertoRico.length ? geoPath(geoMercator().fitExtent(
+        [[W - 215, H - 95], [W - 30, H - 35]],
+        { type: "FeatureCollection", features: puertoRico },
+      )) : null;
       const next: Area[] = [];
       for (const f of fc.features as Feature<Geometry, Record<string, string>>[]) {
         const props = f.properties ?? {};
@@ -121,7 +126,7 @@ export function PqcAreaMap({
           name = props["name"] ?? code;
           countryCode = "US";
         }
-        const d = path(f);
+        const d = prPath && name.includes(", PR ") ? prPath(f) : path(f);
         if (!d) continue;
         next.push({ code, name, countryCode, d, reports: reportsForArea(code, regions) });
       }
@@ -202,7 +207,7 @@ export function PqcAreaMap({
               </button>
             ))}
           </div>
-          <div role="group" aria-label={view === "europe" ? "NUTS level" : "US area level"} className="flex rounded-md border border-border p-0.5">
+          <div role="group" aria-label={view === "europe" ? "NUTS level" : "US area level"} className="flex flex-wrap rounded-md border border-border p-0.5">
             {view === "europe"
               ? LEVELS.map((l) => (
                   <button
@@ -230,6 +235,13 @@ export function PqcAreaMap({
         </div>
       </div>
 
+      {view === "us" && usLevel === "metros" && (
+        <p className="border-b border-border/60 px-4 py-3 text-sm text-muted-foreground sm:px-5">
+          All 935 official metropolitan and micropolitan areas, including Puerto Rico.
+          These cover cities and smaller towns with their surrounding communities, not all land — rural gaps are expected.
+        </p>
+      )}
+
       <div className="grid lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="relative min-w-0 border-border/60 lg:border-r">
           <svg
@@ -249,6 +261,7 @@ export function PqcAreaMap({
                   key={a.code}
                   d={a.d}
                   data-code={a.code}
+                  data-testid={`pqc-area-${a.code}`}
                   fill={fillFor(a)}
                   stroke={selected?.code === a.code ? "var(--foreground)" : "var(--border)"}
                   strokeWidth={selected?.code === a.code ? 1.5 : 0.5}
@@ -266,9 +279,9 @@ export function PqcAreaMap({
                     key={`o-${a.code}`}
                     d={a.d}
                     fill={has ? fillFor(a) : "none"}
-                    stroke={usLevel === "counties" ? "var(--muted-foreground)" : "var(--border)"}
-                    strokeOpacity={usLevel === "counties" ? 0.8 : 0.45}
-                    strokeWidth={usLevel === "counties" ? 0.8 : 0.4}
+                    stroke="var(--border)"
+                    strokeOpacity={0.45}
+                    strokeWidth={0.4}
                     vectorEffect="non-scaling-stroke"
                     pointerEvents="none"
                   />
@@ -287,6 +300,9 @@ export function PqcAreaMap({
                     pointerEvents="none"
                   />
                 ))}
+              {view === "us" && usLevel === "metros" && (
+                <text x={W - 215} y={H - 15} fill="var(--muted-foreground)" fontSize={12}>Puerto Rico</text>
+              )}
             </g>
           </svg>
           {!areas && <p className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">Loading map…</p>}
@@ -305,7 +321,7 @@ export function PqcAreaMap({
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 70%, var(--card))" }} />Wider report (fainter = more levels above)</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 22%, var(--card))" }} />Report for an area inside</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-border bg-card" />No report yet</span>
-            <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census regions, divisions, states and metro areas via us-atlas"}</span>
+            <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census; metro/micro areas: OMB July 2023, Census 2025"}</span>
           </div>
         </div>
 

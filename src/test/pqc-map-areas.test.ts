@@ -2,12 +2,33 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { pqcRegions } from "@/content/pqc-index";
-import { pqcUsRegions } from "@/content/pqc-us-areas";
+import { pqcUsMetros, pqcUsRegions } from "@/content/pqc-us-areas";
+import { feature } from "topojson-client";
+import type { GeometryCollection, Topology } from "topojson-specification";
 import { areaChain, areaReportBlueStrength, pqcReportAreas, reportsForArea } from "@/lib/pqc-map-areas";
 
 const slugs = (list: { slug: string }[]) => list.map((r) => r.slug).sort();
 
 describe("PQC map areas", () => {
+  it("ships every official metropolitan and micropolitan area, without a county layer", () => {
+    expect(pqcUsMetros).toHaveLength(935);
+    expect(pqcUsMetros.filter((area) => area.kind === "metropolitan")).toHaveLength(393);
+    expect(pqcUsMetros.filter((area) => area.kind === "micropolitan")).toHaveLength(542);
+    const topo = JSON.parse(readFileSync(resolve(__dirname, "../../public/pqc-index/geo/us-cbsas.topo.json"), "utf8")) as Topology<{ metros: GeometryCollection<{ code: string }> }>;
+    expect(Object.keys(topo.objects)).toEqual(["metros"]);
+    const areas = feature(topo, topo.objects.metros);
+    if (areas.type !== "FeatureCollection") throw new Error("Expected official area collection");
+    expect(areas.features.map((area) => area.properties?.["code"]).sort())
+      .toEqual(pqcUsMetros.map((area) => area.code).sort());
+    for (const area of areas.features) expect(area.geometry).not.toBeNull();
+  });
+  it("uses official county membership rather than approximate major-city groupings", () => {
+    const la = pqcUsMetros.find((area) => area.code === "US-M-31080");
+    expect(la?.counties).toEqual(["06037", "06059"]);
+    expect(areaChain("US-M-10100")).toContain("US-SD"); // Aberdeen micropolitan
+    expect(areaChain("US-M-10380")).toContain("US-PR");
+    expect(areaChain("US-M-35620")).toContain("US-NJ"); // Cross-state New York metro
+  });
   it("keeps an exact state report fully blue and fades it at metro and county levels", () => {
     const strength = (code: string) => areaReportBlueStrength(code, reportsForArea(code, pqcRegions));
     expect(strength("US-TX")).toBe(1);

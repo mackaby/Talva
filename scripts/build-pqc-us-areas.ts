@@ -15,7 +15,6 @@ import {
   pqcUsRegions,
   US_NATION_CODE,
   US_STATE_CODES,
-  US_STATE_FIPS,
   type PqcUsDivision,
 } from "../src/content/pqc-us-areas.ts";
 
@@ -102,47 +101,16 @@ const counts = Object.fromEntries(
 );
 console.log(`wrote ${OUT}:`, counts);
 
-// Counties: a separate file, loaded only when the map shows the county level
-// or the metro-area level. Metro boundaries are the counties of a metro
-// dissolved together, so both levels live in one topology with shared arcs.
-const COUNTIES_SRC = "scripts/data/us-atlas-counties-10m.json";
-const COUNTIES_OUT = "public/pqc-index/geo/us-counties.topo.json";
-const ct = JSON.parse(readFileSync(COUNTIES_SRC, "utf8")) as Topo & {
-  objects: { counties: { geometries: (Geom & { id?: string })[] } };
-};
-const countyName = (g: Geom & { id?: string }) =>
-  `${nameOf(g)}, ${US_STATE_FIPS[g.id!.slice(0, 2)]}`;
-
-const countyFeatures: Collection = collection(
-  ct.objects.counties.geometries
-    .filter((g) => g.id && US_STATE_FIPS[g.id.slice(0, 2)])
-    .map((g) => ({
-      type: "Feature",
-      properties: { code: `US-C-${g.id}`, name: countyName(g) },
-      geometry: feature(ct, g as never).geometry,
-    })),
-);
-
-/** Merged boundary for a metro area, dissolving the borders between its counties. */
-function mergedMetro(countyFips: string[]) {
-  const wanted = new Set(countyFips);
-  const geoms = ct.objects.counties.geometries.filter(
-    (g) => g.id !== undefined && wanted.has(g.id),
-  );
-  if (geoms.length === 0) throw new Error(`no county boundaries found for metro ${countyFips.join(", ")}`);
-  return merge(ct, geoms as never);
+// Official 2025 Census cartographic CBSA boundaries (1:5 million), covering
+// every July 2023 metropolitan and micropolitan area, including Puerto Rico.
+const CBSA_SRC = "scripts/data/us-cbsa-2025.geo.json";
+const CBSA_OUT = "public/pqc-index/geo/us-cbsas.topo.json";
+const metroFeatures = JSON.parse(readFileSync(CBSA_SRC, "utf8")) as Collection;
+const expected = new Set(pqcUsMetros.map((area) => area.code));
+if (metroFeatures.features.length !== expected.size ||
+    metroFeatures.features.some((area) => !expected.has(area.properties.code))) {
+  throw new Error("Official CBSA boundaries and county delineations must match");
 }
-
-const metroFeatures: Collection = collection(
-  pqcUsMetros.map((m) => ({
-    type: "Feature",
-    properties: { code: m.code, name: m.name },
-    geometry: mergedMetro(m.counties),
-  })),
-);
-
-const countiesOut = topology({ counties: countyFeatures, metros: metroFeatures }, { quantization: 1e5 });
-writeFileSync(COUNTIES_OUT, `${JSON.stringify(countiesOut)}\n`);
-console.log(
-  `wrote ${COUNTIES_OUT}: ${countyFeatures.features.length} counties, ${metroFeatures.features.length} metro areas`,
-);
+const cbsasOut = topology({ metros: metroFeatures }, { quantization: 1e5 });
+writeFileSync(CBSA_OUT, `${JSON.stringify(cbsasOut)}\n`);
+console.log(`wrote ${CBSA_OUT}: ${metroFeatures.features.length} metropolitan and micropolitan areas`);

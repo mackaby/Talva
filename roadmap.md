@@ -22,3 +22,5 @@
 - [ ] Beta form targets the Talva beta_access URL; confirm a real submission arrives. Webinar form still needs its own Talva URL.
 - [ ] Write the first CRM cluster guides once the app's actual capabilities are confirmed.
 - [ ] Upgrade the post-quantum copy from positioning to a stated capability once quantum-resistant cryptography is confirmed as shipped.
+
+- [x] Replace the hand-picked US metros with all official metropolitan and micropolitan areas and remove the county map choice.

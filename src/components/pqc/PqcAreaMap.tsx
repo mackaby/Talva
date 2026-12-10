@@ -80,6 +80,7 @@ export function PqcAreaMap({
   const [level, setLevel] = useState<Level>(2);
   const [usLevel, setUsLevel] = useState<UsLevel>("states");
   const [areas, setAreas] = useState<Area[] | null>(null);
+  const [overlay, setOverlay] = useState<Area[]>([]);
   const [selected, setSelected] = useState<Area | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -123,6 +124,18 @@ export function PqcAreaMap({
         if (!d) continue;
         next.push({ code, name, countryCode, d, reports: reportsForArea(code, regions) });
       }
+      // Above state level, keep state lines and reported states visible, as Europe shows its reported areas.
+      const extra: Area[] = [];
+      if (view === "us" && usLevel !== "states") {
+        const all = feature(topo, objects["states"] as never) as unknown as FeatureCollection<Geometry, Record<string, string>>;
+        for (const f of all.features as Feature<Geometry, Record<string, string>>[]) {
+          const code = f.properties?.["code"] ?? "";
+          const d = path(f);
+          if (!code || !d) continue;
+          extra.push({ code, name: f.properties?.["name"] ?? code, countryCode: "US", d, reports: reportsForArea(code, regions) });
+        }
+      }
+      setOverlay(extra);
       setAreas(next);
     });
     return () => {
@@ -245,6 +258,34 @@ export function PqcAreaMap({
                   onClick={() => setSelected(a)}
                 />
               ))}
+              {overlay.map((a) => {
+                const has = a.reports.exact.length > 0;
+                return (
+                  <path
+                    key={`o-${a.code}`}
+                    d={a.d}
+                    fill={has ? fillFor(a) : "none"}
+                    stroke="var(--border)"
+                    strokeOpacity={0.45}
+                    strokeWidth={0.4}
+                    vectorEffect="non-scaling-stroke"
+                    pointerEvents="none"
+                  />
+                );
+              })}
+              {overlay.length > 0 &&
+                areas?.map((a) => (
+                  <path
+                    key={`b-${a.code}`}
+                    d={a.d}
+                    fill="none"
+                    stroke={selected?.code === a.code ? "var(--foreground)" : "var(--muted-foreground)"}
+                    strokeOpacity={selected?.code === a.code ? 1 : 0.7}
+                    strokeWidth={selected?.code === a.code ? 1.5 : 1}
+                    vectorEffect="non-scaling-stroke"
+                    pointerEvents="none"
+                  />
+                ))}
             </g>
           </svg>
           {!areas && <p className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">Loading map…</p>}

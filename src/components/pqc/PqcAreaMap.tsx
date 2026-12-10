@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { geoConicConformal, geoAlbersUsa, geoMercator, geoPath, type GeoProjection } from "d3-geo";
+import { geoConicConformal, geoAlbersUsa, geoPath, type GeoProjection } from "d3-geo";
 import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
 import { select } from "d3-selection";
 import { feature } from "topojson-client";
@@ -106,12 +106,6 @@ export function PqcAreaMap({
         projection = geoAlbersUsa().fitSize([W, H], all as never) as unknown as GeoProjection;
       }
       const path = geoPath(projection);
-      // Albers USA omits Puerto Rico. Give its official CBSAs their own inset.
-      const puertoRico = fc.features.filter((f) => f.properties?.["name"]?.includes(", PR "));
-      const prPath = puertoRico.length ? geoPath(geoMercator().fitExtent(
-        [[W - 215, H - 95], [W - 30, H - 35]],
-        { type: "FeatureCollection", features: puertoRico },
-      )) : null;
       const next: Area[] = [];
       for (const f of fc.features as Feature<Geometry, Record<string, string>>[]) {
         const props = f.properties ?? {};
@@ -126,7 +120,7 @@ export function PqcAreaMap({
           name = props["name"] ?? code;
           countryCode = "US";
         }
-        const d = prPath && name.includes(", PR ") ? prPath(f) : path(f);
+        const d = path(f);
         if (!d) continue;
         next.push({ code, name, countryCode, d, reports: reportsForArea(code, regions) });
       }
@@ -237,7 +231,7 @@ export function PqcAreaMap({
 
       {view === "us" && usLevel === "metros" && (
         <p className="border-b border-border/60 px-4 py-3 text-sm text-muted-foreground sm:px-5">
-          All 393 official metropolitan areas, including Puerto Rico.
+          All 387 official metropolitan areas in the states and Washington, DC.
           These cover cities and their surrounding communities, not all land — rural gaps are expected.
         </p>
       )}
@@ -300,9 +294,6 @@ export function PqcAreaMap({
                     pointerEvents="none"
                   />
                 ))}
-              {view === "us" && usLevel === "metros" && (
-                <text x={W - 215} y={H - 15} fill="var(--muted-foreground)" fontSize={12}>Puerto Rico</text>
-              )}
             </g>
           </svg>
           {!areas && <p className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">Loading map…</p>}

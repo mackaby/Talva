@@ -10,9 +10,10 @@ import { areaChain, areaReportBlueStrength, pqcReportAreas, reportsForArea } fro
 const slugs = (list: { slug: string }[]) => list.map((r) => r.slug).sort();
 
 describe("PQC map areas", () => {
-  it("ships every official metropolitan area, without micropolitan areas or a county layer", () => {
-    expect(pqcUsMetros).toHaveLength(393);
+  it("ships every official metropolitan area in the states and DC, without micropolitan areas or a county layer", () => {
+    expect(pqcUsMetros).toHaveLength(387);
     expect(pqcUsMetros.every((area) => area.kind === "metropolitan")).toBe(true);
+    expect(pqcUsMetros.some((area) => area.counties.some((c) => c.startsWith("72")))).toBe(false);
     const topo = JSON.parse(readFileSync(resolve(__dirname, "../../public/pqc-index/geo/us-cbsas.topo.json"), "utf8")) as Topology<{ metros: GeometryCollection<{ code: string }> }>;
     expect(Object.keys(topo.objects)).toEqual(["metros"]);
     const areas = feature(topo, topo.objects.metros);
@@ -25,7 +26,7 @@ describe("PQC map areas", () => {
     const la = pqcUsMetros.find((area) => area.code === "US-M-31080");
     expect(la?.counties).toEqual(["06037", "06059"]);
     expect(areaChain("US-M-43620")).toContain("US-SD"); // Sioux Falls metropolitan
-    expect(areaChain("US-M-10380")).toContain("US-PR");
+    expect(areaChain("US-M-10380")).toEqual(["US-M-10380"]); // Aguadilla, PR is off the map
     expect(areaChain("US-M-35620")).toContain("US-NJ"); // Cross-state New York metro
   });
   it("keeps an exact state report fully blue and fades it at metro and county levels", () => {

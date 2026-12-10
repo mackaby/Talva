@@ -85,11 +85,13 @@ export const US_STATE_FIPS: Record<string, string> = {
 };
 
 /**
- * Census metropolitan statistical areas, using July 2023 OMB county
- * delineations. Micropolitan areas are deliberately left out: 542 extra shapes
- * made the map too granular to read. County membership resolves state
- * ancestry; the map draws official Census boundaries directly rather than
- * hand-merging counties.
+ * Census metropolitan statistical areas in the states and Washington, DC,
+ * using July 2023 OMB county delineations. Micropolitan areas are deliberately
+ * left out: 542 extra shapes made the map too granular to read. The 6 Puerto
+ * Rico metros are out too — Albers USA omits the island, so they only ever
+ * appeared in a detached inset. County membership resolves state ancestry; the
+ * map draws official Census boundaries directly rather than hand-merging
+ * counties.
  * County codes: "US-C-<5-digit FIPS>". Metro codes: "US-M-<CBSA code>".
  */
 export interface PqcUsMetro {
@@ -99,8 +101,12 @@ export interface PqcUsMetro {
   counties: string[];
 }
 
+/** Puerto Rico county FIPS codes start with 72. */
+const PUERTO_RICO_FIPS = "72";
+
 export const pqcUsMetros: PqcUsMetro[] = officialCbsas
-  .filter((area) => area.kind === "metropolitan")
+  .filter((area) => area.kind === "metropolitan" &&
+    !area.counties.some((c) => c.startsWith(PUERTO_RICO_FIPS)))
   .map((area) => ({ ...area, kind: "metropolitan" as const }));
 
 const metrosByCounty = new Map<string, PqcUsMetro[]>();

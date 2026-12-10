@@ -10,16 +10,12 @@ import type { PqcRegionRecord } from "@/content/pqc-index";
 import { findGeoUnitByCode } from "@/content/pqc-geo-catalog";
 import { pqcRegionGeography } from "@/content/pqc-region-geography";
 import { getLatestPqcRelease, getPqcReleaseFinding } from "@/lib/pqc-release";
-import {
-  nutsCountryToIso,
-  reportsForArea,
-  US_STATE_CODES,
-  type AreaReports,
-} from "@/lib/pqc-map-areas";
+import { nutsCountryToIso, reportsForArea, type AreaReports } from "@/lib/pqc-map-areas";
 import type { RegionRequestPreset } from "@/components/pqc/RegionRequestPicker";
 
 type View = "europe" | "us";
 type Level = 0 | 1 | 2 | 3;
+type UsLevel = "nation" | "regions" | "divisions" | "states";
 
 interface Area {
   code: string;
@@ -31,11 +27,21 @@ interface Area {
 
 const W = 960;
 const H = 620;
+const NUTS_URL = "/pqc-index/geo/nuts-2016.topo.json";
+const US_URL = "/pqc-index/geo/us-areas.topo.json";
+
 const LEVELS: { level: Level; label: string }[] = [
   { level: 0, label: "Countries" },
   { level: 1, label: "NUTS 1" },
   { level: 2, label: "NUTS 2" },
   { level: 3, label: "NUTS 3" },
+];
+
+const US_LEVELS: { level: UsLevel; label: string }[] = [
+  { level: "nation", label: "Country" },
+  { level: "regions", label: "Regions" },
+  { level: "divisions", label: "Divisions" },
+  { level: "states", label: "States" },
 ];
 
 type Topo = Parameters<typeof feature>[0];
@@ -72,6 +78,7 @@ export function PqcAreaMap({
 }) {
   const [view, setView] = useState<View>("europe");
   const [level, setLevel] = useState<Level>(2);
+  const [usLevel, setUsLevel] = useState<UsLevel>("states");
   const [areas, setAreas] = useState<Area[] | null>(null);
   const [selected, setSelected] = useState<Area | null>(null);
   const [hover, setHover] = useState<string | null>(null);
@@ -83,17 +90,19 @@ export function PqcAreaMap({
     let alive = true;
     setAreas(null);
     setSelected(null);
-    const url = view === "europe" ? "/pqc-index/geo/nuts-2016.topo.json" : "/pqc-index/geo/us-states.topo.json";
+    const url = view === "europe" ? NUTS_URL : US_URL;
     void loadTopo(url).then((topo) => {
       if (!alive) return;
       const objects = (topo as unknown as { objects: Record<string, unknown> }).objects;
-      const key = view === "europe" ? `nuts${level}` : "states";
+      const key = view === "europe" ? `nuts${level}` : usLevel;
       const fc = feature(topo, objects[key] as never) as unknown as FeatureCollection<Geometry, Record<string, string>>;
       let projection: GeoProjection;
       if (view === "europe") {
         projection = geoConicConformal().rotate([-10, 0]).center([0, 52]).parallels([35, 65]).scale(W * 0.95).translate([W / 2, H / 2]);
       } else {
-        projection = geoAlbersUsa().fitSize([W, H], fc as never) as unknown as GeoProjection;
+        // Fit to all states so the framing stays identical across levels.
+        const all = feature(topo, objects["states"] as never) as unknown as FeatureCollection<Geometry, Record<string, string>>;
+        projection = geoAlbersUsa().fitSize([W, H], all as never) as unknown as GeoProjection;
       }
       const path = geoPath(projection);
       const next: Area[] = [];
@@ -105,10 +114,9 @@ export function PqcAreaMap({
           name = props["NAME_LATN"] ?? code;
           countryCode = nutsCountryToIso(props["CNTR_CODE"] ?? "");
         } else {
-          name = props["name"] ?? "";
-          const postal = US_STATE_CODES[name];
-          if (!postal) continue;
-          code = `US-${postal}`;
+          code = props["code"] ?? "";
+          if (!code) continue;
+          name = props["name"] ?? code;
           countryCode = "US";
         }
         const d = path(f);
@@ -120,7 +128,7 @@ export function PqcAreaMap({
     return () => {
       alive = false;
     };
-  }, [view, level, regions]);
+  }, [view, level, usLevel, regions]);
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -180,21 +188,31 @@ export function PqcAreaMap({
               </button>
             ))}
           </div>
-          {view === "europe" && (
-            <div role="group" aria-label="NUTS level" className="flex rounded-md border border-border p-0.5">
-              {LEVELS.map((l) => (
-                <button
-                  key={l.level}
-                  type="button"
-                  aria-pressed={level === l.level}
-                  onClick={() => setLevel(l.level)}
-                  className={`rounded px-2.5 py-1.5 text-xs sm:text-sm ${level === l.level ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
-          )}
+          <div role="group" aria-label={view === "europe" ? "NUTS level" : "US area level"} className="flex rounded-md border border-border p-0.5">
+            {view === "europe"
+              ? LEVELS.map((l) => (
+                  <button
+                    key={l.level}
+                    type="button"
+                    aria-pressed={level === l.level}
+                    onClick={() => setLevel(l.level)}
+                    className={`rounded px-2.5 py-1.5 text-xs sm:text-sm ${level === l.level ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                  >
+                    {l.label}
+                  </button>
+                ))
+              : US_LEVELS.map((l) => (
+                  <button
+                    key={l.level}
+                    type="button"
+                    aria-pressed={usLevel === l.level}
+                    onClick={() => setUsLevel(l.level)}
+                    className={`rounded px-2.5 py-1.5 text-xs sm:text-sm ${usLevel === l.level ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+          </div>
         </div>
       </div>
 
@@ -205,7 +223,11 @@ export function PqcAreaMap({
             viewBox={`0 0 ${W} ${H}`}
             className="block h-auto w-full cursor-grab touch-none bg-background/40 active:cursor-grabbing"
             role="img"
-            aria-label={view === "europe" ? `Map of Europe by NUTS level ${level}` : "Map of US states"}
+            aria-label={
+              view === "europe"
+                ? `Map of Europe by NUTS level ${level}`
+                : `Map of the United States by ${US_LEVELS.find((l) => l.level === usLevel)?.label ?? "area"}`
+            }
           >
             <g ref={gRef}>
               {areas?.map((a) => (
@@ -240,7 +262,7 @@ export function PqcAreaMap({
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 70%, var(--card))" }} />Report available (brighter = more ready)</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 22%, var(--card))" }} />Report for an area inside</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-border bg-card" />No report yet</span>
-            <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census via us-atlas"}</span>
+            <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census regions, divisions and states via us-atlas"}</span>
           </div>
         </div>
 

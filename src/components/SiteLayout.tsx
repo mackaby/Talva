@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Github, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useSignup } from "@/components/SignupDialog";
 import { appUseCases } from "@/content/apps";
 import { topics } from "@/content/topics";
 import { GITHUB_URL, talva, webinar } from "@/content/site";
@@ -32,6 +31,26 @@ function Logo() {
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(112);
+  const [webinarOpen, setWebinarOpen] = useState(false);
+
+  // Checked in the browser only, so it never runs during server rendering and never delays the
+  // page: a non-200 answer, a network error or a timeout simply leaves the banner hidden.
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), WEBINAR_STATUS_TIMEOUT_MS);
+    fetch(WEBINAR_STATUS_URL, {
+      method: "GET",
+      credentials: "omit",
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then((res) => setWebinarOpen(res.status === 200))
+      .catch(() => setWebinarOpen(false));
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, []);
 
   // The page's top padding follows the real header height, so the webinar banner can be shown
   // or dismissed without content ending up underneath the fixed header.
@@ -57,7 +76,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl">
-        {SHOW_WEBINAR_BANNER && <WebinarBanner />}
+        {webinarOpen && <WebinarBanner />}
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3.5">
           <Logo />
           <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
@@ -148,13 +167,15 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
-// Hidden until the webinar is scheduled and its Talva form is connected.
-const SHOW_WEBINAR_BANNER = false;
+// The promotion only appears while Talva's webinar signup is open: the status address answers 200
+// when invitations can be taken, and anything else keeps the banner off the page.
+const WEBINAR_STATUS_URL = "https://sites.talva.dev/f/webinar";
+const WEBINAR_STATUS_TIMEOUT_MS = 3000;
+const WEBINAR_PAGE_URL = "https://sites.talva.dev/webinar/";
 const WEBINAR_BANNER_KEY = "talva-webinar-banner-dismissed";
 
-/** Site-wide promotion opens the webinar-only form, not a beta application. */
+/** Site-wide promotion links straight to the webinar page, never to a beta application. */
 function WebinarBanner() {
-  const openSignup = useSignup();
   const [hidden, setHidden] = useState(false);
 
   // The dismissal lives in browser storage, so it is read after mount: the server render and the
@@ -192,10 +213,12 @@ function WebinarBanner() {
           size="sm"
           variant="link"
           className="h-auto shrink-0 gap-1.5 p-0 text-primary"
-          onClick={() => openSignup({ webinar: true })}
+          asChild
         >
-          {webinar.cta}
-          <ArrowRight aria-hidden />
+          <a href={WEBINAR_PAGE_URL}>
+            {webinar.cta}
+            <ArrowRight aria-hidden />
+          </a>
         </Button>
         <button
           type="button"

@@ -10,7 +10,7 @@ import type { PqcRegionRecord } from "@/content/pqc-index";
 import { findGeoUnitByCode } from "@/content/pqc-geo-catalog";
 import { pqcRegionGeography } from "@/content/pqc-region-geography";
 import { getLatestPqcRelease, getPqcReleaseFinding } from "@/lib/pqc-release";
-import { nutsCountryToIso, reportsForArea, type AreaReports } from "@/lib/pqc-map-areas";
+import { areaReportBlueStrength, nutsCountryToIso, reportsForArea, type AreaReports } from "@/lib/pqc-map-areas";
 import type { RegionRequestPreset } from "@/components/pqc/RegionRequestPicker";
 
 type View = "europe" | "us";
@@ -63,13 +63,8 @@ function notReady(region: PqcRegionRecord) {
 }
 
 function fillFor(area: Area) {
-  const main = area.reports.exact[0] ?? area.reports.covering[0];
-  if (main) {
-    const ready = 100 - notReady(main);
-    return `color-mix(in oklab, var(--primary) ${Math.round(35 + ready)}%, var(--card))`;
-  }
-  if (area.reports.inside.length) return "color-mix(in oklab, var(--primary) 22%, var(--card))";
-  return "var(--card)";
+  const strength = areaReportBlueStrength(area.code, area.reports);
+  return strength ? `color-mix(in oklab, var(--primary) ${Math.round(strength * 100)}%, var(--card))` : "var(--card)";
 }
 
 export function PqcAreaMap({
@@ -265,7 +260,7 @@ export function PqcAreaMap({
                 />
               ))}
               {overlay.map((a) => {
-                const has = usLevel !== "counties" && a.reports.exact.length > 0;
+                const has = ["nation", "regions", "divisions"].includes(usLevel) && a.reports.exact.length > 0;
                 return (
                   <path
                     key={`o-${a.code}`}
@@ -306,7 +301,8 @@ export function PqcAreaMap({
             <button type="button" aria-label="Reset map" onClick={reset} className="rounded-md border border-border bg-background/90 p-1.5 text-foreground"><RotateCcw className="h-4 w-4" /></button>
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border/60 px-4 py-2 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 70%, var(--card))" }} />Report available (brighter = more ready)</span>
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-primary" />Report at this level</span>
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 70%, var(--card))" }} />Wider report (fainter = more levels above)</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 22%, var(--card))" }} />Report for an area inside</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-border bg-card" />No report yet</span>
             <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census regions, divisions, states and metro areas via us-atlas"}</span>

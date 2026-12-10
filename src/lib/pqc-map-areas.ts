@@ -60,6 +60,29 @@ export function reportsForArea(code: string, regions: PqcRegionRecord[]): AreaRe
   return out;
 }
 
+/** Fixed levels avoid treating cross-state metros or missing metros as extra ancestors. */
+function mapAreaLevel(code: string): number {
+  if (!isUs(code)) return code.length - 2;
+  if (code.startsWith("US-C-")) return 5;
+  if (code.startsWith("US-M-")) return 4;
+  if (code.startsWith("US-DIV-")) return 2;
+  if (code.startsWith("US-REG-")) return 1;
+  return code === "US" ? 0 : 3;
+}
+
+/** Full blue is an exact measurement; each wider level retains 70% of the blue. */
+export function areaReportBlueStrength(code: string, reports: AreaReports): number {
+  if (reports.exact.length) return 1;
+  const chain = areaChain(code);
+  const strengths = reports.covering.flatMap((report) =>
+    (pqcReportAreas[report.slug] ?? [])
+      .filter((area) => chain.includes(area))
+      .map((area) => 0.7 ** Math.max(0, mapAreaLevel(code) - mapAreaLevel(area))),
+  );
+  if (strengths.length) return Math.max(...strengths);
+  return reports.inside.length ? 0.22 : 0;
+}
+
 /** NUTS uses EL for Greece and UK for the United Kingdom; ISO uses GR and GB. */
 export function nutsCountryToIso(cntr: string): string {
   if (cntr === "EL") return "GR";

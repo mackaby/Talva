@@ -3,11 +3,28 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { pqcRegions } from "@/content/pqc-index";
 import { pqcUsRegions } from "@/content/pqc-us-areas";
-import { areaChain, pqcReportAreas, reportsForArea } from "@/lib/pqc-map-areas";
+import { areaChain, areaReportBlueStrength, pqcReportAreas, reportsForArea } from "@/lib/pqc-map-areas";
 
 const slugs = (list: { slug: string }[]) => list.map((r) => r.slug).sort();
 
 describe("PQC map areas", () => {
+  it("keeps an exact state report fully blue and fades it at metro and county levels", () => {
+    const strength = (code: string) => areaReportBlueStrength(code, reportsForArea(code, pqcRegions));
+    expect(strength("US-TX")).toBe(1);
+    expect(strength("US-M-26420")).toBeCloseTo(0.7);
+    expect(strength("US-C-48201")).toBeCloseTo(0.49);
+    // A county outside the metro catalog is still two geographic levels below a state.
+    expect(strength("US-C-48001")).toBeCloseTo(0.49);
+  });
+  it("fades European covering reports for every NUTS level and prefers an exact local report", () => {
+    const strength = (code: string) => areaReportBlueStrength(code, reportsForArea(code, pqcRegions));
+    expect(strength("SE")).toBe(1);
+    expect(strength("SE1")).toBeCloseTo(0.7);
+    expect(strength("SE11")).toBeCloseTo(0.49);
+    expect(strength("SE110")).toBeCloseTo(0.343);
+    expect(strength("SE224")).toBe(1);
+    expect(strength("FR10")).toBe(0);
+  });
   it("maps every published report to at least one map area", () => {
     for (const r of pqcRegions) expect(pqcReportAreas[r.slug]?.length ?? 0).toBeGreaterThan(0);
   });

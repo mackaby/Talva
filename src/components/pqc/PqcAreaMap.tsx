@@ -15,7 +15,7 @@ import type { RegionRequestPreset } from "@/components/pqc/RegionRequestPicker";
 
 type View = "europe" | "us";
 type Level = 0 | 1 | 2 | 3;
-type UsLevel = "nation" | "regions" | "divisions" | "states" | "counties";
+type UsLevel = "nation" | "regions" | "divisions" | "states" | "metros" | "counties";
 
 interface Area {
   code: string;
@@ -43,6 +43,7 @@ const US_LEVELS: { level: UsLevel; label: string }[] = [
   { level: "regions", label: "Regions" },
   { level: "divisions", label: "Divisions" },
   { level: "states", label: "States" },
+  { level: "metros", label: "Metro areas" },
   { level: "counties", label: "Counties" },
 ];
 
@@ -94,7 +95,8 @@ export function PqcAreaMap({
     setAreas(null);
     setSelected(null);
     const url = view === "europe" ? NUTS_URL : US_URL;
-    const levelUrl = view === "us" && usLevel === "counties" ? US_COUNTIES_URL : url;
+    const levelUrl =
+      view === "us" && (usLevel === "counties" || usLevel === "metros") ? US_COUNTIES_URL : url;
     void Promise.all([loadTopo(url), loadTopo(levelUrl)]).then(([base, topo]) => {
       if (!alive) return;
       const baseObjects = (base as unknown as { objects: Record<string, unknown> }).objects;
@@ -277,7 +279,7 @@ export function PqcAreaMap({
                   />
                 );
               })}
-              {overlay.length > 0 && usLevel !== "counties" &&
+              {overlay.length > 0 &&
                 areas?.map((a) => (
                   <path
                     key={`b-${a.code}`}
@@ -307,7 +309,7 @@ export function PqcAreaMap({
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 70%, var(--card))" }} />Report available (brighter = more ready)</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 22%, var(--card))" }} />Report for an area inside</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-border bg-card" />No report yet</span>
-            <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census regions, divisions and states via us-atlas"}</span>
+            <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census regions, divisions, states and metro areas via us-atlas"}</span>
           </div>
         </div>
 

@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { feature, merge } from "topojson-client";
 import { topology } from "topojson-server";
 import {
+  pqcUsMetros,
   pqcUsRegions,
   US_NATION_CODE,
   US_STATE_CODES,
@@ -101,20 +102,47 @@ const counts = Object.fromEntries(
 );
 console.log(`wrote ${OUT}:`, counts);
 
-// Counties: a separate file, loaded only when the map shows the county level.
+// Counties: a separate file, loaded only when the map shows the county level
+// or the metro-area level. Metro boundaries are the counties of a metro
+// dissolved together, so both levels live in one topology with shared arcs.
 const COUNTIES_SRC = "scripts/data/us-atlas-counties-10m.json";
 const COUNTIES_OUT = "public/pqc-index/geo/us-counties.topo.json";
 const ct = JSON.parse(readFileSync(COUNTIES_SRC, "utf8")) as Topo & {
   objects: { counties: { geometries: (Geom & { id?: string })[] } };
 };
-// Keep the source arcs as they are (already simplified); only relabel the counties.
-const countyGeoms = ct.objects.counties.geometries
-  .filter((g) => g.id && US_STATE_FIPS[g.id.slice(0, 2)])
-  .map((g) => ({
-    type: g.type,
-    arcs: g.arcs,
-    properties: { code: `US-C-${g.id}`, name: `${nameOf(g)}, ${US_STATE_FIPS[g.id!.slice(0, 2)]}` },
-  }));
-const countiesOut = { ...ct, objects: { counties: { type: "GeometryCollection", geometries: countyGeoms } } };
+const countyName = (g: Geom & { id?: string }) =>
+  `${nameOf(g)}, ${US_STATE_FIPS[g.id!.slice(0, 2)]}`;
+
+const countyFeatures: Collection = collection(
+  ct.objects.counties.geometries
+    .filter((g) => g.id && US_STATE_FIPS[g.id.slice(0, 2)])
+    .map((g) => ({
+      type: "Feature",
+      properties: { code: `US-C-${g.id}`, name: countyName(g) },
+      geometry: feature(ct, g as never).geometry,
+    })),
+);
+
+/** Merged boundary for a metro area, dissolving the borders between its counties. */
+function mergedMetro(countyFips: string[]) {
+  const wanted = new Set(countyFips);
+  const geoms = ct.objects.counties.geometries.filter(
+    (g) => g.id !== undefined && wanted.has(g.id),
+  );
+  if (geoms.length === 0) throw new Error(`no county boundaries found for metro ${countyFips.join(", ")}`);
+  return merge(ct, geoms as never);
+}
+
+const metroFeatures: Collection = collection(
+  pqcUsMetros.map((m) => ({
+    type: "Feature",
+    properties: { code: m.code, name: m.name },
+    geometry: mergedMetro(m.counties),
+  })),
+);
+
+const countiesOut = topology({ counties: countyFeatures, metros: metroFeatures }, { quantization: 1e5 });
 writeFileSync(COUNTIES_OUT, `${JSON.stringify(countiesOut)}\n`);
-console.log(`wrote ${COUNTIES_OUT}: ${countyGeoms.length} counties`);
+console.log(
+  `wrote ${COUNTIES_OUT}: ${countyFeatures.features.length} counties, ${metroFeatures.features.length} metro areas`,
+);

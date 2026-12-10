@@ -84,8 +84,11 @@ export const US_STATE_FIPS: Record<string, string> = {
 
 /**
  * Census metropolitan statistical areas (OMB delineation, CBSA code) that a
- * city report can cover, defined by their county FIPS codes. Add one entry per
- * metro before publishing its report; the map lights up its counties.
+ * city report can cover, defined by their county FIPS codes. This is the level
+ * between counties and states: a metro area is a city and its commuter belt,
+ * roughly what a regional newspaper or a city government covers, and it is
+ * usually large enough to sample. Add one entry per metro before publishing
+ * its report; the map lights up its counties.
  * County codes: "US-C-<5-digit FIPS>". Metro codes: "US-M-<CBSA code>".
  */
 export interface PqcUsMetro {
@@ -95,11 +98,18 @@ export interface PqcUsMetro {
 }
 
 export const pqcUsMetros: PqcUsMetro[] = [
-  {
-    code: "US-M-41860",
-    name: "San Francisco–Oakland–Fremont, CA",
-    counties: ["06001", "06013", "06041", "06075", "06081"],
-  },
+  { code: "US-M-41860", name: "San Francisco–Oakland–Fremont, CA", counties: ["06001", "06013", "06041", "06075", "06081"] },
+  { code: "US-M-31080", name: "Los Angeles–Long Beach–Anaheim, CA", counties: ["06037", "06059", "06065", "06111", "06117"] },
+  { code: "US-M-35620", name: "New York–Newark–Jersey City, NY–NJ–CT", counties: ["36005", "36047", "36061", "36081", "36085", "36103", "34003", "34017", "34023", "34025", "34027", "34029", "34031", "34035", "34039", "09001", "09009", "09011", "09019", "09003"] },
+  { code: "US-M-16980", name: "Chicago–Naperville–Elgin, IL–IN–WI", counties: ["17031", "17043", "17063", "17089", "17093", "17111", "17197", "18089", "18111", "18127", "55131"] },
+  { code: "US-M-47900", name: "Washington–Arlington–Alexandria, DC–VA–MD–WV", counties: ["11001", "24017", "24027", "24031", "24033", "51013", "51059", "51600", "51610"] },
+  { code: "US-M-14460", name: "Boston–Cambridge–Newton, MA–NH", counties: ["25001", "25005", "25009", "25017", "25021", "25023", "25025", "33011", "33015", "33017", "44001", "44003", "44005", "44007", "44009"] },
+  { code: "US-M-19100", name: "Dallas–Fort Worth–Arlington, TX", counties: ["48085", "48113", "48121", "48139", "48231", "48257", "48397", "48439", "48463"] },
+  { code: "US-M-26420", name: "Houston–Pasadena–The Woodlands, TX", counties: ["48039", "48157", "48201", "48339", "48495"] },
+  { code: "US-M-42660", name: "Seattle–Tacoma–Bellevue, WA", counties: ["53033", "53035", "53053", "53061"] },
+  { code: "US-M-19740", name: "Denver–Aurora–Centennial, CO", counties: ["08001", "08005", "08013", "08031", "08035", "08039", "08041", "08059"] },
+  { code: "US-M-33100", name: "Miami–Fort Lauderdale–West Palm Beach, FL", counties: ["12011", "12086", "12099"] },
+  { code: "US-M-12060", name: "Atlanta–Sandy Springs–Roswell, GA", counties: ["13045", "13057", "13063", "13067", "13089", "13113", "13117", "13121", "13135", "13139", "13151", "13247"] },
 ];
 
 const metrosByCounty = new Map<string, PqcUsMetro[]>();

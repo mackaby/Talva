@@ -30,6 +30,12 @@ describe("PQC map areas", () => {
     expect(areaChain("US-M-41860")).toEqual(["US-M-41860", "US-CA", "US-DIV-PA", "US-REG-W", "US"]);
     expect(slugs(reportsForArea("US-C-48201", pqcRegions).covering)).toEqual(["us-texas"]);
   });
+  it("shows a metro area as covered by its state's report", () => {
+    expect(slugs(reportsForArea("US-M-41860", pqcRegions).exact)).toHaveLength(0);
+    expect(slugs(reportsForArea("US-M-41860", pqcRegions).covering)).toHaveLength(0);
+    expect(slugs(reportsForArea("US-M-26420", pqcRegions).covering)).toEqual(["us-texas"]);
+    expect(slugs(reportsForArea("US-M-42660", pqcRegions).covering)).toEqual(["us-washington"]);
+  });
   it("nests a state inside its division, region and country", () => {
     expect(areaChain("US-TX")).toEqual(["US-TX", "US-DIV-WSC", "US-REG-S", "US"]);
     expect(areaChain("US-DIV-WSC")).toEqual(["US-DIV-WSC", "US-REG-S", "US"]);

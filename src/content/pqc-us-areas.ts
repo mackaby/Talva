@@ -85,9 +85,11 @@ export const US_STATE_FIPS: Record<string, string> = {
 };
 
 /**
- * All Census metropolitan and micropolitan statistical areas, using July 2023
- * OMB county delineations. County membership resolves state ancestry; the map
- * draws official Census boundaries directly rather than hand-merging counties.
+ * Census metropolitan statistical areas, using July 2023 OMB county
+ * delineations. Micropolitan areas are deliberately left out: 542 extra shapes
+ * made the map too granular to read. County membership resolves state
+ * ancestry; the map draws official Census boundaries directly rather than
+ * hand-merging counties.
  * County codes: "US-C-<5-digit FIPS>". Metro codes: "US-M-<CBSA code>".
  */
 export interface PqcUsMetro {
@@ -97,10 +99,9 @@ export interface PqcUsMetro {
   counties: string[];
 }
 
-export const pqcUsMetros: PqcUsMetro[] = officialCbsas.map((area) => ({
-  ...area,
-  kind: area.kind === "metropolitan" ? "metropolitan" : "micropolitan",
-}));
+export const pqcUsMetros: PqcUsMetro[] = officialCbsas
+  .filter((area) => area.kind === "metropolitan")
+  .map((area) => ({ ...area, kind: "metropolitan" as const }));
 
 const metrosByCounty = new Map<string, PqcUsMetro[]>();
 for (const metro of pqcUsMetros) {

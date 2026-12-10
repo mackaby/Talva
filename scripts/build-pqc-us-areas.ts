@@ -101,16 +101,19 @@ const counts = Object.fromEntries(
 );
 console.log(`wrote ${OUT}:`, counts);
 
-// Official 2025 Census cartographic CBSA boundaries (1:5 million), covering
-// every July 2023 metropolitan and micropolitan area, including Puerto Rico.
+// Official 2025 Census cartographic CBSA boundaries (1:5 million). The source
+// covers every July 2023 metropolitan and micropolitan area, including Puerto
+// Rico; the map publishes only the metropolitan ones, so the rest are dropped.
 const CBSA_SRC = "scripts/data/us-cbsa-2025.geo.json";
 const CBSA_OUT = "public/pqc-index/geo/us-cbsas.topo.json";
-const metroFeatures = JSON.parse(readFileSync(CBSA_SRC, "utf8")) as Collection;
+const allCbsas = JSON.parse(readFileSync(CBSA_SRC, "utf8")) as Collection;
 const expected = new Set(pqcUsMetros.map((area) => area.code));
-if (metroFeatures.features.length !== expected.size ||
-    metroFeatures.features.some((area) => !expected.has(area.properties.code))) {
+const metroFeatures = collection(
+  allCbsas.features.filter((area) => expected.has(area.properties.code)),
+);
+if (metroFeatures.features.length !== expected.size) {
   throw new Error("Official CBSA boundaries and county delineations must match");
 }
 const cbsasOut = topology({ metros: metroFeatures }, { quantization: 1e5 });
 writeFileSync(CBSA_OUT, `${JSON.stringify(cbsasOut)}\n`);
-console.log(`wrote ${CBSA_OUT}: ${metroFeatures.features.length} metropolitan and micropolitan areas`);
+console.log(`wrote ${CBSA_OUT}: ${metroFeatures.features.length} metropolitan areas`);

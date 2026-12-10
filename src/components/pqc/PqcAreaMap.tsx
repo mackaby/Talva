@@ -43,7 +43,7 @@ const US_LEVELS: { level: UsLevel; label: string }[] = [
   { level: "regions", label: "Regions" },
   { level: "divisions", label: "Divisions" },
   { level: "states", label: "States" },
-  { level: "metros", label: "Metro & micro areas" },
+  { level: "metros", label: "Metro areas" },
 ];
 
 type Topo = Parameters<typeof feature>[0];
@@ -237,8 +237,8 @@ export function PqcAreaMap({
 
       {view === "us" && usLevel === "metros" && (
         <p className="border-b border-border/60 px-4 py-3 text-sm text-muted-foreground sm:px-5">
-          All 935 official metropolitan and micropolitan areas, including Puerto Rico.
-          These cover cities and smaller towns with their surrounding communities, not all land — rural gaps are expected.
+          All 393 official metropolitan areas, including Puerto Rico.
+          These cover cities and their surrounding communities, not all land — rural gaps are expected.
         </p>
       )}
 
@@ -321,7 +321,7 @@ export function PqcAreaMap({
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 70%, var(--card))" }} />Wider report (fainter = more levels above)</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 22%, var(--card))" }} />Report for an area inside</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-border bg-card" />No report yet</span>
-            <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census; metro/micro areas: OMB July 2023, Census 2025"}</span>
+            <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census; metro areas: OMB July 2023, Census 2025"}</span>
           </div>
         </div>
 

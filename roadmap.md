@@ -24,3 +24,4 @@
 - [ ] Upgrade the post-quantum copy from positioning to a stated capability once quantum-resistant cryptography is confirmed as shipped.
 
 - [x] Replace the hand-picked US metros with all official metropolitan and micropolitan areas and remove the county map choice.
+- [x] Narrow the US map to the 393 official metropolitan areas only; micropolitan areas made it too granular.

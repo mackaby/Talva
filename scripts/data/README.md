@@ -1,8 +1,9 @@
 # US statistical area sources
 
 `us-cbsa-2025.geo.json` contains all 935 official core-based statistical areas
-(393 metropolitan and 542 micropolitan, including Puerto Rico). It is an
-unmodified geometry conversion of the US Census Bureau's 2025 cartographic
+(393 metropolitan and 542 micropolitan, including Puerto Rico). The map
+publishes only the 393 metropolitan areas; the generator drops the rest. It is
+an unmodified geometry conversion of the US Census Bureau's 2025 cartographic
 boundary shapefile at 1:5 million scale:
 
 https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_cbsa_5m.zip

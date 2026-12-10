@@ -10,10 +10,9 @@ import { areaChain, areaReportBlueStrength, pqcReportAreas, reportsForArea } fro
 const slugs = (list: { slug: string }[]) => list.map((r) => r.slug).sort();
 
 describe("PQC map areas", () => {
-  it("ships every official metropolitan and micropolitan area, without a county layer", () => {
-    expect(pqcUsMetros).toHaveLength(935);
-    expect(pqcUsMetros.filter((area) => area.kind === "metropolitan")).toHaveLength(393);
-    expect(pqcUsMetros.filter((area) => area.kind === "micropolitan")).toHaveLength(542);
+  it("ships every official metropolitan area, without micropolitan areas or a county layer", () => {
+    expect(pqcUsMetros).toHaveLength(393);
+    expect(pqcUsMetros.every((area) => area.kind === "metropolitan")).toBe(true);
     const topo = JSON.parse(readFileSync(resolve(__dirname, "../../public/pqc-index/geo/us-cbsas.topo.json"), "utf8")) as Topology<{ metros: GeometryCollection<{ code: string }> }>;
     expect(Object.keys(topo.objects)).toEqual(["metros"]);
     const areas = feature(topo, topo.objects.metros);
@@ -25,7 +24,7 @@ describe("PQC map areas", () => {
   it("uses official county membership rather than approximate major-city groupings", () => {
     const la = pqcUsMetros.find((area) => area.code === "US-M-31080");
     expect(la?.counties).toEqual(["06037", "06059"]);
-    expect(areaChain("US-M-10100")).toContain("US-SD"); // Aberdeen micropolitan
+    expect(areaChain("US-M-43620")).toContain("US-SD"); // Sioux Falls metropolitan
     expect(areaChain("US-M-10380")).toContain("US-PR");
     expect(areaChain("US-M-35620")).toContain("US-NJ"); // Cross-state New York metro
   });

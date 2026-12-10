@@ -97,12 +97,13 @@ function notReady(region: PqcRegionRecord) {
   return getPqcReleaseFinding(getLatestPqcRelease(region)).notReadyPct;
 }
 
-const REQUESTABLE_FILL = "color-mix(in oklab, var(--primary) 9%, var(--card))";
+// Blue is reserved for published reports; every border uses one visible neutral line.
+const AREA_BORDER = "color-mix(in oklab, var(--muted-foreground) 45%, transparent)";
 
 function fillFor(area: Area) {
   const strength = areaReportBlueStrength(area.code, area.reports);
   if (strength) return `color-mix(in oklab, var(--primary) ${Math.round(strength * 100)}%, var(--card))`;
-  return findGeoUnitByMapCode(area.code) ? REQUESTABLE_FILL : "var(--card)";
+  return "var(--card)";
 }
 
 export function PqcAreaMap({
@@ -359,7 +360,7 @@ export function PqcAreaMap({
                   data-code={a.code}
                   data-testid={`pqc-area-${a.code}`}
                   fill={fillFor(a)}
-                  stroke={selected?.code === a.code ? "var(--foreground)" : findGeoUnitByMapCode(a.code) ? "color-mix(in oklab, var(--primary) 35%, var(--border))" : "var(--border)"}
+                  stroke={selected?.code === a.code ? "var(--foreground)" : AREA_BORDER}
                   strokeWidth={selected?.code === a.code ? 1.5 : 0.5}
                   vectorEffect="non-scaling-stroke"
                   className="cursor-pointer transition-[fill] hover:brightness-150"
@@ -413,7 +414,6 @@ export function PqcAreaMap({
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-primary" />Report at this level</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 70%, var(--card))" }} />Wider report (fainter = more levels above)</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 22%, var(--card))" }} />Report for an area inside</span>
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-primary/40" style={{ background: REQUESTABLE_FILL }} />Can be requested</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-border bg-card" />Not measured at this level</span>
             <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census"}</span>
           </div>

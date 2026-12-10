@@ -5,7 +5,7 @@ import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
 import { select } from "d3-selection";
 import { feature } from "topojson-client";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
-import { ArrowRight, Minus, Plus, RotateCcw } from "lucide-react";
+import { ArrowRight, Minus, Plus, RotateCcw, Search } from "lucide-react";
 import type { PqcRegionRecord } from "@/content/pqc-index";
 import { findGeoUnitByCode } from "@/content/pqc-geo-catalog";
 import { pqcRegionGeography } from "@/content/pqc-region-geography";
@@ -48,6 +48,43 @@ const US_LEVELS: { level: UsLevel; label: string }[] = [
 
 type Topo = Parameters<typeof feature>[0];
 const cache = new Map<string, Promise<Topo>>();
+interface SearchEntry {
+  view: View;
+  level: Level | UsLevel;
+  levelLabel: string;
+  code: string;
+  name: string;
+  key: string;
+}
+
+let searchIndex: Promise<SearchEntry[]> | null = null;
+
+function normalize(s: string) {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function loadSearchIndex() {
+  searchIndex ??= Promise.all([loadTopo(NUTS_URL), loadTopo(US_URL), loadTopo(US_CBSA_URL)]).then(([nuts, us, cbsa]) => {
+    const out: SearchEntry[] = [];
+    const add = (topo: unknown, objKey: string, view: View, level: Level | UsLevel, levelLabel: string) => {
+      const objects = (topo as { objects: Record<string, unknown> }).objects;
+      if (!objects[objKey]) return;
+      const fc = feature(topo as never, objects[objKey] as never) as unknown as FeatureCollection<Geometry, Record<string, string>>;
+      for (const f of fc.features) {
+        const p = f.properties ?? {};
+        const code = view === "europe" ? (p["NUTS_ID"] ?? "") : (p["code"] ?? "");
+        if (!code) continue;
+        const name = view === "europe" ? (p["NAME_LATN"] ?? code) : (p["name"] ?? code);
+        out.push({ view, level, levelLabel, code, name, key: normalize(`${name} ${code}`) });
+      }
+    };
+    for (const l of LEVELS) add(nuts, `nuts${l.level}`, "europe", l.level, l.label);
+    for (const l of US_LEVELS) add(l.level === "metros" ? cbsa : us, l.level, "us", l.level, l.label);
+    return out;
+  });
+  return searchIndex;
+}
+
 function loadTopo(url: string) {
   let p = cache.get(url);
   if (!p) {
@@ -82,6 +119,24 @@ export function PqcAreaMap({
   const [hover, setHover] = useState<string | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const gRef = useRef<SVGGElement>(null);
+  const [query, setQuery] = useState("");
+  const [index, setIndex] = useState<SearchEntry[] | null>(null);
+  const [pending, setPending] = useState<string | null>(null);
+  const results = useMemo(() => {
+    const q = normalize(query.trim());
+    if (!index || q.length < 2) return [];
+    return index
+      .filter((e) => e.key.includes(q))
+      .sort((a, b) => Number(!normalize(a.name).startsWith(q)) - Number(!normalize(b.name).startsWith(q)) || a.name.length - b.name.length)
+      .slice(0, 8);
+  }, [index, query]);
+  const pick = (e: SearchEntry) => {
+    setQuery("");
+    setPending(e.code);
+    setView(e.view);
+    if (e.view === "europe") setLevel(e.level as Level);
+    else setUsLevel(e.level as UsLevel);
+  };
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
 
   useEffect(() => {
@@ -142,6 +197,21 @@ export function PqcAreaMap({
       alive = false;
     };
   }, [view, level, usLevel, regions]);
+
+  useEffect(() => {
+    if (!pending || !areas) return;
+    const area = areas.find((a) => a.code === pending);
+    if (!area) return;
+    setPending(null);
+    setSelected(area);
+    const el = gRef.current?.querySelector<SVGPathElement>(`path[data-code="${CSS.escape(area.code)}"]`);
+    const svg = svgRef.current;
+    if (!el || !svg || !zoomRef.current) return;
+    const b = el.getBBox();
+    const k = Math.max(1, Math.min(12, 0.6 / Math.max(b.width / W, b.height / H)));
+    const t = zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(b.x + b.width / 2), -(b.y + b.height / 2));
+    select(svg).call(zoomRef.current.transform, t);
+  }, [areas, pending]);
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -227,6 +297,42 @@ export function PqcAreaMap({
                 ))}
           </div>
         </div>
+      </div>
+
+      <div className="relative border-b border-border/60 px-4 py-3 sm:px-5">
+        <label htmlFor="pqc-map-search" className="sr-only">Search for a location</label>
+        <div className="flex items-center gap-2 rounded-md border border-border bg-background/60 px-3">
+          <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <input
+            id="pqc-map-search"
+            type="search"
+            autoComplete="off"
+            value={query}
+            onFocus={() => { if (!index) void loadSearchIndex().then(setIndex); }}
+            onChange={(e) => { setQuery(e.target.value); if (!index) void loadSearchIndex().then(setIndex); }}
+            onKeyDown={(e) => { const first = results[0]; if (e.key === "Enter" && first) { e.preventDefault(); pick(first); } }}
+            placeholder="Search a country, region, state or city, e.g. Skåne or San Francisco"
+            className="min-w-0 flex-1 bg-transparent py-2 text-sm text-foreground outline-hidden placeholder:text-muted-foreground"
+          />
+        </div>
+        {query.trim().length >= 2 && (
+          <ul aria-label="Matching locations" className="absolute left-4 right-4 z-20 mt-1 max-h-80 overflow-auto rounded-md border border-border bg-card shadow-lg sm:left-5 sm:right-5">
+            {!index ? (
+              <li className="px-3 py-2 text-sm text-muted-foreground">Loading locations…</li>
+            ) : results.length === 0 ? (
+              <li className="px-3 py-2 text-sm text-muted-foreground">No matching location</li>
+            ) : (
+              results.map((r) => (
+                <li key={`${r.view}-${r.level}-${r.code}`}>
+                  <button type="button" onClick={() => pick(r)} className="grid w-full grid-cols-[minmax(0,1fr)_auto] gap-3 px-3 py-2 text-left text-sm hover:bg-secondary focus-visible:bg-secondary">
+                    <span className="truncate text-foreground">{r.name}</span>
+                    <span className="text-xs text-muted-foreground">{r.view === "europe" ? "Europe" : "US"} · {r.levelLabel}</span>
+                  </button>
+                </li>
+              ))
+            )}
+          </ul>
+        )}
       </div>
 
       {view === "us" && usLevel === "metros" && (

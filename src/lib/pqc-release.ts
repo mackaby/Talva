@@ -281,9 +281,9 @@ export function getPqcReleaseFinding(
       );
   const confidenceText = confidence
     ? locale === "sv"
-      ? ` 95 % KI [${confidence.lowerPct.toFixed(1)}–${confidence.upperPct.toFixed(1)} %].`
+      ? ` 95 % KI [${confidence.lowerPct.toFixed(1).replace(".", ",")}–${confidence.upperPct.toFixed(1).replace(".", ",")} %].`
       : locale === "de"
-        ? ` 95-%-KI [${confidence.lowerPct.toFixed(1)}–${confidence.upperPct.toFixed(1)} %].`
+        ? ` 95-%-KI [${confidence.lowerPct.toFixed(1).replace(".", ",")}–${confidence.upperPct.toFixed(1).replace(".", ",")} %].`
         : ` 95% CI [${confidence.lowerPct.toFixed(1)}–${confidence.upperPct.toFixed(1)}%].`
     : "";
   const source =

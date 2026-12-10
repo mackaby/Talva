@@ -42,12 +42,13 @@ describe("permanent PQC research releases", () => {
     expect(finding.notReadyPct).toBe(39.5);
     expect(finding.confidence).toBeNull();
     expect(finding.headline).toBe(
-      "40% of 43 sampled operational endpoints in Central Texas & Austin did not negotiate hybrid post-quantum TLS",
+      "40% of 43 sampled operational endpoints in Central Texas & Austin do not yet use quantum-safe encryption",
     );
     expect(finding.opening).toContain(
-      "Exploratory snapshot, measured 2026-12-07: 17 of 43 operational endpoints",
+      "In a Talva Research exploratory snapshot measured on 7 December 2026, 17 of 43 operational endpoints",
     );
-    expect(finding.chartCaption).toContain("Exploratory snapshot");
+    expect(finding.chartCaption).toContain("exploratory snapshot");
+    expect(finding.citation).toContain("About Talva: Talva (talva.dev)");
     expect(finding.description).toContain("numerator 17, denominator 43");
     expect(finding.citation).toContain(pqcReleaseUrl(release, "en"));
     expect(finding.citation).toContain("Source: Talva Research");

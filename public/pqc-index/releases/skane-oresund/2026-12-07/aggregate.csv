@@ -1,4 +1,4 @@
-# Source: Talva Research. Stratified probability study, measured 2026-12-07: 149 of 249 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (59.8%).
+# Source: Talva Research. In a Talva Research stratified probability study measured on 7 December 2026, 149 of 249 operational endpoints (59.8%) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.
 release_id,region,measurement_date,sampling_method,layer,segment,sampled,reachable,hybrid_pqc,not_hybrid_pqc,not_hybrid_pqc_pct,ci95_lower_pct,ci95_upper_pct,source,permanent_url
 skane-oresund/2026-12-07,Skåne & Öresund,2026-12-07,stratified_probability,public_homepages,All sampled organizations' reachable homepages,500,457,259,198,43.3,39.9,46.8,Talva Research,https://talva.dev/pqc-index/skane-oresund/2026-12-07/en
 skane-oresund/2026-12-07,Skåne & Öresund,2026-12-07,stratified_probability,operational_endpoints,All sampled reachable operational endpoints,249,249,100,149,59.8,53.6,65.7,Talva Research,https://talva.dev/pqc-index/skane-oresund/2026-12-07/en

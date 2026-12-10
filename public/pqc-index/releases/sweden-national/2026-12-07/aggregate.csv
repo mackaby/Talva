@@ -1,4 +1,4 @@
-# Source: Talva Research. Exploratory snapshot, measured 2026-12-07: 53 of 70 operational endpoints did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (75.7%).
+# Source: Talva Research. In a Talva Research exploratory snapshot measured on 7 December 2026, 53 of 70 operational endpoints (75.7%) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.
 release_id,region,measurement_date,sampling_method,layer,segment,sampled,reachable,hybrid_pqc,not_hybrid_pqc,not_hybrid_pqc_pct,ci95_lower_pct,ci95_upper_pct,source,permanent_url
 sweden-national/2026-12-07,Sweden,2026-12-07,exploratory_snapshot,public_homepages,All sampled organizations' reachable homepages,36,36,16,20,55.6,,,Talva Research,https://talva.dev/pqc-index/sweden-national/2026-12-07/en
 sweden-national/2026-12-07,Sweden,2026-12-07,exploratory_snapshot,operational_endpoints,All sampled reachable operational endpoints,70,70,17,53,75.7,,,Talva Research,https://talva.dev/pqc-index/sweden-national/2026-12-07/en

@@ -13,6 +13,7 @@ import {
   pqcReleasePath,
   pqcReleaseUrl,
   type PqcReleaseRecord,
+  TALVA_ABOUT,
 } from "@/lib/pqc-release";
 import { pqcRegions, type PqcBucket } from "@/content/pqc-index";
 import {
@@ -783,9 +784,7 @@ export function PqcReleaseReport({
             About Talva Research
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Talva Research is published by Talva, a platform for building and
-            running AI-native applications. The Post-Quantum Readiness Index
-            tracks how public-facing services adopt hybrid post-quantum TLS.
+            {TALVA_ABOUT.en.replace(/^About Talva: /, "")}
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Read the{" "}

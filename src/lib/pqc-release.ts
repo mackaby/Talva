@@ -182,18 +182,19 @@ export interface PqcReleaseFinding {
 function layerLabels(locale: PqcLocale, operational: boolean) {
   if (locale === "sv") {
     return operational
-      ? { sampled: "utvalda operativa tjänster", short: "operativa tjänster" }
-      : { sampled: "utvalda publika huvudsidor", short: "publika huvudsidor" };
+      ? { sampled: "undersökta operativa tjänster", short: "operativa tjänster" }
+      : { sampled: "undersökta publika webbplatser", short: "publika webbplatser" };
   }
   if (locale === "de") {
+    // Dative forms: both are used after "von".
     return operational
       ? {
-          sampled: "ausgewählte operative Endpunkte",
-          short: "operative Endpunkte",
+          sampled: "untersuchten operativen Endpunkten",
+          short: "operativen Endpunkten",
         }
       : {
-          sampled: "ausgewählte öffentliche Hauptseiten",
-          short: "öffentliche Hauptseiten",
+          sampled: "untersuchten öffentlichen Startseiten",
+          short: "öffentlichen Startseiten",
         };
   }
   return operational
@@ -202,6 +203,23 @@ function layerLabels(locale: PqcLocale, operational: boolean) {
         short: "operational endpoints",
       }
     : { sampled: "sampled public homepages", short: "public homepages" };
+}
+
+/** Publisher boilerplate that newsrooms can append to a story. Positioning only: no shipped controls. */
+export const TALVA_ABOUT: Record<PqcLocale, string> = {
+  en: "About Talva: Talva (talva.dev) is a post-quantum app platform for AI-native software and the publisher of Talva Research, which tracks how organisations adopt post-quantum cryptography across regions.",
+  sv: "Om Talva: Talva (talva.dev) är en appplattform för AI-nativ mjukvara, byggd för den postkvantiska eran, och ger ut Talva Research, som följer hur organisationer i olika regioner inför postkvantkryptografi.",
+  de: "Über Talva: Talva (talva.dev) ist eine Post-Quanten-App-Plattform für KI-native Software und Herausgeber von Talva Research, das verfolgt, wie Organisationen in verschiedenen Regionen Post-Quanten-Kryptografie einführen.",
+};
+
+function formatReleaseDate(date: string, locale: PqcLocale): string {
+  const tag = locale === "sv" ? "sv-SE" : locale === "de" ? "de-DE" : "en-GB";
+  return new Intl.DateTimeFormat(tag, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
 }
 
 export function getPqcReleaseFinding(
@@ -227,11 +245,11 @@ export function getPqcReleaseFinding(
 
   let headline: string;
   if (locale === "sv") {
-    headline = `${roundedPct} av ${sampleSize} ${labels.sampled} i ${displayName} förhandlade inte fram hybrid postkvant-TLS`;
+    headline = `${roundedPct} av ${sampleSize} ${labels.sampled} i ${displayName} använder ännu inte kvantsäker kryptering`;
   } else if (locale === "de") {
-    headline = `${roundedPct} von ${sampleSize} ${labels.sampled} in ${displayName} handelten kein hybrides Post-Quanten-TLS aus`;
+    headline = `${roundedPct} von ${sampleSize} ${labels.sampled} in ${displayName} nutzen noch keine quantensichere Verschlüsselung`;
   } else {
-    headline = `${roundedPct} of ${sampleSize} ${labels.sampled} in ${displayName} did not negotiate hybrid post-quantum TLS`;
+    headline = `${roundedPct} of ${sampleSize} ${labels.sampled} in ${displayName} do not yet use quantum-safe encryption`;
   }
 
   const studyType = exploratory
@@ -246,12 +264,13 @@ export function getPqcReleaseFinding(
         ? "Stratifizierte Wahrscheinlichkeitsstichprobe"
         : "Stratified probability study";
 
+  const when = formatReleaseDate(release.releaseDate, locale);
   const opening =
     locale === "sv"
-      ? `${studyType}, mätt ${release.releaseDate}: ${notReadyCount} av ${sampleSize} ${labels.short} förhandlade inte fram TLS 1.3 med hybrid ML-KEM-nyckelutbyte (${exactPct}).`
+      ? `I en ${exploratory ? "utforskande stickprovsmätning" : "stratifierad sannolikhetsundersökning"} från Talva Research den ${when} förhandlade ${notReadyCount} av ${sampleSize} ${labels.short} (${exactPct}) inte fram TLS 1.3 med hybridnyckelutbyte via ML-KEM, det postkvantiska skyddet mot framtida kvantdatorattacker.`
       : locale === "de"
-        ? `${studyType}, gemessen am ${release.releaseDate}: ${notReadyCount} von ${sampleSize} ${labels.short} handelten kein TLS 1.3 mit hybride ML-KEM-Schlüsselaustausch aus (${exactPct}).`
-        : `${studyType}, measured ${release.releaseDate}: ${notReadyCount} of ${sampleSize} ${labels.short} did not negotiate TLS 1.3 with hybrid ML-KEM key exchange (${exactPct}).`;
+        ? `In einer ${exploratory ? "explorativen Momentaufnahme" : "geschichteten Wahrscheinlichkeitsstichprobe"} von Talva Research vom ${when} handelten ${notReadyCount} von ${sampleSize} ${labels.short} (${exactPct}) kein TLS 1.3 mit hybridem ML-KEM-Schlüsselaustausch aus – dem Post-Quanten-Schutz gegen künftige Angriffe mit Quantencomputern.`
+        : `In a Talva Research ${exploratory ? "exploratory snapshot" : "stratified probability study"} measured on ${when}, ${notReadyCount} of ${sampleSize} ${labels.short} (${exactPct}) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`;
 
   const confidence = exploratory
     ? null
@@ -271,7 +290,7 @@ export function getPqcReleaseFinding(
     locale === "sv" ? "Källa" : locale === "de" ? "Quelle" : "Source";
   const chartCaption = `${opening}${confidenceText} ${source}: Talva Research.`;
   const title = `${displayName} Post-Quantum Readiness Index — ${release.releaseDate}`;
-  const citation = `Talva Research. “${title}.” ${release.releaseDate}. ${opening}${confidenceText} ${source}: Talva Research. ${pqcReleaseUrl(release, locale)}`;
+  const citation = `Talva Research. “${title}.” ${release.releaseDate}. ${opening}${confidenceText} ${source}: Talva Research. ${pqcReleaseUrl(release, locale)} ${TALVA_ABOUT[locale]}`;
   const description = `${studyType}: ${headline}. Measured ${release.releaseDate}; numerator ${notReadyCount}, denominator ${sampleSize}. Source: Talva Research.`;
 
   return {

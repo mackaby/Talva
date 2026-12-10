@@ -15,7 +15,7 @@ import type { RegionRequestPreset } from "@/components/pqc/RegionRequestPicker";
 
 type View = "europe" | "us";
 type Level = 0 | 1 | 2 | 3;
-type UsLevel = "nation" | "regions" | "divisions" | "states";
+type UsLevel = "nation" | "regions" | "divisions" | "states" | "counties";
 
 interface Area {
   code: string;
@@ -29,6 +29,7 @@ const W = 960;
 const H = 620;
 const NUTS_URL = "/pqc-index/geo/nuts-2016.topo.json";
 const US_URL = "/pqc-index/geo/us-areas.topo.json";
+const US_COUNTIES_URL = "/pqc-index/geo/us-counties.topo.json";
 
 const LEVELS: { level: Level; label: string }[] = [
   { level: 0, label: "Countries" },
@@ -42,6 +43,7 @@ const US_LEVELS: { level: UsLevel; label: string }[] = [
   { level: "regions", label: "Regions" },
   { level: "divisions", label: "Divisions" },
   { level: "states", label: "States" },
+  { level: "counties", label: "Counties" },
 ];
 
 type Topo = Parameters<typeof feature>[0];
@@ -92,8 +94,10 @@ export function PqcAreaMap({
     setAreas(null);
     setSelected(null);
     const url = view === "europe" ? NUTS_URL : US_URL;
-    void loadTopo(url).then((topo) => {
+    const levelUrl = view === "us" && usLevel === "counties" ? US_COUNTIES_URL : url;
+    void Promise.all([loadTopo(url), loadTopo(levelUrl)]).then(([base, topo]) => {
       if (!alive) return;
+      const baseObjects = (base as unknown as { objects: Record<string, unknown> }).objects;
       const objects = (topo as unknown as { objects: Record<string, unknown> }).objects;
       const key = view === "europe" ? `nuts${level}` : usLevel;
       const fc = feature(topo, objects[key] as never) as unknown as FeatureCollection<Geometry, Record<string, string>>;
@@ -102,7 +106,7 @@ export function PqcAreaMap({
         projection = geoConicConformal().rotate([-10, 0]).center([0, 52]).parallels([35, 65]).scale(W * 0.95).translate([W / 2, H / 2]);
       } else {
         // Fit to all states so the framing stays identical across levels.
-        const all = feature(topo, objects["states"] as never) as unknown as FeatureCollection<Geometry, Record<string, string>>;
+        const all = feature(base, baseObjects["states"] as never) as unknown as FeatureCollection<Geometry, Record<string, string>>;
         projection = geoAlbersUsa().fitSize([W, H], all as never) as unknown as GeoProjection;
       }
       const path = geoPath(projection);
@@ -127,7 +131,7 @@ export function PqcAreaMap({
       // Above state level, keep state lines and reported states visible, as Europe shows its reported areas.
       const extra: Area[] = [];
       if (view === "us" && usLevel !== "states") {
-        const all = feature(topo, objects["states"] as never) as unknown as FeatureCollection<Geometry, Record<string, string>>;
+        const all = feature(base, baseObjects["states"] as never) as unknown as FeatureCollection<Geometry, Record<string, string>>;
         for (const f of all.features as Feature<Geometry, Record<string, string>>[]) {
           const code = f.properties?.["code"] ?? "";
           const d = path(f);
@@ -259,21 +263,21 @@ export function PqcAreaMap({
                 />
               ))}
               {overlay.map((a) => {
-                const has = a.reports.exact.length > 0;
+                const has = usLevel !== "counties" && a.reports.exact.length > 0;
                 return (
                   <path
                     key={`o-${a.code}`}
                     d={a.d}
                     fill={has ? fillFor(a) : "none"}
-                    stroke="var(--border)"
-                    strokeOpacity={0.45}
-                    strokeWidth={0.4}
+                    stroke={usLevel === "counties" ? "var(--muted-foreground)" : "var(--border)"}
+                    strokeOpacity={usLevel === "counties" ? 0.8 : 0.45}
+                    strokeWidth={usLevel === "counties" ? 0.8 : 0.4}
                     vectorEffect="non-scaling-stroke"
                     pointerEvents="none"
                   />
                 );
               })}
-              {overlay.length > 0 &&
+              {overlay.length > 0 && usLevel !== "counties" &&
                 areas?.map((a) => (
                   <path
                     key={`b-${a.code}`}

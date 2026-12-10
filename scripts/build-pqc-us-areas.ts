@@ -14,6 +14,7 @@ import {
   pqcUsRegions,
   US_NATION_CODE,
   US_STATE_CODES,
+  US_STATE_FIPS,
   type PqcUsDivision,
 } from "../src/content/pqc-us-areas.ts";
 
@@ -99,3 +100,21 @@ const counts = Object.fromEntries(
   ]),
 );
 console.log(`wrote ${OUT}:`, counts);
+
+// Counties: a separate file, loaded only when the map shows the county level.
+const COUNTIES_SRC = "scripts/data/us-atlas-counties-10m.json";
+const COUNTIES_OUT = "public/pqc-index/geo/us-counties.topo.json";
+const ct = JSON.parse(readFileSync(COUNTIES_SRC, "utf8")) as Topo & {
+  objects: { counties: { geometries: (Geom & { id?: string })[] } };
+};
+// Keep the source arcs as they are (already simplified); only relabel the counties.
+const countyGeoms = ct.objects.counties.geometries
+  .filter((g) => g.id && US_STATE_FIPS[g.id.slice(0, 2)])
+  .map((g) => ({
+    type: g.type,
+    arcs: g.arcs,
+    properties: { code: `US-C-${g.id}`, name: `${nameOf(g)}, ${US_STATE_FIPS[g.id!.slice(0, 2)]}` },
+  }));
+const countiesOut = { ...ct, objects: { counties: { type: "GeometryCollection", geometries: countyGeoms } } };
+writeFileSync(COUNTIES_OUT, `${JSON.stringify(countiesOut)}\n`);
+console.log(`wrote ${COUNTIES_OUT}: ${countyGeoms.length} counties`);

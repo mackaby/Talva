@@ -25,6 +25,11 @@ describe("PQC map areas", () => {
     expect(slugs(reportsForArea("US-TX", pqcRegions).exact)).toEqual(["us-texas"]);
     expect(reportsForArea("US-CA", pqcRegions).exact).toHaveLength(0);
   });
+  it("puts a county inside its metro area and state", () => {
+    expect(areaChain("US-C-06075")).toEqual(["US-C-06075", "US-M-41860", "US-CA", "US-DIV-PA", "US-REG-W", "US"]);
+    expect(areaChain("US-M-41860")).toEqual(["US-M-41860", "US-CA", "US-DIV-PA", "US-REG-W", "US"]);
+    expect(slugs(reportsForArea("US-C-48201", pqcRegions).covering)).toEqual(["us-texas"]);
+  });
   it("nests a state inside its division, region and country", () => {
     expect(areaChain("US-TX")).toEqual(["US-TX", "US-DIV-WSC", "US-REG-S", "US"]);
     expect(areaChain("US-DIV-WSC")).toEqual(["US-DIV-WSC", "US-REG-S", "US"]);

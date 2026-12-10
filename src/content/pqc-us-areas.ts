@@ -71,6 +71,44 @@ export const US_STATE_CODES: Record<string, string> = {
   "Puerto Rico": "PR",
 };
 
+/** State FIPS codes (first two digits of a county FIPS code) to postal codes. */
+export const US_STATE_FIPS: Record<string, string> = {
+  "01": "AL", "02": "AK", "04": "AZ", "05": "AR", "06": "CA", "08": "CO", "09": "CT", "10": "DE",
+  "11": "DC", "12": "FL", "13": "GA", "15": "HI", "16": "ID", "17": "IL", "18": "IN", "19": "IA",
+  "20": "KS", "21": "KY", "22": "LA", "23": "ME", "24": "MD", "25": "MA", "26": "MI", "27": "MN",
+  "28": "MS", "29": "MO", "30": "MT", "31": "NE", "32": "NV", "33": "NH", "34": "NJ", "35": "NM",
+  "36": "NY", "37": "NC", "38": "ND", "39": "OH", "40": "OK", "41": "OR", "42": "PA", "44": "RI",
+  "45": "SC", "46": "SD", "47": "TN", "48": "TX", "49": "UT", "50": "VT", "51": "VA", "53": "WA",
+  "54": "WV", "55": "WI", "56": "WY", "72": "PR",
+};
+
+/**
+ * Census metropolitan statistical areas (OMB delineation, CBSA code) that a
+ * city report can cover, defined by their county FIPS codes. Add one entry per
+ * metro before publishing its report; the map lights up its counties.
+ * County codes: "US-C-<5-digit FIPS>". Metro codes: "US-M-<CBSA code>".
+ */
+export interface PqcUsMetro {
+  code: string;
+  name: string;
+  counties: string[];
+}
+
+export const pqcUsMetros: PqcUsMetro[] = [
+  {
+    code: "US-M-41860",
+    name: "San Francisco–Oakland–Fremont, CA",
+    counties: ["06001", "06013", "06041", "06075", "06081"],
+  },
+];
+
+const metrosByCounty = new Map<string, PqcUsMetro[]>();
+for (const metro of pqcUsMetros) {
+  for (const county of metro.counties) {
+    metrosByCounty.set(county, [...(metrosByCounty.get(county) ?? []), metro]);
+  }
+}
+
 const stateIndex = new Map<string, { division: PqcUsDivision; region: PqcUsRegion }>();
 for (const region of pqcUsRegions) {
   for (const division of region.divisions) {
@@ -99,6 +137,24 @@ export function pqcUsAreaChain(code: string): string[] {
     const found = stateIndex.get(postal);
     if (!found) return [code];
     return [code, found.division.code, found.region.code, US_NATION_CODE];
+  }
+
+  const county = code.match(/^US-C-(\d{5})$/)?.[1];
+  if (county) {
+    const postal = US_STATE_FIPS[county.slice(0, 2)];
+    const metros = (metrosByCounty.get(county) ?? []).map((m) => m.code);
+    return postal ? [code, ...metros, ...pqcUsAreaChain(`US-${postal}`)] : [code, ...metros];
+  }
+
+  const metro = pqcUsMetros.find((m) => m.code === code);
+  if (metro) {
+    const above: string[] = [];
+    for (const c of metro.counties) {
+      const postal = US_STATE_FIPS[c.slice(0, 2)];
+      if (!postal) continue;
+      for (const a of pqcUsAreaChain(`US-${postal}`)) if (!above.includes(a)) above.push(a);
+    }
+    return [code, ...above];
   }
 
   const division = code.match(/^US-DIV-/);

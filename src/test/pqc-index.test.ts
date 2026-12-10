@@ -197,3 +197,35 @@ describe("PQC Index routing", () => {
     }
   });
 });
+
+describe("PQC catalog map codes", () => {
+  it("resolves every catalog map code to a requestable unit", async () => {
+    const { findGeoUnitByMapCode } = await import("@/content/pqc-geo-catalog");
+    for (const unit of [...pqcCountries, ...pqcSubnationalRegions]) {
+      for (const code of unit.mapCodes) {
+        const found = findGeoUnitByMapCode(code)!;
+        expect(found).toBeDefined();
+        expect(findGeoUnitByCode(found.geoCode)).toBe(found);
+        expect(() => regionRequestSchema.parse({ geoCode: found.geoCode, requesterEmail: "a@example.com" })).not.toThrow();
+      }
+    }
+  });
+
+  it("maps NUTS polygon IDs to ISO catalog units", async () => {
+    const { findGeoUnitByMapCode } = await import("@/content/pqc-geo-catalog");
+    expect(findGeoUnitByMapCode("UK")?.geoCode).toBe("GB");
+    expect(findGeoUnitByMapCode("EL")?.geoCode).toBe("GR");
+    expect(findGeoUnitByMapCode("DE2")?.label).toMatch(/Bavaria/);
+    expect(findGeoUnitByMapCode("UKM")?.geoCode).toBe("UKM");
+    expect(findGeoUnitByMapCode("PL91")?.geoCode).toBe("PL9");
+    expect(findGeoUnitByMapCode("PL92")?.geoCode).toBe("PL9");
+  });
+
+  it("sends unsupported polygons to their nearest supported parent without claiming exact support", async () => {
+    const { findGeoUnitByMapCode, findNearestSupportedUnit } = await import("@/content/pqc-geo-catalog");
+    expect(findGeoUnitByMapCode("DE212")).toBeUndefined();
+    expect(findNearestSupportedUnit("DE212", "DE")?.geoCode).toBe("DE2");
+    expect(findGeoUnitByMapCode("US-M-41860")).toBeUndefined();
+    expect(findNearestSupportedUnit("US-M-41860", "US")?.geoCode).toBe("US-CA");
+  });
+});

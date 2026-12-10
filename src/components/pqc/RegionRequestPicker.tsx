@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { findGeoUnitByCode, getSubnationalUnitsForCountry, pqcCountriesOrdered } from "@/content/pqc-geo-catalog";
+import { findGeoUnitByCode, getSubnationalUnitsForCountry, pqcCountriesOrdered, pqcGeoLevelLabels, type PqcGeoLevel } from "@/content/pqc-geo-catalog";
 import { submitPqcRegionRequest, type RegionRequestResult } from "@/lib/pqc-request";
 
 export interface RegionRequestPreset {
@@ -13,6 +13,8 @@ export interface RegionRequestPreset {
   /** Changes on every map click so the same area can be re-applied. */
   nonce: number;
 }
+
+const LEVEL_ORDER: PqcGeoLevel[] = ["region", "division", "admin1", "nuts1", "nuts2", "nuts3"];
 
 export function RegionRequestPicker({ preset, onClose, onRestoreFocus }: { preset: RegionRequestPreset; onClose: () => void; onRestoreFocus: () => void }) {
   const nameId = useId();
@@ -29,6 +31,7 @@ export function RegionRequestPicker({ preset, onClose, onRestoreFocus }: { prese
   const label = preset.areaLabel ?? unit?.label ?? "a region";
   const countryCode = unit?.countryCode ?? preset.countryCode;
   const regions = getSubnationalUnitsForCountry(countryCode);
+  const groupLevels = LEVEL_ORDER.filter((level) => regions.some((region) => region.geoLevel === level));
   const inputClass = "mt-1.5 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -72,7 +75,11 @@ export function RegionRequestPicker({ preset, onClose, onRestoreFocus }: { prese
               <label htmlFor={regionId} className="text-sm font-medium">Region</label>
               <select id={regionId} className={inputClass} value={geoCode} onChange={(event) => { setGeoCode(event.target.value); setResult(null); }}>
                 <option value={countryCode}>Whole country</option>
-                {regions.map((region) => <option key={region.geoCode} value={region.geoCode}>{region.label}</option>)}
+                {groupLevels.map((level) => (
+                  <optgroup key={level} label={pqcGeoLevelLabels[level]}>
+                    {regions.filter((region) => region.geoLevel === level).map((region) => <option key={region.geoCode} value={region.geoCode}>{region.label} ({region.geoCode})</option>)}
+                  </optgroup>
+                ))}
               </select>
             </div>
           </div>
@@ -81,7 +88,7 @@ export function RegionRequestPicker({ preset, onClose, onRestoreFocus }: { prese
           <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm">
             <p className="font-medium">{preset.areaLabel ?? unit.label}</p>
             <p className="mt-1 text-xs text-muted-foreground">Sampling area: {unit.label} · {unit.geoCode}</p>
-            {preset.areaLabel && preset.geoCode === preset.countryCode && <p className="mt-2 text-xs text-muted-foreground">This location is not in our sampling catalogue yet. Your request includes the selected location, using its country as the sampling reference.</p>}
+            {preset.areaLabel && <p className="mt-2 text-xs text-muted-foreground">We don’t measure this location at its own level yet. Your request is for {unit.label} ({unit.geoCode}) and keeps the location you picked in the notes.</p>}
           </div>
         )}
         {unit?.publishedSlug ? (

@@ -1,6 +1,19 @@
 import rawCatalog from "./pqc-geo-catalog.json";
+import { areaChain } from "@/lib/pqc-map-areas";
 
-export type PqcGeoLevel = "country" | "admin1" | "metro";
+export type PqcGeoLevel = "country" | "region" | "division" | "admin1" | "nuts1" | "nuts2" | "nuts3";
+
+const GEO_LEVELS: PqcGeoLevel[] = ["country", "region", "division", "admin1", "nuts1", "nuts2", "nuts3"];
+
+export const pqcGeoLevelLabels: Record<PqcGeoLevel, string> = {
+  country: "Country",
+  region: "Regions",
+  division: "Divisions",
+  admin1: "States",
+  nuts1: "NUTS 1",
+  nuts2: "NUTS 2",
+  nuts3: "NUTS 3",
+};
 
 export interface PqcGeoUnit {
   geoCode: string;
@@ -8,6 +21,7 @@ export interface PqcGeoUnit {
   countryName: string;
   label: string;
   geoLevel: PqcGeoLevel;
+  mapCodes: string[];
   frameSizeN: number;
   plannedSampleN: number;
   expectedMoe95Pp: number | null;
@@ -16,6 +30,7 @@ export interface PqcGeoUnit {
 
 interface RawGeoUnit {
   geo_code: string;
+  map_codes?: string[];
   country_code: string;
   country_name: string;
   label: string;
@@ -27,6 +42,8 @@ interface RawGeoUnit {
 }
 
 interface RawGeoCatalog {
+  schema_version?: number;
+  supported_map_levels?: Record<string, unknown>;
   source: string;
   total_indexed_orgs: number;
   country_count: number;
@@ -60,10 +77,8 @@ function mapUnit(raw: RawGeoUnit): PqcGeoUnit {
     countryCode: raw.country_code,
     countryName,
     label,
-    geoLevel:
-      raw.geo_level === "metro" || raw.geo_level === "admin1"
-        ? raw.geo_level
-        : "country",
+    geoLevel: (GEO_LEVELS as string[]).includes(raw.geo_level) ? (raw.geo_level as PqcGeoLevel) : "country",
+    mapCodes: raw.map_codes ?? [],
     frameSizeN: raw.frame_size_n,
     plannedSampleN: raw.planned_sample_n,
     expectedMoe95Pp: raw.expected_moe95_pp,
@@ -118,4 +133,23 @@ export function findGeoUnitByCode(geoCode: string): PqcGeoUnit | undefined {
     pqcSubnationalRegions.find((r) => r.geoCode === geoCode) ??
     pqcCountries.find((c) => c.geoCode === geoCode)
   );
+}
+
+const byMapCode = new Map<string, PqcGeoUnit>();
+for (const unit of [...pqcCountries, ...pqcSubnationalRegions]) {
+  for (const code of unit.mapCodes) if (!byMapCode.has(code)) byMapCode.set(code, unit);
+}
+
+/** The catalog unit whose map_codes list this exact map polygon ID. */
+export function findGeoUnitByMapCode(mapCode: string): PqcGeoUnit | undefined {
+  return byMapCode.get(mapCode);
+}
+
+/** Nearest requestable unit for a polygon: the polygon itself, then each wider area, then the country. */
+export function findNearestSupportedUnit(mapCode: string, countryCode: string): PqcGeoUnit | undefined {
+  for (const code of areaChain(mapCode)) {
+    const unit = byMapCode.get(code);
+    if (unit) return unit;
+  }
+  return pqcCountries.find((c) => c.geoCode === countryCode);
 }

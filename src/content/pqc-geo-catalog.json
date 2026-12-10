@@ -1,11 +1,34 @@
 {
+  "schema_version": 2,
   "source": "bigpicture-companies-2023-q4-11plus",
+  "aggregate_only_verified": true,
   "total_indexed_orgs": 3921674,
   "country_count": 131,
-  "subnational_count": 95,
+  "subnational_count": 297,
+  "supported_map_levels": {
+    "us": [
+      "nation",
+      "regions",
+      "divisions",
+      "states"
+    ],
+    "us_unsupported": [
+      "metros"
+    ],
+    "europe": [
+      "nuts0",
+      "nuts1",
+      "nuts2",
+      "nuts3"
+    ],
+    "europe_note": "Sub-national support varies by country according to exact map_codes listed in regions[]. Only polygons whose code appears in countries[].map_codes or regions[].map_codes are directly requestable."
+  },
   "countries": [
     {
       "geo_code": "US",
+      "map_codes": [
+        "US"
+      ],
       "country_code": "US",
       "country_name": "United States",
       "label": "United States",
@@ -17,6 +40,7 @@
     },
     {
       "geo_code": "IN",
+      "map_codes": [],
       "country_code": "IN",
       "country_name": "India",
       "label": "India",
@@ -28,6 +52,9 @@
     },
     {
       "geo_code": "GB",
+      "map_codes": [
+        "UK"
+      ],
       "country_code": "GB",
       "country_name": "United Kingdom",
       "label": "United Kingdom",
@@ -39,6 +66,7 @@
     },
     {
       "geo_code": "BR",
+      "map_codes": [],
       "country_code": "BR",
       "country_name": "Brazil",
       "label": "Brazil",
@@ -50,6 +78,9 @@
     },
     {
       "geo_code": "DE",
+      "map_codes": [
+        "DE"
+      ],
       "country_code": "DE",
       "country_name": "Germany",
       "label": "Germany",
@@ -61,6 +92,9 @@
     },
     {
       "geo_code": "FR",
+      "map_codes": [
+        "FR"
+      ],
       "country_code": "FR",
       "country_name": "France",
       "label": "France",
@@ -72,6 +106,7 @@
     },
     {
       "geo_code": "CA",
+      "map_codes": [],
       "country_code": "CA",
       "country_name": "Canada",
       "label": "Canada",
@@ -83,6 +118,9 @@
     },
     {
       "geo_code": "ES",
+      "map_codes": [
+        "ES"
+      ],
       "country_code": "ES",
       "country_name": "Spain",
       "label": "Spain",
@@ -94,6 +132,9 @@
     },
     {
       "geo_code": "NL",
+      "map_codes": [
+        "NL"
+      ],
       "country_code": "NL",
       "country_name": "Netherlands",
       "label": "Netherlands",
@@ -105,6 +146,7 @@
     },
     {
       "geo_code": "AU",
+      "map_codes": [],
       "country_code": "AU",
       "country_name": "Australia",
       "label": "Australia",
@@ -116,6 +158,9 @@
     },
     {
       "geo_code": "IT",
+      "map_codes": [
+        "IT"
+      ],
       "country_code": "IT",
       "country_name": "Italy",
       "label": "Italy",
@@ -127,6 +172,7 @@
     },
     {
       "geo_code": "CN",
+      "map_codes": [],
       "country_code": "CN",
       "country_name": "China",
       "label": "China",
@@ -138,6 +184,9 @@
     },
     {
       "geo_code": "TR",
+      "map_codes": [
+        "TR"
+      ],
       "country_code": "TR",
       "country_name": "Turkey",
       "label": "Turkey",
@@ -149,6 +198,7 @@
     },
     {
       "geo_code": "MX",
+      "map_codes": [],
       "country_code": "MX",
       "country_name": "Mexico",
       "label": "Mexico",
@@ -160,6 +210,7 @@
     },
     {
       "geo_code": "AE",
+      "map_codes": [],
       "country_code": "AE",
       "country_name": "United Arab Emirates",
       "label": "United Arab Emirates",
@@ -171,6 +222,7 @@
     },
     {
       "geo_code": "ID",
+      "map_codes": [],
       "country_code": "ID",
       "country_name": "Indonesia",
       "label": "Indonesia",
@@ -182,6 +234,9 @@
     },
     {
       "geo_code": "CH",
+      "map_codes": [
+        "CH"
+      ],
       "country_code": "CH",
       "country_name": "Switzerland",
       "label": "Switzerland",
@@ -193,6 +248,9 @@
     },
     {
       "geo_code": "PL",
+      "map_codes": [
+        "PL"
+      ],
       "country_code": "PL",
       "country_name": "Poland",
       "label": "Poland",
@@ -204,6 +262,7 @@
     },
     {
       "geo_code": "ZA",
+      "map_codes": [],
       "country_code": "ZA",
       "country_name": "South Africa",
       "label": "South Africa",
@@ -215,6 +274,7 @@
     },
     {
       "geo_code": "PK",
+      "map_codes": [],
       "country_code": "PK",
       "country_name": "Pakistan",
       "label": "Pakistan",
@@ -226,6 +286,9 @@
     },
     {
       "geo_code": "BE",
+      "map_codes": [
+        "BE"
+      ],
       "country_code": "BE",
       "country_name": "Belgium",
       "label": "Belgium",
@@ -237,6 +300,7 @@
     },
     {
       "geo_code": "AR",
+      "map_codes": [],
       "country_code": "AR",
       "country_name": "Argentina",
       "label": "Argentina",
@@ -248,6 +312,7 @@
     },
     {
       "geo_code": "CO",
+      "map_codes": [],
       "country_code": "CO",
       "country_name": "Colombia",
       "label": "Colombia",
@@ -259,6 +324,7 @@
     },
     {
       "geo_code": "NG",
+      "map_codes": [],
       "country_code": "NG",
       "country_name": "Nigeria",
       "label": "Nigeria",
@@ -270,6 +336,7 @@
     },
     {
       "geo_code": "SG",
+      "map_codes": [],
       "country_code": "SG",
       "country_name": "Singapore",
       "label": "Singapore",
@@ -281,6 +348,9 @@
     },
     {
       "geo_code": "SE",
+      "map_codes": [
+        "SE"
+      ],
       "country_code": "SE",
       "country_name": "Sweden",
       "label": "Sweden",
@@ -292,6 +362,9 @@
     },
     {
       "geo_code": "PT",
+      "map_codes": [
+        "PT"
+      ],
       "country_code": "PT",
       "country_name": "Portugal",
       "label": "Portugal",
@@ -303,6 +376,9 @@
     },
     {
       "geo_code": "DK",
+      "map_codes": [
+        "DK"
+      ],
       "country_code": "DK",
       "country_name": "Denmark",
       "label": "Denmark",
@@ -314,6 +390,7 @@
     },
     {
       "geo_code": "EG",
+      "map_codes": [],
       "country_code": "EG",
       "country_name": "Egypt",
       "label": "Egypt",
@@ -325,9 +402,10 @@
     },
     {
       "geo_code": "IR",
+      "map_codes": [],
       "country_code": "IR",
-      "country_name": "Iran",
-      "label": "Iran",
+      "country_name": "IR",
+      "label": "IR",
       "geo_level": "country",
       "frame_size_n": 19675,
       "planned_sample_n": 500,
@@ -336,6 +414,7 @@
     },
     {
       "geo_code": "PE",
+      "map_codes": [],
       "country_code": "PE",
       "country_name": "Peru",
       "label": "Peru",
@@ -347,6 +426,7 @@
     },
     {
       "geo_code": "MY",
+      "map_codes": [],
       "country_code": "MY",
       "country_name": "Malaysia",
       "label": "Malaysia",
@@ -358,6 +438,7 @@
     },
     {
       "geo_code": "CL",
+      "map_codes": [],
       "country_code": "CL",
       "country_name": "Chile",
       "label": "Chile",
@@ -369,6 +450,7 @@
     },
     {
       "geo_code": "BD",
+      "map_codes": [],
       "country_code": "BD",
       "country_name": "Bangladesh",
       "label": "Bangladesh",
@@ -380,6 +462,7 @@
     },
     {
       "geo_code": "VN",
+      "map_codes": [],
       "country_code": "VN",
       "country_name": "Vietnam",
       "label": "Vietnam",
@@ -391,6 +474,7 @@
     },
     {
       "geo_code": "SA",
+      "map_codes": [],
       "country_code": "SA",
       "country_name": "Saudi Arabia",
       "label": "Saudi Arabia",
@@ -402,6 +486,9 @@
     },
     {
       "geo_code": "CZ",
+      "map_codes": [
+        "CZ"
+      ],
       "country_code": "CZ",
       "country_name": "Czechia",
       "label": "Czechia",
@@ -413,6 +500,9 @@
     },
     {
       "geo_code": "IE",
+      "map_codes": [
+        "IE"
+      ],
       "country_code": "IE",
       "country_name": "Ireland",
       "label": "Ireland",
@@ -424,6 +514,7 @@
     },
     {
       "geo_code": "NZ",
+      "map_codes": [],
       "country_code": "NZ",
       "country_name": "New Zealand",
       "label": "New Zealand",
@@ -435,6 +526,9 @@
     },
     {
       "geo_code": "NO",
+      "map_codes": [
+        "NO"
+      ],
       "country_code": "NO",
       "country_name": "Norway",
       "label": "Norway",
@@ -446,6 +540,7 @@
     },
     {
       "geo_code": "JP",
+      "map_codes": [],
       "country_code": "JP",
       "country_name": "Japan",
       "label": "Japan",
@@ -457,6 +552,9 @@
     },
     {
       "geo_code": "AT",
+      "map_codes": [
+        "AT"
+      ],
       "country_code": "AT",
       "country_name": "Austria",
       "label": "Austria",
@@ -468,6 +566,7 @@
     },
     {
       "geo_code": "RU",
+      "map_codes": [],
       "country_code": "RU",
       "country_name": "Russia",
       "label": "Russia",
@@ -479,6 +578,7 @@
     },
     {
       "geo_code": "PH",
+      "map_codes": [],
       "country_code": "PH",
       "country_name": "Philippines",
       "label": "Philippines",
@@ -490,6 +590,7 @@
     },
     {
       "geo_code": "UA",
+      "map_codes": [],
       "country_code": "UA",
       "country_name": "Ukraine",
       "label": "Ukraine",
@@ -501,6 +602,7 @@
     },
     {
       "geo_code": "HK",
+      "map_codes": [],
       "country_code": "HK",
       "country_name": "Hong Kong",
       "label": "Hong Kong",
@@ -512,6 +614,9 @@
     },
     {
       "geo_code": "FI",
+      "map_codes": [
+        "FI"
+      ],
       "country_code": "FI",
       "country_name": "Finland",
       "label": "Finland",
@@ -523,6 +628,9 @@
     },
     {
       "geo_code": "RO",
+      "map_codes": [
+        "RO"
+      ],
       "country_code": "RO",
       "country_name": "Romania",
       "label": "Romania",
@@ -534,6 +642,7 @@
     },
     {
       "geo_code": "IL",
+      "map_codes": [],
       "country_code": "IL",
       "country_name": "Israel",
       "label": "Israel",
@@ -545,6 +654,9 @@
     },
     {
       "geo_code": "GR",
+      "map_codes": [
+        "EL"
+      ],
       "country_code": "GR",
       "country_name": "Greece",
       "label": "Greece",
@@ -556,6 +668,7 @@
     },
     {
       "geo_code": "KE",
+      "map_codes": [],
       "country_code": "KE",
       "country_name": "Kenya",
       "label": "Kenya",
@@ -567,6 +680,7 @@
     },
     {
       "geo_code": "TH",
+      "map_codes": [],
       "country_code": "TH",
       "country_name": "Thailand",
       "label": "Thailand",
@@ -578,6 +692,9 @@
     },
     {
       "geo_code": "HU",
+      "map_codes": [
+        "HU"
+      ],
       "country_code": "HU",
       "country_name": "Hungary",
       "label": "Hungary",
@@ -589,6 +706,7 @@
     },
     {
       "geo_code": "KR",
+      "map_codes": [],
       "country_code": "KR",
       "country_name": "South Korea",
       "label": "South Korea",
@@ -600,6 +718,7 @@
     },
     {
       "geo_code": "LK",
+      "map_codes": [],
       "country_code": "LK",
       "country_name": "Sri Lanka",
       "label": "Sri Lanka",
@@ -611,6 +730,7 @@
     },
     {
       "geo_code": "EC",
+      "map_codes": [],
       "country_code": "EC",
       "country_name": "Ecuador",
       "label": "Ecuador",
@@ -622,6 +742,7 @@
     },
     {
       "geo_code": "TW",
+      "map_codes": [],
       "country_code": "TW",
       "country_name": "Taiwan",
       "label": "Taiwan",
@@ -633,6 +754,9 @@
     },
     {
       "geo_code": "BG",
+      "map_codes": [
+        "BG"
+      ],
       "country_code": "BG",
       "country_name": "Bulgaria",
       "label": "Bulgaria",
@@ -644,6 +768,9 @@
     },
     {
       "geo_code": "LT",
+      "map_codes": [
+        "LT"
+      ],
       "country_code": "LT",
       "country_name": "Lithuania",
       "label": "Lithuania",
@@ -655,6 +782,9 @@
     },
     {
       "geo_code": "RS",
+      "map_codes": [
+        "RS"
+      ],
       "country_code": "RS",
       "country_name": "Serbia",
       "label": "Serbia",
@@ -666,6 +796,7 @@
     },
     {
       "geo_code": "QA",
+      "map_codes": [],
       "country_code": "QA",
       "country_name": "Qatar",
       "label": "Qatar",
@@ -677,9 +808,10 @@
     },
     {
       "geo_code": "NP",
+      "map_codes": [],
       "country_code": "NP",
-      "country_name": "Nepal",
-      "label": "Nepal",
+      "country_name": "NP",
+      "label": "NP",
       "geo_level": "country",
       "frame_size_n": 4857,
       "planned_sample_n": 500,
@@ -688,6 +820,7 @@
     },
     {
       "geo_code": "GH",
+      "map_codes": [],
       "country_code": "GH",
       "country_name": "Ghana",
       "label": "Ghana",
@@ -699,6 +832,9 @@
     },
     {
       "geo_code": "SK",
+      "map_codes": [
+        "SK"
+      ],
       "country_code": "SK",
       "country_name": "Slovakia",
       "label": "Slovakia",
@@ -710,6 +846,9 @@
     },
     {
       "geo_code": "HR",
+      "map_codes": [
+        "HR"
+      ],
       "country_code": "HR",
       "country_name": "Croatia",
       "label": "Croatia",
@@ -721,6 +860,7 @@
     },
     {
       "geo_code": "JO",
+      "map_codes": [],
       "country_code": "JO",
       "country_name": "Jordan",
       "label": "Jordan",
@@ -732,6 +872,7 @@
     },
     {
       "geo_code": "TN",
+      "map_codes": [],
       "country_code": "TN",
       "country_name": "Tunisia",
       "label": "Tunisia",
@@ -743,6 +884,9 @@
     },
     {
       "geo_code": "CY",
+      "map_codes": [
+        "CY"
+      ],
       "country_code": "CY",
       "country_name": "Cyprus",
       "label": "Cyprus",
@@ -754,6 +898,9 @@
     },
     {
       "geo_code": "EE",
+      "map_codes": [
+        "EE"
+      ],
       "country_code": "EE",
       "country_name": "Estonia",
       "label": "Estonia",
@@ -765,6 +912,7 @@
     },
     {
       "geo_code": "VE",
+      "map_codes": [],
       "country_code": "VE",
       "country_name": "Venezuela",
       "label": "Venezuela",
@@ -776,6 +924,7 @@
     },
     {
       "geo_code": "LB",
+      "map_codes": [],
       "country_code": "LB",
       "country_name": "Lebanon",
       "label": "Lebanon",
@@ -787,6 +936,7 @@
     },
     {
       "geo_code": "UY",
+      "map_codes": [],
       "country_code": "UY",
       "country_name": "Uruguay",
       "label": "Uruguay",
@@ -798,6 +948,7 @@
     },
     {
       "geo_code": "KW",
+      "map_codes": [],
       "country_code": "KW",
       "country_name": "Kuwait",
       "label": "Kuwait",
@@ -809,130 +960,148 @@
     },
     {
       "geo_code": "GE",
+      "map_codes": [],
       "country_code": "GE",
       "country_name": "Georgia",
       "label": "Georgia",
       "geo_level": "country",
       "frame_size_n": 3357,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "SI",
+      "map_codes": [
+        "SI"
+      ],
       "country_code": "SI",
       "country_name": "Slovenia",
       "label": "Slovenia",
       "geo_level": "country",
       "frame_size_n": 3305,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "GT",
+      "map_codes": [],
       "country_code": "GT",
       "country_name": "Guatemala",
       "label": "Guatemala",
       "geo_level": "country",
       "frame_size_n": 3272,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "MA",
+      "map_codes": [],
       "country_code": "MA",
       "country_name": "Morocco",
       "label": "Morocco",
       "geo_level": "country",
       "frame_size_n": 3239,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "LV",
+      "map_codes": [
+        "LV"
+      ],
       "country_code": "LV",
       "country_name": "Latvia",
       "label": "Latvia",
       "geo_level": "country",
       "frame_size_n": 3115,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "LU",
+      "map_codes": [
+        "LU"
+      ],
       "country_code": "LU",
       "country_name": "Luxembourg",
       "label": "Luxembourg",
       "geo_level": "country",
       "frame_size_n": 3069,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "DZ",
+      "map_codes": [],
       "country_code": "DZ",
-      "country_name": "Algeria",
-      "label": "Algeria",
+      "country_name": "DZ",
+      "label": "DZ",
       "geo_level": "country",
       "frame_size_n": 3029,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "DO",
+      "map_codes": [],
       "country_code": "DO",
       "country_name": "Dominican Republic",
       "label": "Dominican Republic",
       "geo_level": "country",
       "frame_size_n": 2902,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "UG",
+      "map_codes": [],
       "country_code": "UG",
-      "country_name": "Uganda",
-      "label": "Uganda",
+      "country_name": "UG",
+      "label": "UG",
       "geo_level": "country",
       "frame_size_n": 2763,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "CR",
+      "map_codes": [],
       "country_code": "CR",
       "country_name": "Costa Rica",
       "label": "Costa Rica",
       "geo_level": "country",
       "frame_size_n": 2729,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "IQ",
+      "map_codes": [],
       "country_code": "IQ",
-      "country_name": "Iraq",
-      "label": "Iraq",
+      "country_name": "IQ",
+      "label": "IQ",
       "geo_level": "country",
       "frame_size_n": 2672,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "TZ",
+      "map_codes": [],
       "country_code": "TZ",
-      "country_name": "Tanzania",
-      "label": "Tanzania",
+      "country_name": "TZ",
+      "label": "TZ",
       "geo_level": "country",
       "frame_size_n": 2456,
       "planned_sample_n": 500,
@@ -941,9 +1110,10 @@
     },
     {
       "geo_code": "KH",
+      "map_codes": [],
       "country_code": "KH",
-      "country_name": "Cambodia",
-      "label": "Cambodia",
+      "country_name": "KH",
+      "label": "KH",
       "geo_level": "country",
       "frame_size_n": 2286,
       "planned_sample_n": 500,
@@ -952,9 +1122,10 @@
     },
     {
       "geo_code": "ZW",
+      "map_codes": [],
       "country_code": "ZW",
-      "country_name": "Zimbabwe",
-      "label": "Zimbabwe",
+      "country_name": "ZW",
+      "label": "ZW",
       "geo_level": "country",
       "frame_size_n": 2206,
       "planned_sample_n": 500,
@@ -963,6 +1134,7 @@
     },
     {
       "geo_code": "KZ",
+      "map_codes": [],
       "country_code": "KZ",
       "country_name": "Kazakhstan",
       "label": "Kazakhstan",
@@ -974,9 +1146,10 @@
     },
     {
       "geo_code": "SN",
+      "map_codes": [],
       "country_code": "SN",
-      "country_name": "Senegal",
-      "label": "Senegal",
+      "country_name": "SN",
+      "label": "SN",
       "geo_level": "country",
       "frame_size_n": 2087,
       "planned_sample_n": 500,
@@ -985,9 +1158,10 @@
     },
     {
       "geo_code": "CI",
+      "map_codes": [],
       "country_code": "CI",
-      "country_name": "Côte d’Ivoire",
-      "label": "Côte d’Ivoire",
+      "country_name": "CI",
+      "label": "CI",
       "geo_level": "country",
       "frame_size_n": 2062,
       "planned_sample_n": 500,
@@ -996,9 +1170,10 @@
     },
     {
       "geo_code": "AM",
+      "map_codes": [],
       "country_code": "AM",
-      "country_name": "Armenia",
-      "label": "Armenia",
+      "country_name": "AM",
+      "label": "AM",
       "geo_level": "country",
       "frame_size_n": 2054,
       "planned_sample_n": 500,
@@ -1007,9 +1182,10 @@
     },
     {
       "geo_code": "OM",
+      "map_codes": [],
       "country_code": "OM",
-      "country_name": "Oman",
-      "label": "Oman",
+      "country_name": "OM",
+      "label": "OM",
       "geo_level": "country",
       "frame_size_n": 2053,
       "planned_sample_n": 500,
@@ -1018,9 +1194,10 @@
     },
     {
       "geo_code": "AZ",
+      "map_codes": [],
       "country_code": "AZ",
-      "country_name": "Azerbaijan",
-      "label": "Azerbaijan",
+      "country_name": "AZ",
+      "label": "AZ",
       "geo_level": "country",
       "frame_size_n": 1975,
       "planned_sample_n": 500,
@@ -1029,6 +1206,7 @@
     },
     {
       "geo_code": "BY",
+      "map_codes": [],
       "country_code": "BY",
       "country_name": "Belarus",
       "label": "Belarus",
@@ -1040,9 +1218,10 @@
     },
     {
       "geo_code": "MM",
+      "map_codes": [],
       "country_code": "MM",
-      "country_name": "Myanmar (Burma)",
-      "label": "Myanmar (Burma)",
+      "country_name": "MM",
+      "label": "MM",
       "geo_level": "country",
       "frame_size_n": 1881,
       "planned_sample_n": 500,
@@ -1051,9 +1230,10 @@
     },
     {
       "geo_code": "MU",
+      "map_codes": [],
       "country_code": "MU",
-      "country_name": "Mauritius",
-      "label": "Mauritius",
+      "country_name": "MU",
+      "label": "MU",
       "geo_level": "country",
       "frame_size_n": 1647,
       "planned_sample_n": 500,
@@ -1062,6 +1242,7 @@
     },
     {
       "geo_code": "PA",
+      "map_codes": [],
       "country_code": "PA",
       "country_name": "Panama",
       "label": "Panama",
@@ -1073,6 +1254,7 @@
     },
     {
       "geo_code": "PR",
+      "map_codes": [],
       "country_code": "PR",
       "country_name": "Puerto Rico",
       "label": "Puerto Rico",
@@ -1084,9 +1266,10 @@
     },
     {
       "geo_code": "ET",
+      "map_codes": [],
       "country_code": "ET",
-      "country_name": "Ethiopia",
-      "label": "Ethiopia",
+      "country_name": "ET",
+      "label": "ET",
       "geo_level": "country",
       "frame_size_n": 1619,
       "planned_sample_n": 500,
@@ -1095,9 +1278,10 @@
     },
     {
       "geo_code": "AO",
+      "map_codes": [],
       "country_code": "AO",
-      "country_name": "Angola",
-      "label": "Angola",
+      "country_name": "AO",
+      "label": "AO",
       "geo_level": "country",
       "frame_size_n": 1592,
       "planned_sample_n": 500,
@@ -1106,9 +1290,10 @@
     },
     {
       "geo_code": "BA",
+      "map_codes": [],
       "country_code": "BA",
-      "country_name": "Bosnia & Herzegovina",
-      "label": "Bosnia & Herzegovina",
+      "country_name": "BA",
+      "label": "BA",
       "geo_level": "country",
       "frame_size_n": 1583,
       "planned_sample_n": 500,
@@ -1117,9 +1302,10 @@
     },
     {
       "geo_code": "PY",
+      "map_codes": [],
       "country_code": "PY",
-      "country_name": "Paraguay",
-      "label": "Paraguay",
+      "country_name": "PY",
+      "label": "PY",
       "geo_level": "country",
       "frame_size_n": 1533,
       "planned_sample_n": 500,
@@ -1128,9 +1314,10 @@
     },
     {
       "geo_code": "SV",
+      "map_codes": [],
       "country_code": "SV",
-      "country_name": "El Salvador",
-      "label": "El Salvador",
+      "country_name": "SV",
+      "label": "SV",
       "geo_level": "country",
       "frame_size_n": 1508,
       "planned_sample_n": 500,
@@ -1139,9 +1326,10 @@
     },
     {
       "geo_code": "CM",
+      "map_codes": [],
       "country_code": "CM",
-      "country_name": "Cameroon",
-      "label": "Cameroon",
+      "country_name": "CM",
+      "label": "CM",
       "geo_level": "country",
       "frame_size_n": 1402,
       "planned_sample_n": 500,
@@ -1150,9 +1338,12 @@
     },
     {
       "geo_code": "MK",
+      "map_codes": [
+        "MK"
+      ],
       "country_code": "MK",
-      "country_name": "North Macedonia",
-      "label": "North Macedonia",
+      "country_name": "MK",
+      "label": "MK",
       "geo_level": "country",
       "frame_size_n": 1380,
       "planned_sample_n": 500,
@@ -1161,9 +1352,10 @@
     },
     {
       "geo_code": "ZM",
+      "map_codes": [],
       "country_code": "ZM",
-      "country_name": "Zambia",
-      "label": "Zambia",
+      "country_name": "ZM",
+      "label": "ZM",
       "geo_level": "country",
       "frame_size_n": 1235,
       "planned_sample_n": 500,
@@ -1172,9 +1364,10 @@
     },
     {
       "geo_code": "UZ",
+      "map_codes": [],
       "country_code": "UZ",
-      "country_name": "Uzbekistan",
-      "label": "Uzbekistan",
+      "country_name": "UZ",
+      "label": "UZ",
       "geo_level": "country",
       "frame_size_n": 1233,
       "planned_sample_n": 500,
@@ -1183,9 +1376,10 @@
     },
     {
       "geo_code": "BO",
+      "map_codes": [],
       "country_code": "BO",
-      "country_name": "Bolivia",
-      "label": "Bolivia",
+      "country_name": "BO",
+      "label": "BO",
       "geo_level": "country",
       "frame_size_n": 1201,
       "planned_sample_n": 500,
@@ -1194,9 +1388,10 @@
     },
     {
       "geo_code": "HN",
+      "map_codes": [],
       "country_code": "HN",
-      "country_name": "Honduras",
-      "label": "Honduras",
+      "country_name": "HN",
+      "label": "HN",
       "geo_level": "country",
       "frame_size_n": 1134,
       "planned_sample_n": 500,
@@ -1205,9 +1400,10 @@
     },
     {
       "geo_code": "AF",
+      "map_codes": [],
       "country_code": "AF",
-      "country_name": "Afghanistan",
-      "label": "Afghanistan",
+      "country_name": "AF",
+      "label": "AF",
       "geo_level": "country",
       "frame_size_n": 1133,
       "planned_sample_n": 500,
@@ -1216,9 +1412,10 @@
     },
     {
       "geo_code": "CD",
+      "map_codes": [],
       "country_code": "CD",
-      "country_name": "Congo - Kinshasa",
-      "label": "Congo - Kinshasa",
+      "country_name": "CD",
+      "label": "CD",
       "geo_level": "country",
       "frame_size_n": 1110,
       "planned_sample_n": 500,
@@ -1227,9 +1424,10 @@
     },
     {
       "geo_code": "BH",
+      "map_codes": [],
       "country_code": "BH",
-      "country_name": "Bahrain",
-      "label": "Bahrain",
+      "country_name": "BH",
+      "label": "BH",
       "geo_level": "country",
       "frame_size_n": 1074,
       "planned_sample_n": 500,
@@ -1238,9 +1436,10 @@
     },
     {
       "geo_code": "MZ",
+      "map_codes": [],
       "country_code": "MZ",
-      "country_name": "Mozambique",
-      "label": "Mozambique",
+      "country_name": "MZ",
+      "label": "MZ",
       "geo_level": "country",
       "frame_size_n": 1069,
       "planned_sample_n": 500,
@@ -1249,6 +1448,9 @@
     },
     {
       "geo_code": "IS",
+      "map_codes": [
+        "IS"
+      ],
       "country_code": "IS",
       "country_name": "Iceland",
       "label": "Iceland",
@@ -1260,9 +1462,12 @@
     },
     {
       "geo_code": "AL",
+      "map_codes": [
+        "AL"
+      ],
       "country_code": "AL",
-      "country_name": "Albania",
-      "label": "Albania",
+      "country_name": "AL",
+      "label": "AL",
       "geo_level": "country",
       "frame_size_n": 982,
       "planned_sample_n": 491,
@@ -1271,9 +1476,10 @@
     },
     {
       "geo_code": "TT",
+      "map_codes": [],
       "country_code": "TT",
-      "country_name": "Trinidad & Tobago",
-      "label": "Trinidad & Tobago",
+      "country_name": "TT",
+      "label": "TT",
       "geo_level": "country",
       "frame_size_n": 963,
       "planned_sample_n": 482,
@@ -1282,9 +1488,10 @@
     },
     {
       "geo_code": "JM",
+      "map_codes": [],
       "country_code": "JM",
-      "country_name": "Jamaica",
-      "label": "Jamaica",
+      "country_name": "JM",
+      "label": "JM",
       "geo_level": "country",
       "frame_size_n": 940,
       "planned_sample_n": 470,
@@ -1293,9 +1500,10 @@
     },
     {
       "geo_code": "MD",
+      "map_codes": [],
       "country_code": "MD",
-      "country_name": "Moldova",
-      "label": "Moldova",
+      "country_name": "MD",
+      "label": "MD",
       "geo_level": "country",
       "frame_size_n": 927,
       "planned_sample_n": 464,
@@ -1304,9 +1512,10 @@
     },
     {
       "geo_code": "SD",
+      "map_codes": [],
       "country_code": "SD",
-      "country_name": "Sudan",
-      "label": "Sudan",
+      "country_name": "SD",
+      "label": "SD",
       "geo_level": "country",
       "frame_size_n": 881,
       "planned_sample_n": 441,
@@ -1315,6 +1524,9 @@
     },
     {
       "geo_code": "MT",
+      "map_codes": [
+        "MT"
+      ],
       "country_code": "MT",
       "country_name": "Malta",
       "label": "Malta",
@@ -1326,9 +1538,10 @@
     },
     {
       "geo_code": "MG",
+      "map_codes": [],
       "country_code": "MG",
-      "country_name": "Madagascar",
-      "label": "Madagascar",
+      "country_name": "MG",
+      "label": "MG",
       "geo_level": "country",
       "frame_size_n": 805,
       "planned_sample_n": 403,
@@ -1337,9 +1550,10 @@
     },
     {
       "geo_code": "RW",
+      "map_codes": [],
       "country_code": "RW",
-      "country_name": "Rwanda",
-      "label": "Rwanda",
+      "country_name": "RW",
+      "label": "RW",
       "geo_level": "country",
       "frame_size_n": 797,
       "planned_sample_n": 399,
@@ -1348,9 +1562,10 @@
     },
     {
       "geo_code": "LY",
+      "map_codes": [],
       "country_code": "LY",
-      "country_name": "Libya",
-      "label": "Libya",
+      "country_name": "LY",
+      "label": "LY",
       "geo_level": "country",
       "frame_size_n": 728,
       "planned_sample_n": 364,
@@ -1359,9 +1574,10 @@
     },
     {
       "geo_code": "NI",
+      "map_codes": [],
       "country_code": "NI",
-      "country_name": "Nicaragua",
-      "label": "Nicaragua",
+      "country_name": "NI",
+      "label": "NI",
       "geo_level": "country",
       "frame_size_n": 704,
       "planned_sample_n": 352,
@@ -1370,9 +1586,10 @@
     },
     {
       "geo_code": "MV",
+      "map_codes": [],
       "country_code": "MV",
-      "country_name": "Maldives",
-      "label": "Maldives",
+      "country_name": "MV",
+      "label": "MV",
       "geo_level": "country",
       "frame_size_n": 687,
       "planned_sample_n": 344,
@@ -1381,9 +1598,10 @@
     },
     {
       "geo_code": "BJ",
+      "map_codes": [],
       "country_code": "BJ",
-      "country_name": "Benin",
-      "label": "Benin",
+      "country_name": "BJ",
+      "label": "BJ",
       "geo_level": "country",
       "frame_size_n": 660,
       "planned_sample_n": 330,
@@ -1392,42 +1610,46 @@
     },
     {
       "geo_code": "RE",
+      "map_codes": [],
       "country_code": "RE",
-      "country_name": "Réunion",
-      "label": "Réunion",
+      "country_name": "RE",
+      "label": "RE",
       "geo_level": "country",
       "frame_size_n": 613,
       "planned_sample_n": 307,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "BW",
+      "map_codes": [],
       "country_code": "BW",
-      "country_name": "Botswana",
-      "label": "Botswana",
+      "country_name": "BW",
+      "label": "BW",
       "geo_level": "country",
       "frame_size_n": 610,
       "planned_sample_n": 305,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "MC",
+      "map_codes": [],
       "country_code": "MC",
-      "country_name": "Monaco",
-      "label": "Monaco",
+      "country_name": "MC",
+      "label": "MC",
       "geo_level": "country",
       "frame_size_n": 590,
       "planned_sample_n": 295,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 4.0,
       "published_slug": null
     },
     {
       "geo_code": "PS",
+      "map_codes": [],
       "country_code": "PS",
-      "country_name": "Palestinian Territories",
-      "label": "Palestinian Territories",
+      "country_name": "PS",
+      "label": "PS",
       "geo_level": "country",
       "frame_size_n": 545,
       "planned_sample_n": 273,
@@ -1436,9 +1658,10 @@
     },
     {
       "geo_code": "SY",
+      "map_codes": [],
       "country_code": "SY",
-      "country_name": "Syria",
-      "label": "Syria",
+      "country_name": "SY",
+      "label": "SY",
       "geo_level": "country",
       "frame_size_n": 519,
       "planned_sample_n": 260,
@@ -1448,590 +1671,150 @@
   ],
   "regions": [
     {
-      "geo_code": "SE110",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Stockholm",
-      "geo_level": "metro",
-      "frame_size_n": 9714,
+      "geo_code": "US-AL",
+      "map_codes": [
+        "US-AL"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Alabama",
+      "geo_level": "admin1",
+      "frame_size_n": 9975,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.3,
       "published_slug": null
     },
     {
-      "geo_code": "SE224",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Skåne & Öresund",
-      "geo_level": "metro",
-      "frame_size_n": 2066,
+      "geo_code": "US-AK",
+      "map_codes": [
+        "US-AK"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Alaska",
+      "geo_level": "admin1",
+      "frame_size_n": 1995,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 3.8,
-      "published_slug": "skane-oresund"
-    },
-    {
-      "geo_code": "SE232",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Västra Götaland (Gothenburg)",
-      "geo_level": "metro",
-      "frame_size_n": 1233,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 3.4,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE123",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Östergötland (Linköping / Norrköping)",
-      "geo_level": "admin1",
-      "frame_size_n": 560,
-      "planned_sample_n": 280,
-      "expected_moe95_pp": 4.1,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE121",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Uppsala",
-      "geo_level": "admin1",
-      "frame_size_n": 377,
-      "planned_sample_n": 189,
-      "expected_moe95_pp": 5,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE125",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Västmanland (Västerås)",
-      "geo_level": "admin1",
-      "frame_size_n": 340,
-      "planned_sample_n": 170,
-      "expected_moe95_pp": 5.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE124",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Örebro",
-      "geo_level": "admin1",
-      "frame_size_n": 303,
-      "planned_sample_n": 152,
-      "expected_moe95_pp": 5.6,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE331",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Västerbotten (Umeå)",
-      "geo_level": "admin1",
-      "frame_size_n": 286,
-      "planned_sample_n": 143,
-      "expected_moe95_pp": 5.8,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE211",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Jönköping",
-      "geo_level": "admin1",
-      "frame_size_n": 290,
-      "planned_sample_n": 145,
-      "expected_moe95_pp": 5.8,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE332",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Norrbotten (Luleå)",
-      "geo_level": "admin1",
-      "frame_size_n": 274,
-      "planned_sample_n": 137,
-      "expected_moe95_pp": 5.9,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE312",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Dalarna",
-      "geo_level": "admin1",
-      "frame_size_n": 235,
-      "planned_sample_n": 118,
-      "expected_moe95_pp": 6.4,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE231",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Halland",
-      "geo_level": "admin1",
-      "frame_size_n": 188,
-      "planned_sample_n": 94,
-      "expected_moe95_pp": 7.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE321",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Västernorrland",
-      "geo_level": "admin1",
-      "frame_size_n": 184,
-      "planned_sample_n": 92,
-      "expected_moe95_pp": 7.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE213",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Kalmar",
-      "geo_level": "admin1",
-      "frame_size_n": 181,
-      "planned_sample_n": 91,
-      "expected_moe95_pp": 7.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE311",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Värmland (Karlstad)",
-      "geo_level": "admin1",
-      "frame_size_n": 170,
-      "planned_sample_n": 85,
-      "expected_moe95_pp": 7.5,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE122",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Södermanland",
-      "geo_level": "admin1",
-      "frame_size_n": 161,
-      "planned_sample_n": 81,
-      "expected_moe95_pp": 7.7,
-      "published_slug": null
-    },
-    {
-      "geo_code": "SE313",
-      "country_code": "SE",
-      "country_name": "Sweden",
-      "label": "Gävleborg",
-      "geo_level": "admin1",
-      "frame_size_n": 143,
-      "planned_sample_n": 72,
-      "expected_moe95_pp": 8.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "NO-03",
-      "country_code": "NO",
-      "country_name": "Norway",
-      "label": "Oslo",
-      "geo_level": "metro",
-      "frame_size_n": 4751,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.1,
-      "published_slug": null
-    },
-    {
-      "geo_code": "NO-30",
-      "country_code": "NO",
-      "country_name": "Norway",
-      "label": "Viken / Akershus",
-      "geo_level": "admin1",
-      "frame_size_n": 1828,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 3.7,
-      "published_slug": null
-    },
-    {
-      "geo_code": "NO-11",
-      "country_code": "NO",
-      "country_name": "Norway",
-      "label": "Rogaland (Stavanger)",
-      "geo_level": "admin1",
-      "frame_size_n": 1075,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 3.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "NO-46",
-      "country_code": "NO",
-      "country_name": "Norway",
-      "label": "Vestland (Bergen)",
-      "geo_level": "admin1",
-      "frame_size_n": 1132,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 3.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "NO-50",
-      "country_code": "NO",
-      "country_name": "Norway",
-      "label": "Trøndelag (Trondheim)",
-      "geo_level": "admin1",
-      "frame_size_n": 733,
-      "planned_sample_n": 367,
-      "expected_moe95_pp": 3.6,
-      "published_slug": null
-    },
-    {
-      "geo_code": "DK-84",
-      "country_code": "DK",
-      "country_name": "Denmark",
-      "label": "Capital Region / Copenhagen (Hovedstaden)",
-      "geo_level": "metro",
-      "frame_size_n": 6027,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "DK-82",
-      "country_code": "DK",
-      "country_name": "Denmark",
-      "label": "Central Jutland / Aarhus (Midtjylland)",
-      "geo_level": "admin1",
-      "frame_size_n": 2581,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 3.9,
-      "published_slug": null
-    },
-    {
-      "geo_code": "DK-83",
-      "country_code": "DK",
-      "country_name": "Denmark",
-      "label": "South Denmark (Syddanmark)",
-      "geo_level": "admin1",
-      "frame_size_n": 2271,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 3.9,
-      "published_slug": null
-    },
-    {
-      "geo_code": "FI-18",
-      "country_code": "FI",
-      "country_name": "Finland",
-      "label": "Uusimaa (Helsinki)",
-      "geo_level": "metro",
-      "frame_size_n": 5929,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "FI-11",
-      "country_code": "FI",
-      "country_name": "Finland",
-      "label": "Pirkanmaa (Tampere)",
-      "geo_level": "admin1",
-      "frame_size_n": 854,
-      "planned_sample_n": 427,
-      "expected_moe95_pp": 3.4,
-      "published_slug": null
-    },
-    {
-      "geo_code": "FI-19",
-      "country_code": "FI",
-      "country_name": "Finland",
-      "label": "Southwest Finland (Turku)",
-      "geo_level": "admin1",
-      "frame_size_n": 647,
-      "planned_sample_n": 324,
       "expected_moe95_pp": 3.8,
       "published_slug": null
     },
     {
-      "geo_code": "FI-14",
-      "country_code": "FI",
-      "country_name": "Finland",
-      "label": "North Ostrobothnia (Oulu)",
+      "geo_code": "US-AZ",
+      "map_codes": [
+        "US-AZ"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Arizona",
       "geo_level": "admin1",
-      "frame_size_n": 483,
-      "planned_sample_n": 242,
-      "expected_moe95_pp": 4.5,
-      "published_slug": null
-    },
-    {
-      "geo_code": "DE-BY",
-      "country_code": "DE",
-      "country_name": "Germany",
-      "label": "Bavaria & Munich (Bayern)",
-      "geo_level": "admin1",
-      "frame_size_n": 19605,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": "de-munich"
-    },
-    {
-      "geo_code": "DE-NW",
-      "country_code": "DE",
-      "country_name": "Germany",
-      "label": "North Rhine-Westphalia (NRW)",
-      "geo_level": "admin1",
-      "frame_size_n": 23411,
+      "frame_size_n": 20873,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.3,
       "published_slug": null
     },
     {
-      "geo_code": "DE-BW",
-      "country_code": "DE",
-      "country_name": "Germany",
-      "label": "Baden-Württemberg (Stuttgart)",
+      "geo_code": "US-AR",
+      "map_codes": [
+        "US-AR"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Arkansas",
       "geo_level": "admin1",
-      "frame_size_n": 16135,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "DE-BE",
-      "country_code": "DE",
-      "country_name": "Germany",
-      "label": "Berlin",
-      "geo_level": "metro",
-      "frame_size_n": 12343,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "DE-HE",
-      "country_code": "DE",
-      "country_name": "Germany",
-      "label": "Hesse & Frankfurt (Hessen)",
-      "geo_level": "admin1",
-      "frame_size_n": 8991,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "DE-NI",
-      "country_code": "DE",
-      "country_name": "Germany",
-      "label": "Lower Saxony (Niedersachsen)",
-      "geo_level": "admin1",
-      "frame_size_n": 7565,
+      "frame_size_n": 5299,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "DE-HH",
-      "country_code": "DE",
-      "country_name": "Germany",
-      "label": "Hamburg",
-      "geo_level": "metro",
-      "frame_size_n": 6783,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "DE-RP",
-      "country_code": "DE",
-      "country_name": "Germany",
-      "label": "Rhineland-Palatinate",
-      "geo_level": "admin1",
-      "frame_size_n": 3842,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.1,
-      "published_slug": null
-    },
-    {
-      "geo_code": "DE-SH",
-      "country_code": "DE",
-      "country_name": "Germany",
-      "label": "Schleswig-Holstein",
-      "geo_level": "admin1",
-      "frame_size_n": 3003,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
-      "published_slug": null
-    },
-    {
-      "geo_code": "DE-SN",
-      "country_code": "DE",
-      "country_name": "Germany",
-      "label": "Saxony (Sachsen)",
-      "geo_level": "admin1",
-      "frame_size_n": 3933,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.1,
-      "published_slug": null
-    },
-    {
-      "geo_code": "GB-LND",
-      "country_code": "GB",
-      "country_name": "United Kingdom",
-      "label": "Greater London",
-      "geo_level": "metro",
-      "frame_size_n": 13673,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "GB-SCT",
-      "country_code": "GB",
-      "country_name": "United Kingdom",
-      "label": "Scotland",
-      "geo_level": "admin1",
-      "frame_size_n": 9627,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": "uk-scotland"
-    },
-    {
-      "geo_code": "GB-WLS",
-      "country_code": "GB",
-      "country_name": "United Kingdom",
-      "label": "Wales",
-      "geo_level": "admin1",
-      "frame_size_n": 3547,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.1,
-      "published_slug": null
-    },
-    {
-      "geo_code": "GB-NIR",
-      "country_code": "GB",
-      "country_name": "United Kingdom",
-      "label": "Northern Ireland",
-      "geo_level": "admin1",
-      "frame_size_n": 3111,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
-      "published_slug": null
-    },
-    {
-      "geo_code": "GB-ENG",
-      "country_code": "GB",
-      "country_name": "United Kingdom",
-      "label": "England",
-      "geo_level": "admin1",
-      "frame_size_n": 124837,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.4,
       "published_slug": null
     },
     {
       "geo_code": "US-CA",
+      "map_codes": [
+        "US-CA"
+      ],
       "country_code": "US",
       "country_name": "United States",
       "label": "California",
       "geo_level": "admin1",
-      "frame_size_n": 165437,
+      "frame_size_n": 165439,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.4,
       "published_slug": null
     },
     {
-      "geo_code": "US-TX",
+      "geo_code": "US-CO",
+      "map_codes": [
+        "US-CO"
+      ],
       "country_code": "US",
       "country_name": "United States",
-      "label": "Texas",
+      "label": "Colorado",
       "geo_level": "admin1",
-      "frame_size_n": 92469,
+      "frame_size_n": 25883,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.4,
-      "published_slug": "us-texas"
+      "expected_moe95_pp": 4.3,
+      "published_slug": "us-colorado"
     },
     {
-      "geo_code": "US-NY",
+      "geo_code": "US-CT",
+      "map_codes": [
+        "US-CT"
+      ],
       "country_code": "US",
       "country_name": "United States",
-      "label": "New York",
+      "label": "Connecticut",
       "geo_level": "admin1",
-      "frame_size_n": 84581,
+      "frame_size_n": 12988,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.4,
-      "published_slug": "us-new-york"
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-DE",
+      "map_codes": [
+        "US-DE"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Delaware",
+      "geo_level": "admin1",
+      "frame_size_n": 6871,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-DC",
+      "map_codes": [
+        "US-DC"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "District of Columbia",
+      "geo_level": "admin1",
+      "frame_size_n": 7806,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
     },
     {
       "geo_code": "US-FL",
+      "map_codes": [
+        "US-FL"
+      ],
       "country_code": "US",
       "country_name": "United States",
       "label": "Florida",
       "geo_level": "admin1",
-      "frame_size_n": 80444,
+      "frame_size_n": 80447,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.4,
       "published_slug": "us-florida"
     },
     {
-      "geo_code": "US-IL",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Illinois",
-      "geo_level": "admin1",
-      "frame_size_n": 46000,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.4,
-      "published_slug": "us-illinois"
-    },
-    {
-      "geo_code": "US-PA",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Pennsylvania",
-      "geo_level": "admin1",
-      "frame_size_n": 39127,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.4,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-MA",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Massachusetts",
-      "geo_level": "admin1",
-      "frame_size_n": 37692,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.4,
-      "published_slug": "us-massachusetts"
-    },
-    {
-      "geo_code": "US-NJ",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "New Jersey",
-      "geo_level": "admin1",
-      "frame_size_n": 35003,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.4,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-OH",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Ohio",
-      "geo_level": "admin1",
-      "frame_size_n": 34125,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.4,
-      "published_slug": null
-    },
-    {
       "geo_code": "US-GA",
+      "map_codes": [
+        "US-GA"
+      ],
       "country_code": "US",
       "country_name": "United States",
       "label": "Georgia",
@@ -2042,7 +1825,164 @@
       "published_slug": null
     },
     {
+      "geo_code": "US-HI",
+      "map_codes": [
+        "US-HI"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Hawaii",
+      "geo_level": "admin1",
+      "frame_size_n": 3719,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-ID",
+      "map_codes": [
+        "US-ID"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Idaho",
+      "geo_level": "admin1",
+      "frame_size_n": 4912,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-IL",
+      "map_codes": [
+        "US-IL"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Illinois",
+      "geo_level": "admin1",
+      "frame_size_n": 46001,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": "us-illinois"
+    },
+    {
+      "geo_code": "US-IN",
+      "map_codes": [
+        "US-IN"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Indiana",
+      "geo_level": "admin1",
+      "frame_size_n": 18288,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-IA",
+      "map_codes": [
+        "US-IA"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Iowa",
+      "geo_level": "admin1",
+      "frame_size_n": 8020,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-KS",
+      "map_codes": [
+        "US-KS"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Kansas",
+      "geo_level": "admin1",
+      "frame_size_n": 8351,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-KY",
+      "map_codes": [
+        "US-KY"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Kentucky",
+      "geo_level": "admin1",
+      "frame_size_n": 8545,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-LA",
+      "map_codes": [
+        "US-LA"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Louisiana",
+      "geo_level": "admin1",
+      "frame_size_n": 10650,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-ME",
+      "map_codes": [
+        "US-ME"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Maine",
+      "geo_level": "admin1",
+      "frame_size_n": 4361,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-MD",
+      "map_codes": [
+        "US-MD"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Maryland",
+      "geo_level": "admin1",
+      "frame_size_n": 19863,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": "us-maryland"
+    },
+    {
+      "geo_code": "US-MA",
+      "map_codes": [
+        "US-MA"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Massachusetts",
+      "geo_level": "admin1",
+      "frame_size_n": 37693,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": "us-massachusetts"
+    },
+    {
       "geo_code": "US-MI",
+      "map_codes": [
+        "US-MI"
+      ],
       "country_code": "US",
       "country_name": "United States",
       "label": "Michigan",
@@ -2053,18 +1993,332 @@
       "published_slug": null
     },
     {
-      "geo_code": "US-NC",
+      "geo_code": "US-MN",
+      "map_codes": [
+        "US-MN"
+      ],
       "country_code": "US",
       "country_name": "United States",
-      "label": "North Carolina",
+      "label": "Minnesota",
       "geo_level": "admin1",
-      "frame_size_n": 27964,
+      "frame_size_n": 20424,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.3,
       "published_slug": null
     },
     {
+      "geo_code": "US-MS",
+      "map_codes": [
+        "US-MS"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Mississippi",
+      "geo_level": "admin1",
+      "frame_size_n": 4019,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-MO",
+      "map_codes": [
+        "US-MO"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Missouri",
+      "geo_level": "admin1",
+      "frame_size_n": 17092,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-MT",
+      "map_codes": [
+        "US-MT"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Montana",
+      "geo_level": "admin1",
+      "frame_size_n": 2904,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-NE",
+      "map_codes": [
+        "US-NE"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Nebraska",
+      "geo_level": "admin1",
+      "frame_size_n": 5453,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-NV",
+      "map_codes": [
+        "US-NV"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Nevada",
+      "geo_level": "admin1",
+      "frame_size_n": 10053,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-NH",
+      "map_codes": [
+        "US-NH"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "New Hampshire",
+      "geo_level": "admin1",
+      "frame_size_n": 5419,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-NJ",
+      "map_codes": [
+        "US-NJ"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "New Jersey",
+      "geo_level": "admin1",
+      "frame_size_n": 35005,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-NM",
+      "map_codes": [
+        "US-NM"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "New Mexico",
+      "geo_level": "admin1",
+      "frame_size_n": 3919,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-NY",
+      "map_codes": [
+        "US-NY"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "New York",
+      "geo_level": "admin1",
+      "frame_size_n": 84591,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": "us-new-york"
+    },
+    {
+      "geo_code": "US-NC",
+      "map_codes": [
+        "US-NC"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "North Carolina",
+      "geo_level": "admin1",
+      "frame_size_n": 27965,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-ND",
+      "map_codes": [
+        "US-ND"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "North Dakota",
+      "geo_level": "admin1",
+      "frame_size_n": 2046,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-OH",
+      "map_codes": [
+        "US-OH"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Ohio",
+      "geo_level": "admin1",
+      "frame_size_n": 34125,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-OK",
+      "map_codes": [
+        "US-OK"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Oklahoma",
+      "geo_level": "admin1",
+      "frame_size_n": 8952,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-OR",
+      "map_codes": [
+        "US-OR"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Oregon",
+      "geo_level": "admin1",
+      "frame_size_n": 14702,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-PA",
+      "map_codes": [
+        "US-PA"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Pennsylvania",
+      "geo_level": "admin1",
+      "frame_size_n": 39127,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-RI",
+      "map_codes": [
+        "US-RI"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Rhode Island",
+      "geo_level": "admin1",
+      "frame_size_n": 3628,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-SC",
+      "map_codes": [
+        "US-SC"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "South Carolina",
+      "geo_level": "admin1",
+      "frame_size_n": 11449,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-SD",
+      "map_codes": [
+        "US-SD"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "South Dakota",
+      "geo_level": "admin1",
+      "frame_size_n": 2043,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-TN",
+      "map_codes": [
+        "US-TN"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Tennessee",
+      "geo_level": "admin1",
+      "frame_size_n": 18705,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-TX",
+      "map_codes": [
+        "US-TX"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Texas",
+      "geo_level": "admin1",
+      "frame_size_n": 92472,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": "us-texas"
+    },
+    {
+      "geo_code": "US-UT",
+      "map_codes": [
+        "US-UT"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Utah",
+      "geo_level": "admin1",
+      "frame_size_n": 12572,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-VT",
+      "map_codes": [
+        "US-VT"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Vermont",
+      "geo_level": "admin1",
+      "frame_size_n": 2536,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
       "geo_code": "US-VA",
+      "map_codes": [
+        "US-VA"
+      ],
       "country_code": "US",
       "country_name": "United States",
       "label": "Virginia",
@@ -2076,6 +2330,9 @@
     },
     {
       "geo_code": "US-WA",
+      "map_codes": [
+        "US-WA"
+      ],
       "country_code": "US",
       "country_name": "United States",
       "label": "Washington",
@@ -2086,381 +2343,10 @@
       "published_slug": "us-washington"
     },
     {
-      "geo_code": "US-CO",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Colorado",
-      "geo_level": "admin1",
-      "frame_size_n": 25882,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": "us-colorado"
-    },
-    {
-      "geo_code": "US-AZ",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Arizona",
-      "geo_level": "admin1",
-      "frame_size_n": 20873,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-MN",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Minnesota",
-      "geo_level": "admin1",
-      "frame_size_n": 20424,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-MD",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Maryland",
-      "geo_level": "admin1",
-      "frame_size_n": 19863,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": "us-maryland"
-    },
-    {
-      "geo_code": "US-TN",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Tennessee",
-      "geo_level": "admin1",
-      "frame_size_n": 18705,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-IN",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Indiana",
-      "geo_level": "admin1",
-      "frame_size_n": 18288,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-WI",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Wisconsin",
-      "geo_level": "admin1",
-      "frame_size_n": 18446,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-MO",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Missouri",
-      "geo_level": "admin1",
-      "frame_size_n": 17092,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-OR",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Oregon",
-      "geo_level": "admin1",
-      "frame_size_n": 14702,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-CT",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Connecticut",
-      "geo_level": "admin1",
-      "frame_size_n": 12988,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-UT",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Utah",
-      "geo_level": "admin1",
-      "frame_size_n": 12572,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-DC",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "District of Columbia",
-      "geo_level": "admin1",
-      "frame_size_n": 4441,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.1,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-SC",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "South Carolina",
-      "geo_level": "admin1",
-      "frame_size_n": 11449,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-NV",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Nevada",
-      "geo_level": "admin1",
-      "frame_size_n": 10053,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-AL",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Alabama",
-      "geo_level": "admin1",
-      "frame_size_n": 9975,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-LA",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Louisiana",
-      "geo_level": "admin1",
-      "frame_size_n": 10649,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-KY",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Kentucky",
-      "geo_level": "admin1",
-      "frame_size_n": 8545,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-OK",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Oklahoma",
-      "geo_level": "admin1",
-      "frame_size_n": 8952,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.3,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-IA",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Iowa",
-      "geo_level": "admin1",
-      "frame_size_n": 8019,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-KS",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Kansas",
-      "geo_level": "admin1",
-      "frame_size_n": 8351,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-AR",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Arkansas",
-      "geo_level": "admin1",
-      "frame_size_n": 5299,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-NE",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Nebraska",
-      "geo_level": "admin1",
-      "frame_size_n": 5452,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-ID",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Idaho",
-      "geo_level": "admin1",
-      "frame_size_n": 4912,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-NM",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "New Mexico",
-      "geo_level": "admin1",
-      "frame_size_n": 3919,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.1,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-NH",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "New Hampshire",
-      "geo_level": "admin1",
-      "frame_size_n": 5419,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-ME",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Maine",
-      "geo_level": "admin1",
-      "frame_size_n": 4361,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.1,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-HI",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Hawaii",
-      "geo_level": "admin1",
-      "frame_size_n": 3719,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.1,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-DE",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Delaware",
-      "geo_level": "admin1",
-      "frame_size_n": 6870,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.2,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-RI",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Rhode Island",
-      "geo_level": "admin1",
-      "frame_size_n": 3628,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4.1,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-MT",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Montana",
-      "geo_level": "admin1",
-      "frame_size_n": 2904,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-SD",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "South Dakota",
-      "geo_level": "admin1",
-      "frame_size_n": 2043,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 3.8,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-ND",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "North Dakota",
-      "geo_level": "admin1",
-      "frame_size_n": 2046,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 3.8,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-VT",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Vermont",
-      "geo_level": "admin1",
-      "frame_size_n": 2536,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 3.9,
-      "published_slug": null
-    },
-    {
-      "geo_code": "US-AK",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Alaska",
-      "geo_level": "admin1",
-      "frame_size_n": 1995,
-      "planned_sample_n": 500,
-      "expected_moe95_pp": 3.8,
-      "published_slug": null
-    },
-    {
       "geo_code": "US-WV",
+      "map_codes": [
+        "US-WV"
+      ],
       "country_code": "US",
       "country_name": "United States",
       "label": "West Virginia",
@@ -2471,25 +2357,3476 @@
       "published_slug": null
     },
     {
-      "geo_code": "US-MS",
+      "geo_code": "US-WI",
+      "map_codes": [
+        "US-WI"
+      ],
       "country_code": "US",
       "country_name": "United States",
-      "label": "Mississippi",
+      "label": "Wisconsin",
       "geo_level": "admin1",
-      "frame_size_n": 4019,
+      "frame_size_n": 18447,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-WY",
+      "map_codes": [
+        "US-WY"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Wyoming",
+      "geo_level": "admin1",
+      "frame_size_n": 3189,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-DIV-NE",
+      "map_codes": [
+        "US-DIV-NE"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "New England (US Division)",
+      "geo_level": "division",
+      "frame_size_n": 66625,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-DIV-MA",
+      "map_codes": [
+        "US-DIV-MA"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Middle Atlantic (US Division)",
+      "geo_level": "division",
+      "frame_size_n": 158723,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-DIV-ENC",
+      "map_codes": [
+        "US-DIV-ENC"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "East North Central (US Division)",
+      "geo_level": "division",
+      "frame_size_n": 146904,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-DIV-WNC",
+      "map_codes": [
+        "US-DIV-WNC"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "West North Central (US Division)",
+      "geo_level": "division",
+      "frame_size_n": 63429,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-DIV-SA",
+      "map_codes": [
+        "US-DIV-SA"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "South Atlantic (US Division)",
+      "geo_level": "division",
+      "frame_size_n": 217676,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-DIV-ESC",
+      "map_codes": [
+        "US-DIV-ESC"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "East South Central (US Division)",
+      "geo_level": "division",
+      "frame_size_n": 41244,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-DIV-WSC",
+      "map_codes": [
+        "US-DIV-WSC"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "West South Central (US Division)",
+      "geo_level": "division",
+      "frame_size_n": 117373,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-DIV-MO",
+      "map_codes": [
+        "US-DIV-MO"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Mountain (US Division)",
+      "geo_level": "division",
+      "frame_size_n": 84305,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-DIV-PA",
+      "map_codes": [
+        "US-DIV-PA"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Pacific (US Division)",
+      "geo_level": "division",
+      "frame_size_n": 211757,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-REG-NE",
+      "map_codes": [
+        "US-REG-NE"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Northeast (US Region)",
+      "geo_level": "region",
+      "frame_size_n": 225348,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-REG-MW",
+      "map_codes": [
+        "US-REG-MW"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "Midwest (US Region)",
+      "geo_level": "region",
+      "frame_size_n": 210333,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-REG-S",
+      "map_codes": [
+        "US-REG-S"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "South (US Region)",
+      "geo_level": "region",
+      "frame_size_n": 376293,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "US-REG-W",
+      "map_codes": [
+        "US-REG-W"
+      ],
+      "country_code": "US",
+      "country_name": "United States",
+      "label": "West (US Region)",
+      "geo_level": "region",
+      "frame_size_n": 296062,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE110",
+      "map_codes": [
+        "SE110"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Stockholm",
+      "geo_level": "nuts3",
+      "frame_size_n": 9714,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE121",
+      "map_codes": [
+        "SE121"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Uppsala",
+      "geo_level": "nuts3",
+      "frame_size_n": 408,
+      "planned_sample_n": 204,
+      "expected_moe95_pp": 4.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE122",
+      "map_codes": [
+        "SE122"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Södermanland",
+      "geo_level": "nuts3",
+      "frame_size_n": 161,
+      "planned_sample_n": 81,
+      "expected_moe95_pp": 7.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE123",
+      "map_codes": [
+        "SE123"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Östergötland",
+      "geo_level": "nuts3",
+      "frame_size_n": 562,
+      "planned_sample_n": 281,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE124",
+      "map_codes": [
+        "SE124"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Örebro",
+      "geo_level": "nuts3",
+      "frame_size_n": 311,
+      "planned_sample_n": 156,
+      "expected_moe95_pp": 5.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE125",
+      "map_codes": [
+        "SE125"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Västmanland",
+      "geo_level": "nuts3",
+      "frame_size_n": 340,
+      "planned_sample_n": 170,
+      "expected_moe95_pp": 5.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE211",
+      "map_codes": [
+        "SE211"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Jönköping",
+      "geo_level": "nuts3",
+      "frame_size_n": 315,
+      "planned_sample_n": 158,
+      "expected_moe95_pp": 5.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE212",
+      "map_codes": [
+        "SE212"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Kronoberg",
+      "geo_level": "nuts3",
+      "frame_size_n": 146,
+      "planned_sample_n": 73,
+      "expected_moe95_pp": 8.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE213",
+      "map_codes": [
+        "SE213"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Kalmar",
+      "geo_level": "nuts3",
+      "frame_size_n": 196,
+      "planned_sample_n": 98,
+      "expected_moe95_pp": 7.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE221",
+      "map_codes": [
+        "SE221"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Blekinge",
+      "geo_level": "nuts3",
+      "frame_size_n": 73,
+      "planned_sample_n": 37,
+      "expected_moe95_pp": 11.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE224",
+      "map_codes": [
+        "SE224"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Skåne & Öresund",
+      "geo_level": "nuts3",
+      "frame_size_n": 2066,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.8,
+      "published_slug": "skane-oresund"
+    },
+    {
+      "geo_code": "SE231",
+      "map_codes": [
+        "SE231"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Halland",
+      "geo_level": "nuts3",
+      "frame_size_n": 240,
+      "planned_sample_n": 120,
+      "expected_moe95_pp": 6.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE232",
+      "map_codes": [
+        "SE232"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Västra Götaland (Gothenburg)",
+      "geo_level": "nuts3",
+      "frame_size_n": 1233,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE311",
+      "map_codes": [
+        "SE311"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Värmland",
+      "geo_level": "nuts3",
+      "frame_size_n": 171,
+      "planned_sample_n": 86,
+      "expected_moe95_pp": 7.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE312",
+      "map_codes": [
+        "SE312"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Dalarna",
+      "geo_level": "nuts3",
+      "frame_size_n": 248,
+      "planned_sample_n": 124,
+      "expected_moe95_pp": 6.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE313",
+      "map_codes": [
+        "SE313"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Gävleborg",
+      "geo_level": "nuts3",
+      "frame_size_n": 145,
+      "planned_sample_n": 73,
+      "expected_moe95_pp": 8.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE321",
+      "map_codes": [
+        "SE321"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Västernorrland",
+      "geo_level": "nuts3",
+      "frame_size_n": 203,
+      "planned_sample_n": 102,
+      "expected_moe95_pp": 6.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE322",
+      "map_codes": [
+        "SE322"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Jämtland",
+      "geo_level": "nuts3",
+      "frame_size_n": 61,
+      "planned_sample_n": 31,
+      "expected_moe95_pp": 12.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE331",
+      "map_codes": [
+        "SE331"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Västerbotten",
+      "geo_level": "nuts3",
+      "frame_size_n": 299,
+      "planned_sample_n": 150,
+      "expected_moe95_pp": 5.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE332",
+      "map_codes": [
+        "SE332"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Norrbotten",
+      "geo_level": "nuts3",
+      "frame_size_n": 281,
+      "planned_sample_n": 141,
+      "expected_moe95_pp": 5.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE11",
+      "map_codes": [
+        "SE11"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Stockholm (NUTS-2)",
+      "geo_level": "nuts2",
+      "frame_size_n": 9714,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE12",
+      "map_codes": [
+        "SE12"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "East Middle Sweden (Östra Mellansverige)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1782,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE21",
+      "map_codes": [
+        "SE21"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Småland and the Islands",
+      "geo_level": "nuts2",
+      "frame_size_n": 678,
+      "planned_sample_n": 339,
+      "expected_moe95_pp": 3.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE22",
+      "map_codes": [
+        "SE22"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "South Sweden (Sydsverige)",
+      "geo_level": "nuts2",
+      "frame_size_n": 2139,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE23",
+      "map_codes": [
+        "SE23"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "West Sweden (Västsverige)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1473,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE31",
+      "map_codes": [
+        "SE31"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "North Middle Sweden (Norra Mellansverige)",
+      "geo_level": "nuts2",
+      "frame_size_n": 564,
+      "planned_sample_n": 282,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE32",
+      "map_codes": [
+        "SE32"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Middle Norrland",
+      "geo_level": "nuts2",
+      "frame_size_n": 264,
+      "planned_sample_n": 132,
+      "expected_moe95_pp": 6.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE33",
+      "map_codes": [
+        "SE33"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "Upper Norrland",
+      "geo_level": "nuts2",
+      "frame_size_n": 580,
+      "planned_sample_n": 290,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE1",
+      "map_codes": [
+        "SE1"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "East Sweden (Östra Sverige)",
+      "geo_level": "nuts1",
+      "frame_size_n": 11496,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "SE2",
+      "map_codes": [
+        "SE2"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "South Sweden (Södra Sverige)",
+      "geo_level": "nuts1",
+      "frame_size_n": 4290,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.1,
       "published_slug": null
     },
     {
-      "geo_code": "US-WY",
-      "country_code": "US",
-      "country_name": "United States",
-      "label": "Wyoming",
-      "geo_level": "admin1",
-      "frame_size_n": 3188,
+      "geo_code": "SE3",
+      "map_codes": [
+        "SE3"
+      ],
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "label": "North Sweden (Norra Sverige)",
+      "geo_level": "nuts1",
+      "frame_size_n": 1408,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DE1",
+      "map_codes": [
+        "DE1"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Baden-Württemberg",
+      "geo_level": "nuts1",
+      "frame_size_n": 16350,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DE2",
+      "map_codes": [
+        "DE2"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Bavaria (Bayern)",
+      "geo_level": "nuts1",
+      "frame_size_n": 19606,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": "de-munich"
+    },
+    {
+      "geo_code": "DE3",
+      "map_codes": [
+        "DE3"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Berlin",
+      "geo_level": "nuts1",
+      "frame_size_n": 12343,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DE4",
+      "map_codes": [
+        "DE4"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Brandenburg",
+      "geo_level": "nuts1",
+      "frame_size_n": 1571,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DE5",
+      "map_codes": [
+        "DE5"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Bremen",
+      "geo_level": "nuts1",
+      "frame_size_n": 1236,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DE6",
+      "map_codes": [
+        "DE6"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Hamburg",
+      "geo_level": "nuts1",
+      "frame_size_n": 6783,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DE7",
+      "map_codes": [
+        "DE7"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Hesse (Hessen)",
+      "geo_level": "nuts1",
+      "frame_size_n": 8991,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DE8",
+      "map_codes": [
+        "DE8"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Mecklenburg-Vorpommern",
+      "geo_level": "nuts1",
+      "frame_size_n": 773,
+      "planned_sample_n": 387,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DE9",
+      "map_codes": [
+        "DE9"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Lower Saxony (Niedersachsen)",
+      "geo_level": "nuts1",
+      "frame_size_n": 7565,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DEA",
+      "map_codes": [
+        "DEA"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "North Rhine-Westphalia (NRW)",
+      "geo_level": "nuts1",
+      "frame_size_n": 23510,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DEB",
+      "map_codes": [
+        "DEB"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Rhineland-Palatinate (Rheinland-Pfalz)",
+      "geo_level": "nuts1",
+      "frame_size_n": 3872,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DEC",
+      "map_codes": [
+        "DEC"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Saarland",
+      "geo_level": "nuts1",
+      "frame_size_n": 965,
+      "planned_sample_n": 483,
+      "expected_moe95_pp": 3.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DED",
+      "map_codes": [
+        "DED"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Saxony (Sachsen)",
+      "geo_level": "nuts1",
+      "frame_size_n": 3933,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DEE",
+      "map_codes": [
+        "DEE"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Saxony-Anhalt (Sachsen-Anhalt)",
+      "geo_level": "nuts1",
+      "frame_size_n": 1042,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DEF",
+      "map_codes": [
+        "DEF"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Schleswig-Holstein",
+      "geo_level": "nuts1",
+      "frame_size_n": 3021,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DEG",
+      "map_codes": [
+        "DEG"
+      ],
+      "country_code": "DE",
+      "country_name": "Germany",
+      "label": "Thuringia (Thüringen)",
+      "geo_level": "nuts1",
+      "frame_size_n": 1511,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DK01",
+      "map_codes": [
+        "DK01"
+      ],
+      "country_code": "DK",
+      "country_name": "Denmark",
+      "label": "Capital Region / Copenhagen (Hovedstaden)",
+      "geo_level": "nuts2",
+      "frame_size_n": 6211,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DK02",
+      "map_codes": [
+        "DK02"
+      ],
+      "country_code": "DK",
+      "country_name": "Denmark",
+      "label": "Zealand (Sjælland)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1422,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DK03",
+      "map_codes": [
+        "DK03"
+      ],
+      "country_code": "DK",
+      "country_name": "Denmark",
+      "label": "South Denmark (Syddanmark)",
+      "geo_level": "nuts2",
+      "frame_size_n": 2286,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DK04",
+      "map_codes": [
+        "DK04"
+      ],
+      "country_code": "DK",
+      "country_name": "Denmark",
+      "label": "Central Jutland (Midtjylland)",
+      "geo_level": "nuts2",
+      "frame_size_n": 2602,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "DK05",
+      "map_codes": [
+        "DK05"
+      ],
+      "country_code": "DK",
+      "country_name": "Denmark",
+      "label": "North Denmark (Nordjylland)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1063,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL11",
+      "map_codes": [
+        "NL11"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Groningen",
+      "geo_level": "nuts2",
+      "frame_size_n": 2718,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL12",
+      "map_codes": [
+        "NL12"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Friesland",
+      "geo_level": "nuts2",
+      "frame_size_n": 2582,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL13",
+      "map_codes": [
+        "NL13"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Drenthe",
+      "geo_level": "nuts2",
+      "frame_size_n": 1712,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL21",
+      "map_codes": [
+        "NL21"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Overijssel",
+      "geo_level": "nuts2",
+      "frame_size_n": 6225,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL22",
+      "map_codes": [
+        "NL22"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Gelderland",
+      "geo_level": "nuts2",
+      "frame_size_n": 11592,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL23",
+      "map_codes": [
+        "NL23"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Flevoland",
+      "geo_level": "nuts2",
+      "frame_size_n": 1707,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL31",
+      "map_codes": [
+        "NL31"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Utrecht",
+      "geo_level": "nuts2",
+      "frame_size_n": 10542,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL32",
+      "map_codes": [
+        "NL32"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "North Holland (Noord-Holland)",
+      "geo_level": "nuts2",
+      "frame_size_n": 20356,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL33",
+      "map_codes": [
+        "NL33"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "South Holland (Zuid-Holland)",
+      "geo_level": "nuts2",
+      "frame_size_n": 18940,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL34",
+      "map_codes": [
+        "NL34"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Zeeland",
+      "geo_level": "nuts2",
+      "frame_size_n": 1347,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL41",
+      "map_codes": [
+        "NL41"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "North Brabant (Noord-Brabant)",
+      "geo_level": "nuts2",
+      "frame_size_n": 14455,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL42",
+      "map_codes": [
+        "NL42"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Limburg",
+      "geo_level": "nuts2",
+      "frame_size_n": 4941,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL1",
+      "map_codes": [
+        "NL1"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Northern Netherlands",
+      "geo_level": "nuts1",
+      "frame_size_n": 7012,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL2",
+      "map_codes": [
+        "NL2"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Eastern Netherlands",
+      "geo_level": "nuts1",
+      "frame_size_n": 19524,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL3",
+      "map_codes": [
+        "NL3"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Western Netherlands",
+      "geo_level": "nuts1",
+      "frame_size_n": 51185,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NL4",
+      "map_codes": [
+        "NL4"
+      ],
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "label": "Southern Netherlands",
+      "geo_level": "nuts1",
+      "frame_size_n": 19396,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FR1",
+      "map_codes": [
+        "FR1"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Île-de-France (Paris)",
+      "geo_level": "nuts1",
+      "frame_size_n": 36968,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRB",
+      "map_codes": [
+        "FRB"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Centre-Val de Loire",
+      "geo_level": "nuts1",
+      "frame_size_n": 2222,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRC",
+      "map_codes": [
+        "FRC"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Bourgogne-Franche-Comté",
+      "geo_level": "nuts1",
+      "frame_size_n": 2300,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRD",
+      "map_codes": [
+        "FRD"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Normandy (Normandie)",
+      "geo_level": "nuts1",
+      "frame_size_n": 2968,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRE",
+      "map_codes": [
+        "FRE"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Hauts-de-France",
+      "geo_level": "nuts1",
+      "frame_size_n": 5681,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRF",
+      "map_codes": [
+        "FRF"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Grand Est",
+      "geo_level": "nuts1",
+      "frame_size_n": 5733,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRG",
+      "map_codes": [
+        "FRG"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Pays de la Loire",
+      "geo_level": "nuts1",
+      "frame_size_n": 5227,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRH",
+      "map_codes": [
+        "FRH"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Brittany (Bretagne)",
+      "geo_level": "nuts1",
+      "frame_size_n": 4541,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRI",
+      "map_codes": [
+        "FRI"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Nouvelle-Aquitaine",
+      "geo_level": "nuts1",
+      "frame_size_n": 6895,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRJ",
+      "map_codes": [
+        "FRJ"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Occitanie",
+      "geo_level": "nuts1",
+      "frame_size_n": 7608,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRK",
+      "map_codes": [
+        "FRK"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Auvergne-Rhône-Alpes",
+      "geo_level": "nuts1",
+      "frame_size_n": 12463,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRL",
+      "map_codes": [
+        "FRL"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Provence-Alpes-Côte d'Azur",
+      "geo_level": "nuts1",
+      "frame_size_n": 6892,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FRM",
+      "map_codes": [
+        "FRM"
+      ],
+      "country_code": "FR",
+      "country_name": "France",
+      "label": "Corsica (Corse)",
+      "geo_level": "nuts1",
+      "frame_size_n": 271,
+      "planned_sample_n": 136,
+      "expected_moe95_pp": 5.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT11",
+      "map_codes": [
+        "AT11"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Burgenland",
+      "geo_level": "nuts2",
+      "frame_size_n": 194,
+      "planned_sample_n": 97,
+      "expected_moe95_pp": 7.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT12",
+      "map_codes": [
+        "AT12"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Lower Austria (Niederösterreich)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1329,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT13",
+      "map_codes": [
+        "AT13"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Vienna (Wien)",
+      "geo_level": "nuts2",
+      "frame_size_n": 3644,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT21",
+      "map_codes": [
+        "AT21"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Carinthia (Kärnten)",
+      "geo_level": "nuts2",
+      "frame_size_n": 527,
+      "planned_sample_n": 264,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT22",
+      "map_codes": [
+        "AT22"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Styria (Steiermark)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1436,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT31",
+      "map_codes": [
+        "AT31"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Upper Austria (Oberösterreich)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1905,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT32",
+      "map_codes": [
+        "AT32"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Salzburg",
+      "geo_level": "nuts2",
+      "frame_size_n": 899,
+      "planned_sample_n": 450,
+      "expected_moe95_pp": 3.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT33",
+      "map_codes": [
+        "AT33"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Tyrol (Tirol)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1045,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT34",
+      "map_codes": [
+        "AT34"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Vorarlberg",
+      "geo_level": "nuts2",
+      "frame_size_n": 637,
+      "planned_sample_n": 319,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT1",
+      "map_codes": [
+        "AT1"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Eastern Austria (Ostösterreich)",
+      "geo_level": "nuts1",
+      "frame_size_n": 5167,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT2",
+      "map_codes": [
+        "AT2"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Southern Austria (Südösterreich)",
+      "geo_level": "nuts1",
+      "frame_size_n": 1963,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "AT3",
+      "map_codes": [
+        "AT3"
+      ],
+      "country_code": "AT",
+      "country_name": "Austria",
+      "label": "Western Austria (Westösterreich)",
+      "geo_level": "nuts1",
+      "frame_size_n": 4486,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "BE1",
+      "map_codes": [
+        "BE1"
+      ],
+      "country_code": "BE",
+      "country_name": "Belgium",
+      "label": "Brussels-Capital Region",
+      "geo_level": "nuts1",
+      "frame_size_n": 2717,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "BE2",
+      "map_codes": [
+        "BE2"
+      ],
+      "country_code": "BE",
+      "country_name": "Belgium",
+      "label": "Flanders (Vlaanderen)",
+      "geo_level": "nuts1",
+      "frame_size_n": 14130,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "BE3",
+      "map_codes": [
+        "BE3"
+      ],
+      "country_code": "BE",
+      "country_name": "Belgium",
+      "label": "Wallonia (Wallonie)",
+      "geo_level": "nuts1",
+      "frame_size_n": 2986,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITC1",
+      "map_codes": [
+        "ITC1"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Piedmont (Piemonte)",
+      "geo_level": "nuts2",
+      "frame_size_n": 4536,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITC2",
+      "map_codes": [
+        "ITC2"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Aosta Valley",
+      "geo_level": "nuts2",
+      "frame_size_n": 103,
+      "planned_sample_n": 52,
+      "expected_moe95_pp": 9.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITC3",
+      "map_codes": [
+        "ITC3"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Liguria",
+      "geo_level": "nuts2",
+      "frame_size_n": 1486,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITC4",
+      "map_codes": [
+        "ITC4"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Lombardy (Lombardia)",
+      "geo_level": "nuts2",
+      "frame_size_n": 20927,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITH3",
+      "map_codes": [
+        "ITH3"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Veneto",
+      "geo_level": "nuts2",
+      "frame_size_n": 9580,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITH4",
+      "map_codes": [
+        "ITH4"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Friuli-Venezia Giulia",
+      "geo_level": "nuts2",
+      "frame_size_n": 1675,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITH5",
+      "map_codes": [
+        "ITH5"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Emilia-Romagna",
+      "geo_level": "nuts2",
+      "frame_size_n": 8809,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITI1",
+      "map_codes": [
+        "ITI1"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Tuscany (Toscana)",
+      "geo_level": "nuts2",
+      "frame_size_n": 4652,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITI2",
+      "map_codes": [
+        "ITI2"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Umbria",
+      "geo_level": "nuts2",
+      "frame_size_n": 806,
+      "planned_sample_n": 403,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITI3",
+      "map_codes": [
+        "ITI3"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Marche",
+      "geo_level": "nuts2",
+      "frame_size_n": 59,
+      "planned_sample_n": 30,
+      "expected_moe95_pp": 12.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITI4",
+      "map_codes": [
+        "ITI4"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Lazio (Rome)",
+      "geo_level": "nuts2",
+      "frame_size_n": 4272,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITF1",
+      "map_codes": [
+        "ITF1"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Abruzzo",
+      "geo_level": "nuts2",
+      "frame_size_n": 1031,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITF2",
+      "map_codes": [
+        "ITF2"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Molise",
+      "geo_level": "nuts2",
+      "frame_size_n": 109,
+      "planned_sample_n": 55,
+      "expected_moe95_pp": 9.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITF3",
+      "map_codes": [
+        "ITF3"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Campania (Naples)",
+      "geo_level": "nuts2",
+      "frame_size_n": 3278,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITF4",
+      "map_codes": [
+        "ITF4"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Apulia (Puglia)",
+      "geo_level": "nuts2",
+      "frame_size_n": 2792,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITF6",
+      "map_codes": [
+        "ITF6"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Calabria",
+      "geo_level": "nuts2",
+      "frame_size_n": 691,
+      "planned_sample_n": 346,
+      "expected_moe95_pp": 3.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITG1",
+      "map_codes": [
+        "ITG1"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Sicily (Sicilia)",
+      "geo_level": "nuts2",
+      "frame_size_n": 2504,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITG2",
+      "map_codes": [
+        "ITG2"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Sardinia (Sardegna)",
+      "geo_level": "nuts2",
+      "frame_size_n": 711,
+      "planned_sample_n": 356,
+      "expected_moe95_pp": 3.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITC",
+      "map_codes": [
+        "ITC"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Northwest Italy",
+      "geo_level": "nuts1",
+      "frame_size_n": 27052,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITH",
+      "map_codes": [
+        "ITH"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Northeast Italy",
+      "geo_level": "nuts1",
+      "frame_size_n": 20064,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITI",
+      "map_codes": [
+        "ITI"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Central Italy",
+      "geo_level": "nuts1",
+      "frame_size_n": 9789,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITF",
+      "map_codes": [
+        "ITF"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Southern Italy",
+      "geo_level": "nuts1",
+      "frame_size_n": 7915,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ITG",
+      "map_codes": [
+        "ITG"
+      ],
+      "country_code": "IT",
+      "country_name": "Italy",
+      "label": "Insular Italy (Islands)",
+      "geo_level": "nuts1",
+      "frame_size_n": 3215,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "UKI",
+      "map_codes": [
+        "UKI"
+      ],
+      "country_code": "GB",
+      "country_name": "United Kingdom",
+      "label": "Greater London",
+      "geo_level": "nuts1",
+      "frame_size_n": 13674,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "UKM",
+      "map_codes": [
+        "UKM"
+      ],
+      "country_code": "GB",
+      "country_name": "United Kingdom",
+      "label": "Scotland",
+      "geo_level": "nuts1",
+      "frame_size_n": 9627,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": "uk-scotland"
+    },
+    {
+      "geo_code": "UKL",
+      "map_codes": [
+        "UKL"
+      ],
+      "country_code": "GB",
+      "country_name": "United Kingdom",
+      "label": "Wales",
+      "geo_level": "nuts1",
+      "frame_size_n": 3547,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "UKN",
+      "map_codes": [
+        "UKN"
+      ],
+      "country_code": "GB",
+      "country_name": "United Kingdom",
+      "label": "Northern Ireland",
+      "geo_level": "nuts1",
+      "frame_size_n": 3111,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NO011",
+      "map_codes": [
+        "NO011"
+      ],
+      "country_code": "NO",
+      "country_name": "Norway",
+      "label": "Oslo",
+      "geo_level": "nuts3",
+      "frame_size_n": 4751,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NO043",
+      "map_codes": [
+        "NO043"
+      ],
+      "country_code": "NO",
+      "country_name": "Norway",
+      "label": "Rogaland (Stavanger)",
+      "geo_level": "nuts3",
+      "frame_size_n": 1075,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NO053",
+      "map_codes": [
+        "NO053"
+      ],
+      "country_code": "NO",
+      "country_name": "Norway",
+      "label": "Møre og Romsdal",
+      "geo_level": "nuts3",
+      "frame_size_n": 457,
+      "planned_sample_n": 229,
+      "expected_moe95_pp": 4.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NO060",
+      "map_codes": [
+        "NO060"
+      ],
+      "country_code": "NO",
+      "country_name": "Norway",
+      "label": "Trøndelag (Trondheim)",
+      "geo_level": "nuts3",
+      "frame_size_n": 734,
+      "planned_sample_n": 367,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NO071",
+      "map_codes": [
+        "NO071"
+      ],
+      "country_code": "NO",
+      "country_name": "Norway",
+      "label": "Nordland",
+      "geo_level": "nuts3",
+      "frame_size_n": 263,
+      "planned_sample_n": 132,
+      "expected_moe95_pp": 6.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NO04",
+      "map_codes": [
+        "NO04"
+      ],
+      "country_code": "NO",
+      "country_name": "Norway",
+      "label": "Agder and Rogaland",
+      "geo_level": "nuts2",
+      "frame_size_n": 1468,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NO05",
+      "map_codes": [
+        "NO05"
+      ],
+      "country_code": "NO",
+      "country_name": "Norway",
+      "label": "Western Norway (Vestlandet)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1621,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NO06",
+      "map_codes": [
+        "NO06"
+      ],
+      "country_code": "NO",
+      "country_name": "Norway",
+      "label": "Trøndelag",
+      "geo_level": "nuts2",
+      "frame_size_n": 734,
+      "planned_sample_n": 367,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "NO07",
+      "map_codes": [
+        "NO07"
+      ],
+      "country_code": "NO",
+      "country_name": "Norway",
+      "label": "Northern Norway (Nord-Norge)",
+      "geo_level": "nuts2",
+      "frame_size_n": 546,
+      "planned_sample_n": 273,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1B1",
+      "map_codes": [
+        "FI1B1"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Helsinki-Uusimaa",
+      "geo_level": "nuts3",
+      "frame_size_n": 5929,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI193",
+      "map_codes": [
+        "FI193"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Central Finland (Keski-Suomi)",
+      "geo_level": "nuts3",
+      "frame_size_n": 308,
+      "planned_sample_n": 154,
+      "expected_moe95_pp": 5.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI194",
+      "map_codes": [
+        "FI194"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "South Ostrobothnia",
+      "geo_level": "nuts3",
+      "frame_size_n": 155,
+      "planned_sample_n": 78,
+      "expected_moe95_pp": 7.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI195",
+      "map_codes": [
+        "FI195"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Ostrobothnia (Pohjanmaa)",
+      "geo_level": "nuts3",
+      "frame_size_n": 276,
+      "planned_sample_n": 138,
+      "expected_moe95_pp": 5.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI196",
+      "map_codes": [
+        "FI196"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Satakunta",
+      "geo_level": "nuts3",
+      "frame_size_n": 227,
+      "planned_sample_n": 114,
+      "expected_moe95_pp": 6.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI197",
+      "map_codes": [
+        "FI197"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Pirkanmaa (Tampere)",
+      "geo_level": "nuts3",
+      "frame_size_n": 854,
+      "planned_sample_n": 427,
+      "expected_moe95_pp": 3.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1C1",
+      "map_codes": [
+        "FI1C1"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Southwest Finland (Turku)",
+      "geo_level": "nuts3",
+      "frame_size_n": 647,
+      "planned_sample_n": 324,
+      "expected_moe95_pp": 3.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1C2",
+      "map_codes": [
+        "FI1C2"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Kanta-Häme",
+      "geo_level": "nuts3",
+      "frame_size_n": 169,
+      "planned_sample_n": 85,
+      "expected_moe95_pp": 7.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1C3",
+      "map_codes": [
+        "FI1C3"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Päijät-Häme",
+      "geo_level": "nuts3",
+      "frame_size_n": 275,
+      "planned_sample_n": 138,
+      "expected_moe95_pp": 5.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1C4",
+      "map_codes": [
+        "FI1C4"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Kymenlaakso",
+      "geo_level": "nuts3",
+      "frame_size_n": 130,
+      "planned_sample_n": 65,
+      "expected_moe95_pp": 8.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1D1",
+      "map_codes": [
+        "FI1D1"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "South Savo",
+      "geo_level": "nuts3",
+      "frame_size_n": 122,
+      "planned_sample_n": 61,
+      "expected_moe95_pp": 8.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1D2",
+      "map_codes": [
+        "FI1D2"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "North Savo",
+      "geo_level": "nuts3",
+      "frame_size_n": 267,
+      "planned_sample_n": 134,
+      "expected_moe95_pp": 6.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1D3",
+      "map_codes": [
+        "FI1D3"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "North Karelia",
+      "geo_level": "nuts3",
+      "frame_size_n": 167,
+      "planned_sample_n": 84,
+      "expected_moe95_pp": 7.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1D5",
+      "map_codes": [
+        "FI1D5"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Central Ostrobothnia",
+      "geo_level": "nuts3",
+      "frame_size_n": 63,
+      "planned_sample_n": 32,
+      "expected_moe95_pp": 12.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1D7",
+      "map_codes": [
+        "FI1D7"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Lapland (Lappi)",
+      "geo_level": "nuts3",
+      "frame_size_n": 162,
+      "planned_sample_n": 81,
+      "expected_moe95_pp": 7.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1D8",
+      "map_codes": [
+        "FI1D8"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Kainuu",
+      "geo_level": "nuts3",
+      "frame_size_n": 80,
+      "planned_sample_n": 40,
+      "expected_moe95_pp": 11.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1D9",
+      "map_codes": [
+        "FI1D9"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "North Ostrobothnia (Oulu)",
+      "geo_level": "nuts3",
+      "frame_size_n": 485,
+      "planned_sample_n": 243,
+      "expected_moe95_pp": 4.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1B",
+      "map_codes": [
+        "FI1B"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Helsinki-Uusimaa (NUTS-2)",
+      "geo_level": "nuts2",
+      "frame_size_n": 5929,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI19",
+      "map_codes": [
+        "FI19"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Western Finland (Länsi-Suomi)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1820,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1C",
+      "map_codes": [
+        "FI1C"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Southern Finland (Etelä-Suomi)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1221,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "FI1D",
+      "map_codes": [
+        "FI1D"
+      ],
+      "country_code": "FI",
+      "country_name": "Finland",
+      "label": "Northern & Eastern Finland",
+      "geo_level": "nuts2",
+      "frame_size_n": 1346,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH011",
+      "map_codes": [
+        "CH011"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Vaud (Lausanne)",
+      "geo_level": "nuts3",
+      "frame_size_n": 3498,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH012",
+      "map_codes": [
+        "CH012"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Valais",
+      "geo_level": "nuts3",
+      "frame_size_n": 878,
+      "planned_sample_n": 439,
+      "expected_moe95_pp": 3.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH013",
+      "map_codes": [
+        "CH013"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Geneva (Genève)",
+      "geo_level": "nuts3",
+      "frame_size_n": 2733,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH021",
+      "map_codes": [
+        "CH021"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Bern",
+      "geo_level": "nuts3",
+      "frame_size_n": 3028,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH022",
+      "map_codes": [
+        "CH022"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Fribourg",
+      "geo_level": "nuts3",
+      "frame_size_n": 796,
+      "planned_sample_n": 398,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH023",
+      "map_codes": [
+        "CH023"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Solothurn",
+      "geo_level": "nuts3",
+      "frame_size_n": 649,
+      "planned_sample_n": 325,
+      "expected_moe95_pp": 3.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH024",
+      "map_codes": [
+        "CH024"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Neuchâtel",
+      "geo_level": "nuts3",
+      "frame_size_n": 399,
+      "planned_sample_n": 200,
+      "expected_moe95_pp": 4.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH025",
+      "map_codes": [
+        "CH025"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Jura",
+      "geo_level": "nuts3",
+      "frame_size_n": 193,
+      "planned_sample_n": 97,
+      "expected_moe95_pp": 7.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH031",
+      "map_codes": [
+        "CH031"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Basel-Stadt",
+      "geo_level": "nuts3",
+      "frame_size_n": 1021,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH032",
+      "map_codes": [
+        "CH032"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Basel-Landschaft",
+      "geo_level": "nuts3",
+      "frame_size_n": 577,
+      "planned_sample_n": 289,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH033",
+      "map_codes": [
+        "CH033"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Aargau",
+      "geo_level": "nuts3",
+      "frame_size_n": 1888,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH040",
+      "map_codes": [
+        "CH040"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Zurich (Zürich)",
+      "geo_level": "nuts3",
+      "frame_size_n": 6074,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH052",
+      "map_codes": [
+        "CH052"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Schaffhausen",
+      "geo_level": "nuts3",
+      "frame_size_n": 235,
+      "planned_sample_n": 118,
+      "expected_moe95_pp": 6.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH055",
+      "map_codes": [
+        "CH055"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "St. Gallen",
+      "geo_level": "nuts3",
+      "frame_size_n": 1168,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH056",
+      "map_codes": [
+        "CH056"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Graubünden",
+      "geo_level": "nuts3",
+      "frame_size_n": 556,
+      "planned_sample_n": 278,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH057",
+      "map_codes": [
+        "CH057"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Thurgau",
+      "geo_level": "nuts3",
+      "frame_size_n": 767,
+      "planned_sample_n": 384,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH061",
+      "map_codes": [
+        "CH061"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Lucerne (Luzern)",
+      "geo_level": "nuts3",
+      "frame_size_n": 1241,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH063",
+      "map_codes": [
+        "CH063"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Schwyz",
+      "geo_level": "nuts3",
+      "frame_size_n": 687,
+      "planned_sample_n": 344,
+      "expected_moe95_pp": 3.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH066",
+      "map_codes": [
+        "CH066"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Zug",
+      "geo_level": "nuts3",
+      "frame_size_n": 1545,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH070",
+      "map_codes": [
+        "CH070"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Ticino",
+      "geo_level": "nuts3",
+      "frame_size_n": 1584,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH01",
+      "map_codes": [
+        "CH01"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Lake Geneva Region",
+      "geo_level": "nuts2",
+      "frame_size_n": 7109,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH02",
+      "map_codes": [
+        "CH02"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Espace Mittelland",
+      "geo_level": "nuts2",
+      "frame_size_n": 5065,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH03",
+      "map_codes": [
+        "CH03"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Northwestern Switzerland",
+      "geo_level": "nuts2",
+      "frame_size_n": 3486,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH04",
+      "map_codes": [
+        "CH04"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Zurich (NUTS-2)",
+      "geo_level": "nuts2",
+      "frame_size_n": 6074,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH05",
+      "map_codes": [
+        "CH05"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Eastern Switzerland",
+      "geo_level": "nuts2",
+      "frame_size_n": 2726,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH06",
+      "map_codes": [
+        "CH06"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Central Switzerland",
+      "geo_level": "nuts2",
+      "frame_size_n": 3473,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CH07",
+      "map_codes": [
+        "CH07"
+      ],
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "label": "Ticino (NUTS-2)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1584,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL21",
+      "map_codes": [
+        "PL21"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Lesser Poland (Małopolskie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 2585,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL22",
+      "map_codes": [
+        "PL22"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Silesia (Śląskie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 3155,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL41",
+      "map_codes": [
+        "PL41"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Greater Poland (Wielkopolskie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 2224,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL42",
+      "map_codes": [
+        "PL42"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "West Pomerania (Zachodniopomorskie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 635,
+      "planned_sample_n": 318,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL43",
+      "map_codes": [
+        "PL43"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Lubusz (Lubuskie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 360,
+      "planned_sample_n": 180,
+      "expected_moe95_pp": 5.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL51",
+      "map_codes": [
+        "PL51"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Lower Silesia (Dolnośląskie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 2457,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL52",
+      "map_codes": [
+        "PL52"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Opole (Opolskie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 89,
+      "planned_sample_n": 45,
+      "expected_moe95_pp": 10.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL61",
+      "map_codes": [
+        "PL61"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Kuyavia-Pomerania (Kujawsko-Pomorskie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 979,
+      "planned_sample_n": 490,
+      "expected_moe95_pp": 3.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL62",
+      "map_codes": [
+        "PL62"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Warmia-Masuria (Warmińsko-Mazurskie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 133,
+      "planned_sample_n": 67,
+      "expected_moe95_pp": 8.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL63",
+      "map_codes": [
+        "PL63"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Pomerania (Pomorskie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 2299,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL71",
+      "map_codes": [
+        "PL71"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Łódź (Łódzkie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 707,
+      "planned_sample_n": 354,
+      "expected_moe95_pp": 3.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL72",
+      "map_codes": [
+        "PL72"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Świętokrzyskie",
+      "geo_level": "nuts2",
+      "frame_size_n": 335,
+      "planned_sample_n": 168,
+      "expected_moe95_pp": 5.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL81",
+      "map_codes": [
+        "PL81"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Lublin (Lubelskie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 662,
+      "planned_sample_n": 331,
+      "expected_moe95_pp": 3.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL82",
+      "map_codes": [
+        "PL82"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Subcarpathia (Podkarpackie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 169,
+      "planned_sample_n": 85,
+      "expected_moe95_pp": 7.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL84",
+      "map_codes": [
+        "PL84"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Podlaskie",
+      "geo_level": "nuts2",
+      "frame_size_n": 205,
+      "planned_sample_n": 103,
+      "expected_moe95_pp": 6.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "PL9",
+      "map_codes": [
+        "PL91",
+        "PL92"
+      ],
+      "country_code": "PL",
+      "country_name": "Poland",
+      "label": "Masovia / Warsaw (Mazowieckie)",
+      "geo_level": "nuts2",
+      "frame_size_n": 10674,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES11",
+      "map_codes": [
+        "ES11"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Galicia",
+      "geo_level": "nuts2",
+      "frame_size_n": 3275,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES12",
+      "map_codes": [
+        "ES12"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Asturias",
+      "geo_level": "nuts2",
+      "frame_size_n": 237,
+      "planned_sample_n": 119,
+      "expected_moe95_pp": 6.4,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES13",
+      "map_codes": [
+        "ES13"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Cantabria",
+      "geo_level": "nuts2",
+      "frame_size_n": 670,
+      "planned_sample_n": 335,
+      "expected_moe95_pp": 3.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES21",
+      "map_codes": [
+        "ES21"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Basque Country (País Vasco)",
+      "geo_level": "nuts2",
+      "frame_size_n": 3501,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES22",
+      "map_codes": [
+        "ES22"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Navarre (Navarra)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1085,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES23",
+      "map_codes": [
+        "ES23"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "La Rioja",
+      "geo_level": "nuts2",
+      "frame_size_n": 529,
+      "planned_sample_n": 265,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES24",
+      "map_codes": [
+        "ES24"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Aragon (Aragón)",
+      "geo_level": "nuts2",
+      "frame_size_n": 2569,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES30",
+      "map_codes": [
+        "ES30"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Madrid",
+      "geo_level": "nuts2",
+      "frame_size_n": 18428,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES41",
+      "map_codes": [
+        "ES41"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Castile and León",
+      "geo_level": "nuts2",
+      "frame_size_n": 1448,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES42",
+      "map_codes": [
+        "ES42"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Castilla-La Mancha",
+      "geo_level": "nuts2",
+      "frame_size_n": 1345,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES43",
+      "map_codes": [
+        "ES43"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Extremadura",
+      "geo_level": "nuts2",
+      "frame_size_n": 764,
+      "planned_sample_n": 382,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES51",
+      "map_codes": [
+        "ES51"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Catalonia (Barcelona)",
+      "geo_level": "nuts2",
+      "frame_size_n": 18818,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES52",
+      "map_codes": [
+        "ES52"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Valencian Community",
+      "geo_level": "nuts2",
+      "frame_size_n": 6629,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES53",
+      "map_codes": [
+        "ES53"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Balearic Islands",
+      "geo_level": "nuts2",
+      "frame_size_n": 1332,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES61",
+      "map_codes": [
+        "ES61"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Andalusia (Andalucía)",
+      "geo_level": "nuts2",
+      "frame_size_n": 9841,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES62",
+      "map_codes": [
+        "ES62"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Murcia",
+      "geo_level": "nuts2",
+      "frame_size_n": 2393,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "ES70",
+      "map_codes": [
+        "ES70"
+      ],
+      "country_code": "ES",
+      "country_name": "Spain",
+      "label": "Canary Islands (Canarias)",
+      "geo_level": "nuts2",
+      "frame_size_n": 1778,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ010",
+      "map_codes": [
+        "CZ010"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Prague (Praha)",
+      "geo_level": "nuts3",
+      "frame_size_n": 3887,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ020",
+      "map_codes": [
+        "CZ020"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Central Bohemia",
+      "geo_level": "nuts3",
+      "frame_size_n": 470,
+      "planned_sample_n": 235,
+      "expected_moe95_pp": 4.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ031",
+      "map_codes": [
+        "CZ031"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "South Bohemia",
+      "geo_level": "nuts3",
+      "frame_size_n": 196,
+      "planned_sample_n": 98,
+      "expected_moe95_pp": 7.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ032",
+      "map_codes": [
+        "CZ032"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Plzeň",
+      "geo_level": "nuts3",
+      "frame_size_n": 81,
+      "planned_sample_n": 41,
+      "expected_moe95_pp": 10.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ042",
+      "map_codes": [
+        "CZ042"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Ústí nad Labem",
+      "geo_level": "nuts3",
+      "frame_size_n": 152,
+      "planned_sample_n": 76,
+      "expected_moe95_pp": 8.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ051",
+      "map_codes": [
+        "CZ051"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Liberec",
+      "geo_level": "nuts3",
+      "frame_size_n": 182,
+      "planned_sample_n": 91,
+      "expected_moe95_pp": 7.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ052",
+      "map_codes": [
+        "CZ052"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Hradec Králové",
+      "geo_level": "nuts3",
+      "frame_size_n": 212,
+      "planned_sample_n": 106,
+      "expected_moe95_pp": 6.7,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ053",
+      "map_codes": [
+        "CZ053"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Pardubice",
+      "geo_level": "nuts3",
+      "frame_size_n": 208,
+      "planned_sample_n": 104,
+      "expected_moe95_pp": 6.8,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ063",
+      "map_codes": [
+        "CZ063"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Vysočina",
+      "geo_level": "nuts3",
+      "frame_size_n": 188,
+      "planned_sample_n": 94,
+      "expected_moe95_pp": 7.2,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ064",
+      "map_codes": [
+        "CZ064"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "South Moravia (Brno)",
+      "geo_level": "nuts3",
+      "frame_size_n": 1321,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ071",
+      "map_codes": [
+        "CZ071"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Olomouc",
+      "geo_level": "nuts3",
+      "frame_size_n": 267,
+      "planned_sample_n": 134,
+      "expected_moe95_pp": 6.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ072",
+      "map_codes": [
+        "CZ072"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Zlín",
+      "geo_level": "nuts3",
+      "frame_size_n": 339,
+      "planned_sample_n": 170,
+      "expected_moe95_pp": 5.3,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ080",
+      "map_codes": [
+        "CZ080"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Moravian-Silesian (Ostrava)",
+      "geo_level": "nuts3",
+      "frame_size_n": 455,
+      "planned_sample_n": 228,
+      "expected_moe95_pp": 4.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ01",
+      "map_codes": [
+        "CZ01"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Prague (NUTS-2)",
+      "geo_level": "nuts2",
+      "frame_size_n": 3887,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 4.1,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ02",
+      "map_codes": [
+        "CZ02"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Central Bohemia (NUTS-2)",
+      "geo_level": "nuts2",
+      "frame_size_n": 470,
+      "planned_sample_n": 235,
+      "expected_moe95_pp": 4.5,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ03",
+      "map_codes": [
+        "CZ03"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Southwest Czechia",
+      "geo_level": "nuts2",
+      "frame_size_n": 277,
+      "planned_sample_n": 139,
+      "expected_moe95_pp": 5.9,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ05",
+      "map_codes": [
+        "CZ05"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Northeast Czechia",
+      "geo_level": "nuts2",
+      "frame_size_n": 602,
+      "planned_sample_n": 301,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ06",
+      "map_codes": [
+        "CZ06"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Southeast Czechia",
+      "geo_level": "nuts2",
+      "frame_size_n": 1509,
+      "planned_sample_n": 500,
+      "expected_moe95_pp": 3.6,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ07",
+      "map_codes": [
+        "CZ07"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Central Moravia",
+      "geo_level": "nuts2",
+      "frame_size_n": 606,
+      "planned_sample_n": 303,
+      "expected_moe95_pp": 4.0,
+      "published_slug": null
+    },
+    {
+      "geo_code": "CZ08",
+      "map_codes": [
+        "CZ08"
+      ],
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "label": "Moravia-Silesia (NUTS-2)",
+      "geo_level": "nuts2",
+      "frame_size_n": 455,
+      "planned_sample_n": 228,
+      "expected_moe95_pp": 4.6,
       "published_slug": null
     }
   ]

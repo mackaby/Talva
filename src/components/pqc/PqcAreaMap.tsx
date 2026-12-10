@@ -7,7 +7,7 @@ import { feature } from "topojson-client";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import { ArrowRight, Minus, Plus, RotateCcw, Search } from "lucide-react";
 import type { PqcRegionRecord } from "@/content/pqc-index";
-import { findGeoUnitByCode } from "@/content/pqc-geo-catalog";
+import { findGeoUnitByMapCode, findNearestSupportedUnit } from "@/content/pqc-geo-catalog";
 import { pqcRegionGeography } from "@/content/pqc-region-geography";
 import { getLatestPqcRelease, getPqcReleaseFinding } from "@/lib/pqc-release";
 import { areaReportBlueStrength, nutsCountryToIso, reportsForArea, type AreaReports } from "@/lib/pqc-map-areas";
@@ -43,7 +43,6 @@ const US_LEVELS: { level: UsLevel; label: string }[] = [
   { level: "regions", label: "Regions" },
   { level: "divisions", label: "Divisions" },
   { level: "states", label: "States" },
-  { level: "metros", label: "Metro areas" },
 ];
 
 type Topo = Parameters<typeof feature>[0];
@@ -98,9 +97,12 @@ function notReady(region: PqcRegionRecord) {
   return getPqcReleaseFinding(getLatestPqcRelease(region)).notReadyPct;
 }
 
+const REQUESTABLE_FILL = "color-mix(in oklab, var(--primary) 9%, var(--card))";
+
 function fillFor(area: Area) {
   const strength = areaReportBlueStrength(area.code, area.reports);
-  return strength ? `color-mix(in oklab, var(--primary) ${Math.round(strength * 100)}%, var(--card))` : "var(--card)";
+  if (strength) return `color-mix(in oklab, var(--primary) ${Math.round(strength * 100)}%, var(--card))`;
+  return findGeoUnitByMapCode(area.code) ? REQUESTABLE_FILL : "var(--card)";
 }
 
 export function PqcAreaMap({
@@ -335,12 +337,6 @@ export function PqcAreaMap({
         )}
       </div>
 
-      {view === "us" && usLevel === "metros" && (
-        <p className="border-b border-border/60 px-4 py-3 text-sm text-muted-foreground sm:px-5">
-          All 387 official metropolitan areas in the states and Washington, DC.
-          These cover cities and their surrounding communities, not all land — rural gaps are expected.
-        </p>
-      )}
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="relative min-w-0 border-border/60 lg:border-r">
@@ -363,7 +359,7 @@ export function PqcAreaMap({
                   data-code={a.code}
                   data-testid={`pqc-area-${a.code}`}
                   fill={fillFor(a)}
-                  stroke={selected?.code === a.code ? "var(--foreground)" : "var(--border)"}
+                  stroke={selected?.code === a.code ? "var(--foreground)" : findGeoUnitByMapCode(a.code) ? "color-mix(in oklab, var(--primary) 35%, var(--border))" : "var(--border)"}
                   strokeWidth={selected?.code === a.code ? 1.5 : 0.5}
                   vectorEffect="non-scaling-stroke"
                   className="cursor-pointer transition-[fill] hover:brightness-150"
@@ -417,8 +413,9 @@ export function PqcAreaMap({
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-primary" />Report at this level</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 70%, var(--card))" }} />Wider report (fainter = more levels above)</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 22%, var(--card))" }} />Report for an area inside</span>
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-border bg-card" />No report yet</span>
-            <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census; metro areas: OMB July 2023, Census 2025"}</span>
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-primary/40" style={{ background: REQUESTABLE_FILL }} />Can be requested</span>
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-border bg-card" />Not measured at this level</span>
+            <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census"}</span>
           </div>
         </div>
 
@@ -456,12 +453,14 @@ function AreaPanel({
   onClose: () => void;
 }) {
   const { exact, covering, inside } = area.reports;
-  const catalogUnit = findGeoUnitByCode(area.code);
+  const exactUnit = findGeoUnitByMapCode(area.code);
+  const requestUnit = exactUnit ?? findNearestSupportedUnit(area.code, area.countryCode);
   const request = () => {
+    if (!requestUnit) return;
     onRequest({
-      countryCode: area.countryCode,
-      geoCode: catalogUnit ? catalogUnit.geoCode : area.countryCode,
-      areaLabel: `${area.name} (${area.code})`,
+      countryCode: requestUnit.countryCode,
+      geoCode: requestUnit.geoCode,
+      ...(exactUnit ? {} : { areaLabel: `${area.name} (${area.code})` }),
       nonce: Date.now(),
     });
   };
@@ -489,16 +488,29 @@ function AreaPanel({
 
       {exact.length === 0 && (
         <div className="mt-5 rounded-lg border border-dashed border-border p-4">
-          <p className="text-sm text-foreground">No report for {area.name} yet.</p>
-          {catalogUnit || area.countryCode ? (
-            <button type="button" onClick={request} className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">
-              Request this region <ArrowRight className="h-4 w-4" />
+          {exactUnit ? (
+            <>
+              <p className="text-sm text-foreground">No report for {area.name} yet — it can be requested.</p>
+              <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                <dt className="text-muted-foreground">Code</dt><dd className="font-mono text-foreground">{exactUnit.geoCode}</dd>
+                <dt className="text-muted-foreground">Frame N</dt><dd className="text-foreground">{exactUnit.frameSizeN.toLocaleString("en")}</dd>
+                <dt className="text-muted-foreground">Sample n</dt><dd className="text-foreground">{exactUnit.plannedSampleN.toLocaleString("en")}</dd>
+                {exactUnit.expectedMoe95Pp != null && (<><dt className="text-muted-foreground">95% CI</dt><dd className="text-foreground">±{exactUnit.expectedMoe95Pp} pp</dd></>)}
+              </dl>
+            </>
+          ) : requestUnit ? (
+            <p className="text-sm text-foreground">We don’t measure {area.name} at this level yet — we support {requestUnit.label} ({requestUnit.geoCode}).</p>
+          ) : (
+            <p className="text-sm text-foreground">We don’t measure {area.name} yet.</p>
+          )}
+          {requestUnit && !requestUnit.publishedSlug && (
+            <button type="button" onClick={request} className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-left text-sm font-medium text-primary-foreground">
+              Request {requestUnit.label} ({requestUnit.geoCode}) <ArrowRight className="h-4 w-4 shrink-0" />
             </button>
-          ) : null}
-          {!catalogUnit && (
+          )}
+          {!exactUnit && (
             <p className="mt-2 text-xs text-muted-foreground">
-              Not in our sampling catalogue yet — your request keeps this location with {area.countryCode} as its sampling reference, or{" "}
-              <a href={mailto} className="text-primary hover:underline">email us about {area.name}</a>.
+              Need {area.name} specifically? <a href={mailto} className="text-primary hover:underline">Email us about {area.name}</a>.
             </p>
           )}
         </div>

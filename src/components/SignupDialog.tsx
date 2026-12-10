@@ -31,10 +31,10 @@ import {
 // company-size values, and limits requests per IP; it stores the signup as a form submission.
 // No secret is involved.
 // VITE_TALVA_BETA_SIGNUP_URL is a public URL, safe in the browser bundle, e.g.
-//   https://<public runtime host>/talva-dev/_talva/capabilities/form_submit/beta_access
+//   https://<public runtime host>/beta/_talva/forms/beta_access
 const SIGNUP_URL =
   (import.meta.env["VITE_TALVA_BETA_SIGNUP_URL"] as string | undefined) ||
-  "https://sites.talva.dev/talva-dev/_talva/capabilities/form_submit/beta_access";
+  "https://sites.talva.dev/beta/_talva/forms/beta_access";
 const WEBINAR_URL = import.meta.env["VITE_TALVA_WEBINAR_SIGNUP_URL"] as
   string | undefined;
 // A person needs a few seconds to fill in the form; a script posting at once is dropped.

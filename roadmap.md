@@ -26,3 +26,5 @@
 - [x] Replace the hand-picked US metros with all official metropolitan and micropolitan areas and remove the county map choice.
 - [x] Narrow the US map to the 393 official metropolitan areas only; micropolitan areas made it too granular.
 - [x] Take the 6 Puerto Rico metros off the US map too, leaving the 387 in the states and DC.
+
+- [x] Replace the standalone PQC request section and scroll action with a name-and-email modal, preserving the map selection and Talva delivery.

@@ -11,6 +11,7 @@ interface VisitorRegionCardProps {
   layer: PqcLayer;
   selectedSlug: string | null;
   onSelect: (slug: string) => void;
+  onRequest: () => void;
 }
 
 export function VisitorRegionCard({
@@ -18,6 +19,7 @@ export function VisitorRegionCard({
   layer,
   selectedSlug,
   onSelect,
+  onRequest,
 }: VisitorRegionCardProps) {
   const [result, setResult] = useState<PqcVisitorRegionResult | null>(null);
   const [loading, setLoading] = useState(true);
@@ -113,13 +115,14 @@ export function VisitorRegionCard({
                         : "Your network location could not be determined. Choose any published region instead."}
           </p>
           {!selectedRegion && !loading && (
-            <a
-              href="#request-region-heading"
+            <button
+              type="button"
+              onClick={onRequest}
               className="mt-4 inline-flex items-center gap-1.5 rounded text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Request your region{" "}
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-            </a>
+            </button>
           )}
         </div>
 

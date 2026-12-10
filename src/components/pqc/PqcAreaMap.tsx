@@ -461,9 +461,9 @@ function AreaPanel({
     onRequest({
       countryCode: area.countryCode,
       geoCode: catalogUnit ? catalogUnit.geoCode : area.countryCode,
+      areaLabel: `${area.name} (${area.code})`,
       nonce: Date.now(),
     });
-    document.getElementById("request-region-heading")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const mailto = `mailto:research@talva.dev?subject=${encodeURIComponent(`PQC report request: ${area.name} (${area.code})`)}`;
 
@@ -497,7 +497,7 @@ function AreaPanel({
           ) : null}
           {!catalogUnit && (
             <p className="mt-2 text-xs text-muted-foreground">
-              Not in our sampling catalogue yet — the form opens with {area.countryCode}, or{" "}
+              Not in our sampling catalogue yet — your request keeps this location with {area.countryCode} as its sampling reference, or{" "}
               <a href={mailto} className="text-primary hover:underline">email us about {area.name}</a>.
             </p>
           )}

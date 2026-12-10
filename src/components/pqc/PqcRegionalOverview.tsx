@@ -24,12 +24,14 @@ export function PqcRegionalOverview({
         layer={layer}
         selectedSlug={selectedSlug}
         onSelect={selectRegion}
+        onRequest={() => onRequest({ countryCode: "SE", geoCode: "SE110", nonce: Date.now() })}
       />
       <PqcAreaMap regions={regions} onRequest={onRequest} />
       <PqcIndexExplorer
         regions={regions}
         layer={layer}
         onLayerChange={setLayer}
+        onRequest={() => onRequest({ countryCode: "SE", geoCode: "SE110", nonce: Date.now() })}
       />
     </>
   );

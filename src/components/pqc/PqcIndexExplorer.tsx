@@ -43,10 +43,12 @@ export function PqcIndexExplorer({
   regions,
   layer,
   onLayerChange,
+  onRequest,
 }: {
   regions: PqcRegionRecord[];
   layer: PqcLayer;
   onLayerChange: (layer: PqcLayer) => void;
+  onRequest: () => void;
 }) {
   const [query, setQuery] = useState("");
   const [continent, setContinent] = useState<PqcContinentFilter>("all");
@@ -134,8 +136,8 @@ export function PqcIndexExplorer({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" size="sm" asChild>
-            <a href="#request-region-heading">Request a region</a>
+          <Button variant="secondary" size="sm" onClick={onRequest}>
+            Request a region
           </Button>
           <Button
             variant="outline"

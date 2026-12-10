@@ -144,6 +144,15 @@ describe("PQC canonical geo catalog", () => {
     expect(rawGeoCatalog).not.toContain("sparbankenskane.se");
   });
 
+  it("keeps the requester name and selected map location in the Talva request", () => {
+    const parsed = regionRequestSchema.parse({ geoCode: "US", requesterName: "  Alex Smith  ", requesterEmail: "alex@example.com", requestedLocation: "San Francisco (US-M-41860)" });
+    const payload = buildTalvaRegionRequestPayload(findGeoUnitByCode("US")!, parsed);
+    expect(payload.requester_email).toBe("alex@example.com");
+    expect(payload.notes).toContain("Requester name=Alex Smith");
+    expect(payload.notes).toContain("Requested location=San Francisco (US-M-41860)");
+    expect(payload.geo_code).toBe("US");
+  });
+
   it("validates region request inputs and formats canonical Talva payloads", () => {
     const parsed = regionRequestSchema.parse({
       geoCode: "SE110",

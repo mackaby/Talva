@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Breadcrumbs } from "@/components/content";
 import { PqcRegionalOverview } from "@/components/pqc/PqcRegionalOverview";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { RegionRequestPicker, type RegionRequestPreset } from "@/components/pqc/RegionRequestPicker";
 import { pqcGlobalStats, pqcRegions } from "@/content/pqc-index";
 import { SITE_URL } from "@/content/site";
@@ -65,6 +65,11 @@ export const Route = createFileRoute("/pqc-index/")({
 function PqcIndexPage() {
   const latestDate = pqcGlobalStats.latestScanIso.slice(0, 10);
   const [preset, setPreset] = useState<RegionRequestPreset | null>(null);
+  const requestTrigger = useRef<HTMLElement | null>(null);
+  const openRequest = (nextPreset: RegionRequestPreset) => {
+    requestTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setPreset(nextPreset);
+  };
 
   return (
     <SiteLayout>
@@ -107,7 +112,7 @@ function PqcIndexPage() {
           </div>
         </header>
 
-        <PqcRegionalOverview regions={pqcRegions} onRequest={setPreset} />
+        <PqcRegionalOverview regions={pqcRegions} onRequest={openRequest} />
 
         <section className="mt-12" aria-labelledby="latest-releases-heading">
           <div className="mb-5 max-w-2xl">
@@ -198,7 +203,7 @@ function PqcIndexPage() {
           </div>
         </section>
 
-        <RegionRequestPicker preset={preset} />
+        {preset && <RegionRequestPicker key={preset.nonce} preset={preset} onClose={() => setPreset(null)} onRestoreFocus={() => requestTrigger.current?.focus({ preventScroll: true })} />}
 
         <section
           className="mt-12 border-t border-border/60 pt-8"

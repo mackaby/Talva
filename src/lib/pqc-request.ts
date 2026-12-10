@@ -9,6 +9,8 @@ export const regionRequestSchema = z.object({
     .min(2)
     .max(32)
     .regex(/^[A-Z0-9-]+$/i, "Invalid canonical geo_code"),
+  requesterName: z.string().trim().max(160).optional().default(""),
+  requestedLocation: z.string().trim().max(240).optional().default(""),
   publicationName: z.string().trim().max(160).optional().default(""),
   requesterEmail: z.string().trim().email("Valid work email required").max(200),
 });
@@ -38,7 +40,7 @@ export function buildTalvaRegionRequestPayload(
     country_code: unit.countryCode,
     publication_name: input.publicationName,
     requester_email: input.requesterEmail,
-    notes: `Canonical geo_code=${unit.geoCode} | Country=${unit.countryCode} | Level=${unit.geoLevel} | Frame N=${unit.frameSizeN} | Planned n=${unit.plannedSampleN}`,
+    notes: `${input.requesterName ? `Requester name=${input.requesterName} | ` : ""}${input.requestedLocation ? `Requested location=${input.requestedLocation} | ` : ""}Canonical geo_code=${unit.geoCode} | Country=${unit.countryCode} | Level=${unit.geoLevel} | Frame N=${unit.frameSizeN} | Planned n=${unit.plannedSampleN}`,
   };
 }
 

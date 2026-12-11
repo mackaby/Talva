@@ -27,15 +27,6 @@ import {
   type SignupKind,
 } from "@/lib/signup";
 
-// The signup goes straight from the browser to Talva's public form endpoint (the Talva Sites app's
-// `beta_access` form). Talva checks the origin, the allowed and required fields and the
-// company-size values, and limits requests per IP; it stores the signup as a form submission.
-// No secret is involved.
-// VITE_TALVA_BETA_SIGNUP_URL is a public URL, safe in the browser bundle, e.g.
-//   https://<public runtime host>/beta/_talva/forms/beta_access
-const SIGNUP_URL =
-  (import.meta.env["VITE_TALVA_BETA_SIGNUP_URL"] as string | undefined) ||
-  "https://sites.talva.dev/beta/_talva/forms/beta_access";
 const WEBINAR_URL = import.meta.env["VITE_TALVA_WEBINAR_SIGNUP_URL"] as
   string | undefined;
 // A person needs a few seconds to fill in the form; a script posting at once is dropped.
@@ -131,11 +122,44 @@ export function SignupProvider({ children }: { children: ReactNode }) {
         {children}
         <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogContent className="max-h-[92vh] overflow-y-auto border-border/60 bg-background sm:max-w-md">
-            {open && <SignupForm key={kind} kind={kind} />}
+            {open && (kind === "beta" ? <BetaHostedForm /> : <SignupForm />)}
           </DialogContent>
         </Dialog>
       </BetaAvailabilityContext.Provider>
     </SignupContext.Provider>
+  );
+}
+
+export function BetaHostedForm() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const script = document.createElement("script");
+    script.src = "https://sites.talva.dev/_talva/forms/embed.js";
+    script.setAttribute("data-talva-form", "beta_access");
+    script.async = true;
+    let active = true;
+    // Avoid starting a discarded embed during React's development effect replay.
+    queueMicrotask(() => {
+      if (active) container.appendChild(script);
+    });
+    // Remove both the script and its injected iframe on close, including Strict Mode cleanup.
+    return () => {
+      active = false;
+      container.replaceChildren();
+    };
+  }, []);
+
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle className="text-xl">{betaAccess.dialogTitle}</DialogTitle>
+        <DialogDescription>{betaAccess.dialogDescription}</DialogDescription>
+      </DialogHeader>
+      <div ref={containerRef} className="w-full" />
+    </>
   );
 }
 
@@ -151,11 +175,9 @@ const emptyForm = {
 };
 const fieldClass = "border-border/60 bg-card";
 
-function SignupForm({ kind }: { kind: SignupKind }) {
-  const isBeta = kind === "beta";
-  const copy = isBeta ? betaAccess : webinar;
+function SignupForm() {
+  const copy = webinar;
   const [form, setForm] = useState(emptyForm);
-  const [webinarInvite, setWebinarInvite] = useState(false);
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -180,7 +202,7 @@ function SignupForm({ kind }: { kind: SignupKind }) {
     if (!consent) return;
     setStatus("sending");
     const params = new URLSearchParams(window.location.search);
-    const payload = buildSignupPayload(kind, form, webinarInvite, {
+    const payload = buildSignupPayload("webinar", form, false, {
       submitted_at: new Date().toISOString(),
       landing_url: window.location.href,
       referrer: document.referrer,
@@ -191,7 +213,7 @@ function SignupForm({ kind }: { kind: SignupKind }) {
       utm_term: params.get("utm_term") ?? "",
     });
     const received = await submitTalvaSignup(
-      isBeta ? SIGNUP_URL : WEBINAR_URL,
+      WEBINAR_URL,
       payload,
     );
     setStatus(received ? "done" : "failed");
@@ -206,7 +228,6 @@ function SignupForm({ kind }: { kind: SignupKind }) {
         <DialogTitle className="text-xl">{copy.doneTitle}</DialogTitle>
         <DialogDescription className="mt-2">
           {copy.confirmation}
-          {isBeta && webinarInvite && ` ${betaAccess.webinarDone}`}
         </DialogDescription>
       </div>
     );
@@ -329,17 +350,6 @@ function SignupForm({ kind }: { kind: SignupKind }) {
             onChange={(e) => setWebsite(e.target.value)}
           />
         </div>
-        {isBeta && (
-          <label className="mt-1 flex items-start gap-2 text-left text-sm text-foreground">
-            <input
-              type="checkbox"
-              checked={webinarInvite}
-              onChange={(e) => setWebinarInvite(e.target.checked)}
-              className="mt-1"
-            />
-            <span>{betaAccess.webinarInvite}</span>
-          </label>
-        )}
         <label className="flex items-start gap-2 text-left text-xs text-muted-foreground">
           <input
             type="checkbox"

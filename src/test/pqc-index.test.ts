@@ -163,7 +163,7 @@ describe("PQC canonical geo catalog", () => {
     const payload = buildTalvaRegionRequestPayload(stockholm, parsed);
     expect(payload.geo_code).toBe("SE110");
     expect(payload.country_code).toBe("SE");
-    expect(payload.requested_area).toBe("Stockholm (SE110)");
+    expect(payload.requested_area).toBe("Stockholms län (SE110)");
     expect(payload.requester_email).toBe("reporter@di.se");
     expect(payload.notes).toContain("Planned n=500");
 
@@ -215,17 +215,41 @@ describe("PQC catalog map codes", () => {
     const { findGeoUnitByMapCode } = await import("@/content/pqc-geo-catalog");
     expect(findGeoUnitByMapCode("UK")?.geoCode).toBe("GB");
     expect(findGeoUnitByMapCode("EL")?.geoCode).toBe("GR");
-    expect(findGeoUnitByMapCode("DE2")?.label).toMatch(/Bavaria/);
+    expect(findGeoUnitByMapCode("DE2")?.label).toMatch(/Bayern|Bavaria/);
     expect(findGeoUnitByMapCode("UKM")?.geoCode).toBe("UKM");
-    expect(findGeoUnitByMapCode("PL91")?.geoCode).toBe("PL9");
-    expect(findGeoUnitByMapCode("PL92")?.geoCode).toBe("PL9");
+    expect(findGeoUnitByMapCode("PL91")?.geoCode).toBe("PL91");
+    expect(findGeoUnitByMapCode("US-M-12420")?.geoLevel).toBe("metro");
   });
 
   it("sends unsupported polygons to their nearest supported parent without claiming exact support", async () => {
     const { findGeoUnitByMapCode, findNearestSupportedUnit } = await import("@/content/pqc-geo-catalog");
     expect(findGeoUnitByMapCode("DE212")).toBeUndefined();
-    expect(findNearestSupportedUnit("DE212", "DE")?.geoCode).toBe("DE2");
-    expect(findGeoUnitByMapCode("US-M-41860")).toBeUndefined();
-    expect(findNearestSupportedUnit("US-M-41860", "US")?.geoCode).toBe("US-CA");
+    expect(findNearestSupportedUnit("DE212", "DE")?.geoCode).toBe("DE21");
+    // One of the two metros below the 50-organisation threshold falls back to its state.
+    expect(findGeoUnitByMapCode("US-M-25980")).toBeUndefined();
+    expect(findNearestSupportedUnit("US-M-25980", "US")?.geoLevel).toBe("admin1");
+  });
+
+  it("gives every unit a parent that resolves up to its country", async () => {
+    const { getAncestorChain } = await import("@/content/pqc-geo-catalog");
+    for (const unit of pqcSubnationalRegions) {
+      expect(unit.parentGeoCode, unit.geoCode).not.toBeNull();
+      expect(findGeoUnitByCode(unit.parentGeoCode!), unit.geoCode).toBeDefined();
+      const chain = getAncestorChain(unit.geoCode);
+      expect(chain.at(-1)?.geoLevel, unit.geoCode).toBe("country");
+    }
+    expect(getAncestorChain("US-M-12420").map((u) => u.geoCode)).toEqual(["US-M-12420", "US-TX", "US-DIV-WSC", "US-REG-S", "US"]);
+  });
+
+  it("accepts metro and NUTS 3 request codes such as Austin, Skåne and Dublin", () => {
+    for (const geoCode of ["US-M-12420", "SE224", "IE061"]) {
+      const parsed = regionRequestSchema.parse({ geoCode, requesterEmail: "a@example.com" });
+      expect(findGeoUnitByCode(parsed.geoCode)?.geoCode).toBe(geoCode);
+    }
+  });
+
+  it("serves the browser an identical copy of the catalogue", () => {
+    const publicCopy = readFileSync(resolve(__dirname, "../../public/pqc-index/geo-catalog.json"), "utf8");
+    expect(JSON.parse(publicCopy)).toEqual(JSON.parse(rawGeoCatalog));
   });
 });

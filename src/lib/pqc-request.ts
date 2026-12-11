@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { findGeoUnitByCode, type PqcGeoUnit } from "@/content/pqc-geo-catalog";
+import type { PqcGeoUnit } from "@/lib/pqc-geo-catalog-core";
 
 export const regionRequestSchema = z.object({
   geoCode: z
@@ -62,6 +62,8 @@ export const submitPqcRegionRequest = createServerFn({ method: "POST" })
   .inputValidator((raw: unknown) => regionRequestSchema.parse(raw))
   .handler(async ({ data }): Promise<RegionRequestResult> => {
     const normalizedCode = data.geoCode.toUpperCase();
+    // Imported here so the full catalogue stays out of the browser bundle.
+    const { findGeoUnitByCode } = await import("@/content/pqc-geo-catalog");
     const unit = findGeoUnitByCode(normalizedCode);
     if (!unit) {
       return {

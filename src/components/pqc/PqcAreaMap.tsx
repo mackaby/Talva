@@ -7,7 +7,8 @@ import { feature } from "topojson-client";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import { ArrowRight, Minus, Plus, RotateCcw, Search } from "lucide-react";
 import type { PqcRegionRecord } from "@/content/pqc-index";
-import { findGeoUnitByMapCode, findNearestSupportedUnit } from "@/content/pqc-geo-catalog";
+import { usePqcGeoCatalog } from "@/lib/pqc-geo-catalog-client";
+import type { PqcGeoCatalog } from "@/lib/pqc-geo-catalog-core";
 import { pqcRegionGeography } from "@/content/pqc-region-geography";
 import { getLatestPqcRelease, getPqcReleaseFinding } from "@/lib/pqc-release";
 import { areaReportBlueStrength, nutsCountryToIso, reportsForArea, type AreaReports } from "@/lib/pqc-map-areas";
@@ -43,6 +44,7 @@ const US_LEVELS: { level: UsLevel; label: string }[] = [
   { level: "regions", label: "Regions" },
   { level: "divisions", label: "Divisions" },
   { level: "states", label: "States" },
+  { level: "metros", label: "Metros" },
 ];
 
 type Topo = Parameters<typeof feature>[0];
@@ -100,10 +102,15 @@ function notReady(region: PqcRegionRecord) {
 // Blue is reserved for published reports; every border uses one visible neutral line.
 const AREA_BORDER = "color-mix(in oklab, var(--muted-foreground) 45%, transparent)";
 
-function fillFor(area: Area) {
+// Requestable areas get a faint lift over the card colour; unmeasured ones stay muted.
+const REQUESTABLE_FILL = "color-mix(in oklab, var(--foreground) 9%, var(--card))";
+const UNSUPPORTED_FILL = "color-mix(in oklab, var(--background) 55%, var(--card))";
+
+function fillFor(area: Area, catalog: PqcGeoCatalog | null) {
   const strength = areaReportBlueStrength(area.code, area.reports);
   if (strength) return `color-mix(in oklab, var(--primary) ${Math.round(strength * 100)}%, var(--card))`;
-  return "var(--card)";
+  if (!catalog) return "var(--card)";
+  return catalog.findGeoUnitByMapCode(area.code) ? REQUESTABLE_FILL : UNSUPPORTED_FILL;
 }
 
 export function PqcAreaMap({
@@ -113,6 +120,7 @@ export function PqcAreaMap({
   regions: PqcRegionRecord[];
   onRequest: (preset: RegionRequestPreset) => void;
 }) {
+  const catalog = usePqcGeoCatalog();
   const [view, setView] = useState<View>("europe");
   const [level, setLevel] = useState<Level>(2);
   const [usLevel, setUsLevel] = useState<UsLevel>("states");
@@ -359,7 +367,7 @@ export function PqcAreaMap({
                   d={a.d}
                   data-code={a.code}
                   data-testid={`pqc-area-${a.code}`}
-                  fill={fillFor(a)}
+                  fill={fillFor(a, catalog)}
                   stroke={selected?.code === a.code ? "var(--foreground)" : AREA_BORDER}
                   strokeWidth={selected?.code === a.code ? 1.5 : 0.5}
                   vectorEffect="non-scaling-stroke"
@@ -375,7 +383,7 @@ export function PqcAreaMap({
                   <path
                     key={`o-${a.code}`}
                     d={a.d}
-                    fill={has ? fillFor(a) : "none"}
+                    fill={has ? fillFor(a, catalog) : "none"}
                     stroke="var(--border)"
                     strokeOpacity={0.45}
                     strokeWidth={0.4}
@@ -414,14 +422,15 @@ export function PqcAreaMap({
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-primary" />Report at this level</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 70%, var(--card))" }} />Wider report (fainter = more levels above)</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: "color-mix(in oklab, var(--primary) 22%, var(--card))" }} />Report for an area inside</span>
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-border bg-card" />Not measured at this level</span>
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-border" style={{ background: REQUESTABLE_FILL }} />Can be requested</span>
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-border" style={{ background: UNSUPPORTED_FILL }} />Not measured at this level</span>
             <span className="ml-auto">{view === "europe" ? "Boundaries © EuroGeographics (Eurostat GISCO, NUTS 2016)" : "Boundaries: US Census"}</span>
           </div>
         </div>
 
         <aside className="p-4 sm:p-5" aria-live="polite">
           {selected ? (
-            <AreaPanel area={selected} onRequest={onRequest} onClose={() => setSelected(null)} />
+            <AreaPanel area={selected} catalog={catalog} onRequest={onRequest} onClose={() => setSelected(null)} />
           ) : (
             <>
               <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">Published reports</h3>
@@ -445,16 +454,18 @@ export function PqcAreaMap({
 
 function AreaPanel({
   area,
+  catalog,
   onRequest,
   onClose,
 }: {
   area: Area;
+  catalog: PqcGeoCatalog | null;
   onRequest: (preset: RegionRequestPreset) => void;
   onClose: () => void;
 }) {
   const { exact, covering, inside } = area.reports;
-  const exactUnit = findGeoUnitByMapCode(area.code);
-  const requestUnit = exactUnit ?? findNearestSupportedUnit(area.code, area.countryCode);
+  const exactUnit = catalog?.findGeoUnitByMapCode(area.code);
+  const requestUnit = exactUnit ?? catalog?.findNearestSupportedUnit(area.code, area.countryCode);
   const request = () => {
     if (!requestUnit) return;
     onRequest({
@@ -477,7 +488,7 @@ function AreaPanel({
       </div>
 
       {[...exact, ...covering].map((r) => (
-        <ReportLink key={r.slug} region={r} note={exact.includes(r) ? "Report for this area" : "Covered by a wider report"} />
+        <ReportLink key={r.slug} region={r} note={exact.includes(r) ? "Report for this area" : `Covered by ${r.displayNameEn}`} />
       ))}
       {inside.length > 0 && (
         <div className="mt-4">
@@ -490,7 +501,7 @@ function AreaPanel({
         <div className="mt-5 rounded-lg border border-dashed border-border p-4">
           {exactUnit ? (
             <>
-              <p className="text-sm text-foreground">No report for {area.name} yet — it can be requested.</p>
+              <p className="text-sm text-foreground">No dedicated report for {exactUnit.label} yet — it can be requested.</p>
               <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
                 <dt className="text-muted-foreground">Code</dt><dd className="font-mono text-foreground">{exactUnit.geoCode}</dd>
                 <dt className="text-muted-foreground">Frame N</dt><dd className="text-foreground">{exactUnit.frameSizeN.toLocaleString("en")}</dd>
@@ -498,6 +509,8 @@ function AreaPanel({
                 {exactUnit.expectedMoe95Pp != null && (<><dt className="text-muted-foreground">95% CI</dt><dd className="text-foreground">±{exactUnit.expectedMoe95Pp} pp</dd></>)}
               </dl>
             </>
+          ) : !catalog ? (
+            <p className="text-sm text-muted-foreground">Checking which areas we measure…</p>
           ) : requestUnit ? (
             <p className="text-sm text-foreground">We don’t measure {area.name} at this level yet — we support {requestUnit.label} ({requestUnit.geoCode}).</p>
           ) : (
@@ -508,7 +521,7 @@ function AreaPanel({
               Request {requestUnit.label} ({requestUnit.geoCode}) <ArrowRight className="h-4 w-4 shrink-0" />
             </button>
           )}
-          {!exactUnit && (
+          {catalog && !exactUnit && (
             <p className="mt-2 text-xs text-muted-foreground">
               Need {area.name} specifically? <a href={mailto} className="text-primary hover:underline">Email us about {area.name}</a>.
             </p>

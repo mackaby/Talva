@@ -3,7 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { findGeoUnitByCode, getSubnationalUnitsForCountry, pqcCountriesOrdered, pqcGeoLevelLabels, type PqcGeoLevel } from "@/content/pqc-geo-catalog";
+import { pqcGeoLevelLabels, type PqcGeoLevel } from "@/lib/pqc-geo-catalog-core";
+import { usePqcGeoCatalog } from "@/lib/pqc-geo-catalog-client";
 import { submitPqcRegionRequest, type RegionRequestResult } from "@/lib/pqc-request";
 
 export interface RegionRequestPreset {
@@ -14,7 +15,7 @@ export interface RegionRequestPreset {
   nonce: number;
 }
 
-const LEVEL_ORDER: PqcGeoLevel[] = ["region", "division", "admin1", "nuts1", "nuts2", "nuts3"];
+const LEVEL_ORDER: PqcGeoLevel[] = ["admin1", "metro", "region", "division", "nuts1", "nuts2", "nuts3"];
 
 export function RegionRequestPicker({ preset, onClose, onRestoreFocus }: { preset: RegionRequestPreset; onClose: () => void; onRestoreFocus: () => void }) {
   const nameId = useId();
@@ -27,10 +28,11 @@ export function RegionRequestPicker({ preset, onClose, onRestoreFocus }: { prese
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<RegionRequestResult | null>(null);
   const submitRequest = useServerFn(submitPqcRegionRequest);
-  const unit = findGeoUnitByCode(geoCode);
+  const catalog = usePqcGeoCatalog();
+  const unit = catalog?.findGeoUnitByCode(geoCode);
   const label = preset.areaLabel ?? unit?.label ?? "a region";
   const countryCode = unit?.countryCode ?? preset.countryCode;
-  const regions = getSubnationalUnitsForCountry(countryCode);
+  const regions = catalog?.getSubnationalUnitsForCountry(countryCode) ?? [];
   const groupLevels = LEVEL_ORDER.filter((level) => regions.some((region) => region.geoLevel === level));
   const inputClass = "mt-1.5 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -63,12 +65,13 @@ export function RegionRequestPicker({ preset, onClose, onRestoreFocus }: { prese
           <DialogTitle>Request a regional report</DialogTitle>
           <DialogDescription>Request a PQC readiness report for {label}. Leave your name and email with your request.</DialogDescription>
         </DialogHeader>
-        {!preset.areaLabel && (
+        {!catalog && <p className="text-sm text-muted-foreground">Loading areas…</p>}
+        {catalog && !preset.areaLabel && (
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label htmlFor={countryId} className="text-sm font-medium">Country</label>
               <select id={countryId} className={inputClass} value={countryCode} onChange={(event) => { setGeoCode(event.target.value); setResult(null); }}>
-                {pqcCountriesOrdered.map((country) => <option key={country.geoCode} value={country.geoCode}>{country.countryName}</option>)}
+                {(catalog?.countriesOrdered ?? []).map((country) => <option key={country.geoCode} value={country.geoCode}>{country.countryName}</option>)}
               </select>
             </div>
             <div>
@@ -77,7 +80,7 @@ export function RegionRequestPicker({ preset, onClose, onRestoreFocus }: { prese
                 <option value={countryCode}>Whole country</option>
                 {groupLevels.map((level) => (
                   <optgroup key={level} label={pqcGeoLevelLabels[level]}>
-                    {regions.filter((region) => region.geoLevel === level).map((region) => <option key={region.geoCode} value={region.geoCode}>{region.label} ({region.geoCode})</option>)}
+                    {regions.filter((region) => region.geoLevel === level).sort((a, b) => a.label.localeCompare(b.label)).map((region) => <option key={region.geoCode} value={region.geoCode}>{region.label} ({region.geoCode})</option>)}
                   </optgroup>
                 ))}
               </select>

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Github, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useBetaSignupOpen } from "@/components/SignupDialog";
+import { isTalvaFormOpen } from "@/lib/signup";
 import { appUseCases } from "@/content/apps";
 import { topics } from "@/content/topics";
 import { GITHUB_URL, talva, webinar } from "@/content/site";
@@ -32,23 +34,17 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(112);
   const [webinarOpen, setWebinarOpen] = useState(false);
+  const betaOpen = useBetaSignupOpen();
 
   // Checked in the browser only, so it never runs during server rendering and never delays the
   // page: a non-200 answer, a network error or a timeout simply leaves the banner hidden.
   useEffect(() => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), WEBINAR_STATUS_TIMEOUT_MS);
-    fetch(WEBINAR_STATUS_URL, {
-      method: "GET",
-      credentials: "omit",
-      cache: "no-store",
-      signal: controller.signal,
-    })
-      .then((res) => setWebinarOpen(res.status === 200))
-      .catch(() => setWebinarOpen(false));
+    let active = true;
+    void isTalvaFormOpen(WEBINAR_STATUS_URL, WEBINAR_STATUS_TIMEOUT_MS).then((open) => {
+      if (active) setWebinarOpen(open);
+    });
     return () => {
-      clearTimeout(timer);
-      controller.abort();
+      active = false;
     };
   }, []);
 
@@ -101,9 +97,11 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             >
               <Github className="h-5 w-5" />
             </a>
-            <Button size="sm" asChild>
-              <Link to="/" hash="beta">Join beta</Link>
-            </Button>
+            {betaOpen && (
+              <Button size="sm" asChild>
+                <Link to="/" hash="beta">Join beta</Link>
+              </Button>
+            )}
           </div>
         </div>
         <nav aria-label="Main mobile" className="flex gap-5 overflow-x-auto border-t border-border/40 px-6 py-2 md:hidden">

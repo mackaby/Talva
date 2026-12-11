@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useBetaSignupOpen } from "@/components/SignupDialog";
 import type { FaqItem } from "@/content/site";
 
 export interface Crumb {
@@ -68,6 +69,8 @@ export function FaqList({ faq, title = "Frequently asked questions" }: { faq: Fa
 }
 
 export function BetaCta({ title = "Build on Talva", body = "Talva is in private beta. Request access to be among the first teams on the platform." }: { title?: string; body?: string }) {
+  const betaOpen = useBetaSignupOpen();
+  if (!betaOpen) return null;
   return (
     <aside className="mt-20 rounded-2xl border border-primary/25 bg-card bg-grid p-10 text-center shadow-glow">
       <h2 className="mb-3 text-2xl font-bold text-foreground">{title}</h2>

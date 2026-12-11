@@ -34,6 +34,33 @@ export function buildSignupPayload(
     : { ...details, webinar_invite: webinarInvite };
 }
 
+/**
+ * Talva decides whether a form is currently open: its status address answers 200 while the form
+ * accepts submissions. Anything else — another status, a network error or a timeout — means closed.
+ * Runs in the browser only, so it never delays or blocks server rendering.
+ */
+export async function isTalvaFormOpen(
+  url: string,
+  timeoutMs = 3000,
+): Promise<boolean> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      credentials: "omit",
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    return response.status === 200;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+    controller.abort();
+  }
+}
+
 /** Each form needs its own confirmed public Talva endpoint. Never fall back to beta for webinars. */
 export async function submitTalvaSignup(
   url: string | undefined,

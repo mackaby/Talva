@@ -3,6 +3,7 @@ import { Activity, ArrowRight, Bot, Copy, GitBranch, Hammer, History, KeyRound, 
 import { Button } from "@/components/ui/button";
 import { SiteLayout } from "@/components/SiteLayout";
 import { BetaForm } from "@/components/BetaForm";
+import { useBetaSignupOpen } from "@/components/SignupDialog";
 import { Eyebrow, FaqList, formatDate } from "@/components/content";
 import { appUseCases } from "@/content/apps";
 import { articles } from "@/content/articles";
@@ -63,6 +64,7 @@ const postQuantumPoints = [
 ];
 
 function Home() {
+  const betaOpen = useBetaSignupOpen();
   const latest = [...articles].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 3);
   return (
     <SiteLayout>
@@ -84,9 +86,11 @@ function Home() {
             today are ready for the cryptography of the next decade.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button size="lg" asChild className="gap-2">
-              <a href="#beta">Request beta access <ArrowRight className="h-4 w-4" /></a>
-            </Button>
+            {betaOpen && (
+              <Button size="lg" asChild className="gap-2">
+                <a href="#beta">Request beta access <ArrowRight className="h-4 w-4" /></a>
+              </Button>
+            )}
             <Button size="lg" variant="outline" asChild>
               <Link to="/platform">How the platform works</Link>
             </Button>
@@ -246,16 +250,18 @@ function Home() {
       </section>
 
       {/* Beta */}
-      <section id="beta" className="scroll-mt-24 border-t border-border/60 bg-grid">
-        <div className="mx-auto max-w-2xl px-6 py-24 text-center">
-          <Eyebrow>Private beta</Eyebrow>
-          <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">Get early access</h2>
-          <p className="mb-10 text-muted-foreground">
-            We're opening Talva to a small group of teams. Join the waitlist and we'll be in touch.
-          </p>
-          <BetaForm />
-        </div>
-      </section>
+      {betaOpen && (
+        <section id="beta" className="scroll-mt-24 border-t border-border/60 bg-grid">
+          <div className="mx-auto max-w-2xl px-6 py-24 text-center">
+            <Eyebrow>Private beta</Eyebrow>
+            <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">Get early access</h2>
+            <p className="mb-10 text-muted-foreground">
+              We're opening Talva to a small group of teams. Join the waitlist and we'll be in touch.
+            </p>
+            <BetaForm />
+          </div>
+        </section>
+      )}
     </SiteLayout>
   );
 }

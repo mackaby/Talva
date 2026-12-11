@@ -22,6 +22,7 @@ import { betaAccess, webinar } from "@/content/site";
 import { cn } from "@/lib/utils";
 import {
   buildSignupPayload,
+  isTalvaFormOpen,
   submitTalvaSignup,
   type SignupKind,
 } from "@/lib/signup";
@@ -40,14 +41,25 @@ const WEBINAR_URL = import.meta.env["VITE_TALVA_WEBINAR_SIGNUP_URL"] as
 // A person needs a few seconds to fill in the form; a script posting at once is dropped.
 const MINIMUM_FILL_MS = 3000;
 
+// Talva says whether beta access is open: this status address answers 200 while the beta form
+// accepts submissions. Every entry point that opens the dialog stays hidden until it does.
+const BETA_STATUS_URL = "https://sites.talva.dev/f/beta_access";
+const BETA_STATUS_TIMEOUT_MS = 3000;
+
 type SignupOptions = { webinar?: boolean };
 
 const SignupContext = createContext<(options?: SignupOptions) => void>(
   () => {},
 );
 
+// False until the browser check has answered, so no beta entry point flashes on screen.
+const BetaAvailabilityContext = createContext(false);
+
 /** Pass `{ webinar: true }` for webinar-only interest; otherwise open beta access. */
 export const useSignup = () => useContext(SignupContext);
+
+/** True only while Talva's beta form is open. */
+export const useBetaSignupOpen = () => useContext(BetaAvailabilityContext);
 
 export function SignupProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -58,16 +70,31 @@ export function SignupProvider({ children }: { children: ReactNode }) {
   }, []);
   const hash = useRouterState({ select: (state) => state.location.hash });
   const navigate = useNavigate();
+  const [betaOpen, setBetaOpen] = useState(false);
 
-  // Every link to /#beta opens the dialog, on first load and on client-side navigation.
+  // Checked in the browser only, so it never runs during server rendering and never delays the
+  // page: a non-200 answer, a network error or a timeout simply leaves beta entry points hidden.
   useEffect(() => {
-    if (hash === betaAccess.hash) openSignup();
-  }, [hash, openSignup]);
+    let active = true;
+    void isTalvaFormOpen(BETA_STATUS_URL, BETA_STATUS_TIMEOUT_MS).then((open) => {
+      if (active) setBetaOpen(open);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Every link to /#beta opens the dialog, on first load and on client-side navigation, but only
+  // while the beta form is open.
+  useEffect(() => {
+    if (betaOpen && hash === betaAccess.hash) openSignup();
+  }, [hash, openSignup, betaOpen]);
 
   // Clicking a #beta link on the site opens the dialog in place, without scrolling the page.
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       if (
+        !betaOpen ||
         event.defaultPrevented ||
         event.button !== 0 ||
         event.metaKey ||
@@ -89,7 +116,7 @@ export function SignupProvider({ children }: { children: ReactNode }) {
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [openSignup]);
+  }, [openSignup, betaOpen]);
 
   const onOpenChange = (next: boolean) => {
     setOpen(next);
@@ -100,12 +127,14 @@ export function SignupProvider({ children }: { children: ReactNode }) {
 
   return (
     <SignupContext.Provider value={openSignup}>
-      {children}
-      <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-h-[92vh] overflow-y-auto border-border/60 bg-background sm:max-w-md">
-          {open && <SignupForm key={kind} kind={kind} />}
-        </DialogContent>
-      </Dialog>
+      <BetaAvailabilityContext.Provider value={betaOpen}>
+        {children}
+        <Dialog open={open} onOpenChange={onOpenChange}>
+          <DialogContent className="max-h-[92vh] overflow-y-auto border-border/60 bg-background sm:max-w-md">
+            {open && <SignupForm key={kind} kind={kind} />}
+          </DialogContent>
+        </Dialog>
+      </BetaAvailabilityContext.Provider>
     </SignupContext.Provider>
   );
 }

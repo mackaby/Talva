@@ -14,6 +14,8 @@
 
 ## Frontend design
 
+- Keep the service-type report tab whenever an operational summary exists, even when small category cells are withheld, so published totals remain accessible.
+
 - Sort both the map's published-report list and selected-area panel with `sortReportsByHierarchy` so wider coverage precedes exact reports and descendants stay grouped.
 
 - SignupProvider owns separate beta and webinar modes. Beta mounts Talva's hosted embed script in a full-width container per dialog open and clears its script/iframe on close; only webinar uses the payload/delivery helpers in src/lib/signup.ts, so webinar interest cannot silently become a beta application.

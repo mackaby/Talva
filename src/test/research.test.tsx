@@ -26,6 +26,18 @@ async function openPage(path: string) {
 }
 afterEach(() => vi.unstubAllGlobals());
 
+it("keeps service type first and selected when Blekinge's category breakdowns are withheld", async () => {
+  await openPage("/pqc-index/se221-blekinge-lan");
+  const service = await screen.findByRole("button", { name: "Tjänstetyp" });
+  expect(service).toHaveAttribute("aria-pressed", "true");
+  const controls = service.parentElement!;
+  expect(controls.querySelector("button")).toBe(service);
+  const panel = document.getElementById("service-results")!;
+  expect(panel).toHaveAttribute("data-active", "true");
+  expect(panel.querySelector("tbody")).toHaveTextContent("8 av 27");
+  expect(panel.querySelectorAll("tbody tr")).toHaveLength(1);
+});
+
 it("links the English newsroom to verified Swedish reports without loading sales forms", async () => {
   const requests = await openPage("/research");
   expect(

@@ -254,7 +254,7 @@ export function LocalSample({
     note?: string | undefined;
   }[] = [];
   // Service type leads: it is the default tab and sits leftmost in the tab bar.
-  if (op && region.operationalCategories.length)
+  if (op)
     groups.push({
       key: "service",
       title: titles.opCategoriesTitle,

@@ -41,6 +41,17 @@ export function areaChain(code: string): string[] {
   return chain;
 }
 
+/** Keep each geographic branch together, with parents before descendants. */
+export function sortReportsByHierarchy(regions: PqcRegionRecord[]): PqcRegionRecord[] {
+  const path = (region: PqcRegionRecord) =>
+    reportMapAreas(region)
+      .map((code) => areaChain(code).reverse().join("/"))
+      .sort()[0] ?? `~/${region.displayNameEn}`;
+  return [...regions].sort((a, b) =>
+    path(a).localeCompare(path(b), "en") || a.displayNameEn.localeCompare(b.displayNameEn, "en"),
+  );
+}
+
 export function reportsForArea(code: string, regions: PqcRegionRecord[]): AreaReports {
   const out: AreaReports = { exact: [], covering: [], inside: [] };
   const chain = areaChain(code);

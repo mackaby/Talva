@@ -11,7 +11,7 @@ import { usePqcGeoCatalog } from "@/lib/pqc-geo-catalog-client";
 import type { PqcGeoCatalog } from "@/lib/pqc-geo-catalog-core";
 import { pqcRegionGeography } from "@/content/pqc-region-geography";
 import { getLatestPqcRelease, getPqcReleaseFinding } from "@/lib/pqc-release";
-import { areaReportBlueStrength, nutsCountryToIso, reportsForArea, type AreaReports } from "@/lib/pqc-map-areas";
+import { areaReportBlueStrength, nutsCountryToIso, reportsForArea, sortReportsByHierarchy, type AreaReports } from "@/lib/pqc-map-areas";
 import type { RegionRequestPreset } from "@/components/pqc/RegionRequestPicker";
 
 type View = "europe" | "us";
@@ -252,7 +252,7 @@ export function PqcAreaMap({
   };
 
   const published = useMemo(
-    () => [...regions].sort((a, b) => a.displayNameEn.localeCompare(b.displayNameEn)),
+    () => sortReportsByHierarchy(regions),
     [regions],
   );
   const shown = useMemo(

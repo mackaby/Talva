@@ -14,6 +14,8 @@
 
 ## Frontend design
 
+- Sort the map's published-report list with `sortReportsByHierarchy` so parents precede descendants and geographic branches stay together.
+
 - SignupProvider owns separate beta and webinar modes. Beta mounts Talva's hosted embed script in a full-width container per dialog open and clears its script/iframe on close; only webinar uses the payload/delivery helpers in src/lib/signup.ts, so webinar interest cannot silently become a beta application.
 
 - For visual design work, use the installed `impeccable` skill for hierarchy and responsive refinement, `design-taste-frontend` for composition and product-specific visuals, and `emil-design-eng` for interaction and motion. Apply the relevant guidance through Talva's existing components, type and colour tokens, and verified product facts.

@@ -10,11 +10,33 @@ import {
   areaReportBlueStrength,
   pqcReportAreas,
   reportsForArea,
+  sortReportsByHierarchy,
 } from "@/lib/pqc-map-areas";
 
 const slugs = (list: { slug: string }[]) => list.map((r) => r.slug).sort();
 
 describe("PQC map areas", () => {
+  it("lists Swedish reports parent-first and keeps each smaller branch together", () => {
+    const codes = ["SE224", "SE22", "SE", "SE2", "SE21", "SE221"];
+    const records = codes.map((code) => ({
+      ...pqcRegions[0]!, slug: code, mapCodes: [code], displayNameEn: code,
+    }));
+    expect(sortReportsByHierarchy(records).map((r) => r.slug)).toEqual([
+      "SE", "SE2", "SE21", "SE22", "SE221", "SE224",
+    ]);
+    expect(records.map((r) => r.slug)).toEqual(codes);
+  });
+
+  it("orders US reports through the geographic hierarchy rather than code length", () => {
+    const codes = ["US-M-26420", "US-TX", "US-DIV-WSC", "US", "US-REG-S"];
+    const records = codes.map((code) => ({
+      ...pqcRegions[0]!, slug: code, mapCodes: [code], displayNameEn: code,
+    }));
+    expect(sortReportsByHierarchy(records).map((r) => r.slug)).toEqual([
+      "US", "US-REG-S", "US-DIV-WSC", "US-TX", "US-M-26420",
+    ]);
+  });
+
   it("ships every official metropolitan area in the states and DC, without micropolitan areas or a county layer", () => {
     expect(pqcUsMetros).toHaveLength(387);
     expect(pqcUsMetros.every((area) => area.kind === "metropolitan")).toBe(true);

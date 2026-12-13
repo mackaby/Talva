@@ -5,11 +5,11 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { reportChart } from "@/components/pqc/report-chart";
 import { comparisonText } from "@/components/pqc/report-copy";
-import { pqcReleases, pqcReleaseUrl } from "@/lib/pqc-release";
+import { pqcReleases, pqcReleaseUrl, TALVA_ABOUT } from "@/lib/pqc-release";
 import { routeTree } from "@/routeTree.gen";
 
 async function openPage(path: string) {
@@ -84,9 +84,24 @@ it("includes the platform credit and dated URL on both copy paths from a rolling
       "Talva is an app platform for building AI-driven systems with post-quantum security",
     );
   expect(
-    screen.getByText(/next generation of AI-driven apps/),
+    within(screen.getByRole("region", { name: "About Talva" })).getByText(
+      /next generation of AI-driven apps/,
+    ),
   ).toBeInTheDocument();
   expect(requests).not.toHaveBeenCalled();
+});
+
+it("copies reusable About boilerplate with the platform link, not a regional finding", async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+  await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
+  fireEvent.click(
+    await screen.findByRole("button", { name: "Copy About Talva + link" }),
+  );
+  await screen.findByText("Citation copied");
+  expect(writeText).toHaveBeenCalledWith(
+    `${TALVA_ABOUT.en}\nhttps://talva.dev`,
+  );
 });
 
 it("leaves source text selectable when clipboard access fails", async () => {
@@ -131,7 +146,9 @@ it("links Talva Research to the dated report when pasting into rich text", async
 it("shows the two observed rates, cluster-robust CI and Overture frame for Skåne län", async () => {
   await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
   const heading = await screen.findByRole("heading", { level: 1 });
-  expect(heading.textContent).toMatch(/62\.2% of services tested in Skåne län/i);
+  expect(heading.textContent).toMatch(
+    /62\.2% of services tested in Skåne län/i,
+  );
   const article = heading.closest("article")!;
   const purpose = article.querySelector("#purpose")!;
   expect(purpose).toHaveTextContent("baseline for future measurements");
@@ -150,9 +167,9 @@ it("shows the two observed rates, cluster-robust CI and Overture frame for Skån
   expect(
     article.querySelector("details#methodology-panel-heading"),
   ).toHaveTextContent("Overture Maps Places");
-  expect(
-    article.querySelector("details#confidence-heading"),
-  ).toHaveTextContent("Cluster-robust operational estimate");
+  expect(article.querySelector("details#confidence-heading")).toHaveTextContent(
+    "Cluster-robust operational estimate",
+  );
   expect(article.querySelector("details#release-archive a")).toHaveAttribute(
     "href",
     "/pqc-index/se224-skane-lan/2026-12-13/en",
@@ -297,7 +314,9 @@ it("discloses Methodology v2 partial sampling, anonymity caps and small-cell sup
   expect(article).toHaveTextContent("50 sampled organizations");
   expect(article).toHaveTextContent("15 reachable organizations or endpoints");
   expect(article).toHaveTextContent("Horvitz-Thompson");
-  expect(article).toHaveTextContent("Taylor-linearized stratified cluster ratio");
+  expect(article).toHaveTextContent(
+    "Taylor-linearized stratified cluster ratio",
+  );
   expect(article.querySelector("#sampling-and-anonymity")).toBeTruthy();
   expect(article.querySelector("#local-counts")).toBeTruthy();
   expect(article.querySelector("#corrections")).toBeTruthy();

@@ -277,6 +277,16 @@ it("renders the 4-step sample funnel infographic explaining 500 sampled orgs vs 
   expect(section).toHaveTextContent("Total (online services)");
 });
 
+it("explains county aggregation in the funnel when a NUTS-2 or national rollup exceeds 500 sampled orgs", async () => {
+  await openPage("/pqc-index/se22-sydsverige");
+  const funnel = await screen.findByRole("figure", {
+    name: /Så hänger siffrorna ihop/i,
+  });
+  expect(funnel).toHaveTextContent("551");
+  expect(funnel).toHaveTextContent("Sammanlagt länsurval");
+  expect(funnel).toHaveTextContent("varje län begränsat till max 500 & ≤70 %");
+});
+
 it("discloses Methodology v2 partial sampling, anonymity caps and small-cell suppression", async () => {
   await openPage("/research/methodology");
   const heading = await screen.findByRole("heading", { level: 1 });

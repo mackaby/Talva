@@ -20,9 +20,12 @@ const copy = {
     step1Desc:
       "Regional headquarters (11+ staff) in Overture Maps + BigPicture",
     step2Title: "Anonymous random sample",
+    step2TitleAgg: "Aggregated regional sample",
     step2Badge: (pct: number) => `${pct}% of frame · ≥30% excluded`,
     step2Desc:
       "Strict partial sample (capped at 500 & ≤70%) so no firm is named",
+    step2DescAgg:
+      "Combined from underlying counties (each capped at 500 & ≤70% for anonymity)",
     step3Title: "Public homepages tested",
     step3Badge: (reachPctStr: string, unreach: number) =>
       unreach > 0
@@ -47,9 +50,12 @@ const copy = {
     step1Desc:
       "Huvudkontor (≥11 anställda) verifierade i Overture Maps + BigPicture",
     step2Title: "Anonymt slumpurval",
+    step2TitleAgg: "Sammanlagt länsurval",
     step2Badge: (pct: number) => `${pct} % av ramen · ≥30 % utelämnas`,
     step2Desc:
       "Partiellt urval (max 500 & ≤70 %) så ingen organisation kan pekas ut",
+    step2DescAgg:
+      "Aggregerat från underliggande län (varje län begränsat till max 500 & ≤70 %)",
     step3Title: "Testade startsidor",
     step3Badge: (reachPctStr: string, unreach: number) =>
       unreach > 0
@@ -74,9 +80,12 @@ const copy = {
     step1Desc:
       "Regionale Hauptsitze (≥11 Mitarbeitende) in Overture Maps + BigPicture",
     step2Title: "Anonyme Zufallsstichprobe",
+    step2TitleAgg: "Aggregierte Regionsstichprobe",
     step2Badge: (pct: number) => `${pct} % des Rahmens · ≥30 % ausgeschlossen`,
     step2Desc:
       "Strikte Teilstichprobe (max. 500 & ≤70 %) zur Wahrung der Anonymität",
+    step2DescAgg:
+      "Zusammengeführt aus Teilregionen (jeweils max. 500 & ≤70 % für Anonymität)",
     step3Title: "Getestete Startseiten",
     step3Badge: (reachPctStr: string, unreach: number) =>
       unreach > 0
@@ -148,6 +157,11 @@ export function SampleFunnelInfographic({
 
   const frameN = sm.frameSizeN > 0 ? sm.frameSizeN : sm.sampledN;
   const sampledN = sm.sampledN;
+  const isAggregatedRollup =
+    region.geoLevel === "country" ||
+    region.geoLevel === "nuts1" ||
+    region.geoLevel === "nuts2" ||
+    sampledN > 500;
   const sampledSharePct = Math.max(
     1,
     Math.min(70, Math.round((100 * sampledN) / Math.max(1, frameN))),
@@ -239,7 +253,7 @@ export function SampleFunnelInfographic({
               {fmtInt(sampledN, locale)}
             </p>
             <p className="mt-0.5 text-sm font-medium text-foreground">
-              {ui.step2Title}
+              {isAggregatedRollup ? ui.step2TitleAgg : ui.step2Title}
             </p>
             <p className="mt-1 font-mono text-[11px] tabular-nums text-primary">
               {ui.step2Badge(sampledSharePct)}
@@ -256,7 +270,7 @@ export function SampleFunnelInfographic({
               />
             </div>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              {ui.step2Desc}
+              {isAggregatedRollup ? ui.step2DescAgg : ui.step2Desc}
             </p>
           </div>
         </li>

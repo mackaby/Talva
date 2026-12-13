@@ -524,14 +524,16 @@ export function PqcReleaseReport({
             ) : (
               <p>{ui.noInterval}</p>
             )}
-            <p className="text-sm">
-              {ui.projected} (n = {region.samplingFrame.targetSampleSize}) · 95%
-              ±{" "}
-              {projectedMoe.toLocaleString(locale, {
-                maximumFractionDigits: 1,
-              })}{" "}
-              pp
-            </p>
+            {sm.sampledN < region.samplingFrame.targetSampleSize && (
+              <p className="text-sm">
+                {ui.projected} (n = {region.samplingFrame.targetSampleSize}) ·
+                95% ±{" "}
+                {projectedMoe.toLocaleString(locale, {
+                  maximumFractionDigits: 1,
+                })}{" "}
+                pp
+              </p>
+            )}
           </ReportDetails>
           <ReportDetails id="release-archive" title={ui.history}>
             <div id="release-archive-heading" className="space-y-5">

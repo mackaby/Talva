@@ -32,7 +32,8 @@ const labels = {
     hpWith: "Homepages with hybrid",
     hpWithout: "Homepages without hybrid",
     without: "Without hybrid",
-    total: "Total",
+    total: "Total (sampled organizations)",
+    totalServices: "Total (online services)",
     scope: (n: number, name: string, sites: number, curated: boolean) =>
       `Talva Research sampled ${n} ${curated ? "domains" : "records"} for ${name}. We reached ${sites} public homepages`,
     additional: (n: number, orgs: number, curated: boolean) =>
@@ -55,7 +56,8 @@ const labels = {
     hpWith: "Startsidor med hybrid",
     hpWithout: "Startsidor utan hybrid",
     without: "Utan hybrid",
-    total: "Totalt",
+    total: "Totalt (organisationer i urvalet)",
+    totalServices: "Totalt (onlinetjänster)",
     scope: (n: number, name: string, sites: number, curated: boolean) =>
       `Talva Research valde ut ${n} ${curated ? "domäner" : "poster"} för ${name}. Vi nådde ${sites} publika startsidor`,
     additional: (n: number, orgs: number, curated: boolean) =>
@@ -78,7 +80,8 @@ const labels = {
     hpWith: "Startseiten mit Hybrid",
     hpWithout: "Startseiten ohne Hybrid",
     without: "Ohne Hybrid",
-    total: "Gesamt",
+    total: "Gesamt (Organisationen)",
+    totalServices: "Gesamt (Onlinedienste)",
     scope: (n: number, name: string, sites: number, curated: boolean) =>
       `Talva Research wählte ${n} ${curated ? "Domains" : "Einträge"} für ${name} aus. Wir erreichten ${sites} öffentliche Startseiten`,
     additional: (n: number, orgs: number, curated: boolean) =>
@@ -340,7 +343,7 @@ export function LocalSample({
       <div id="sample-results">
         {groups.map(({ key, title, rows, note }) => {
           const total = {
-            name: ui.total,
+            name: key === "service" ? ui.totalServices : ui.total,
             bucket: key === "service" && op ? op : region.summary,
             services: op,
           };

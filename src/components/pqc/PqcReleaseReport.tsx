@@ -11,6 +11,7 @@ import { reportChart, reportRows } from "./report-chart";
 import { ResearchPurpose } from "./ResearchPurpose";
 import { ResearchLayout } from "./ResearchLayout";
 import { LocalSample } from "./LocalSample";
+import { SampleFunnelInfographic } from "./SampleFunnelInfographic";
 import { ResearchCitation } from "./ResearchCitation";
 import {
   InlineStackedBar,
@@ -380,6 +381,7 @@ export function PqcReleaseReport({
               </p>
             )}
           </figure>
+          <SampleFunnelInfographic region={region} locale={locale} />
           <LocalSample key={path + "-sample"} region={region} locale={locale} />
         </div>
         <section className="max-w-[70ch] space-y-4 text-lg leading-relaxed text-muted-foreground">

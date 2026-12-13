@@ -260,6 +260,23 @@ it("keeps all three Swedish breakdowns in the primary results with their origina
   }
 });
 
+it("renders the 4-step sample funnel infographic explaining 500 sampled orgs vs 263 online services in Stockholm", async () => {
+  await openPage("/pqc-index/se110-stockholms-lan/2026-12-13/en");
+  const funnel = await screen.findByRole("figure", {
+    name: /How the numbers connect/i,
+  });
+  expect(funnel).toHaveTextContent("6,239");
+  expect(funnel).toHaveTextContent("500");
+  expect(funnel).toHaveTextContent("8% of frame");
+  expect(funnel).toHaveTextContent("488");
+  expect(funnel).toHaveTextContent("263");
+  expect(funnel).toHaveTextContent("across 164 of 500 sampled orgs (33%)");
+  const section = await screen.findByRole("region", {
+    name: "The local sample",
+  });
+  expect(section).toHaveTextContent("Total (online services)");
+});
+
 it("discloses Methodology v2 partial sampling, anonymity caps and small-cell suppression", async () => {
   await openPage("/research/methodology");
   const heading = await screen.findByRole("heading", { level: 1 });

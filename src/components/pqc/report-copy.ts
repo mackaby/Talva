@@ -294,24 +294,121 @@ export function tierLabel(
   return TIER_LABELS[locale][tier] ?? tier;
 }
 
-// Use the most extensively tested sector as an example, regardless of its rate.
-export function sectorExample(region: PqcRegionRecord, locale: PqcLocale) {
-  if (!region.operationalSummary) return null;
-  const [sector] = region.sectors
-    .filter((row) => row.reachable && row.operational?.reachable)
-    .sort(
-      (a, b) =>
-        (b.operational?.reachable ?? 0) - (a.operational?.reachable ?? 0),
-    );
-  if (!sector?.operational) return null;
-  const name = sectorLabel(region, sector.sector, locale);
-  const sites = observedWithoutHybrid(sector, locale);
-  const services = observedWithoutHybrid(sector.operational, locale);
-  if (locale === "sv")
-    return `I gruppen ”${name}” saknade ${services} onlinetjänster och ${sites} startsidor hybridnyckelutbyte med ML-KEM.`;
-  if (locale === "de")
-    return `In der Gruppe „${name}“ nutzten ${services} Onlinediensten und ${sites} Startseiten kein hybrides ML-KEM.`;
-  return `In the “${name}” group, ${services} online services and ${sites} homepages did not use hybrid ML-KEM.`;
+// Facts for the "What this means" summary are computed once, language-neutral.
+// Each locale supplies only phrasing, so adding a language means adding one
+// entry to summaryPhrases (TypeScript requires it for every PqcLocale).
+export interface RegionSummaryFacts {
+  name: string;
+  services: string | null;
+  homepages: string;
+  servicesPct: string | null;
+  homepagesPct: string;
+  gap: "higher" | "lower" | "similar" | null;
+  spread: { high: string; highPct: string; low: string; lowPct: string } | null;
+}
+
+type SummaryPhrases = {
+  total: (f: RegionSummaryFacts) => string;
+  gap: (f: RegionSummaryFacts) => string;
+  spread: (s: NonNullable<RegionSummaryFacts["spread"]>) => string;
+};
+
+const summaryPhrases: Record<PqcLocale, SummaryPhrases> = {
+  en: {
+    total: (f) =>
+      f.services
+        ? `Across ${f.name}, ${f.services} tested online services and ${f.homepages} public homepages did not use hybrid ML-KEM.`
+        : `Across ${f.name}, ${f.homepages} public homepages did not use hybrid ML-KEM.`,
+    gap: (f) =>
+      f.gap === "similar"
+        ? `Online services and homepages were about equally often without it (${f.servicesPct} and ${f.homepagesPct}).`
+        : `Online services such as logins and webmail lacked it ${f.gap === "higher" ? "more" : "less"} often than homepages: ${f.servicesPct} compared with ${f.homepagesPct}.`,
+    spread: (s) =>
+      `Among industries large enough to report, the share without it ranged from ${s.lowPct} in ${s.low} to ${s.highPct} in ${s.high}.`,
+  },
+  sv: {
+    total: (f) =>
+      f.services
+        ? `I ${f.name} saknade ${f.services} testade onlinetjänster och ${f.homepages} publika startsidor hybridnyckelutbyte med ML-KEM.`
+        : `I ${f.name} saknade ${f.homepages} publika startsidor hybridnyckelutbyte med ML-KEM.`,
+    gap: (f) =>
+      f.gap === "similar"
+        ? `Skyddet saknades ungefär lika ofta i onlinetjänsterna som på startsidorna (${f.servicesPct} respektive ${f.homepagesPct}).`
+        : `Onlinetjänster som inloggningar och webbmejl saknade skyddet ${f.gap === "higher" ? "oftare" : "mer sällan"} än startsidorna: ${f.servicesPct} jämfört med ${f.homepagesPct}.`,
+    spread: (s) =>
+      `Bland de branscher som är stora nog att redovisas var andelen utan skydd lägst inom ${s.low} (${s.lowPct}) och högst inom ${s.high} (${s.highPct}).`,
+  },
+  de: {
+    total: (f) =>
+      f.services
+        ? `In ${f.name} nutzten ${f.services} getesteten Onlinediensten und ${f.homepages} öffentlichen Startseiten kein hybrides ML-KEM.`
+        : `In ${f.name} nutzten ${f.homepages} öffentlichen Startseiten kein hybrides ML-KEM.`,
+    gap: (f) =>
+      f.gap === "similar"
+        ? `Bei Onlinediensten und Startseiten fehlte der Schutz etwa gleich häufig (${f.servicesPct} bzw. ${f.homepagesPct}).`
+        : `Onlinedienste wie Logins und Webmail hatten den Schutz ${f.gap === "higher" ? "häufiger" : "seltener"} nicht als Startseiten: ${f.servicesPct} gegenüber ${f.homepagesPct}.`,
+    spread: (s) =>
+      `Unter den Branchen, die groß genug für eine Auswertung sind, reichte der Anteil ohne Schutz von ${s.lowPct} (${s.low}) bis ${s.highPct} (${s.high}).`,
+  },
+};
+
+const SIMILAR_GAP_PP = 3;
+
+export function regionSummaryFacts(
+  region: PqcRegionRecord,
+  locale: PqcLocale,
+): RegionSummaryFacts | null {
+  const hp = region.summary;
+  if (!hp?.reachable) return null;
+  const op = region.operationalSummary?.reachable
+    ? region.operationalSummary
+    : null;
+  const pct = (b: PqcBucket) =>
+    formatDecimalPct((100 * (b.reachable - b.hybrid_pqc)) / b.reachable, locale);
+  const rate = (b: PqcBucket) => (b.reachable - b.hybrid_pqc) / b.reachable;
+  let gap: RegionSummaryFacts["gap"] = null;
+  if (op) {
+    const d = 100 * (rate(op) - rate(hp));
+    gap = Math.abs(d) < SIMILAR_GAP_PP ? "similar" : d > 0 ? "higher" : "lower";
+  }
+  // Compare only reportable industries, and never the catch-all bucket.
+  const minN = region.samplingMetadata?.minSubgroupCellN ?? 15;
+  const groups = region.sectors
+    .map((row) => ({ row, b: op ? row.operational : row }))
+    .filter(
+      ({ row, b }) =>
+        b &&
+        b.reachable >= minN &&
+        !(row.sector === "Tech & Industry" && usesBigPicture(region)),
+    )
+    .map(({ row, b }) => ({ name: sectorLabel(region, row.sector, locale), b: b! }))
+    .sort((x, y) => rate(x.b) - rate(y.b));
+  const low = groups[0];
+  const high = groups[groups.length - 1];
+  const spread =
+    low && high && groups.length >= 2 && rate(high.b) - rate(low.b) > 0.0001
+      ? { low: low.name, lowPct: pct(low.b), high: high.name, highPct: pct(high.b) }
+      : null;
+  return {
+    name: getRegionDisplayName(region, locale),
+    services: op ? observedWithoutHybrid(op, locale) : null,
+    homepages: observedWithoutHybrid(hp, locale),
+    servicesPct: op ? pct(op) : null,
+    homepagesPct: pct(hp),
+    gap,
+    spread,
+  };
+}
+
+export function regionSummary(region: PqcRegionRecord, locale: PqcLocale) {
+  const f = regionSummaryFacts(region, locale);
+  if (!f) return [];
+  const p = summaryPhrases[locale];
+  return [
+    p.total(f),
+    f.gap ? p.gap(f) : null,
+    f.spread ? p.spread(f.spread) : null,
+  ].filter((x): x is string => Boolean(x));
 }
 
 export function observedWithoutHybrid(

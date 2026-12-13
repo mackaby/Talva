@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import {
-  sectorExample,
+  regionSummary,
   comparisonText,
   reportCopy,
   reportHeadline,
@@ -240,7 +240,7 @@ export function PqcReleaseReport({
   const path = pqcReleasePath(release, locale);
   const history = getPqcReleaseHistory(region.slug);
   const rows = reportRows(region, locale);
-  const example = sectorExample(region, locale);
+  const summaryLines = regionSummary(region, locale);
   const chartDownload = {
     href: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(reportChart(release, locale))}`,
     download: `talva-${region.slug}-${release.releaseDate}-${locale}.svg`,
@@ -388,7 +388,9 @@ export function PqcReleaseReport({
           <h2 className="text-2xl font-semibold text-foreground">
             {ui.meaning}
           </h2>
-          {example && <p className="text-foreground">{example}</p>}
+          {summaryLines.length > 0 && (
+            <p className="text-foreground">{summaryLines.join(" ")}</p>
+          )}
           {op && <p>{ui.explanation}</p>}
           <p>{ui.scope}</p>
           {finding.exploratory && <p>{ui.limit}</p>}

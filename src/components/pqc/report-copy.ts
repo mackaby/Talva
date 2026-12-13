@@ -14,6 +14,7 @@ export const reportCopy = {
   en: {
     latest: "Latest measurement",
     otherSectors: "Other sectors",
+    originals: "Original files",
     industryOther: "Tech, industry & other sectors",
     curatedGroups:
       "The curated list groups domains by sector. These groups do not measure employee counts.",
@@ -76,6 +77,7 @@ export const reportCopy = {
   sv: {
     latest: "Senaste mätningen",
     otherSectors: "Övriga branscher",
+    originals: "Originalfiler",
     industryOther: "Teknik, industri & övriga branscher",
     curatedGroups:
       "Den manuellt sammanställda listan grupperar domäner efter bransch. Grupperna säger inget om antalet anställda.",
@@ -138,6 +140,7 @@ export const reportCopy = {
   de: {
     latest: "Aktuelle Messung",
     otherSectors: "Andere Branchen",
+    originals: "Originaldateien",
     industryOther: "Technologie, Industrie & weitere Branchen",
     curatedGroups:
       "Die kuratierte Liste gruppiert Domains nach Branche. Diese Einteilung gibt keine Auskunft über die Beschäftigtenzahl.",

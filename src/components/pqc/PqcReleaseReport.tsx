@@ -259,6 +259,10 @@ export function PqcReleaseReport({
   const history = getPqcReleaseHistory(region.slug);
   const rows = reportRows(region, locale);
   const example = sectorExample(region, locale);
+  const chartDownload = {
+    href: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(reportChart(release, locale))}`,
+    download: `talva-${region.slug}-${release.releaseDate}-${locale}.svg`,
+  };
   const activeCharts =
     region.charts[locale] ??
     region.charts[region.defaultLocale] ??
@@ -365,8 +369,7 @@ export function PqcReleaseReport({
             </span>
             <a
               className="inline-flex items-center gap-1.5 text-sm text-primary print:hidden"
-              href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(reportChart(release, locale))}`}
-              download={`talva-${region.slug}-${release.releaseDate}-${locale}.svg`}
+              {...chartDownload}
             >
               <Download size={15} aria-hidden />
               {ui.download}
@@ -639,6 +642,19 @@ export function PqcReleaseReport({
             title={copy.pressChartsTitle}
           >
             <p>{ui.reuse}</p>
+            <div className="flex flex-wrap gap-5 text-primary">
+              <a {...chartDownload}>{ui.download} (SVG)</a>
+              <a href={release.shareImage} download>
+                {ui.share} (PNG)
+              </a>
+            </div>
+            <img
+              src={chartDownload.href}
+              alt={finding.chartCaption}
+              loading="lazy"
+              className="w-full rounded-lg"
+            />
+            <h3 className="font-semibold text-foreground">{ui.originals}</h3>
             <p className="text-sm">{ui.archiveNote}</p>
             <div className="flex flex-wrap gap-5 text-primary">
               {activeCharts?.png && (
@@ -651,29 +667,10 @@ export function PqcReleaseReport({
                   {copy.downloadSvg}
                 </a>
               )}
-              <a href={release.shareImage} download>
-                {ui.share} (PNG)
-              </a>
               <a href={release.csvPath} download>
                 CSV
               </a>
             </div>
-            {activeCharts?.svg && (
-              <img
-                loading="lazy"
-                src={activeCharts.svg}
-                alt={finding.chartCaption}
-                className="w-full rounded-lg"
-              />
-            )}
-            <img
-              src={release.shareImage}
-              alt={finding.description}
-              width="1200"
-              height="630"
-              loading="lazy"
-              className="w-full rounded-lg"
-            />
           </ReportDetails>
         </section>
         <Link

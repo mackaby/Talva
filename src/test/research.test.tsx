@@ -118,6 +118,12 @@ it("shows the two observed rates and difference before the citation, with detail
   expect(chart).toHaveTextContent("59.8%");
   expect(chart).toHaveTextContent("43.3%");
   expect(chart).toHaveTextContent("16.5 percentage points");
+  const press = article.querySelector("#press-charts-heading")!;
+  const graphic = chart.querySelector("a[download]")!.getAttribute("href");
+  expect(press.querySelector("img")).toHaveAttribute("src", graphic);
+  expect(press.querySelector("a[download]")).toHaveAttribute("href", graphic);
+  expect(press.querySelector("a[href$='chart_en.svg']")).toBeTruthy();
+  expect(press).toHaveTextContent("Original files");
   expect(article.querySelector('a[href="#cite"]')).toHaveTextContent(
     "Cite Talva Research",
   );

@@ -237,7 +237,7 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
     sectorsTitle: "Breakdown by industry sector",
     sectorsDesc:
       "Aggregate transport-layer readiness across five regional sectors. Individual organizations remain anonymous.",
-    pressChartsTitle: "Publication-ready press graphics",
+    pressChartsTitle: "Press graphics and original files",
     pressChartsDesc:
       "Free for editorial and research reuse with attribution to Talva Research. Available as vector SVG and 2x retina PNG.",
     downloadPng: "Download 2x PNG",
@@ -292,7 +292,7 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
     sectorsTitle: "Fördelning per bransch / sektor",
     sectorsDesc:
       "Aggregerad transportlagersberedskap i fem sektorer. Enskilda organisationer pekas aldrig ut.",
-    pressChartsTitle: "Tryckfärdig pressgrafik",
+    pressChartsTitle: "Pressgrafik och originalfiler",
     pressChartsDesc:
       "Fri för redaktionell publicering och forskning med källhänvisning till Talva Research. Vektor-SVG och högupplöst 2x PNG.",
     downloadPng: "Ladda ned 2x PNG",
@@ -347,7 +347,7 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
     sectorsTitle: "Aufschlüsselung nach Sektor",
     sectorsDesc:
       "Aggregierte Transport-Bereitschaft über fünf Sektoren. Einzelne Organisationen bleiben anonym.",
-    pressChartsTitle: "Druckfertige Pressegrafiken",
+    pressChartsTitle: "Pressegrafiken und Originaldateien",
     pressChartsDesc:
       "Frei für Redaktionen und Forschung mit Quellenangabe Talva Research. Als Vektor-SVG und 2x-PNG verfügbar.",
     downloadPng: "2x PNG herunterladen",

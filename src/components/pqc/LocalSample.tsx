@@ -253,6 +253,17 @@ export function LocalSample({
     rows: SampleRow[];
     note?: string | undefined;
   }[] = [];
+  // Service type leads: it is the default tab and sits leftmost in the tab bar.
+  if (op && region.operationalCategories.length)
+    groups.push({
+      key: "service",
+      title: titles.opCategoriesTitle,
+      rows: region.operationalCategories.map((row) => ({
+        name: OP_CATEGORY_LABELS[locale][row.category] ?? row.category,
+        bucket: row,
+      })),
+      note: ui.caution,
+    });
   if (region.sectors.length)
     groups.push({
       key: "sector",
@@ -280,16 +291,6 @@ export function LocalSample({
         services: row.operational,
       })),
       note: curated ? copy.curatedGroups : titles.tierSectionDesc,
-    });
-  if (op && region.operationalCategories.length)
-    groups.push({
-      key: "service",
-      title: titles.opCategoriesTitle,
-      rows: region.operationalCategories.map((row) => ({
-        name: OP_CATEGORY_LABELS[locale][row.category] ?? row.category,
-        bucket: row,
-      })),
-      note: ui.caution,
     });
   const [active, setActive] = useState(groups[0]?.key);
   const controls = useRef<HTMLDivElement>(null);

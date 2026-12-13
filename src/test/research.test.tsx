@@ -281,7 +281,37 @@ it("shows local counts by sector, organization type and service without mixing d
     section.querySelector("[data-breakdown][data-active=true] table")!;
   const row = (selector: string) =>
     visibleTable().querySelector("tbody tr:" + selector)!;
+
+  // Service type leads the tab bar and is the tab selected by default.
+  expect(
+    Array.from(section.querySelectorAll('[role="group"] button')).map(
+      (tab) => tab.textContent,
+    ),
+  ).toEqual(["Service type", "Industry", "Organization type"]);
+  expect(screen.getByRole("button", { name: "Service type" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  expect(visibleTable().querySelector("thead")).not.toHaveTextContent(
+    "Homepages",
+  );
+  for (const count of [
+    "Auth & Login (SSO / IdP)",
+    "15",
+    "8 of 15",
+    "7 of 15",
+    "46.7%",
+  ])
+    expect(row("first-child")).toHaveTextContent(count);
   expect(row("last-child")).toHaveTextContent("Total");
+  expect(row("last-child")).toHaveTextContent("100 of 249");
+  expect(row("last-child")).toHaveTextContent("149 of 249");
+
+  fireEvent.click(screen.getByRole("button", { name: "Organization type" }));
+  for (const count of ["Large enterprise", "18", "8 of 17", "3 of 9", "33.3%"])
+    expect(row("first-child")).toHaveTextContent(count);
+
+  fireEvent.click(screen.getByRole("button", { name: "Industry" }));
   expect(row("last-child")).toHaveTextContent("198 of 457");
   expect(row("last-child")).toHaveTextContent("149 of 249");
   expect(row("nth-child(5)")).toHaveTextContent("Education & research");
@@ -296,27 +326,6 @@ it("shows local counts by sector, organization type and service without mixing d
     "68.0%",
   ])
     expect(row("first-child")).toHaveTextContent(count);
-  fireEvent.click(screen.getByRole("button", { name: "Organization type" }));
-  for (const count of ["Large enterprise", "18", "8 of 17", "3 of 9", "33.3%"])
-    expect(row("first-child")).toHaveTextContent(count);
-  fireEvent.click(screen.getByRole("button", { name: "Service type" }));
-  for (const count of [
-    "Auth & Login (SSO / IdP)",
-    "15",
-    "8 of 15",
-    "7 of 15",
-    "46.7%",
-  ])
-    expect(row("first-child")).toHaveTextContent(count);
-  expect(row("last-child")).toHaveTextContent("100 of 249");
-  expect(row("last-child")).toHaveTextContent("149 of 249");
-  expect(visibleTable().querySelector("thead")).not.toHaveTextContent(
-    "Homepages",
-  );
-  expect(screen.getByRole("button", { name: "Service type" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
 });
 
 it("describes the curated sample as domains without inferring organization size", async () => {

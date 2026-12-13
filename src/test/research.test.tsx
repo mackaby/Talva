@@ -7,6 +7,9 @@ import {
 } from "@tanstack/react-router";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+import { reportChart } from "@/components/pqc/report-chart";
+import { comparisonText } from "@/components/pqc/report-copy";
+import { pqcReleases, pqcReleaseUrl } from "@/lib/pqc-release";
 import { routeTree } from "@/routeTree.gen";
 
 async function openPage(path: string) {
@@ -47,7 +50,8 @@ it("copies the dated finding and source separately from the publisher note on a 
   fireEvent.click(quote);
   await screen.findByText("Citation copied");
   const url = "https://talva.dev/pqc-index/us-texas/2026-12-07";
-  expect(writeText.mock.calls[0]?.[0]).toContain("17 of 43");
+  expect(writeText.mock.calls[0]?.[0]).toContain("17 of 43 online services");
+  expect(writeText.mock.calls[0]?.[0]).toContain("exploratory snapshot");
   expect(writeText.mock.calls[0]?.[0]).toContain(url);
   const source = screen.getByRole("button", { name: "Copy source" });
   await act(async () => {
@@ -99,4 +103,120 @@ it("links Talva Research to the dated report when pasting into rich text", async
   expect(html).toContain("Skåne &amp; Öresund");
   expect(html).not.toContain("platform");
   expect(await formats["text/plain"]!.text()).toContain(url);
+});
+
+it("shows the two observed rates and difference before the citation, with details collapsed", async () => {
+  await openPage("/pqc-index/skane-oresund/2026-12-07/en");
+  const heading = await screen.findByRole("heading", { level: 1 });
+  expect(heading.textContent).toMatch(/six in ten services tested in Skåne/i);
+  const article = heading.closest("article")!;
+  const chart = article.querySelector("figure")!;
+  expect(chart).toHaveTextContent("149 of 249");
+  expect(chart).toHaveTextContent("198 of 457");
+  expect(chart).toHaveTextContent("59.8%");
+  expect(chart).toHaveTextContent("43.3%");
+  expect(chart).toHaveTextContent("16.5 percentage points");
+  expect(article.querySelector('a[href="#cite"]')).toHaveTextContent(
+    "Cite Talva Research",
+  );
+  expect(
+    article.querySelector('#cite a[href="mailto:research@talva.dev"]'),
+  ).toBeTruthy();
+  expect(article.querySelectorAll("details[open]")).toHaveLength(0);
+  expect(
+    article.querySelectorAll("details table").length,
+  ).toBeGreaterThanOrEqual(4);
+  expect(article.querySelectorAll("details table")).toHaveLength(
+    article.querySelectorAll("table").length,
+  );
+  expect(
+    article.querySelector("details#methodology-panel-heading"),
+  ).toHaveTextContent("BigPicture");
+  expect(article.querySelector("details#release-archive a")).toHaveAttribute(
+    "href",
+    "/pqc-index/skane-oresund/2026-12-07/en",
+  );
+  expect(article.querySelector("details#release-archive")).toHaveTextContent(
+    "7 December 2026",
+  );
+});
+
+it.each([
+  [
+    "/pqc-index/sweden-national",
+    "sv",
+    "20,1 procentenheter",
+    "Citera Talva Research",
+    "53 av 70",
+  ],
+  [
+    "/pqc-index/de-munich/2026-12-07",
+    "de",
+    "11,8 Prozentpunkte",
+    "Talva Research zitieren",
+    "24 von 43",
+  ],
+  [
+    "/pqc-index/us-texas",
+    "en",
+    "18.7 percentage points",
+    "Cite Talva Research",
+    "17 of 43",
+  ],
+])(
+  "localizes the comparison and attribution for %s",
+  async (path, lang, gap, cite, count) => {
+    await openPage(path!);
+    const article = (await screen.findByRole("heading", { level: 1 })).closest(
+      "article",
+    )!;
+    expect(article.lang).toBe(lang);
+    expect(article.querySelector("figure")).toHaveTextContent(gap!);
+    expect(article.querySelector("figure")).toHaveTextContent(count!);
+    expect(article.querySelector('a[href="#cite"]')).toHaveTextContent(cite!);
+    expect(article.querySelector("#cite")).not.toHaveTextContent(
+      /platform|plattform/i,
+    );
+  },
+);
+
+it("reopens the sample panel when following the same citation link again", async () => {
+  await openPage("/pqc-index/us-texas");
+  const link = await screen.findByRole("link", { name: "Sample details" });
+  const panel = document.querySelector<HTMLDetailsElement>(
+    "#methodology-panel-heading",
+  )!;
+  panel.scrollIntoView = vi.fn();
+  fireEvent.click(link);
+  expect(panel.open).toBe(true);
+  panel.open = false;
+  fireEvent.click(link);
+  expect(panel.open).toBe(true);
+});
+
+it("credits the dated edition on each localized comparison chart", () => {
+  for (const release of pqcReleases) {
+    for (const locale of release.region.locales) {
+      const doc = new DOMParser().parseFromString(
+        reportChart(release, locale),
+        "image/svg+xml",
+      );
+      expect(doc.querySelector("parsererror")).toBeNull();
+      const credit = doc.querySelector("a")!;
+      const url = pqcReleaseUrl(release, locale);
+      expect(credit.getAttribute("href")).toBe(url);
+      expect(credit.textContent).toContain("Talva Research");
+      expect(credit.textContent).toContain(url);
+      expect(doc.querySelectorAll("g")).toHaveLength(
+        release.region.operationalSummary ? 2 : 1,
+      );
+    }
+  }
+});
+
+it("compares the displayed percentages even for lower or matching service rates", () => {
+  expect(comparisonText(25.1, 26.3, "en")).toContain(
+    "1.2 percentage points lower",
+  );
+  expect(comparisonText(25.1, 25.1, "en")).toContain("same rate");
 });

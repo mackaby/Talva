@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { reportCopy } from "./report-copy";
 import { Check, Copy, Download } from "lucide-react";
 import {
   getPqcReleaseFinding,
@@ -69,7 +70,9 @@ async function copyWithAttribution(text: string, url: string, plain: string) {
 export function ResearchCitation({
   release,
   locale,
+  onPanelLink,
 }: {
+  onPanelLink: (hash: string) => void;
   release: PqcReleaseRecord;
   locale: PqcLocale;
 }) {
@@ -96,16 +99,18 @@ export function ResearchCitation({
     <section
       id="cite"
       aria-labelledby="citation-heading"
-      className="my-8 rounded-xl border border-primary/30 bg-primary/[0.055] p-5 sm:p-7"
+      className="my-12 border-y border-border py-8"
     >
-      <h2 id="citation-heading" className="text-xl font-semibold">
+      <h2 id="citation-heading" className="text-2xl font-semibold">
         {ui.heading}
       </h2>
-      <p className="mt-3 text-lg leading-relaxed">{finding.pressText}</p>
+      <blockquote className="mt-5 max-w-[68ch] border-l-2 border-primary pl-5 text-lg leading-relaxed">
+        {finding.pressText}
+      </blockquote>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         {finding.sourceCredit}{" "}
         <a
-          className="mt-1 block text-primary [overflow-wrap:anywhere]"
+          className="text-primary underline underline-offset-4 [overflow-wrap:anywhere]"
           href={pqcReleasePath(release, locale)}
         >
           {url}
@@ -134,7 +139,7 @@ export function ResearchCitation({
             ? REGIONAL_UI_COPY[locale].copiedCitation
             : ""}
       </p>
-      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-primary/20 pt-4 text-sm text-primary">
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-primary">
         <a
           href={release.csvPath}
           download
@@ -142,8 +147,19 @@ export function ResearchCitation({
         >
           <Download size={15} aria-hidden /> CSV
         </a>
-        <a href="#press-charts-heading">{ui.charts}</a>
-        <a href="#methodology-panel-heading">{ui.method}</a>
+        <a
+          href="#press-charts-heading"
+          onClick={(event) => onPanelLink(event.currentTarget.hash)}
+        >
+          {ui.charts}
+        </a>
+        <a
+          href="#methodology-panel-heading"
+          onClick={(event) => onPanelLink(event.currentTarget.hash)}
+        >
+          {ui.method}
+        </a>
+        <a href="mailto:research@talva.dev">{reportCopy[locale].press}</a>
         <div className="flex items-center gap-4">
           {(["bib", "ris"] as const).map((ext) => (
             <a

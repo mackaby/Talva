@@ -1,5 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Download, FileDown } from "lucide-react";
+import { useEffect, type ReactNode } from "react";
+import { comparisonText, reportCopy, reportHeadline } from "./report-copy";
+import { ArrowLeft, ChevronDown, Quote, Download } from "lucide-react";
+import { reportChart, reportRows } from "./report-chart";
 import { ResearchLayout } from "./ResearchLayout";
 import { ResearchCitation } from "./ResearchCitation";
 import {
@@ -11,15 +14,14 @@ import {
   getPqcReleaseHistory,
   getPqcReleaseFinding,
   pqcReleasePath,
-  pqcReleaseUrl,
+  formatReleaseDate,
   type PqcReleaseRecord,
 } from "@/lib/pqc-release";
-import { pqcRegions, type PqcBucket } from "@/content/pqc-index";
+import { type PqcBucket } from "@/content/pqc-index";
 import {
   computeConfidence95,
   computeProjectedTargetMoe95,
   formatDecimalPct,
-  formatPct,
   LOCALE_NAMES,
   OP_CATEGORY_LABELS,
   REGIONAL_UI_COPY,
@@ -55,98 +57,181 @@ function EditorialBreakdownTable({
 }) {
   const copy = REGIONAL_UI_COPY[locale] ?? REGIONAL_UI_COPY.en;
   return (
-    <div className="overflow-x-auto border-y border-border/60" tabIndex={0}>
-      <table className="research-breakdown w-full md:min-w-[640px] border-collapse text-left text-sm">
-        <thead>
-          <tr className="border-b border-border/60 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-            <th scope="col" className="py-2.5 pr-4 font-medium">
-              {copy.colSegment}
-            </th>
-            <th scope="col" className="px-2 py-2.5 text-right font-medium">
-              {copy.colReachable}
-            </th>
-            <th scope="col" className="w-40 px-3 py-2.5 font-medium">
-              TLS / ML-KEM
-            </th>
-            <th scope="col" className="px-2 py-2.5 text-right font-medium">
-              Hybrid
-            </th>
-            <th scope="col" className="px-2 py-2.5 text-right font-medium">
-              Not hybrid
-            </th>
-            <th scope="col" className="px-2 py-2.5 text-right font-medium">
-              {copy.colNotReady}
-            </th>
-            {extraColHeader && (
-              <th scope="col" className="py-2.5 pl-3 text-right font-medium">
-                {extraColHeader}
+    <>
+      <ReadinessLegend locale={locale} />
+      <div
+        className="mt-4 overflow-x-auto border-y border-border/60"
+        tabIndex={0}
+      >
+        <table className="research-breakdown w-full md:min-w-[640px] border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b border-border/60 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              <th scope="col" className="py-2.5 pr-4 font-medium">
+                {copy.colSegment}
               </th>
-            )}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-border/50">
-          {rows.map((row) => (
-            <tr key={row.key}>
-              <th scope="row" className="py-3 pr-4 font-normal">
-                <span className="font-medium text-foreground">{row.label}</span>
-                {row.note && (
-                  <span className="block text-xs text-muted-foreground">
-                    {row.note}
-                  </span>
-                )}
+              <th scope="col" className="px-2 py-2.5 text-right font-medium">
+                {copy.colReachable}
               </th>
-              <td
-                data-label={copy.colReachable}
-                className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-muted-foreground"
-              >
-                {row.bucket.reachable}
-              </td>
-              <td data-label="TLS / ML-KEM" className="px-3 py-3">
-                <InlineStackedBar
-                  label={row.label}
-                  hybridPct={row.bucket.hybrid_pqc_pct}
-                  classicalPct={row.bucket.classical_tls13_pct}
-                  legacyPct={row.bucket.legacy_tls_pct}
-                />
-              </td>
-              <td
-                data-label="Hybrid"
-                className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-foreground"
-              >
-                {row.bucket.hybrid_pqc} / {row.bucket.reachable}
-              </td>
-              <td
-                data-label="Without hybrid"
-                className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-foreground"
-              >
-                {row.bucket.reachable - row.bucket.hybrid_pqc} /{" "}
-                {row.bucket.reachable}
-              </td>
-              <td
-                data-label={copy.colNotReady}
-                className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs font-semibold tabular-nums text-foreground"
-              >
-                {formatDecimalPct(row.bucket.not_pqc_ready_pct, locale)}
-                {typeof row.moePct === "number" && row.moePct > 0 && (
-                  <span className="ml-1 block font-normal text-[10px] text-muted-foreground">
-                    95% CI ±{row.moePct.toFixed(1)} pp
-                  </span>
-                )}
-              </td>
+              <th scope="col" className="w-40 px-3 py-2.5 font-medium">
+                TLS / ML-KEM
+              </th>
+              <th scope="col" className="px-2 py-2.5 text-right font-medium">
+                Hybrid
+              </th>
+              <th scope="col" className="px-2 py-2.5 text-right font-medium">
+                {reportCopy[locale].noHybrid}
+              </th>
+              <th scope="col" className="px-2 py-2.5 text-right font-medium">
+                {copy.colNotReady}
+              </th>
               {extraColHeader && (
-                <td
-                  data-label={extraColHeader}
-                  className="whitespace-nowrap py-3 pl-3 text-right font-mono text-xs font-semibold tabular-nums text-foreground"
-                >
-                  {row.extraCol ?? "—"}
-                </td>
+                <th scope="col" className="py-2.5 pl-3 text-right font-medium">
+                  {extraColHeader}
+                </th>
               )}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y divide-border/50">
+            {rows.map((row) => (
+              <tr key={row.key}>
+                <th scope="row" className="py-3 pr-4 font-normal">
+                  <span className="font-medium text-foreground">
+                    {row.label}
+                  </span>
+                  {row.note && (
+                    <span className="block text-xs text-muted-foreground">
+                      {row.note}
+                    </span>
+                  )}
+                </th>
+                <td
+                  data-label={copy.colReachable}
+                  className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-muted-foreground"
+                >
+                  {row.bucket.reachable}
+                </td>
+                <td data-label="TLS / ML-KEM" className="px-3 py-3">
+                  <InlineStackedBar
+                    label={row.label}
+                    hybridPct={row.bucket.hybrid_pqc_pct}
+                    classicalPct={row.bucket.classical_tls13_pct}
+                    legacyPct={row.bucket.legacy_tls_pct}
+                  />
+                </td>
+                <td
+                  data-label="Hybrid"
+                  className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-foreground"
+                >
+                  {row.bucket.hybrid_pqc} / {row.bucket.reachable}
+                </td>
+                <td
+                  data-label={reportCopy[locale].noHybrid}
+                  className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-foreground"
+                >
+                  {row.bucket.reachable - row.bucket.hybrid_pqc} /{" "}
+                  {row.bucket.reachable}
+                </td>
+                <td
+                  data-label={copy.colNotReady}
+                  className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs font-semibold tabular-nums text-foreground"
+                >
+                  {formatDecimalPct(row.bucket.not_pqc_ready_pct, locale)}
+                  {typeof row.moePct === "number" && row.moePct > 0 && (
+                    <span className="ml-1 block font-normal text-[10px] text-muted-foreground">
+                      95% CI ±{row.moePct.toFixed(1)} pp
+                    </span>
+                  )}
+                </td>
+                {extraColHeader && (
+                  <td
+                    data-label={extraColHeader}
+                    className="whitespace-nowrap py-3 pl-3 text-right font-mono text-xs font-semibold tabular-nums text-foreground"
+                  >
+                    {row.extraCol ?? "—"}
+                  </td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+function ReportDetails({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <details
+      id={id}
+      className="group scroll-mt-6 border-b border-border/70 [overflow-wrap:anywhere]"
+    >
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+        {title}
+        <ChevronDown
+          size={18}
+          aria-hidden
+          className="shrink-0 text-muted-foreground group-open:rotate-180"
+        />
+      </summary>
+      <div className="space-y-5 pb-8 leading-relaxed text-muted-foreground">
+        {children}
+      </div>
+    </details>
+  );
+}
+
+function RateBar({
+  label,
+  bucket,
+  locale,
+}: {
+  label: string;
+  bucket: PqcBucket;
+  locale: PqcLocale;
+}) {
+  const pct = bucket.not_pqc_ready_pct;
+  return (
+    <div>
+      <div className="mb-2 flex items-baseline justify-between gap-3 tabular-nums">
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <span className="font-medium sm:text-lg">{label}</span>
+          <span className="text-sm text-muted-foreground">
+            {bucket.reachable - bucket.hybrid_pqc} {reportCopy[locale].of}{" "}
+            {bucket.reachable}
+          </span>
+        </div>
+        <strong className="whitespace-nowrap font-display text-2xl font-semibold sm:text-3xl">
+          {formatDecimalPct(pct, locale)}
+        </strong>
+      </div>
+      <div
+        aria-hidden
+        className="h-4 overflow-hidden rounded-sm bg-secondary sm:h-5"
+      >
+        <div
+          className="h-full rounded-sm bg-primary"
+          style={{ width: pct + "%" }}
+        />
+      </div>
     </div>
   );
+}
+
+function revealPanel(hash: string) {
+  const target = document.getElementById(hash.slice(1));
+  const panel = target?.closest("details");
+  if (panel && !panel.open) {
+    panel.open = true;
+    panel.scrollIntoView();
+  }
 }
 
 export function PqcReleaseReport({
@@ -158,677 +243,439 @@ export function PqcReleaseReport({
   locale: PqcLocale;
   mode: "latest" | "dated";
 }) {
-  const region = release.region;
-  const copy = REGIONAL_UI_COPY[locale] ?? REGIONAL_UI_COPY.en;
-  const displayName =
-    locale === "en" ? region.displayNameEn : region.displayName;
+  const { region } = release;
+  const { summary: hp, operationalSummary: op, samplingMetadata: sm } = region;
+  const ui = reportCopy[locale];
+  const copy = REGIONAL_UI_COPY[locale];
   const finding = getPqcReleaseFinding(release, locale);
-  const hp = region.summary;
-  const op = region.operationalSummary;
-  const sm = region.samplingMetadata;
-  const isProbability = sm.samplingMethod === "stratified_probability";
-  const hpCi = isProbability
-    ? computeConfidence95(
-        hp.reachable - hp.hybrid_pqc,
-        hp.reachable,
-        sm.frameSizeN,
-      )
-    : null;
-  const projectedMoe = computeProjectedTargetMoe95(
-    region.samplingFrame.targetSampleSize,
-    region.samplingFrame.estimatedFirmsInScope,
-  );
+  const path = pqcReleasePath(release, locale);
+  const history = getPqcReleaseHistory(region.slug);
+  const rows = reportRows(region, locale);
   const activeCharts =
     region.charts[locale] ??
     region.charts[region.defaultLocale] ??
     region.charts.en;
-  const history = getPqcReleaseHistory(region.slug);
-  const change = getPqcReleaseChange(release);
-  const previousFinding = change
-    ? getPqcReleaseFinding(change.previous, locale)
-    : null;
-  const otherRegions = pqcRegions.filter((item) => item.slug !== region.slug);
+  const hpCi = finding.exploratory
+    ? null
+    : computeConfidence95(
+        hp.reachable - hp.hybrid_pqc,
+        hp.reachable,
+        sm.frameSizeN,
+      );
+  const weighted = sm.stratifiedHomepageEstimate;
+  const projectedMoe = computeProjectedTargetMoe95(
+    region.samplingFrame.targetSampleSize,
+    region.samplingFrame.estimatedFirmsInScope,
+  );
+
+  // Restore deep links to the old section IDs on initial load and hash navigation.
+  useEffect(() => {
+    function reveal() {
+      revealPanel(window.location.hash);
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, [path]);
+
   return (
     <ResearchLayout locale={locale}>
       <article
-        className="mx-auto max-w-4xl px-5 py-7 sm:px-6 sm:py-10"
         lang={locale}
+        className="mx-auto max-w-4xl px-5 pb-16 pt-7 sm:px-8 sm:pt-10"
       >
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
-          <Link
-            to="/pqc-index"
-            className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+          <Link to="/pqc-index" className="inline-flex items-center gap-2">
+            <ArrowLeft size={15} aria-hidden />
             {copy.backToIndex}
           </Link>
           {region.locales.length > 1 && (
-            <nav
-              className="flex items-center gap-3"
-              aria-label="Permanent release languages"
-            >
+            <nav aria-label={ui.languages} className="flex gap-4">
               {region.locales.map((item) => (
-                <Link
+                <a
                   key={item}
-                  to="/pqc-index/$region/$date/{-$locale}"
-                  params={{
-                    region: region.slug,
-                    date: release.releaseDate,
-                    locale: item === region.defaultLocale ? undefined : item,
-                  }}
+                  href={pqcReleasePath(release, item)}
+                  hrefLang={item}
+                  lang={item}
                   aria-current={locale === item ? "page" : undefined}
                   className={
                     locale === item
-                      ? "border-b border-primary pb-0.5 font-medium text-foreground"
-                      : "pb-0.5 text-muted-foreground hover:text-foreground"
+                      ? "text-foreground underline decoration-primary underline-offset-4"
+                      : ""
                   }
                 >
                   {LOCALE_NAMES[item]}
-                </Link>
+                </a>
               ))}
             </nav>
           )}
         </div>
-
         <header>
-          <div className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]">
-            <time className="text-primary" dateTime={region.scannedAtUtc}>
-              {release.releaseDate}
-            </time>
-            <span className="rounded-full border border-border px-2.5 py-1 text-muted-foreground">
-              {mode === "latest" ? "Latest measurement" : "Dated release"}
-            </span>
-            {finding.exploratory && (
-              <span className="rounded-full border border-primary/40 px-2.5 py-1 text-primary">
-                Exploratory snapshot
-              </span>
-            )}
-          </div>
-          <h1 className="max-w-4xl text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
-            {finding.headline}
-          </h1>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            {locale === "en" ? (
-              <>
-                {op
-                  ? `Talva Research tested post-quantum key exchange across ${op.orgs_with_operational} organizations. `
-                  : "The test covered public homepages. "}
-                {finding.exploratory
-                  ? "This exploratory sample cannot be generalized to the region."
-                  : "Each service counts separately, even when several belong to one organization."}
-              </>
-            ) : (
-              finding.opening
-            )}
-          </p>
-          {release.corrections.length > 0 && (
-            <a
-              className="mt-4 block text-primary underline"
-              href="#corrections-heading"
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+            <time
+              dateTime={region.scannedAtUtc}
+              className="font-medium text-primary"
             >
-              Read the corrections to this release
-            </a>
+              {formatReleaseDate(release.releaseDate, locale)}
+            </time>
+            <span>·</span>
+            <span>{finding.exploratory ? ui.exploratory : ui.probability}</span>
+            <span className="hidden sm:inline">·</span>
+            <span className="hidden sm:inline">
+              {mode === "latest" ? ui.latest : ui.dated}
+            </span>
+          </div>
+          <h1 className="mt-4 text-balance font-display text-[clamp(2rem,4.2vw,3.35rem)] font-semibold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere]">
+            {reportHeadline(region, locale)}
+          </h1>
+          <a
+            href="#cite"
+            className="mt-5 inline-flex items-center gap-2 font-medium text-primary"
+          >
+            <Quote aria-hidden size={16} />
+            {ui.cite}
+          </a>
+          {release.corrections.length > 0 && (
+            <aside
+              id="corrections-heading"
+              className="mt-6 border-l-2 border-signal pl-4"
+            >
+              <h2 className="font-semibold">{ui.corrections}</h2>
+              {release.corrections.map((c) => (
+                <p key={c.correctedAt}>
+                  <time dateTime={c.correctedAt}>{c.correctedAt}</time> ·{" "}
+                  {c.note[locale] ?? c.note.en}
+                </p>
+              ))}
+            </aside>
           )}
         </header>
-
+        <figure className="my-7 rounded-xl bg-card px-5 py-6 sm:my-11 sm:px-8 sm:py-7">
+          <figcaption className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-display text-xl font-semibold">
+              {ui.chart}
+            </span>
+            <a
+              className="inline-flex items-center gap-1.5 text-sm text-primary print:hidden"
+              href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(reportChart(release, locale))}`}
+              download={`talva-${region.slug}-${release.releaseDate}-${locale}.svg`}
+            >
+              <Download size={15} aria-hidden />
+              {ui.download}
+            </a>
+          </figcaption>
+          <div className="space-y-4">
+            {rows.map((row) => (
+              <RateBar key={row.label} {...row} locale={locale} />
+            ))}
+          </div>
+          {op && (
+            <p className="mt-5 text-base leading-relaxed">
+              {comparisonText(
+                op.not_pqc_ready_pct,
+                hp.not_pqc_ready_pct,
+                locale,
+              )}
+            </p>
+          )}
+        </figure>
+        <section className="max-w-[70ch] space-y-4 text-lg leading-relaxed text-muted-foreground">
+          <h2 className="text-2xl font-semibold text-foreground">
+            {ui.meaning}
+          </h2>
+          {op && (
+            <p>
+              {ui.organizations(op.orgs_with_operational)} {ui.explanation}
+            </p>
+          )}
+          <p>{ui.scope}</p>
+          {(finding.exploratory || op) && (
+            <p>{finding.exploratory ? ui.limit : ui.multiple}</p>
+          )}
+        </section>
         <ResearchCitation
-          key={pqcReleasePath(release, locale)}
+          onPanelLink={revealPanel}
+          key={path}
           release={release}
           locale={locale}
         />
-        {change && previousFinding && (
-          <section
-            className="mb-10 border-y border-border/60 py-6"
-            aria-labelledby="release-change-heading"
-          >
-            <h2
-              id="release-change-heading"
-              className="text-lg font-semibold text-foreground"
+        <section key={path + "-details"} aria-labelledby="more-heading">
+          <h2 id="more-heading" className="mb-2 text-2xl font-semibold">
+            {ui.more}
+          </h2>
+          {region.sectors.length > 0 && (
+            <ReportDetails id="sectors-heading" title={copy.sectorsTitle}>
+              <p>{copy.sectorsDesc}</p>
+              <EditorialBreakdownTable
+                locale={locale}
+                extraColHeader={op ? copy.colOpsNotReady : undefined}
+                rows={region.sectors.map((sector) => ({
+                  key: sector.sector,
+                  label:
+                    SECTOR_LABELS[locale]?.[sector.sector] ?? sector.sector,
+                  bucket: sector,
+                  extraCol: sector.operational
+                    ? `${formatDecimalPct(sector.operational.not_pqc_ready_pct, locale)} (${sector.operational.reachable - sector.operational.hybrid_pqc}/${sector.operational.reachable})`
+                    : undefined,
+                }))}
+              />
+            </ReportDetails>
+          )}
+          {region.tiers.length > 0 && (
+            <ReportDetails id="tiers-heading" title={copy.tierSectionTitle}>
+              <p>{copy.tierSectionDesc}</p>
+              <EditorialBreakdownTable
+                locale={locale}
+                extraColHeader={copy.colOpsNotReady}
+                rows={region.tiers.map((tier) => ({
+                  key: tier.tier,
+                  label: TIER_LABELS[locale]?.[tier.tier] ?? tier.tier,
+                  bucket: tier,
+                  extraCol: tier.operational
+                    ? `${formatDecimalPct(tier.operational.not_pqc_ready_pct, locale)} (${tier.operational.reachable - tier.operational.hybrid_pqc}/${tier.operational.reachable})`
+                    : "—",
+                }))}
+              />
+            </ReportDetails>
+          )}
+          {region.operationalCategories.length > 0 && (
+            <ReportDetails
+              id="op-categories-heading"
+              title={copy.opCategoriesTitle}
             >
-              Change from the previous measurement
-            </h2>
-            {change.sameLayer && change.sameSamplingMethod ? (
-              <div className="mt-4">
-                <div className="grid gap-5 sm:grid-cols-3">
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                      Not-hybrid rate
-                    </p>
-                    <p className="mt-2 font-mono text-2xl font-medium tabular-nums text-foreground">
-                      {formatSignedNumber(change.notReadyPctChange, locale)} pp
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {change.notReadyPctChange === 0
-                        ? "No percentage-point change"
-                        : change.notReadyPctChange < 0
-                          ? "Fewer systems were not hybrid"
-                          : "More systems were not hybrid"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                      Previous result
-                    </p>
-                    <p className="mt-2 font-mono text-sm text-foreground">
-                      {previousFinding.notReadyCount} /{" "}
-                      {previousFinding.sampleSize} ·{" "}
-                      {formatDecimalPct(previousFinding.notReadyPct, locale)}
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {change.previous.releaseDate}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                      Sample size change
-                    </p>
-                    <p className="mt-2 font-mono text-sm text-foreground">
-                      {formatSignedNumber(change.sampleSizeChange, locale)}{" "}
-                      systems
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {previousFinding.sampleSize} → {finding.sampleSize}
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  Compared with the{" "}
-                  <Link
-                    to="/pqc-index/$region/$date/{-$locale}"
-                    params={{
-                      region: change.previous.region.slug,
-                      date: change.previous.releaseDate,
-                      locale:
-                        locale === change.previous.region.defaultLocale ||
-                        !change.previous.region.locales.includes(locale)
-                          ? undefined
-                          : locale,
-                    }}
-                    className="text-primary hover:underline"
-                  >
-                    {change.previous.releaseDate} release
-                  </Link>
-                  . This is an observed percentage-point difference, not proof
-                  of a statistically significant trend.
-                  {!change.sameCohort &&
-                    " The sampled cohort changed, so check the scope before interpreting the movement."}
+              <p>{copy.opCategoriesDesc}</p>
+              <EditorialBreakdownTable
+                locale={locale}
+                rows={region.operationalCategories.map((category) => ({
+                  key: category.category,
+                  label:
+                    OP_CATEGORY_LABELS[locale]?.[category.category] ??
+                    category.category,
+                  bucket: category,
+                }))}
+              />
+            </ReportDetails>
+          )}
+          {op && (
+            <ReportDetails
+              id="dual-layer-heading"
+              title={copy.frontDoorVsOpsTitle}
+            >
+              <p>{copy.frontDoorVsOpsDesc}</p>
+              <EditorialBreakdownTable
+                locale={locale}
+                rows={[
+                  {
+                    key: "homepage",
+                    label: copy.frontDoorRow,
+                    bucket: hp,
+                    moePct: hpCi?.moePct,
+                  },
+                  {
+                    key: "operational",
+                    label: copy.operationalRow,
+                    note: `${op.orgs_with_operational} ${ui.orgs}`,
+                    bucket: op,
+                  },
+                ]}
+              />
+            </ReportDetails>
+          )}
+          <ReportDetails id="methodology-panel-heading" title={ui.methodology}>
+            <p>{ui.test}</p>
+            <dl className="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-y-4 [&>dd]:text-foreground [&>dd]:min-w-0 [&>dd]:[overflow-wrap:anywhere] [&>dt]:mt-2 sm:[&>dt]:mt-0">
+              <dt>{ui.source}</dt>
+              <dd>{sm.frameSources.join(" · ") || "—"}</dd>
+              {!finding.exploratory && (
+                <>
+                  <dt>{ui.frame}</dt>
+                  <dd>{sm.frameSizeN}</dd>
+                </>
+              )}
+              <dt>{ui.design}</dt>
+              <dd>
+                {sm.sampledN} ·{" "}
+                {finding.exploratory ? ui.exploratory : ui.probability}
+              </dd>
+              <dt>{ui.resolved}</dt>
+              <dd>{sm.domainsResolved}</dd>
+              <dt>{ui.homepages}</dt>
+              <dd>
+                {hp.reachable} {ui.of} {hp.sampled} · {ui.noHybrid}{" "}
+                {hp.reachable - hp.hybrid_pqc}
+              </dd>
+              {op && (
+                <>
+                  <dt>{ui.services}</dt>
+                  <dd>
+                    {op.reachable} · {op.orgs_with_operational} {ui.orgs} ·{" "}
+                    {ui.noHybrid} {op.reachable - op.hybrid_pqc}
+                  </dd>
+                </>
+              )}
+              <dt>{ui.engine}</dt>
+              <dd>
+                {region.opensslVersion.split("(")[0]} ·{" "}
+                {region.probeGroups.split(":").join(", ")}
+              </dd>
+            </dl>
+            <Link
+              to="/research/methodology"
+              className="inline-block text-primary"
+            >
+              {ui.methodLink}
+            </Link>
+          </ReportDetails>
+          <ReportDetails id="confidence-heading" title={ui.precision}>
+            {hpCi ? (
+              <div className="space-y-3">
+                <p>
+                  {ui.observed} ·{" "}
+                  {formatDecimalPct(hp.not_pqc_ready_pct, locale)} · 95% Wilson
+                  [{formatDecimalPct(hpCi.lowerPct, locale)} –{" "}
+                  {formatDecimalPct(hpCi.upperPct, locale)}]
                 </p>
+                {weighted && (
+                  <p>
+                    {ui.weighted} ·{" "}
+                    {formatDecimalPct(weighted.weighted_not_ready_pct, locale)}{" "}
+                    · 95% [{formatDecimalPct(weighted.ci95_lower_pct, locale)} –{" "}
+                    {formatDecimalPct(weighted.ci95_upper_pct, locale)}]
+                  </p>
+                )}
+                {op && <p>{ui.note}</p>}
               </div>
             ) : (
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                The {change.previous.releaseDate} release used a different
-                primary layer or sampling method, so no direct change is shown.
-                Both dated findings remain available in the archive.
-              </p>
+              <p>{ui.noInterval}</p>
             )}
-          </section>
-        )}
-
-        {mode === "latest" && (
-          <aside className="mb-10 border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted-foreground">
-            This regional URL always shows the latest measurement. Cite the{" "}
-            <Link
-              to="/pqc-index/$region/$date/{-$locale}"
-              params={{
-                region: region.slug,
-                date: release.releaseDate,
-                locale: locale === region.defaultLocale ? undefined : locale,
-              }}
-              className="text-primary hover:underline"
-            >
-              permanent {release.releaseDate} release
-            </Link>{" "}
-            in press materials.{" "}
-            <a href="#release-archive" className="text-primary hover:underline">
-              View the release archive
-            </a>
-            .
-          </aside>
-        )}
-
-        <div className="mb-8">
-          <ReadinessLegend locale={locale} />
-        </div>
-
-        {op && (
-          <section className="mb-12" aria-labelledby="dual-layer-heading">
-            <h2
-              id="dual-layer-heading"
-              className="mb-1.5 text-lg font-semibold text-foreground"
-            >
-              {copy.frontDoorVsOpsTitle}
-            </h2>
-            <p className="mb-4 text-sm text-muted-foreground">
-              {copy.frontDoorVsOpsDesc}
+            <p className="text-sm">
+              {ui.projected} (n = {region.samplingFrame.targetSampleSize}) · 95%
+              ±{" "}
+              {projectedMoe.toLocaleString(locale, {
+                maximumFractionDigits: 1,
+              })}{" "}
+              pp
             </p>
-            <EditorialBreakdownTable
-              locale={locale}
-              rows={[
-                {
-                  key: "homepage",
-                  label: copy.frontDoorRow,
-                  bucket: hp,
-                  moePct: hpCi?.moePct,
-                },
-                {
-                  key: "operational",
-                  label: copy.operationalRow,
-                  note: `${op.orgs_with_operational} organizations with verified operational subdomains`,
-                  bucket: op,
-                },
-              ]}
-            />
-          </section>
-        )}
-
-        {region.tiers.length > 0 && (
-          <section className="mb-12" aria-labelledby="tiers-heading">
-            <h2
-              id="tiers-heading"
-              className="mb-1.5 text-lg font-semibold text-foreground"
-            >
-              {copy.tierSectionTitle}
-            </h2>
-            <p className="mb-4 text-sm text-muted-foreground">
-              {copy.tierSectionDesc}
-            </p>
-            <EditorialBreakdownTable
-              locale={locale}
-              extraColHeader={copy.colOpsNotReady}
-              rows={region.tiers.map((tier) => ({
-                key: tier.tier,
-                label: TIER_LABELS[locale]?.[tier.tier] ?? tier.tier,
-                bucket: tier,
-                extraCol: tier.operational
-                  ? `${formatDecimalPct(tier.operational.not_pqc_ready_pct, locale)} (${tier.operational.reachable - tier.operational.hybrid_pqc}/${tier.operational.reachable})`
-                  : "—",
-              }))}
-            />
-          </section>
-        )}
-
-        {region.operationalCategories.length > 0 && (
-          <section className="mb-12" aria-labelledby="op-categories-heading">
-            <h2
-              id="op-categories-heading"
-              className="mb-1.5 text-lg font-semibold text-foreground"
-            >
-              {copy.opCategoriesTitle}
-            </h2>
-            <p className="mb-4 text-sm text-muted-foreground">
-              {copy.opCategoriesDesc}
-            </p>
-            <EditorialBreakdownTable
-              locale={locale}
-              rows={region.operationalCategories.map((category) => ({
-                key: category.category,
-                label:
-                  OP_CATEGORY_LABELS[locale]?.[category.category] ??
-                  category.category,
-                bucket: category,
-              }))}
-            />
-          </section>
-        )}
-
-        <section className="mb-12" aria-labelledby="sectors-heading">
-          <h2
-            id="sectors-heading"
-            className="mb-1.5 text-lg font-semibold text-foreground"
-          >
-            {copy.sectorsTitle}
-          </h2>
-          <p className="mb-4 text-sm text-muted-foreground">
-            {copy.sectorsDesc}
-          </p>
-          <EditorialBreakdownTable
-            locale={locale}
-            extraColHeader={op ? copy.colOpsNotReady : undefined}
-            rows={region.sectors.map((sector) => ({
-              key: sector.sector,
-              label: SECTOR_LABELS[locale]?.[sector.sector] ?? sector.sector,
-              bucket: sector,
-              extraCol: sector.operational
-                ? `${formatDecimalPct(sector.operational.not_pqc_ready_pct, locale)} (${sector.operational.reachable - sector.operational.hybrid_pqc}/${sector.operational.reachable})`
-                : undefined,
-            }))}
-          />
-        </section>
-
-        <section className="mb-12" aria-labelledby="press-charts-heading">
-          <h2
+          </ReportDetails>
+          <ReportDetails id="release-archive" title={ui.history}>
+            <div id="release-archive-heading" className="space-y-5">
+              {history.map((item, index) => {
+                const lang = item.region.locales.includes(locale)
+                  ? locale
+                  : item.region.defaultLocale;
+                const result = getPqcReleaseFinding(item, lang);
+                const change = getPqcReleaseChange(item);
+                const previous =
+                  change && getPqcReleaseFinding(change.previous, lang);
+                return (
+                  <div key={item.releaseId} className="space-y-1">
+                    <a
+                      className="font-medium text-primary"
+                      href={pqcReleasePath(item, lang)}
+                    >
+                      {formatReleaseDate(item.releaseDate, lang)}
+                    </a>
+                    {item.releaseId === release.releaseId
+                      ? ` · ${ui.current}`
+                      : index === 0
+                        ? ` · ${ui.last}`
+                        : ""}
+                    <p>
+                      {result.headline} (
+                      {formatDecimalPct(result.notReadyPct, lang)})
+                    </p>
+                    {change && previous && (
+                      <div
+                        id={
+                          item.releaseId === release.releaseId
+                            ? "release-change-heading"
+                            : undefined
+                        }
+                        className="text-sm"
+                      >
+                        {change.sameLayer &&
+                        change.sameSamplingMethod &&
+                        change.sameCohort ? (
+                          <p>
+                            {ui.change} ·{" "}
+                            {formatSignedNumber(
+                              change.notReadyPctChange,
+                              locale,
+                            )}{" "}
+                            pp. {ui.previous} · {previous.notReadyCount} {ui.of}{" "}
+                            {previous.sampleSize} (
+                            {formatDecimalPct(previous.notReadyPct, locale)}).{" "}
+                            {ui.caveat}
+                          </p>
+                        ) : (
+                          ui.changed
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            {mode === "dated" && (
+              <Link
+                className="inline-block text-primary"
+                to="/pqc-index/$region"
+                params={{ region: region.slug }}
+                search={{ lang: locale }}
+              >
+                {ui.openLatest}
+              </Link>
+            )}
+          </ReportDetails>
+          <ReportDetails
             id="press-charts-heading"
-            className="text-lg font-semibold text-foreground"
+            title={copy.pressChartsTitle}
           >
-            Downloadable charts and data
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Editorial and research reuse is permitted with “Source: Talva
-            Research” and a link to this dated release.
-          </p>
-          <figure className="mt-5">
+            <p>{ui.reuse}</p>
+            <div className="flex flex-wrap gap-5 text-primary">
+              {activeCharts?.png && (
+                <a href={activeCharts.png} download>
+                  {copy.downloadPng}
+                </a>
+              )}
+              {activeCharts?.svg && (
+                <a href={activeCharts.svg} download>
+                  {copy.downloadSvg}
+                </a>
+              )}
+              <a href={release.shareImage} download>
+                {ui.share} (PNG)
+              </a>
+              <a href={release.csvPath} download>
+                CSV
+              </a>
+            </div>
+            {activeCharts?.svg && (
+              <img
+                loading="lazy"
+                src={activeCharts.svg}
+                alt={finding.chartCaption}
+                className="w-full rounded-lg"
+              />
+            )}
             <img
               src={release.shareImage}
               alt={finding.description}
-              className="h-auto w-full rounded-lg border border-border/70"
-              loading="lazy"
               width="1200"
               height="630"
+              loading="lazy"
+              className="w-full rounded-lg"
             />
-            <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              {finding.pressText}
-            </figcaption>
-          </figure>
-          {activeCharts?.svg && (
-            <figure className="mt-5">
-              <div className="overflow-hidden rounded-lg border border-border/70 bg-card p-1.5">
-                <img
-                  src={activeCharts.svg}
-                  alt={`${displayName} chart: ${finding.opening}`}
-                  className="h-auto w-full"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                {finding.chartCaption}
-              </figcaption>
-            </figure>
-          )}
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs">
-            {activeCharts?.png && (
-              <a
-                href={activeCharts.png}
-                download
-                className="inline-flex items-center gap-1.5 text-primary hover:underline"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden />
-                {copy.downloadPng} ({locale.toUpperCase()})
-              </a>
-            )}
-            {activeCharts?.svg && (
-              <a
-                href={activeCharts.svg}
-                download
-                className="inline-flex items-center gap-1.5 text-primary hover:underline"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden />
-                {copy.downloadSvg} ({locale.toUpperCase()})
-              </a>
-            )}
-            <a
-              href={release.shareImage}
-              download
-              className="inline-flex items-center gap-1.5 text-primary hover:underline"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden />
-              Share card (1200×630 PNG)
-            </a>
-            <a
-              href={release.csvPath}
-              download
-              className="inline-flex items-center gap-1.5 text-primary hover:underline"
-            >
-              <FileDown className="h-3.5 w-3.5" aria-hidden />
-              Aggregate CSV
-            </a>
-          </div>
+          </ReportDetails>
         </section>
-
-        <section
-          className="mb-12 border-t border-border/60 pt-8"
-          aria-labelledby="methodology-panel-heading"
+        <Link
+          to="/research"
+          hash="findings"
+          className="mt-9 inline-flex items-center gap-2 text-primary"
         >
-          <h2
-            id="methodology-panel-heading"
-            className="mb-4 scroll-mt-28 text-lg font-semibold text-foreground"
-          >
-            Methodology and scope
-          </h2>
-          <p className="mb-5 text-sm text-muted-foreground">
-            Read the{" "}
-            <Link to="/research/methodology" className="text-primary">
-              measurement method and limitations
-            </Link>{" "}
-            or{" "}
-            <a href="mailto:research@talva.dev" className="text-primary">
-              contact Talva Research
-            </a>
-            .
-          </p>
-          <dl className="divide-y divide-border/50 border-y border-border/60 text-sm">
-            <div className="grid gap-1 py-3 sm:grid-cols-3">
-              <dt className="text-muted-foreground">Measured outcome</dt>
-              <dd className="text-foreground sm:col-span-2">
-                Whether each reachable sampled system negotiated TLS 1.3 with
-                hybrid ML-KEM key exchange. Public homepages, operational
-                endpoints, and organizations are reported separately.
-              </dd>
-            </div>
-            <div className="grid gap-1 py-3 sm:grid-cols-3">
-              <dt className="text-muted-foreground">Sample source</dt>
-              <dd className="sm:col-span-2">
-                {sm.frameSources.join(" · ") || "Source unavailable"}
-              </dd>
-            </div>
-            <div className="grid gap-1 py-3 sm:grid-cols-3">
-              <dt className="text-muted-foreground">Sampling design</dt>
-              <dd className="font-mono text-xs text-foreground sm:col-span-2">
-                {isProbability
-                  ? `Stratified probability sample (frame N = ${sm.frameSizeN}, sampled n = ${sm.sampledN}, resolved ${sm.domainsResolved})`
-                  : `Exploratory regional snapshot (sampled n = ${sm.sampledN}; observed counts only, no confidence interval applied)`}
-              </dd>
-            </div>
-            <div className="grid gap-1 py-3 sm:grid-cols-3">
-              <dt className="text-muted-foreground">Public homepages</dt>
-              <dd className="font-mono text-xs text-foreground sm:col-span-2">
-                n = {hp.reachable} reachable of {hp.sampled} sampled; not hybrid
-                = {hp.reachable - hp.hybrid_pqc}
-                {hpCi
-                  ? ` · 95% CI [${hpCi.lowerPct.toFixed(1)}%, ${hpCi.upperPct.toFixed(1)}%] for this observed homepage estimate`
-                  : ""}
-              </dd>
-            </div>
-            {sm.stratifiedHomepageEstimate && (
-              <div className="grid gap-1 py-3 sm:grid-cols-3">
-                <dt className="text-muted-foreground">
-                  Weighted homepage estimate
-                </dt>
-                <dd className="font-mono text-xs text-foreground sm:col-span-2">
-                  {sm.stratifiedHomepageEstimate.weighted_not_ready_pct}% not
-                  hybrid · 95% CI [
-                  {sm.stratifiedHomepageEstimate.ci95_lower_pct}%,{" "}
-                  {sm.stratifiedHomepageEstimate.ci95_upper_pct}%]. This
-                  interval applies only to the weighted homepage estimate.
-                </dd>
-              </div>
-            )}
-            {op && (
-              <div className="grid gap-1 py-3 sm:grid-cols-3">
-                <dt className="text-muted-foreground">Operational endpoints</dt>
-                <dd className="font-mono text-xs text-foreground sm:col-span-2">
-                  n = {op.reachable} across {op.orgs_with_operational}{" "}
-                  organizations; not hybrid = {op.reachable - op.hybrid_pqc}
-                  {finding.confidence && (
-                    <span className="mt-2 block font-sans text-sm text-muted-foreground">
-                      The CSV’s Wilson interval treats endpoints as independent.
-                      Services within an organization may share settings, so the
-                      interval can overstate precision.
-                    </span>
-                  )}
-                </dd>
-              </div>
-            )}
-            <div className="grid gap-1 py-3 sm:grid-cols-3">
-              <dt className="text-muted-foreground">Probe engine</dt>
-              <dd className="break-all font-mono text-xs text-foreground sm:col-span-2">
-                {(
-                  region.opensslVersion.split("(")[0] ?? region.opensslVersion
-                ).trim()}{" "}
-                · {region.probeGroups}
-              </dd>
-            </div>
-            <div className="grid gap-1 py-3 sm:grid-cols-3">
-              <dt className="text-muted-foreground">Scaling benchmark</dt>
-              <dd className="font-mono text-xs text-foreground sm:col-span-2">
-                Target {region.samplingFrame.targetRule}; projected 95% MoE ±
-                {projectedMoe.toFixed(1)} pp once probability-sampled.
-              </dd>
-            </div>
-          </dl>
-          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-            {copy.editorialGuardrail}
-          </p>
-        </section>
-
-        {release.corrections.length > 0 && (
-          <section
-            className="mb-12 rounded-lg border border-border p-5"
-            aria-labelledby="corrections-heading"
-          >
-            <h2
-              id="corrections-heading"
-              className="text-lg font-semibold text-foreground"
-            >
-              Corrections
-            </h2>
-            <ul className="mt-3 space-y-3 text-sm text-muted-foreground">
-              {release.corrections.map((correction) => (
-                <li key={correction.correctedAt}>
-                  <time
-                    className="font-mono text-xs text-foreground"
-                    dateTime={correction.correctedAt}
-                  >
-                    {correction.correctedAt}
-                  </time>
-                  : {correction.note[locale] ?? correction.note.en}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        <section
-          id="release-archive"
-          className="mb-12 scroll-mt-28 border-t border-border/60 pt-8"
-          aria-labelledby="release-archive-heading"
-        >
-          <h2
-            id="release-archive-heading"
-            className="text-lg font-semibold text-foreground"
-          >
-            Release archive
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Return to any dated release to compare the result, sample and scope
-            with the preceding measurement.
-          </p>
-          <div className="mt-4 overflow-x-auto border-y border-border/60">
-            <table className="w-full border-collapse text-left text-sm max-sm:[&_:is(td,th):last-child]:hidden max-sm:[&_:is(td,th)]:px-1">
-              <thead>
-                <tr className="border-b border-border/60 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                  <th scope="col" className="py-2.5 pr-4 font-medium">
-                    Measured
-                  </th>
-                  <th scope="col" className="px-4 py-2.5 font-medium">
-                    Not hybrid
-                  </th>
-                  <th scope="col" className="px-4 py-2.5 font-medium">
-                    Change
-                  </th>
-                  <th scope="col" className="py-2.5 pl-4 font-medium">
-                    Finding
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/50">
-                {history.map((item, index) => {
-                  const itemFinding = getPqcReleaseFinding(item, locale);
-                  const itemChange = getPqcReleaseChange(item);
-                  const itemLocale = item.region.locales.includes(locale)
-                    ? locale
-                    : item.region.defaultLocale;
-                  return (
-                    <tr key={item.releaseId}>
-                      <td className="whitespace-nowrap py-3 pr-4 align-top">
-                        <Link
-                          to="/pqc-index/$region/$date/{-$locale}"
-                          params={{
-                            region: item.region.slug,
-                            date: item.releaseDate,
-                            locale:
-                              itemLocale === item.region.defaultLocale
-                                ? undefined
-                                : itemLocale,
-                          }}
-                          className="font-mono text-primary hover:underline"
-                        >
-                          {item.releaseDate}
-                        </Link>
-                        <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                          {item.releaseId === release.releaseId
-                            ? "This release"
-                            : index === 0
-                              ? "Latest"
-                              : ""}
-                        </span>
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-3 align-top font-mono text-xs tabular-nums text-foreground">
-                        {itemFinding.notReadyCount} / {itemFinding.sampleSize} ·{" "}
-                        {formatDecimalPct(itemFinding.notReadyPct, locale)}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-3 align-top font-mono text-xs text-muted-foreground">
-                        {itemChange
-                          ? itemChange.sameLayer &&
-                            itemChange.sameSamplingMethod
-                            ? `${formatSignedNumber(itemChange.notReadyPctChange, locale)} pp`
-                            : "Scope changed"
-                          : "Baseline"}
-                      </td>
-                      <td className="max-w-md py-3 pl-4 align-top text-xs leading-relaxed text-muted-foreground">
-                        {itemFinding.headline}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          {mode === "dated" && (
-            <p className="mt-4 text-sm text-muted-foreground">
-              <Link
-                to="/pqc-index/$region"
-                params={{ region: region.slug }}
-                className="text-primary hover:underline"
-              >
-                Open the latest {displayName} measurement
-              </Link>
-              .
-            </p>
-          )}
-        </section>
-
-        <footer className="border-t border-border/60 pt-6">
-          <p className="mb-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            Other regions
-          </p>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {otherRegions.map((other, index) => (
-              <span key={other.slug}>
-                {index > 0 && " · "}
-                <Link
-                  to="/pqc-index/$region"
-                  params={{ region: other.slug }}
-                  className="hover:text-primary hover:underline"
-                >
-                  {other.displayNameEn}
-                </Link>
-              </span>
-            ))}
-          </p>
-          <p className="mt-5 break-all font-mono text-[11px] text-muted-foreground">
-            Permanent URL: {pqcReleaseUrl(release, locale)}
-          </p>
-        </footer>
+          <ArrowLeft size={16} aria-hidden />
+          {ui.other}
+        </Link>
       </article>
     </ResearchLayout>
   );

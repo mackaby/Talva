@@ -189,7 +189,11 @@ export const PQC_PUBLISHER_CREDIT: Record<PqcLocale, string> = {
 };
 
 /** Shared company boilerplate, kept separate from measured research findings. */
-export const TALVA_ABOUT: Record<PqcLocale, string> = PQC_PUBLISHER_CREDIT;
+export const TALVA_ABOUT: Record<PqcLocale, string> = {
+  en: "Talva is a platform for building AI-driven systems and applications with post-quantum security. Talva also runs a research programme exploring society’s readiness for emerging AI security challenges.",
+  sv: "Talva är en plattform för att bygga AI-drivna system och applikationer med postkvantsäkerhet. Talva driver även ett forskningsprogram som undersöker samhällets beredskap för nya säkerhetsutmaningar inom AI.",
+  de: "Talva ist eine Plattform für die Entwicklung KI-gestützter Systeme und Anwendungen mit Post-Quanten-Sicherheit. Talva betreibt außerdem ein Forschungsprogramm, das untersucht, wie gut die Gesellschaft auf neue Sicherheitsherausforderungen im Bereich KI vorbereitet ist.",
+};
 
 export function formatReleaseDate(date: string, locale: PqcLocale): string {
   const tag = locale === "sv" ? "sv-SE" : locale === "de" ? "de-DE" : "en-GB";

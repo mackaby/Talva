@@ -109,9 +109,7 @@ it("links Talva Research to the dated report when pasting into rich text", async
   const url = "https://talva.dev/pqc-index/se224-skane-lan/2026-12-13/en";
   expect(html).toContain(`<a href="${url}">Talva Research</a>`);
   expect(html).toContain("Skåne län");
-  expect(html).toContain(
-    "Talva is an app platform for building AI-driven systems with post-quantum security",
-  );
+  expect(html).toContain(TALVA_ABOUT.en);
   expect(await formats["text/plain"]!.text()).toContain(url);
 });
 

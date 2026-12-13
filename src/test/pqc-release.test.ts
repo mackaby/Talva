@@ -67,7 +67,7 @@ describe("permanent PQC research releases", () => {
           expect(value).toContain("Talva Research");
           expect(value).toMatch(/app platform|appplattform|App-Plattform/i);
           expect(value).toMatch(
-            /post-quantum readiness|postkvantberedskap|Post-Quanten-Kryptografie/i,
+            /post-quantum security|postkvantsäkerhet|Post-Quanten-Sicherheit/i,
           );
         }
         expect(f.citation).toContain(release.releaseDate);

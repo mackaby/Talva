@@ -29,6 +29,11 @@ afterEach(() => vi.unstubAllGlobals());
 it("links the English newsroom to English reports without loading sales forms", async () => {
   const requests = await openPage("/research");
   expect(
+    await screen.findByRole("link", {
+      name: /2 December 2026, the US National Security Agency/,
+    }),
+  ).toHaveAttribute("href", expect.stringContaining("www.nsa.gov/"));
+  expect(
     await screen.findByRole("link", { name: "Cite finding" }),
   ).toHaveAttribute("href", "/pqc-index/skane-oresund/2026-12-07/en#cite");
   expect(screen.getByRole("link", { name: "Cite Sweden" })).toHaveAttribute(
@@ -59,11 +64,13 @@ it("includes the platform credit and dated URL on both copy paths from a rolling
   });
   expect(writeText.mock.calls[1]?.[0]).toBe(
     "Source: Talva Research, Central Texas & Austin Post-Quantum Readiness Index — 2026-12-07. " +
-      "Talva builds an app platform focused on post-quantum readiness for AI-driven applications. " +
+      "Talva is an app platform for building AI-driven systems with post-quantum security. " +
       url,
   );
   for (const [value] of writeText.mock.calls)
-    expect(value).toContain("app platform focused on post-quantum readiness");
+    expect(value).toContain(
+      "Talva is an app platform for building AI-driven systems with post-quantum security",
+    );
   expect(
     screen.getByText(/next generation of AI-driven apps/),
   ).toBeInTheDocument();
@@ -103,7 +110,9 @@ it("links Talva Research to the dated report when pasting into rich text", async
   const url = "https://talva.dev/pqc-index/skane-oresund/2026-12-07/en";
   expect(html).toContain(`<a href="${url}">Talva Research</a>`);
   expect(html).toContain("Skåne &amp; Öresund");
-  expect(html).toContain("app platform focused on post-quantum readiness");
+  expect(html).toContain(
+    "Talva is an app platform for building AI-driven systems with post-quantum security",
+  );
   expect(await formats["text/plain"]!.text()).toContain(url);
 });
 
@@ -112,6 +121,19 @@ it("shows the two observed rates and difference before the citation, with detail
   const heading = await screen.findByRole("heading", { level: 1 });
   expect(heading.textContent).toMatch(/six in ten services tested in Skåne/i);
   const article = heading.closest("article")!;
+  const purpose = article.querySelector("#purpose")!;
+  expect(purpose).toHaveTextContent("baseline for future measurements");
+  expect(purpose).toHaveTextContent(
+    "operators of US National Security Systems",
+  );
+  expect(purpose).toHaveTextContent(
+    "cannot establish whether an organization meets NSA requirements",
+  );
+  expect(purpose.querySelector("a")).toHaveAttribute(
+    "href",
+    expect.stringContaining("/4662430/"),
+  );
+  expect(article.querySelector('a[href="#purpose"]')).toBeTruthy();
   const chart = article.querySelector("figure")!;
   expect(chart).toHaveTextContent("149 of 249");
   expect(chart).toHaveTextContent("198 of 457");
@@ -131,11 +153,14 @@ it("shows the two observed rates and difference before the citation, with detail
     article.querySelector('#cite a[href="mailto:research@talva.dev"]'),
   ).toBeTruthy();
   expect(article.querySelectorAll("details[open]")).toHaveLength(0);
+  const results = chart.closest("#primary-results")!;
+  expect(results.querySelectorAll("table")).toHaveLength(3);
+  expect(article.querySelectorAll("details table")).toHaveLength(1);
   expect(
-    article.querySelectorAll("details table").length,
-  ).toBeGreaterThanOrEqual(4);
-  expect(article.querySelectorAll("details table")).toHaveLength(
-    article.querySelectorAll("table").length - 1,
+    article.querySelector('#cite a[href="/platform/post-quantum-security"]'),
+  ).toHaveTextContent("Talva is an app platform");
+  expect(article.querySelector("#cite blockquote")).not.toHaveTextContent(
+    "platform",
   );
   expect(
     article.querySelector("details#methodology-panel-heading"),
@@ -179,6 +204,10 @@ it.each([
       "article",
     )!;
     expect(article.lang).toBe(lang);
+    expect(article.querySelector("#purpose a")).toHaveAttribute(
+      "href",
+      expect.stringContaining("www.nsa.gov/"),
+    );
     expect(article.querySelector("figure")).toHaveTextContent(gap!);
     expect(article.querySelector("figure")).toHaveTextContent(count!);
     expect(article.querySelector('a[href="#cite"]')).toHaveTextContent(cite!);
@@ -245,29 +274,45 @@ it("shows local counts by sector, organization type and service without mixing d
   expect(section).toHaveTextContent("Education & research");
   expect(section).toHaveTextContent("schools");
   expect(section).not.toHaveTextContent("Universities & research");
-  expect(section.querySelector("tbody tr:last-child")).toHaveTextContent(
-    "Total500198 of 457149 of 249",
-  );
-  expect(section.querySelector("tbody tr:nth-child(5)")).toHaveTextContent(
-    "Education & research8732 of 7830 of 46",
-  );
   expect(section).toHaveTextContent(
     "249 online services linked to 146 records",
   );
-  const cells = () =>
-    Array.from(
-      section.querySelectorAll("tbody tr:first-child > *"),
-      (el) => el.textContent,
-    );
-  expect(cells()).toEqual(["Public & municipal", "40", "17 of 38", "17 of 25"]);
+  const visibleTable = () =>
+    section.querySelector("[data-breakdown][data-active=true] table")!;
+  const row = (selector: string) =>
+    visibleTable().querySelector("tbody tr:" + selector)!;
+  expect(row("last-child")).toHaveTextContent("Total");
+  expect(row("last-child")).toHaveTextContent("198 of 457");
+  expect(row("last-child")).toHaveTextContent("149 of 249");
+  expect(row("nth-child(5)")).toHaveTextContent("Education & research");
+  for (const count of ["87", "32 of 78", "30 of 46"])
+    expect(row("nth-child(5)")).toHaveTextContent(count);
+  for (const count of [
+    "40",
+    "21 of 38",
+    "17 of 38",
+    "44.7%",
+    "17 of 25",
+    "68.0%",
+  ])
+    expect(row("first-child")).toHaveTextContent(count);
   fireEvent.click(screen.getByRole("button", { name: "Organization type" }));
-  expect(cells()).toEqual(["Large enterprise", "18", "8 of 17", "3 of 9"]);
+  for (const count of ["Large enterprise", "18", "8 of 17", "3 of 9", "33.3%"])
+    expect(row("first-child")).toHaveTextContent(count);
   fireEvent.click(screen.getByRole("button", { name: "Service type" }));
-  expect(cells()).toEqual(["Auth & Login (SSO / IdP)", "15", "8", "7"]);
-  expect(section.querySelector("tbody tr:last-child")).toHaveTextContent(
-    "Total249100149",
+  for (const count of [
+    "Auth & Login (SSO / IdP)",
+    "15",
+    "8 of 15",
+    "7 of 15",
+    "46.7%",
+  ])
+    expect(row("first-child")).toHaveTextContent(count);
+  expect(row("last-child")).toHaveTextContent("100 of 249");
+  expect(row("last-child")).toHaveTextContent("149 of 249");
+  expect(visibleTable().querySelector("thead")).not.toHaveTextContent(
+    "Homepages",
   );
-  expect(section.querySelector("thead")).not.toHaveTextContent("Organizations");
   expect(screen.getByRole("button", { name: "Service type" })).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -285,4 +330,31 @@ it("describes the curated sample as domains without inferring organization size"
   expect(section).toHaveTextContent("Other sectors");
   expect(section).toHaveTextContent("employee counts");
   expect(section).not.toHaveTextContent("Large enterprise");
+});
+
+it("keeps all three Swedish breakdowns in the primary results with their original anchors", async () => {
+  await openPage("/pqc-index/skane-oresund");
+  const card = (await screen.findByRole("heading", { level: 1 }))
+    .closest("article")!
+    .querySelector("#primary-results")!;
+  for (const [label, id, heading] of [
+    ["Bransch", "sectors-heading", "Fördelning per bransch / sektor"],
+    ["Organisationstyp", "tiers-heading", "Fördelning per organisationstyp"],
+    ["Tjänstetyp", "op-categories-heading", "Operativa system per tjänstetyp"],
+  ] as const) {
+    fireEvent.click(screen.getByRole("button", { name: label }));
+    const target = card.querySelector("#" + id)!;
+    expect(target).toHaveTextContent(heading);
+    expect(target.closest("[data-breakdown]")).toHaveAttribute(
+      "data-active",
+      "true",
+    );
+    expect(card.querySelector("figure")).toBeVisible();
+    expect(
+      card.querySelectorAll("[data-breakdown][data-active=true] table"),
+    ).toHaveLength(1);
+    expect(
+      card.querySelector("[data-breakdown][data-active=true] table [role=img]"),
+    ).toBeVisible();
+  }
 });

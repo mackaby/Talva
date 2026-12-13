@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Download, Map } from "lucide-react";
+import { ResearchPurpose } from "@/components/pqc/ResearchPurpose";
 import { ResearchLayout } from "@/components/pqc/ResearchLayout";
 import { pqcGlobalStats, pqcRegions } from "@/content/pqc-index";
 import { SITE_URL } from "@/content/site";
@@ -250,6 +251,7 @@ function ResearchPage() {
     <ResearchLayout>
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         {lead && <LeadFinding release={lead} />}
+        <ResearchPurpose />
         <section
           id="findings"
           aria-labelledby="findings-heading"

@@ -86,11 +86,11 @@ export function ResearchCitation({
   );
   async function copy(kind: "quote" | "credit") {
     try {
-      const quote = `${finding.pressText} ${PQC_PUBLISHER_CREDIT[locale]}`;
+      const text = `${kind === "quote" ? finding.pressText : finding.sourceCredit} ${PQC_PUBLISHER_CREDIT[locale]}`;
       await copyWithAttribution(
-        kind === "quote" ? quote : finding.sourceCredit,
+        text,
         url,
-        kind === "quote" ? `${quote}\n${url}` : finding.citation,
+        kind === "quote" ? `${text}\n${url}` : finding.citation,
       );
       setStatus(kind);
     } catch {
@@ -116,6 +116,15 @@ export function ResearchCitation({
           href={pqcReleasePath(release, locale)}
         >
           {url}
+        </a>
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        <a
+          href="/platform/post-quantum-security"
+          hrefLang="en"
+          className="underline decoration-primary/50 underline-offset-4"
+        >
+          {PQC_PUBLISHER_CREDIT[locale]}
         </a>
       </p>
       <div className="mt-5 grid gap-3 sm:flex sm:flex-wrap print:hidden">

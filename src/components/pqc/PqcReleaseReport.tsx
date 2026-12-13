@@ -2,15 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import {
   sectorExample,
-  sectorLabel,
-  tierLabel,
-  usesCuratedDomains,
   comparisonText,
   reportCopy,
   reportHeadline,
 } from "./report-copy";
 import { ArrowLeft, ChevronDown, Quote, Download } from "lucide-react";
 import { reportChart, reportRows } from "./report-chart";
+import { ResearchPurpose } from "./ResearchPurpose";
 import { ResearchLayout } from "./ResearchLayout";
 import { LocalSample } from "./LocalSample";
 import { ResearchCitation } from "./ResearchCitation";
@@ -32,7 +30,6 @@ import {
   computeProjectedTargetMoe95,
   formatDecimalPct,
   LOCALE_NAMES,
-  OP_CATEGORY_LABELS,
   REGIONAL_UI_COPY,
   type PqcLocale,
 } from "@/lib/pqc-stats";
@@ -50,17 +47,14 @@ interface DataTableRow {
   note?: string | undefined;
   bucket: PqcBucket;
   moePct?: number | undefined;
-  extraCol?: string | undefined;
 }
 
 function EditorialBreakdownTable({
   rows,
   locale,
-  extraColHeader,
 }: {
   rows: DataTableRow[];
   locale: PqcLocale;
-  extraColHeader?: string | undefined;
 }) {
   const copy = REGIONAL_UI_COPY[locale] ?? REGIONAL_UI_COPY.en;
   return (
@@ -91,11 +85,6 @@ function EditorialBreakdownTable({
               <th scope="col" className="px-2 py-2.5 text-right font-medium">
                 {copy.colNotReady}
               </th>
-              {extraColHeader && (
-                <th scope="col" className="py-2.5 pl-3 text-right font-medium">
-                  {extraColHeader}
-                </th>
-              )}
             </tr>
           </thead>
           <tbody className="divide-y divide-border/50">
@@ -149,14 +138,6 @@ function EditorialBreakdownTable({
                     </span>
                   )}
                 </td>
-                {extraColHeader && (
-                  <td
-                    data-label={extraColHeader}
-                    className="whitespace-nowrap py-3 pl-3 text-right font-mono text-xs font-semibold tabular-nums text-foreground"
-                  >
-                    {row.extraCol ?? "—"}
-                  </td>
-                )}
               </tr>
             ))}
           </tbody>
@@ -340,13 +321,18 @@ export function PqcReleaseReport({
           <h1 className="mt-4 text-balance font-display text-[clamp(2rem,4.2vw,3.35rem)] font-semibold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere]">
             {reportHeadline(region, locale)}
           </h1>
-          <a
-            href="#cite"
-            className="mt-5 inline-flex items-center gap-2 font-medium text-primary"
-          >
-            <Quote aria-hidden size={16} />
-            {ui.cite}
-          </a>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href="#cite"
+              className="inline-flex items-center gap-2 font-medium text-primary"
+            >
+              <Quote aria-hidden size={16} />
+              {ui.cite}
+            </a>
+            <a className="text-sm text-muted-foreground" href="#purpose">
+              {ui.why}
+            </a>
+          </div>
           {release.corrections.length > 0 && (
             <aside
               id="corrections-heading"
@@ -362,34 +348,40 @@ export function PqcReleaseReport({
             </aside>
           )}
         </header>
-        <figure className="my-7 rounded-xl bg-card px-5 py-6 sm:my-11 sm:px-8 sm:py-7">
-          <figcaption className="mb-5 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-display text-xl font-semibold">
-              {ui.chart}
-            </span>
-            <a
-              className="inline-flex items-center gap-1.5 text-sm text-primary print:hidden"
-              {...chartDownload}
-            >
-              <Download size={15} aria-hidden />
-              {ui.download}
-            </a>
-          </figcaption>
-          <div className="space-y-4">
-            {rows.map((row) => (
-              <RateBar key={row.label} {...row} locale={locale} />
-            ))}
-          </div>
-          {op && (
-            <p className="mt-5 text-base leading-relaxed">
-              {comparisonText(
-                op.not_pqc_ready_pct,
-                hp.not_pqc_ready_pct,
-                locale,
-              )}
-            </p>
-          )}
-        </figure>
+        <div
+          id="primary-results"
+          className="my-7 rounded-xl bg-card px-4 py-6 sm:my-10 sm:px-7 sm:py-7"
+        >
+          <figure>
+            <figcaption className="mb-5 flex flex-wrap items-center justify-between gap-2">
+              <span className="font-display text-xl font-semibold">
+                {ui.chart}
+              </span>
+              <a
+                className="inline-flex items-center gap-1.5 text-sm text-primary print:hidden"
+                {...chartDownload}
+              >
+                <Download size={15} aria-hidden />
+                {ui.download}
+              </a>
+            </figcaption>
+            <div className="space-y-4">
+              {rows.map((row) => (
+                <RateBar key={row.label} {...row} locale={locale} />
+              ))}
+            </div>
+            {op && (
+              <p className="mt-5 text-base leading-relaxed">
+                {comparisonText(
+                  op.not_pqc_ready_pct,
+                  hp.not_pqc_ready_pct,
+                  locale,
+                )}
+              </p>
+            )}
+          </figure>
+          <LocalSample key={path + "-sample"} region={region} locale={locale} />
+        </div>
         <section className="max-w-[70ch] space-y-4 text-lg leading-relaxed text-muted-foreground">
           <h2 className="text-2xl font-semibold text-foreground">
             {ui.meaning}
@@ -399,7 +391,7 @@ export function PqcReleaseReport({
           <p>{ui.scope}</p>
           {finding.exploratory && <p>{ui.limit}</p>}
         </section>
-        <LocalSample key={path + "-sample"} region={region} locale={locale} />
+        <ResearchPurpose locale={locale} />
         <ResearchCitation
           onPanelLink={revealPanel}
           key={path}
@@ -410,62 +402,6 @@ export function PqcReleaseReport({
           <h2 id="more-heading" className="mb-2 text-2xl font-semibold">
             {ui.more}
           </h2>
-          {region.sectors.length > 0 && (
-            <ReportDetails id="sectors-heading" title={copy.sectorsTitle}>
-              <p>{copy.sectorsDesc}</p>
-              <EditorialBreakdownTable
-                locale={locale}
-                extraColHeader={op ? copy.colOpsNotReady : undefined}
-                rows={region.sectors.map((sector) => ({
-                  key: sector.sector,
-                  label: sectorLabel(region, sector.sector, locale),
-                  bucket: sector,
-                  extraCol: sector.operational
-                    ? `${formatDecimalPct(sector.operational.not_pqc_ready_pct, locale)} (${sector.operational.reachable - sector.operational.hybrid_pqc}/${sector.operational.reachable})`
-                    : undefined,
-                }))}
-              />
-            </ReportDetails>
-          )}
-          {region.tiers.length > 0 && (
-            <ReportDetails id="tiers-heading" title={copy.tierSectionTitle}>
-              <p>
-                {usesCuratedDomains(region)
-                  ? ui.curatedGroups
-                  : copy.tierSectionDesc}
-              </p>
-              <EditorialBreakdownTable
-                locale={locale}
-                extraColHeader={copy.colOpsNotReady}
-                rows={region.tiers.map((tier) => ({
-                  key: tier.tier,
-                  label: tierLabel(region, tier.tier, locale),
-                  bucket: tier,
-                  extraCol: tier.operational
-                    ? `${formatDecimalPct(tier.operational.not_pqc_ready_pct, locale)} (${tier.operational.reachable - tier.operational.hybrid_pqc}/${tier.operational.reachable})`
-                    : "—",
-                }))}
-              />
-            </ReportDetails>
-          )}
-          {region.operationalCategories.length > 0 && (
-            <ReportDetails
-              id="op-categories-heading"
-              title={copy.opCategoriesTitle}
-            >
-              <p>{copy.opCategoriesDesc}</p>
-              <EditorialBreakdownTable
-                locale={locale}
-                rows={region.operationalCategories.map((category) => ({
-                  key: category.category,
-                  label:
-                    OP_CATEGORY_LABELS[locale]?.[category.category] ??
-                    category.category,
-                  bucket: category,
-                }))}
-              />
-            </ReportDetails>
-          )}
           {op && (
             <ReportDetails
               id="dual-layer-heading"

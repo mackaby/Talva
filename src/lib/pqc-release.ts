@@ -181,6 +181,13 @@ export interface PqcReleaseFinding {
   confidence: ConfidenceStats | null;
 }
 
+/** Suggested publisher disclosure stays outside the measured finding and report title. */
+export const PQC_PUBLISHER_CREDIT: Record<PqcLocale, string> = {
+  en: "Talva builds an app platform focused on post-quantum readiness for AI-driven applications.",
+  sv: "Talva utvecklar en appplattform med fokus på postkvantberedskap för AI-drivna appar.",
+  de: "Talva entwickelt eine App-Plattform, die KI-Anwendungen auf Post-Quanten-Kryptografie vorbereitet.",
+};
+
 /** Publisher boilerplate that newsrooms can append to a story. Positioning only: no shipped controls. */
 export const TALVA_ABOUT: Record<PqcLocale, string> = {
   en: "Talva publishes Talva Research and builds an app platform for the next generation of AI-driven apps, with a focus on post-quantum security.",
@@ -267,7 +274,7 @@ export function getPqcReleaseFinding(
       : locale === "de"
         ? `Post-Quanten-Index für ${displayName} — ${release.releaseDate}`
         : `${displayName} Post-Quantum Readiness Index — ${release.releaseDate}`;
-  const sourceCredit = `${source}: Talva Research, ${title}.`;
+  const sourceCredit = `${source}: Talva Research, ${title}. ${PQC_PUBLISHER_CREDIT[locale]}`;
   const citation = `${sourceCredit} ${pqcReleaseUrl(release, locale)}`;
   const description = `${studyType}. ${pressText}`;
 
@@ -425,9 +432,10 @@ export function pqcReferenceFiles(
   author = {{Talva Research}},
   title = {{${title.replaceAll("&", "\\&")}}},
   year = {${year}},
+  note = {{${PQC_PUBLISHER_CREDIT[locale]}}},
   url = {${url}}
 }\n`,
-    ris: `TY  - RPRT\r\nAU  - Talva Research,\r\nTI  - ${title}\r\nPY  - ${year}\r\nUR  - ${url}\r\nER  - \r\n`,
+    ris: `TY  - RPRT\r\nAU  - Talva Research,\r\nTI  - ${title}\r\nPY  - ${year}\r\nN1  - ${PQC_PUBLISHER_CREDIT[locale]}\r\nUR  - ${url}\r\nER  - \r\n`,
   };
 }
 

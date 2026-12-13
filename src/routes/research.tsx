@@ -170,7 +170,7 @@ function LeadFinding({ release }: { release: PqcReleaseRecord }) {
         <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted-foreground">
           Talva Research tested{" "}
           {op
-            ? `services such as webmail and login portals across ${op.orgs_with_operational} organizations`
+            ? `services such as webmail and login portals linked to ${op.orgs_with_operational} sample entries`
             : "public homepages"}{" "}
           for post-quantum key exchange in TLS 1.3.{" "}
           {op

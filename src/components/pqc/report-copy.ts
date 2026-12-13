@@ -1,20 +1,34 @@
 import {
   getRegionDisplayName,
   type PqcRegionRecord,
+  type PqcBucket,
 } from "@/content/pqc-index";
-import { formatDecimalPct, type PqcLocale } from "@/lib/pqc-stats";
+import {
+  SECTOR_LABELS,
+  TIER_LABELS,
+  formatDecimalPct,
+  type PqcLocale,
+} from "@/lib/pqc-stats";
 
 export const reportCopy = {
   en: {
     latest: "Latest measurement",
+    otherSectors: "Other sectors",
+    industryOther: "Tech, industry & other sectors",
+    curatedGroups:
+      "The curated list groups domains by sector. These groups do not measure employee counts.",
+    education:
+      "Education & research can include schools, libraries, online education and research organizations. The source gives no separate university count.",
+    curatedEducation:
+      "Education & research counts sampled sites. The source gives no separate university count.",
+    archiveNote:
+      "The original charts and CSV retain earlier labels. The education group covers education and research broadly. Its figures count sites or services. A university total is unavailable.",
     dated: "Dated report",
     exploratory: "Exploratory sample",
     probability: "Stratified sample",
     cite: "Cite Talva Research",
     chart: "Share without hybrid ML-KEM",
     download: "Download chart",
-    organizations: (n: number) =>
-      `Talva Research tested services at ${n} organizations.`,
     services: "Online services",
     homepages: "Public homepages",
     of: "of",
@@ -25,15 +39,13 @@ export const reportCopy = {
       "The test looked for hybrid ML-KEM, a way to protect connections against future quantum computers. Services that didn’t use it can still use conventional encryption.",
     limit:
       "This exploratory sample describes the systems tested. It cannot establish a rate for the whole region.",
-    multiple:
-      "Each service counts separately. One organization can run several services.",
     more: "Explore the research",
     methodology: "Sampling and methodology",
     test: "We counted a connection as hybrid when it used TLS 1.3 with hybrid ML-KEM key exchange during the test. The percentages include only systems we could reach.",
     precision: "Statistical confidence",
     history: "Measurement history",
     source: "Sample source",
-    design: "Organizations sampled",
+    design: "Sample entries",
     engine: "Test configuration",
     methodLink: "Full methodology and limitations",
     weighted: "Weighted homepage estimate",
@@ -52,7 +64,7 @@ export const reportCopy = {
     caveat: "A change between samples alone does not establish a trend.",
     share: "Share image",
     noHybrid: "Without hybrid",
-    orgs: "organizations",
+    orgs: "sample entries",
     last: "Latest",
     press: "Press contact",
     reuse:
@@ -63,14 +75,22 @@ export const reportCopy = {
   },
   sv: {
     latest: "Senaste mätningen",
+    otherSectors: "Övriga branscher",
+    industryOther: "Teknik, industri & övriga branscher",
+    curatedGroups:
+      "Den manuellt sammanställda listan grupperar domäner efter bransch. Grupperna säger inget om antalet anställda.",
+    education:
+      "Utbildning och forskning kan omfatta skolor, bibliotek, nätutbildning och forskningsorganisationer. Antalet universitet redovisas inte separat.",
+    curatedEducation:
+      "Utbildning och forskning avser webbplatser i urvalet. Antalet universitet redovisas inte separat.",
+    archiveNote:
+      "Originaldiagram och CSV-filer har kvar äldre etiketter. Siffrorna för utbildning och forskning gäller webbplatser eller tjänster i urvalet. Antalet universitet redovisas inte separat.",
     dated: "Daterad rapport",
     exploratory: "Utforskande urval",
     probability: "Stratifierat urval",
     cite: "Citera Talva Research",
     chart: "Andel utan hybrid ML-KEM",
     download: "Ladda ned diagram",
-    organizations: (n: number) =>
-      `Talva Research testade tjänster hos ${n} organisationer.`,
     services: "Onlinetjänster",
     homepages: "Publika startsidor",
     of: "av",
@@ -81,15 +101,13 @@ export const reportCopy = {
       "Vi testade om anslutningen använde hybridnyckelutbyte med ML-KEM, ett skydd mot framtida kvantdatorer. Tjänster utan det skyddet kan fortfarande använda traditionell kryptering.",
     limit:
       "Det utforskande urvalet beskriver bara de testade systemen. Resultatet kan inte generaliseras till hela regionen.",
-    multiple:
-      "Varje tjänst räknas för sig. En organisation kan ha flera tjänster.",
     more: "Fördjupning",
     methodology: "Urval och metod",
     test: "Vi räknade en anslutning som hybrid när den använde TLS 1.3 med hybridnyckelutbyte med ML-KEM vid testet. Andelarna avser bara de system vi kunde nå.",
     precision: "Statistisk osäkerhet",
     history: "Tidigare mätningar",
     source: "Urvalskälla",
-    design: "Organisationer i urvalet",
+    design: "Poster i urvalet",
     engine: "Testinställningar",
     methodLink: "Metod och begränsningar (engelska)",
     weighted: "Viktad skattning för startsidor",
@@ -108,7 +126,7 @@ export const reportCopy = {
     caveat: "En skillnad mellan två mätningar visar i sig ingen trend.",
     share: "Delningsbild",
     noHybrid: "Utan hybrid",
-    orgs: "organisationer",
+    orgs: "poster i urvalet",
     last: "Senast",
     press: "Presskontakt",
     reuse:
@@ -119,14 +137,22 @@ export const reportCopy = {
   },
   de: {
     latest: "Aktuelle Messung",
+    otherSectors: "Andere Branchen",
+    industryOther: "Technologie, Industrie & weitere Branchen",
+    curatedGroups:
+      "Die kuratierte Liste gruppiert Domains nach Branche. Diese Einteilung gibt keine Auskunft über die Beschäftigtenzahl.",
+    education:
+      "Bildung und Forschung kann Schulen, Bibliotheken, Onlinebildung und Forschungseinrichtungen umfassen. Die Zahl der Universitäten wird nicht gesondert ausgewiesen.",
+    curatedEducation:
+      "Bildung und Forschung erfasst Websites der Stichprobe. Die Zahl der Universitäten wird nicht gesondert ausgewiesen.",
+    archiveNote:
+      "Die ursprünglichen Grafiken und CSV-Dateien behalten frühere Bezeichnungen bei. Die Angaben zu Bildung und Forschung zählen Websites oder Dienste. Die Zahl der Universitäten wird nicht separat ausgewiesen.",
     dated: "Messbericht",
     exploratory: "Explorative Stichprobe",
     probability: "Geschichtete Stichprobe",
     cite: "Talva Research zitieren",
     chart: "Anteil ohne hybrides ML-KEM",
     download: "Grafik herunterladen",
-    organizations: (n: number) =>
-      `Talva Research hat Dienste von ${n} Organisationen getestet.`,
     services: "Onlinedienste",
     homepages: "Öffentliche Startseiten",
     of: "von",
@@ -137,15 +163,13 @@ export const reportCopy = {
       "Wir haben geprüft, ob die Verbindung hybrides ML-KEM nutzt, um sich gegen künftige Quantencomputer zu schützen. Auch ohne diesen Schutz können Verbindungen herkömmlich verschlüsselt sein.",
     limit:
       "Diese explorative Stichprobe beschreibt nur die getesteten Systeme. Die Ergebnisse lassen sich nicht auf die gesamte Region übertragen.",
-    multiple:
-      "Jeder Dienst zählt einzeln. Eine Organisation kann mehrere Dienste betreiben.",
     more: "Details zur Studie",
     methodology: "Stichprobe und Methodik",
     test: "Als hybrid galt eine Verbindung, wenn sie im Test TLS 1.3 mit hybridem ML-KEM-Schlüsselaustausch nutzte. Die Prozentangaben beziehen sich nur auf erreichbare Systeme.",
     precision: "Statistische Genauigkeit",
     history: "Bisherige Messungen",
     source: "Datenquelle",
-    design: "Ausgewählte Organisationen",
+    design: "Stichprobeneinträge",
     engine: "Testkonfiguration",
     methodLink: "Methodik und Grenzen (Englisch)",
     weighted: "Gewichtete Schätzung für Startseiten",
@@ -165,7 +189,7 @@ export const reportCopy = {
       "Eine Veränderung zwischen zwei Stichproben allein belegt keinen Trend.",
     share: "Grafik zum Teilen",
     noHybrid: "Ohne Hybrid",
-    orgs: "Organisationen",
+    orgs: "Stichprobeneinträge",
     last: "Aktuell",
     press: "Pressekontakt",
     reuse:
@@ -229,4 +253,65 @@ export function comparisonText(
   return gap === 0
     ? "The two samples had the same rate."
     : `The rate was ${points} percentage points ${gap > 0 ? "higher" : "lower"} for online services than for homepages.`;
+}
+
+export function usesCuratedDomains(region: PqcRegionRecord) {
+  return region.samplingMetadata.frameSources.some((source) =>
+    source.startsWith("regions.json"),
+  );
+}
+
+export function usesBigPicture(region: PqcRegionRecord) {
+  return region.samplingMetadata.frameSources.some((source) =>
+    source.startsWith("BigPicture"),
+  );
+}
+
+export function sectorLabel(
+  region: PqcRegionRecord,
+  sector: string,
+  locale: PqcLocale,
+) {
+  // The BigPicture importer assigns unmatched industries to this bucket.
+  if (sector === "Tech & Industry" && usesBigPicture(region))
+    return reportCopy[locale].industryOther;
+  return SECTOR_LABELS[locale][sector] ?? sector;
+}
+
+export function tierLabel(
+  region: PqcRegionRecord,
+  tier: string,
+  locale: PqcLocale,
+) {
+  if (tier === "enterprise" && usesCuratedDomains(region))
+    return reportCopy[locale].otherSectors;
+  return TIER_LABELS[locale][tier] ?? tier;
+}
+
+// Use the most extensively tested sector as an example, regardless of its rate.
+export function sectorExample(region: PqcRegionRecord, locale: PqcLocale) {
+  if (!region.operationalSummary) return null;
+  const [sector] = region.sectors
+    .filter((row) => row.reachable && row.operational?.reachable)
+    .sort(
+      (a, b) =>
+        (b.operational?.reachable ?? 0) - (a.operational?.reachable ?? 0),
+    );
+  if (!sector?.operational) return null;
+  const name = sectorLabel(region, sector.sector, locale);
+  const sites = observedWithoutHybrid(sector, locale);
+  const services = observedWithoutHybrid(sector.operational, locale);
+  if (locale === "sv")
+    return `I gruppen ”${name}” saknade ${services} onlinetjänster och ${sites} startsidor hybridnyckelutbyte med ML-KEM.`;
+  if (locale === "de")
+    return `In der Gruppe „${name}“ nutzten ${services} Onlinediensten und ${sites} Startseiten kein hybrides ML-KEM.`;
+  return `In the “${name}” group, ${services} online services and ${sites} homepages did not use hybrid ML-KEM.`;
+}
+
+export function observedWithoutHybrid(
+  bucket: PqcBucket | null,
+  locale: PqcLocale,
+) {
+  if (!bucket?.reachable) return "—";
+  return `${bucket.reachable - bucket.hybrid_pqc} ${reportCopy[locale].of} ${bucket.reachable}`;
 }

@@ -38,7 +38,7 @@ it("links the English newsroom to English reports without loading sales forms", 
   expect(requests).not.toHaveBeenCalled();
 });
 
-it("copies the dated finding and source separately from the publisher note on a rolling page", async () => {
+it("includes the platform credit and dated URL on both copy paths from a rolling page", async () => {
   const writeText = vi
     .fn<(value: string) => Promise<void>>()
     .mockResolvedValue(undefined);
@@ -59,9 +59,11 @@ it("copies the dated finding and source separately from the publisher note on a 
   });
   expect(writeText.mock.calls[1]?.[0]).toBe(
     "Source: Talva Research, Central Texas & Austin Post-Quantum Readiness Index — 2026-12-07. " +
+      "Talva builds an app platform focused on post-quantum readiness for AI-driven applications. " +
       url,
   );
-  expect(writeText.mock.calls.flat().join(" ")).not.toContain("platform");
+  for (const [value] of writeText.mock.calls)
+    expect(value).toContain("app platform focused on post-quantum readiness");
   expect(
     screen.getByText(/next generation of AI-driven apps/),
   ).toBeInTheDocument();
@@ -101,7 +103,7 @@ it("links Talva Research to the dated report when pasting into rich text", async
   const url = "https://talva.dev/pqc-index/skane-oresund/2026-12-07/en";
   expect(html).toContain(`<a href="${url}">Talva Research</a>`);
   expect(html).toContain("Skåne &amp; Öresund");
-  expect(html).not.toContain("platform");
+  expect(html).toContain("app platform focused on post-quantum readiness");
   expect(await formats["text/plain"]!.text()).toContain(url);
 });
 
@@ -127,7 +129,7 @@ it("shows the two observed rates and difference before the citation, with detail
     article.querySelectorAll("details table").length,
   ).toBeGreaterThanOrEqual(4);
   expect(article.querySelectorAll("details table")).toHaveLength(
-    article.querySelectorAll("table").length,
+    article.querySelectorAll("table").length - 1,
   );
   expect(
     article.querySelector("details#methodology-panel-heading"),
@@ -174,8 +176,8 @@ it.each([
     expect(article.querySelector("figure")).toHaveTextContent(gap!);
     expect(article.querySelector("figure")).toHaveTextContent(count!);
     expect(article.querySelector('a[href="#cite"]')).toHaveTextContent(cite!);
-    expect(article.querySelector("#cite")).not.toHaveTextContent(
-      /platform|plattform/i,
+    expect(article.querySelector("#cite")).toHaveTextContent(
+      /app platform|appplattform|App-Plattform/i,
     );
   },
 );
@@ -186,6 +188,8 @@ it("reopens the sample panel when following the same citation link again", async
   const panel = document.querySelector<HTMLDetailsElement>(
     "#methodology-panel-heading",
   )!;
+  // Keep jsdom from scheduling hash navigation into the next test.
+  link.addEventListener("click", (event) => event.preventDefault());
   panel.scrollIntoView = vi.fn();
   fireEvent.click(link);
   expect(panel.open).toBe(true);
@@ -219,4 +223,60 @@ it("compares the displayed percentages even for lower or matching service rates"
     "1.2 percentage points lower",
   );
   expect(comparisonText(25.1, 25.1, "en")).toContain("same rate");
+});
+
+it("shows local counts by sector, organization type and service without mixing denominators", async () => {
+  await openPage("/pqc-index/skane-oresund/2026-12-07/en");
+  const section = await screen.findByRole("region", {
+    name: "The local sample",
+  });
+  expect(
+    screen.getByText(/89 of 149 online services and 126 of 291 homepages/),
+  ).toBeVisible();
+  expect(section).toHaveTextContent("500 records for Skåne & Öresund");
+  expect(section).toHaveTextContent("457");
+  expect(section).toHaveTextContent("43 were unreachable");
+  expect(section).toHaveTextContent("Education & research");
+  expect(section).toHaveTextContent("schools");
+  expect(section).not.toHaveTextContent("Universities & research");
+  expect(section.querySelector("tbody tr:last-child")).toHaveTextContent(
+    "Total500198 of 457149 of 249",
+  );
+  expect(section.querySelector("tbody tr:nth-child(5)")).toHaveTextContent(
+    "Education & research8732 of 7830 of 46",
+  );
+  expect(section).toHaveTextContent(
+    "249 online services linked to 146 records",
+  );
+  const cells = () =>
+    Array.from(
+      section.querySelectorAll("tbody tr:first-child > *"),
+      (el) => el.textContent,
+    );
+  expect(cells()).toEqual(["Public & municipal", "40", "17 of 38", "17 of 25"]);
+  fireEvent.click(screen.getByRole("button", { name: "Organization type" }));
+  expect(cells()).toEqual(["Large enterprise", "18", "8 of 17", "3 of 9"]);
+  fireEvent.click(screen.getByRole("button", { name: "Service type" }));
+  expect(cells()).toEqual(["Auth & Login (SSO / IdP)", "15", "8", "7"]);
+  expect(section.querySelector("tbody tr:last-child")).toHaveTextContent(
+    "Total249100149",
+  );
+  expect(section.querySelector("thead")).not.toHaveTextContent("Organizations");
+  expect(screen.getByRole("button", { name: "Service type" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});
+
+it("describes the curated sample as domains without inferring organization size", async () => {
+  await openPage("/pqc-index/us-texas");
+  const section = await screen.findByRole("region", {
+    name: "The local sample",
+  });
+  expect(section).toHaveTextContent("24 domains");
+  expect(section).toHaveTextContent("university count");
+  fireEvent.click(screen.getByRole("button", { name: "Organization type" }));
+  expect(section).toHaveTextContent("Other sectors");
+  expect(section).toHaveTextContent("employee counts");
+  expect(section).not.toHaveTextContent("Large enterprise");
 });

@@ -3,6 +3,7 @@ import { reportCopy } from "./report-copy";
 import { Check, Copy, Download } from "lucide-react";
 import {
   getPqcReleaseFinding,
+  PQC_PUBLISHER_CREDIT,
   pqcReferenceFiles,
   pqcReleaseUrl,
   pqcReleasePath,
@@ -85,10 +86,11 @@ export function ResearchCitation({
   );
   async function copy(kind: "quote" | "credit") {
     try {
+      const quote = `${finding.pressText} ${PQC_PUBLISHER_CREDIT[locale]}`;
       await copyWithAttribution(
-        kind === "quote" ? finding.pressText : finding.sourceCredit,
+        kind === "quote" ? quote : finding.sourceCredit,
         url,
-        kind === "quote" ? `${finding.pressText}\n${url}` : finding.citation,
+        kind === "quote" ? `${quote}\n${url}` : finding.citation,
       );
       setStatus(kind);
     } catch {

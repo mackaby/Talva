@@ -1,9 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { comparisonText, reportCopy, reportHeadline } from "./report-copy";
+import {
+  sectorExample,
+  sectorLabel,
+  tierLabel,
+  usesCuratedDomains,
+  comparisonText,
+  reportCopy,
+  reportHeadline,
+} from "./report-copy";
 import { ArrowLeft, ChevronDown, Quote, Download } from "lucide-react";
 import { reportChart, reportRows } from "./report-chart";
 import { ResearchLayout } from "./ResearchLayout";
+import { LocalSample } from "./LocalSample";
 import { ResearchCitation } from "./ResearchCitation";
 import {
   InlineStackedBar,
@@ -25,8 +34,6 @@ import {
   LOCALE_NAMES,
   OP_CATEGORY_LABELS,
   REGIONAL_UI_COPY,
-  SECTOR_LABELS,
-  TIER_LABELS,
   type PqcLocale,
 } from "@/lib/pqc-stats";
 
@@ -251,6 +258,7 @@ export function PqcReleaseReport({
   const path = pqcReleasePath(release, locale);
   const history = getPqcReleaseHistory(region.slug);
   const rows = reportRows(region, locale);
+  const example = sectorExample(region, locale);
   const activeCharts =
     region.charts[locale] ??
     region.charts[region.defaultLocale] ??
@@ -383,16 +391,12 @@ export function PqcReleaseReport({
           <h2 className="text-2xl font-semibold text-foreground">
             {ui.meaning}
           </h2>
-          {op && (
-            <p>
-              {ui.organizations(op.orgs_with_operational)} {ui.explanation}
-            </p>
-          )}
+          {example && <p className="text-foreground">{example}</p>}
+          {op && <p>{ui.explanation}</p>}
           <p>{ui.scope}</p>
-          {(finding.exploratory || op) && (
-            <p>{finding.exploratory ? ui.limit : ui.multiple}</p>
-          )}
+          {finding.exploratory && <p>{ui.limit}</p>}
         </section>
+        <LocalSample key={path + "-sample"} region={region} locale={locale} />
         <ResearchCitation
           onPanelLink={revealPanel}
           key={path}
@@ -411,8 +415,7 @@ export function PqcReleaseReport({
                 extraColHeader={op ? copy.colOpsNotReady : undefined}
                 rows={region.sectors.map((sector) => ({
                   key: sector.sector,
-                  label:
-                    SECTOR_LABELS[locale]?.[sector.sector] ?? sector.sector,
+                  label: sectorLabel(region, sector.sector, locale),
                   bucket: sector,
                   extraCol: sector.operational
                     ? `${formatDecimalPct(sector.operational.not_pqc_ready_pct, locale)} (${sector.operational.reachable - sector.operational.hybrid_pqc}/${sector.operational.reachable})`
@@ -423,13 +426,17 @@ export function PqcReleaseReport({
           )}
           {region.tiers.length > 0 && (
             <ReportDetails id="tiers-heading" title={copy.tierSectionTitle}>
-              <p>{copy.tierSectionDesc}</p>
+              <p>
+                {usesCuratedDomains(region)
+                  ? ui.curatedGroups
+                  : copy.tierSectionDesc}
+              </p>
               <EditorialBreakdownTable
                 locale={locale}
                 extraColHeader={copy.colOpsNotReady}
                 rows={region.tiers.map((tier) => ({
                   key: tier.tier,
-                  label: TIER_LABELS[locale]?.[tier.tier] ?? tier.tier,
+                  label: tierLabel(region, tier.tier, locale),
                   bucket: tier,
                   extraCol: tier.operational
                     ? `${formatDecimalPct(tier.operational.not_pqc_ready_pct, locale)} (${tier.operational.reachable - tier.operational.hybrid_pqc}/${tier.operational.reachable})`
@@ -632,6 +639,7 @@ export function PqcReleaseReport({
             title={copy.pressChartsTitle}
           >
             <p>{ui.reuse}</p>
+            <p className="text-sm">{ui.archiveNote}</p>
             <div className="flex flex-wrap gap-5 text-primary">
               {activeCharts?.png && (
                 <a href={activeCharts.png} download>

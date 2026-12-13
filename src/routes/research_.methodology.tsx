@@ -66,7 +66,37 @@ function Methodology() {
             </a>
             , 100 of 249 operational endpoints negotiated hybrid ML-KEM. The
             remaining 149 accounted for 59.8% of the endpoints tested. The full
-            set of 249 endpoints came from 146 organizations.
+            set of 249 endpoints came from 146 sample entries.
+          </p>
+          <h2 id="local-counts">How to read local counts</h2>
+          <p>
+            The 7 December 2026 Skåne &amp; Öresund sample uses records from the
+            BigPicture Global Company Dataset (2023 Q4). Its education and
+            research group can include schools, libraries, online education
+            providers and research organizations. The original charts use
+            “Universities &amp; research” for this broad group. The data do not
+            give a separate count of universities. The technology and industry
+            group also includes records that matched no other sector.
+          </p>
+          <p>
+            For example, 87 records fell into education and research. Of their
+            87 homepages, 78 responded and 9 were unreachable. Of the 78 that
+            responded, 32 did not use hybrid ML-KEM. Separately, 30 of 46 online
+            services in that group did not use it. A single record can
+            contribute several services or none.
+          </p>
+          <p>
+            The curated samples from the same date count distinct domain
+            entries. A single institution can use more than one domain. The
+            source assigns the public and education sectors to one group and all
+            remaining sectors to another. The original “enterprise” label in
+            these samples does not verify employee numbers.
+          </p>
+          <p>
+            Add counts down one column within one breakdown. Industry and
+            organization type describe the same sample from different angles.
+            The service breakdown counts only reachable services. Adding these
+            views together would count the same tests more than once.
           </p>
           <h2>How to interpret the sample</h2>
           <p>

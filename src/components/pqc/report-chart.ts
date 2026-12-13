@@ -4,6 +4,7 @@ import {
 } from "@/content/pqc-index";
 import {
   formatReleaseDate,
+  PQC_PUBLISHER_CREDIT,
   pqcReleaseUrl,
   type PqcReleaseRecord,
 } from "@/lib/pqc-release";
@@ -32,7 +33,7 @@ export function reportChart(release: PqcReleaseRecord, locale: PqcLocale) {
   const ui = reportCopy[locale];
   const url = xml(pqcReleaseUrl(release, locale));
   const rows = reportRows(region, locale);
-  const height = 295 + rows.length * 126;
+  const height = 329 + rows.length * 126;
   const name = xml(getRegionDisplayName(region, locale));
   const sample =
     region.samplingMetadata.samplingMethod === "exploratory_snapshot"
@@ -55,8 +56,9 @@ export function reportChart(release: PqcReleaseRecord, locale: PqcLocale) {
     <text x="48" y="52" font-size="21" fill="#45576d">${name} · ${formatReleaseDate(release.releaseDate, locale)} · ${xml(sample)}</text>
     <text x="48" y="116" font-size="42" font-weight="bold">${xml(ui.chart)}</text>
     ${bars}
-    <path d="M48 ${height - 110}h904" stroke="#bccde2"/>
-    <a href="${url}"><text x="48" y="${height - 66}" font-size="24" font-weight="bold">Talva Research · Post-Quantum Readiness Index</text>
+    <path d="M48 ${height - 144}h904" stroke="#bccde2"/>
+    <a href="${url}"><text x="48" y="${height - 100}" font-size="24" font-weight="bold">Talva Research · Post-Quantum Readiness Index</text>
+    <text x="48" y="${height - 66}" font-size="16" fill="#45576d">${xml(PQC_PUBLISHER_CREDIT[locale])}</text>
     <text x="48" y="${height - 31}" font-size="20" fill="#2361b1">${url}</text></a>
   </svg>`;
 }

@@ -17,7 +17,7 @@ import {
   pqcReleaseUrl,
   type PqcReleaseRecord,
 } from "@/lib/pqc-release";
-import { getPqcRegion } from "@/content/pqc-index";
+import { type PqcBucket, getPqcRegion } from "@/content/pqc-index";
 
 const publicFile = (path: string) =>
   resolve(__dirname, "../../public", path.slice(1));
@@ -56,7 +56,7 @@ describe("permanent PQC research releases", () => {
     expect(finding.citation).toContain("Source: Talva Research");
   });
 
-  it("credits each localized dated release without product copy", () => {
+  it("credits each localized release and identifies the publisher separately from the measurement", () => {
     for (const release of pqcReleases) {
       for (const locale of release.region.locales) {
         const f = getPqcReleaseFinding(release, locale);
@@ -65,9 +65,13 @@ describe("permanent PQC research releases", () => {
         for (const value of [f.citation, files.bib, files.ris]) {
           expect(value).toContain(url);
           expect(value).toContain("Talva Research");
-          expect(value).not.toMatch(/platform|plattform|AI-native|95% CI/i);
+          expect(value).toMatch(/app platform|appplattform|App-Plattform/i);
+          expect(value).toMatch(
+            /post-quantum readiness|postkvantberedskap|Post-Quanten-Kryptografie/i,
+          );
         }
         expect(f.citation).toContain(release.releaseDate);
+        expect(f.pressText).not.toMatch(/platform|plattform/i);
         expect(f.pressText).toContain(
           locale === "en"
             ? release.region.displayNameEn
@@ -275,4 +279,54 @@ describe("permanent PQC research releases", () => {
       expect(raw).not.toContain(forbidden);
     }
   });
+});
+
+it("reconciles each local breakdown separately against its dated measurement", () => {
+  for (const { releaseId, region } of pqcReleases) {
+    const op = region.operationalSummary;
+    const reconcile = (
+      rows: (PqcBucket | null)[],
+      total: PqcBucket,
+      label: string,
+    ) => {
+      if (!rows.length) return;
+      for (const field of [
+        "sampled",
+        "reachable",
+        "unreachable",
+        "hybrid_pqc",
+        "classical_tls13",
+        "legacy_tls",
+      ] as const) {
+        expect(
+          rows.reduce((n, row) => n + (row?.[field] ?? 0), 0),
+          `${releaseId} ${label} ${field}`,
+        ).toBe(total[field]);
+      }
+      for (const row of [...rows, total]) {
+        if (!row) continue;
+        expect(row.reachable + row.unreachable, releaseId).toBe(row.sampled);
+        expect(
+          row.hybrid_pqc + row.classical_tls13 + row.legacy_tls,
+          releaseId,
+        ).toBe(row.reachable);
+      }
+    };
+    expect(region.summary.sampled, releaseId).toBe(
+      region.samplingMetadata.sampledN,
+    );
+    for (const [name, rows] of [
+      ["sector", region.sectors],
+      ["tier", region.tiers],
+    ] as const) {
+      reconcile(rows, region.summary, name + " homepages");
+      if (op)
+        reconcile(
+          rows.map((row) => row.operational),
+          op,
+          name + " services",
+        );
+    }
+    if (op) reconcile(region.operationalCategories, op, "service type");
+  }
 });

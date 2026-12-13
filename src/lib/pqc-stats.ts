@@ -102,21 +102,21 @@ export const SECTOR_LABELS: Record<PqcLocale, Record<string, string>> = {
     "Healthcare & Life Science": "Healthcare & life science",
     "Finance & Insurance": "Finance & insurance",
     "Tech & Industry": "Tech & industry",
-    "Higher Education & Research": "Universities & research",
+    "Higher Education & Research": "Education & research",
   },
   sv: {
     "Public & Municipal": "Offentlig sektor & kommuner",
     "Healthcare & Life Science": "Sjukvård & life science",
     "Finance & Insurance": "Bank, finans & försäkring",
     "Tech & Industry": "Teknik & industri",
-    "Higher Education & Research": "Universitet & forskning",
+    "Higher Education & Research": "Utbildning & forskning",
   },
   de: {
     "Public & Municipal": "Öffentlicher Sektor & Kommunen",
     "Healthcare & Life Science": "Gesundheit & Life Science",
     "Finance & Insurance": "Finanzen & Versicherungen",
     "Tech & Industry": "Technologie & Industrie",
-    "Higher Education & Research": "Hochschulen & Forschung",
+    "Higher Education & Research": "Bildung & Forschung",
   },
 };
 
@@ -124,17 +124,17 @@ export const TIER_LABELS: Record<PqcLocale, Record<string, string>> = {
   en: {
     enterprise: "Large enterprise",
     sme: "SME & mid-market",
-    public: "Public, municipal & research",
+    public: "Public, education & research",
   },
   sv: {
     enterprise: "Storbolag / enterprise",
     sme: "Små & medelstora företag (SMF)",
-    public: "Offentlig sektor & forskning",
+    public: "Offentlig sektor, utbildning & forskning",
   },
   de: {
     enterprise: "Großunternehmen (Enterprise)",
     sme: "KMU & Mittelstand",
-    public: "Öffentlicher Sektor & Forschung",
+    public: "Öffentlicher Sektor, Bildung & Forschung",
   },
 };
 
@@ -228,9 +228,9 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
       "A homepage and a login service can use different infrastructure. Each row describes a separate set of tests.",
     frontDoorRow: "Public homepages",
     operationalRow: "Operational systems (portals, APIs, login, VPN, webmail)",
-    tierSectionTitle: "Breakdown by organization size",
+    tierSectionTitle: "Breakdown by organization type",
     tierSectionDesc:
-      "Comparing large enterprises, SMEs & mid-market companies, and public/municipal/research bodies.",
+      "The source groups public services, education and research together. It splits the other records by reported size band.",
     opCategoriesTitle: "Operational endpoint exposure by system type",
     opCategoriesDesc:
       "Each row counts reachable endpoints of one type. Small samples can produce large percentage differences.",
@@ -283,9 +283,9 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
       "En startsida och en inloggningstjänst kan använda olika infrastruktur. Varje rad visar en separat grupp av tester.",
     frontDoorRow: "Publika startsidor",
     operationalRow: "Operativa system (portaler, API, login, VPN, webbmejl)",
-    tierSectionTitle: "Fördelning per organisationsstorlek",
+    tierSectionTitle: "Fördelning per organisationstyp",
     tierSectionDesc:
-      "Jämförelse mellan storbolag, små och medelstora företag (SMF) samt offentlig sektor och forskning.",
+      "Källan grupperar offentlig sektor, utbildning och forskning tillsammans. Övriga poster delas in efter rapporterad storleksklass.",
     opCategoriesTitle: "Operativa system per tjänstetyp",
     opCategoriesDesc:
       "Wildcard-filtrerade operativa subdomäner mätta med OpenSSL TLS 1.3 + ML-KEM-handskakning.",
@@ -338,9 +338,9 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
       "Startseiten und Anmeldedienste können unterschiedliche Infrastruktur nutzen. Jede Zeile zeigt eine eigene Gruppe von Tests.",
     frontDoorRow: "Öffentliche Hauptseiten",
     operationalRow: "Operative Systeme (Portale, APIs, Login, VPN, Webmail)",
-    tierSectionTitle: "Aufschlüsselung nach Unternehmensgröße",
+    tierSectionTitle: "Aufschlüsselung nach Organisationstyp",
     tierSectionDesc:
-      "Vergleich von Großunternehmen, KMU/Mittelstand sowie öffentlichem Sektor und Forschung.",
+      "Die Quelle fasst öffentlichen Sektor, Bildung und Forschung zusammen. Die übrigen Einträge sind nach gemeldeter Größenklasse gruppiert.",
     opCategoriesTitle: "Operative Endpunkte nach Systemtyp",
     opCategoriesDesc:
       "Wildcard-gefilterte operative Subdomains, gemessen per OpenSSL TLS 1.3 + ML-KEM-Handshake.",

@@ -188,12 +188,8 @@ export const PQC_PUBLISHER_CREDIT: Record<PqcLocale, string> = {
   de: "Talva ist eine App-Plattform für KI-gestützte Systeme mit Post-Quanten-Sicherheit.",
 };
 
-/** Publisher boilerplate that newsrooms can append to a story. Positioning only: no shipped controls. */
-export const TALVA_ABOUT: Record<PqcLocale, string> = {
-  en: "Talva publishes Talva Research and builds an app platform for the next generation of AI-driven apps, with a focus on post-quantum security.",
-  sv: "Talva ger ut Talva Research och utvecklar en plattform för nästa generations AI-drivna appar med fokus på postkvantsäkerhet.",
-  de: "Talva veröffentlicht Talva Research und entwickelt eine Plattform für die nächste Generation KI-gestützter Apps mit Schwerpunkt auf Post-Quanten-Sicherheit.",
-};
+/** Shared company boilerplate, kept separate from measured research findings. */
+export const TALVA_ABOUT: Record<PqcLocale, string> = PQC_PUBLISHER_CREDIT;
 
 export function formatReleaseDate(date: string, locale: PqcLocale): string {
   const tag = locale === "sv" ? "sv-SE" : locale === "de" ? "de-DE" : "en-GB";
@@ -243,9 +239,12 @@ export function getPqcReleaseFinding(
         : "Stratified probability study";
 
   const when = formatReleaseDate(release.releaseDate, locale);
-  const rawObservedPct = sampleSize > 0 ? (100 * notReadyCount) / sampleSize : 0;
+  const rawObservedPct =
+    sampleSize > 0 ? (100 * notReadyCount) / sampleSize : 0;
   const isWeightedRollup =
-    !exploratory && sampleSize > 0 && Math.abs(notReadyPct - rawObservedPct) >= 0.3;
+    !exploratory &&
+    sampleSize > 0 &&
+    Math.abs(notReadyPct - rawObservedPct) >= 0.3;
 
   const opening =
     locale === "sv"

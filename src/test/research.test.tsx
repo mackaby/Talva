@@ -55,53 +55,23 @@ it("links the English newsroom to verified Swedish reports without loading sales
   expect(requests).not.toHaveBeenCalled();
 });
 
-it("includes the platform credit and dated URL on both copy paths from a rolling page", async () => {
-  const writeText = vi
-    .fn<(value: string) => Promise<void>>()
-    .mockResolvedValue(undefined);
-  vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
-  const requests = await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
-  const quote = await screen.findByRole("button", {
-    name: "Copy finding + link",
-  });
-  fireEvent.click(quote);
-  await screen.findByText("Citation copied");
-  const url = "https://talva.dev/pqc-index/se224-skane-lan/2026-12-13/en";
-  expect(writeText.mock.calls[0]?.[0]).toContain("153 of 246 online services");
-  expect(writeText.mock.calls[0]?.[0]).toContain("62.2%");
-  expect(writeText.mock.calls[0]?.[0]).toContain(url);
-  const source = screen.getByRole("button", { name: "Copy source" });
-  await act(async () => {
-    fireEvent.click(source);
-  });
-  expect(writeText.mock.calls[1]?.[0]).toBe(
-    "Source: Talva Research, Skåne län Post-Quantum Readiness Index — 2026-12-13. " +
-      "Talva is an app platform for building AI-driven systems with post-quantum security. " +
-      url,
-  );
-  for (const [value] of writeText.mock.calls)
-    expect(value).toContain(
-      "Talva is an app platform for building AI-driven systems with post-quantum security",
-    );
-  expect(
-    within(screen.getByRole("region", { name: "About Talva" })).getByText(
-      /next generation of AI-driven apps/,
-    ),
-  ).toBeInTheDocument();
-  expect(requests).not.toHaveBeenCalled();
-});
-
-it("copies reusable About boilerplate with the platform link, not a regional finding", async () => {
+it("copies one research reference with the dated link and About Talva", async () => {
   const writeText = vi.fn().mockResolvedValue(undefined);
   vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
-  await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
+  const requests = await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
   fireEvent.click(
-    await screen.findByRole("button", { name: "Copy About Talva + link" }),
+    await screen.findByRole("button", { name: "Copy reference + About Talva" }),
   );
   await screen.findByText("Citation copied");
   expect(writeText).toHaveBeenCalledWith(
-    `${TALVA_ABOUT.en}\nhttps://talva.dev`,
+    "Source: Talva Research, Skåne län Post-Quantum Readiness Index — 2026-12-13.\n" +
+      "https://talva.dev/pqc-index/se224-skane-lan/2026-12-13/en\n\n" +
+      TALVA_ABOUT.en,
   );
+  const box = within(screen.getByRole("region", { name: "About Talva" }));
+  expect(box.getAllByRole("button")).toHaveLength(1);
+  expect(box.queryByText(/ML-KEM/)).not.toBeInTheDocument();
+  expect(requests).not.toHaveBeenCalled();
 });
 
 it("leaves source text selectable when clipboard access fails", async () => {
@@ -110,7 +80,9 @@ it("leaves source text selectable when clipboard access fails", async () => {
     clipboard: { writeText: vi.fn().mockRejectedValue(new Error("denied")) },
   });
   await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
-  fireEvent.click(await screen.findByRole("button", { name: "Copy source" }));
+  fireEvent.click(
+    await screen.findByRole("button", { name: "Copy reference + About Talva" }),
+  );
   expect(await screen.findByText(/Copy unavailable/)).toBeInTheDocument();
   expect(screen.getByText(/Source: Talva Research, Skåne län/)).toBeVisible();
 });
@@ -130,7 +102,7 @@ it("links Talva Research to the dated report when pasting into rich text", async
   vi.stubGlobal("navigator", { ...navigator, clipboard: { write } });
   await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
   fireEvent.click(
-    await screen.findByRole("button", { name: "Copy finding + link" }),
+    await screen.findByRole("button", { name: "Copy reference + About Talva" }),
   );
   await vi.waitFor(() => expect(write).toHaveBeenCalledOnce());
   const html = await formats["text/html"]!.text();
@@ -194,6 +166,7 @@ it("localizes Sweden national and Värmland county reports cleanly with small-ce
 
 it("reopens the sample panel when following the same citation link again", async () => {
   await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
+  fireEvent.click(await screen.findByText("Downloads and research details"));
   const link = await screen.findByRole("link", { name: "Sample details" });
   const panel = document.querySelector<HTMLDetailsElement>(
     "#methodology-panel-heading",

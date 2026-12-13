@@ -223,17 +223,17 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
     legendHybrid: "Hybrid PQC (TLS 1.3 + ML-KEM)",
     legendClassical: "Classical TLS 1.3 only",
     legendLegacy: "Legacy TLS (≤1.2)",
-    frontDoorVsOpsTitle: "Front door vs. operational reality",
+    frontDoorVsOpsTitle: "Public homepages and operational services",
     frontDoorVsOpsDesc:
-      "Public homepages frequently sit behind CDNs that enable hybrid ML-KEM automatically. Underlying operational endpoints—portals, APIs, login/SSO, VPN, and webmail—expose the true legacy migration gap.",
-    frontDoorRow: "Public homepages (front door)",
+      "A homepage and a login service can use different infrastructure. Each row describes a separate set of tests.",
+    frontDoorRow: "Public homepages",
     operationalRow: "Operational systems (portals, APIs, login, VPN, webmail)",
     tierSectionTitle: "Breakdown by organization size",
     tierSectionDesc:
       "Comparing large enterprises, SMEs & mid-market companies, and public/municipal/research bodies.",
     opCategoriesTitle: "Operational endpoint exposure by system type",
     opCategoriesDesc:
-      "Wildcard-filtered operational subdomains probed passively via OpenSSL TLS 1.3 + ML-KEM handshakes.",
+      "Each row counts reachable endpoints of one type. Small samples can produce large percentage differences.",
     sectorsTitle: "Breakdown by industry sector",
     sectorsDesc:
       "Aggregate transport-layer readiness across five regional sectors. Individual organizations remain anonymous.",
@@ -260,8 +260,8 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
     colHybrid: "Hybrid ML-KEM",
     colClassical: "Classical TLS 1.3",
     colLegacy: "Legacy ≤1.2",
-    colNotReady: "Not PQC-ready",
-    colOpsNotReady: "Operational gap",
+    colNotReady: "Without hybrid (%)",
+    colOpsNotReady: "Services without hybrid",
     editorialGuardrail:
       "Aggregate data only. Measures transport-layer readiness against harvest-now-decrypt-later exposure ahead of 2027–2030 compliance deadlines and does not imply active compromise.",
   },
@@ -278,17 +278,17 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
     legendHybrid: "Hybrid kvantsäker (TLS 1.3 + ML-KEM)",
     legendClassical: "Endast klassisk TLS 1.3",
     legendLegacy: "Äldre TLS (≤1.2)",
-    frontDoorVsOpsTitle: "Fasad jämfört med operativa system",
+    frontDoorVsOpsTitle: "Webbplatser och operativa tjänster",
     frontDoorVsOpsDesc:
-      "Publika huvudsidor ligger ofta bakom CDN-tjänster som aktiverar hybrid ML-KEM automatiskt. Bakomliggande operativa tjänster — portaler, API:er, inloggning, VPN och webbmejl — visar det verkliga moderniseringsgapet.",
-    frontDoorRow: "Publika huvudsidor (fasad)",
+      "En startsida och en inloggningstjänst kan använda olika infrastruktur. Varje rad visar en separat grupp av tester.",
+    frontDoorRow: "Publika startsidor",
     operationalRow: "Operativa system (portaler, API, login, VPN, webbmejl)",
     tierSectionTitle: "Fördelning per organisationsstorlek",
     tierSectionDesc:
       "Jämförelse mellan storbolag, små och medelstora företag (SMF) samt offentlig sektor och forskning.",
     opCategoriesTitle: "Operativa system per tjänstetyp",
     opCategoriesDesc:
-      "Wildcard-filtrerade operativa subdomäner mätta passivt med OpenSSL TLS 1.3 + ML-KEM-handskakning.",
+      "Wildcard-filtrerade operativa subdomäner mätta med OpenSSL TLS 1.3 + ML-KEM-handskakning.",
     sectorsTitle: "Fördelning per bransch / sektor",
     sectorsDesc:
       "Aggregerad transportlagersberedskap i fem sektorer. Enskilda organisationer pekas aldrig ut.",
@@ -315,8 +315,8 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
     colHybrid: "Hybrid ML-KEM",
     colClassical: "Klassisk TLS 1.3",
     colLegacy: "Äldre ≤1.2",
-    colNotReady: "Ej kvantsäker",
-    colOpsNotReady: "Operativt gap",
+    colNotReady: "Utan hybrid (%)",
+    colOpsNotReady: "Tjänster utan hybrid",
     editorialGuardrail:
       'Endast aggregerad data. Mäter teknisk transportberedskap mot "harvest now, decrypt later" inför 2027–2030 års krav och innebär inte pågående intrång.',
   },
@@ -335,7 +335,7 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
     legendLegacy: "Älteres TLS (≤1.2)",
     frontDoorVsOpsTitle: "Hauptseiten vs. operative Systeme",
     frontDoorVsOpsDesc:
-      "Öffentliche Hauptseiten liegen oft hinter CDNs, die Hybrid-ML-KEM automatisch aktivieren. Operative Systeme wie Portale, APIs, Login, VPN und Webmail zeigen die tatsächliche Modernisierungslücke.",
+      "Startseiten und Anmeldedienste können unterschiedliche Infrastruktur nutzen. Jede Zeile zeigt eine eigene Gruppe von Tests.",
     frontDoorRow: "Öffentliche Hauptseiten",
     operationalRow: "Operative Systeme (Portale, APIs, Login, VPN, Webmail)",
     tierSectionTitle: "Aufschlüsselung nach Unternehmensgröße",
@@ -343,7 +343,7 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
       "Vergleich von Großunternehmen, KMU/Mittelstand sowie öffentlichem Sektor und Forschung.",
     opCategoriesTitle: "Operative Endpunkte nach Systemtyp",
     opCategoriesDesc:
-      "Wildcard-gefilterte operative Subdomains, passiv gemessen per OpenSSL TLS 1.3 + ML-KEM-Handshake.",
+      "Wildcard-gefilterte operative Subdomains, gemessen per OpenSSL TLS 1.3 + ML-KEM-Handshake.",
     sectorsTitle: "Aufschlüsselung nach Sektor",
     sectorsDesc:
       "Aggregierte Transport-Bereitschaft über fünf Sektoren. Einzelne Organisationen bleiben anonym.",
@@ -370,8 +370,8 @@ export const REGIONAL_UI_COPY: Record<PqcLocale, RegionalUiCopy> = {
     colHybrid: "Hybrid-ML-KEM",
     colClassical: "Klassisch TLS 1.3",
     colLegacy: "Älter ≤1.2",
-    colNotReady: "Nicht PQ-bereit",
-    colOpsNotReady: "Operative Lücke",
+    colNotReady: "Ohne Hybrid (%)",
+    colOpsNotReady: "Dienste ohne Hybrid",
     editorialGuardrail:
       'Nur aggregierte Daten. Misst die Transport-Bereitschaft gegen "Harvest Now, Decrypt Later" im Hinblick auf 2027–2030 und impliziert keinen aktiven Angriff.',
   },

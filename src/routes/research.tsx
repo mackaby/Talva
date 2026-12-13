@@ -1,15 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Download, FileText, Image, Mail, Map, Quote } from "lucide-react";
-import { SiteLayout } from "@/components/SiteLayout";
-import { Breadcrumbs } from "@/components/content";
+import { ArrowRight, Download, Map } from "lucide-react";
+import { ResearchLayout } from "@/components/pqc/ResearchLayout";
 import { pqcGlobalStats, pqcRegions } from "@/content/pqc-index";
 import { SITE_URL } from "@/content/site";
 import {
   getLatestPqcRelease,
   getPqcReleaseChange,
+  TALVA_ABOUT,
   getPqcReleaseFinding,
   pqcReleasePath,
   pqcReleases,
+  researchCreatorLd,
   type PqcReleaseRecord,
 } from "@/lib/pqc-release";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
@@ -20,7 +21,10 @@ const latest = pqcRegions.map(getLatestPqcRelease);
 const lead = [...latest].sort((a, b) => {
   const fa = getPqcReleaseFinding(a);
   const fb = getPqcReleaseFinding(b);
-  return Number(fb.exploratory === false) - Number(fa.exploratory === false) || fb.sampleSize - fa.sampleSize;
+  return (
+    Number(fb.exploratory === false) - Number(fa.exploratory === false) ||
+    fb.sampleSize - fa.sampleSize
+  );
 })[0];
 
 const groups = [
@@ -38,7 +42,11 @@ const months = Object.entries(
 ).sort(([a], [b]) => b.localeCompare(a));
 
 function monthLabel(key: string) {
-  return new Date(`${key}-01T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  return new Date(`${key}-01T00:00:00Z`).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 export const Route = createFileRoute("/research")({
@@ -48,12 +56,14 @@ export const Route = createFileRoute("/research")({
       description:
         "Dated, citable findings on post-quantum (TLS 1.3 + ML-KEM) readiness by region, with charts, CSV data, citation text and a press contact for journalists.",
       path: "/research",
+      ...(lead ? { image: SITE_URL + lead.shareImage } : {}),
       jsonLd: [
         {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "Talva Research",
           url: `${SITE_URL}/research`,
+          creator: researchCreatorLd,
           publisher: { "@id": `${SITE_URL}/#organization` },
           hasPart: latest.map((r) => ({
             "@type": "Dataset",
@@ -70,204 +80,334 @@ export const Route = createFileRoute("/research")({
   component: ResearchPage,
 });
 
-function Badge({ exploratory }: { exploratory: boolean }) {
-  return (
-    <span
-      className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
-        exploratory ? "border-border text-muted-foreground" : "border-primary/40 text-primary"
-      }`}
-    >
-      {exploratory ? "Exploratory" : "Probability sample"}
-    </span>
-  );
-}
-
-function ChangeNote({ release }: { release: PqcReleaseRecord }) {
-  const change = getPqcReleaseChange(release);
-  if (!change) return <span>First measurement</span>;
-  const pp = change.notReadyPctChange;
-  return (
-    <span>
-      {pp > 0 ? "+" : ""}
-      {pp.toFixed(1)} pp vs {change.previous.releaseDate}
-    </span>
-  );
-}
-
-function FindingCard({ release }: { release: PqcReleaseRecord }) {
+function RegionalFinding({ release }: { release: PqcReleaseRecord }) {
   const f = getPqcReleaseFinding(release);
+  const change = getPqcReleaseChange(release);
+  const path = pqcReleasePath(release, "en");
   return (
-    <article className="flex flex-col rounded-xl border border-border/70 bg-card/40 p-5 transition-colors hover:border-primary/50">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <span className="font-mono text-xs text-muted-foreground">{release.releaseDate}</span>
-        <Badge exploratory={f.exploratory} />
-      </div>
-      <h3 className="text-base font-semibold text-foreground">{release.region.displayNameEn}</h3>
-      <p className="mt-3 text-4xl font-semibold tabular-nums text-foreground">
-        {f.notReadyPct.toFixed(1)}%
-      </p>
-      <p className="mt-1 text-sm text-muted-foreground">
-        of {f.layer === "operational" ? "operational endpoints" : "public homepages"} not post-quantum ready ({f.notReadyCount}/{f.sampleSize})
-      </p>
-      <p className="mt-2 font-mono text-xs text-muted-foreground">
-        <ChangeNote release={release} />
-      </p>
-      <div className="mt-auto flex flex-wrap items-center gap-3 pt-5 text-sm">
-        <Link
-          to="/pqc-index/$region/$date/{-$locale}"
-          params={{ region: release.region.slug, date: release.releaseDate }}
-          className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+    <li className="grid items-center gap-x-5 gap-y-2 border-b border-border py-4 sm:grid-cols-[1fr_auto] lg:grid-cols-[1fr_16rem_12rem]">
+      <div>
+        <a
+          href={path}
+          className="inline-flex items-center gap-2 text-lg font-semibold"
         >
-          Read the finding <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-        <a href={release.csvPath} download className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground">
-          <Download className="h-3.5 w-3.5" /> CSV
+          {release.region.displayNameEn}{" "}
+          <ArrowRight size={16} className="text-primary" aria-hidden />
         </a>
-        <a href={release.shareImage} download className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground">
-          <Image className="h-3.5 w-3.5" /> Chart
+        <p className="mt-1 text-sm text-muted-foreground">
+          <time>{release.releaseDate}</time> ·{" "}
+          {f.exploratory ? "Exploratory" : "Probability sample"}
+        </p>
+      </div>
+      <div className="text-sm tabular-nums">
+        <strong className="mr-2 font-mono text-lg">
+          {f.notReadyPct.toFixed(1)}%
+        </strong>
+        {f.notReadyCount} of {f.sampleSize}{" "}
+        {f.layer === "operational" ? "endpoints" : "homepages"}
+        {change &&
+          change.sameLayer &&
+          change.sameSamplingMethod &&
+          change.sameCohort && (
+            <p className="text-xs text-muted-foreground">
+              {change.notReadyPctChange > 0 ? "+" : ""}
+              {change.notReadyPctChange.toFixed(1)} pp vs{" "}
+              {change.previous.releaseDate}
+            </p>
+          )}
+      </div>
+      <div className="flex items-center gap-5 text-sm text-primary lg:justify-end">
+        <a
+          href={path + "#cite"}
+          aria-label={`Cite ${release.region.displayNameEn}`}
+        >
+          Cite
+        </a>
+        <a
+          href={release.csvPath}
+          download
+          aria-label={`Download ${release.region.displayNameEn} CSV`}
+        >
+          CSV
+        </a>
+        <a
+          href={release.shareImage}
+          download
+          aria-label={`Download ${release.region.displayNameEn} graphic`}
+        >
+          Graphic
         </a>
       </div>
-    </article>
+    </li>
+  );
+}
+
+function LeadFinding({ release }: { release: PqcReleaseRecord }) {
+  const f = getPqcReleaseFinding(release);
+  const path = pqcReleasePath(release, "en");
+  const op = release.region.operationalSummary;
+  const system = op ? "operational endpoints" : "public homepages";
+  // A single SVG path per group keeps the server-rendered figure compact.
+  const columns = Math.max(1, Math.ceil(Math.sqrt(f.sampleSize * 2.5)));
+  const rows = Math.ceil(f.sampleSize / columns);
+  function dots(start: number, n: number) {
+    return Array.from(
+      { length: n },
+      (_, i) =>
+        `M${((i + start) % columns) * 10 + 5} ${Math.floor((i + start) / columns) * 10 + 5}h.01`,
+    ).join("");
+  }
+  return (
+    <header className="grid items-center gap-9 border-b border-border py-7 sm:py-10 lg:grid-cols-[1.13fr_1fr] lg:gap-16 lg:py-16">
+      <div>
+        <p className="font-mono text-[11px] uppercase tracking-[.07em] sm:text-xs sm:tracking-[.13em] text-primary">
+          PQC Index · <time>{release.releaseDate}</time> ·{" "}
+          {f.exploratory ? "Exploratory" : "Probability sample"}
+        </p>
+        <h1 className="mt-4 text-balance text-3xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+          {f.headline}
+        </h1>
+        <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted-foreground">
+          Talva Research tested{" "}
+          {op
+            ? `services such as webmail and login portals across ${op.orgs_with_operational} organizations`
+            : "public homepages"}{" "}
+          for post-quantum key exchange in TLS 1.3.{" "}
+          {op
+            ? `In a separate test, ${release.region.summary.not_pqc_ready_pct.toFixed(1)}% of ${release.region.summary.reachable} reachable homepages did not use hybrid ML-KEM.`
+            : "The results describe the sampled sites only."}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 sm:justify-start sm:gap-x-6">
+          <a
+            href={path}
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-3 sm:px-4 text-sm font-semibold text-primary-foreground"
+          >
+            Read report <ArrowRight size={16} aria-hidden />
+          </a>
+          <a
+            href={path + "#cite"}
+            className="text-sm font-semibold text-primary"
+          >
+            Cite finding
+          </a>
+          <a
+            href={release.csvPath}
+            download
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground"
+          >
+            <Download size={15} aria-hidden />
+            CSV
+          </a>
+        </div>
+      </div>
+      <figure className="rounded-2xl border border-border bg-card p-5 sm:p-8">
+        <figcaption className="text-sm font-medium text-muted-foreground">
+          {release.region.displayNameEn} · {system}
+        </figcaption>
+        <div className="my-4 flex flex-wrap items-baseline gap-x-3">
+          <strong className="font-display text-5xl tracking-tight text-primary">
+            {f.notReadyPct.toFixed(1)}%
+          </strong>
+          <span className="text-base">without hybrid ML-KEM</span>
+        </div>
+        {f.sampleSize > 0 && (
+          <svg
+            viewBox={`0 0 ${columns * 10} ${rows * 10}`}
+            className="my-6 w-full"
+            aria-hidden="true"
+            strokeWidth="6.6"
+            strokeLinecap="round"
+          >
+            <path stroke="var(--primary)" d={dots(0, f.notReadyCount)} />
+            <path
+              stroke="var(--muted-foreground)"
+              strokeOpacity=".5"
+              d={dots(f.notReadyCount, f.bucket.hybrid_pqc)}
+            />
+          </svg>
+        )}
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <span>
+            <span className="mr-2 text-primary">●</span>
+            {f.notReadyCount} without hybrid
+          </span>
+          <span>
+            <span className="mr-2 text-muted-foreground/60">●</span>
+            {f.bucket.hybrid_pqc} with hybrid
+          </span>
+        </div>
+        <p className="mt-4 border-t border-border pt-3 text-sm text-muted-foreground">
+          Each dot represents one tested {op ? "endpoint" : "homepage"}.
+        </p>
+      </figure>
+    </header>
   );
 }
 
 function ResearchPage() {
-  const leadFinding = lead ? getPqcReleaseFinding(lead) : null;
   const latestDate = pqcGlobalStats.latestScanIso.slice(0, 10);
-
   return (
-    <SiteLayout>
-      <div className="mx-auto max-w-6xl px-6 py-12 sm:py-14">
-        <Breadcrumbs items={[{ name: "Home", to: "/" }, { name: "Research" }]} />
-
-        <header className="flex flex-col gap-4 border-b border-border/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Talva Research</p>
-            <h1 className="mt-2 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              Research &amp; findings
-            </h1>
-            <p className="mt-3 max-w-2xl text-muted-foreground">
-              Independent, dated measurements of how ready public systems are for post-quantum cryptography. Every finding is citable, downloadable and preserved.
+    <ResearchLayout>
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        {lead && <LeadFinding release={lead} />}
+        <section
+          id="findings"
+          aria-labelledby="findings-heading"
+          className="scroll-mt-28 py-10"
+        >
+          <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <h2
+              id="findings-heading"
+              className="text-2xl font-semibold text-foreground"
+            >
+              Latest findings by region
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Updated {latestDate} · {latest.length} regions
             </p>
           </div>
-          <nav aria-label="Research sections" className="flex flex-wrap gap-2 text-sm">
-            <a href="#findings" className="rounded-full border border-border px-3 py-1 text-muted-foreground hover:text-foreground">Findings</a>
-            <a href="#press" className="rounded-full border border-border px-3 py-1 text-muted-foreground hover:text-foreground">Press desk</a>
-            <a href="#archive" className="rounded-full border border-border px-3 py-1 text-muted-foreground hover:text-foreground">Archive</a>
-            <Link to="/pqc-index" className="rounded-full border border-primary/50 px-3 py-1 text-primary">Explore the data</Link>
-          </nav>
-        </header>
-
-        {lead && leadFinding && (
-          <section aria-labelledby="lead-heading" className="grid gap-8 border-b border-border/60 py-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
-            <div>
-              <div className="mb-3 flex items-center gap-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Lead finding · {lead.releaseDate}</span>
-                <Badge exploratory={leadFinding.exploratory} />
-              </div>
-              <h2 id="lead-heading" className="text-2xl font-semibold leading-snug text-foreground sm:text-3xl">
-                {leadFinding.headline}
-              </h2>
-              <p className="mt-4 text-muted-foreground">{leadFinding.opening}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  to="/pqc-index/$region/$date/{-$locale}"
-                  params={{ region: lead.region.slug, date: lead.releaseDate }}
-                  className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-                >
-                  Read the full finding <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a href={lead.csvPath} download className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm text-foreground">
-                  <Download className="h-4 w-4" /> Data (CSV)
-                </a>
-              </div>
-            </div>
-            <img
-              src={lead.shareImage}
-              alt={leadFinding.description}
-              width={1200}
-              height={630}
-              className="h-auto w-full rounded-lg border border-border/70"
-            />
-          </section>
-        )}
-
-        <section id="findings" aria-labelledby="findings-heading" className="scroll-mt-28 py-10">
-          <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-            <h2 id="findings-heading" className="text-2xl font-semibold text-foreground">Latest findings by region</h2>
-            <p className="text-sm text-muted-foreground">Updated {latestDate} · {latest.length} regions</p>
-          </div>
+          <p className="mb-7 max-w-3xl leading-relaxed text-muted-foreground">
+            Figures show the share of tested systems that did not negotiate
+            hybrid ML-KEM. Exploratory samples describe only the systems tested
+            and cannot establish regional rankings.{" "}
+            <Link className="text-primary" to="/research/methodology">
+              How we measure
+            </Link>
+          </p>
           {groups.map((g) => {
             const items = latest.filter((r) => r.region.continent === g.id);
             if (!items.length) return null;
             return (
               <div key={g.id} className="mb-8">
-                <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">{g.label}</h3>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {items.map((r) => <FindingCard key={r.releaseId} release={r} />)}
-                </div>
+                <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                  {g.label}
+                </h3>
+                <ul className="border-t border-border">
+                  {items.map((r) => (
+                    <RegionalFinding key={r.releaseId} release={r} />
+                  ))}
+                </ul>
               </div>
             );
           })}
-          <Link to="/pqc-index" className="mt-2 flex items-center justify-between gap-4 rounded-xl border border-primary/40 bg-primary/5 p-5 hover:bg-primary/10">
+          <Link
+            to="/pqc-index"
+            className="mt-2 flex items-center justify-between gap-4 rounded-xl border border-primary/40 bg-primary/5 p-5 hover:bg-primary/10"
+          >
             <span className="flex items-center gap-3">
               <Map className="h-5 w-5 shrink-0 text-primary" />
               <span>
-                <span className="block font-medium text-foreground">Explore the map and compare regions</span>
-                <span className="block text-sm text-muted-foreground">Filter, sort, compare three regions side by side and download filtered data.</span>
+                <span className="block font-medium text-foreground">
+                  Explore the map and compare regions
+                </span>
+                <span className="block text-sm text-muted-foreground">
+                  Filter, sort, compare three regions side by side and download
+                  filtered data.
+                </span>
               </span>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 text-primary" />
           </Link>
         </section>
 
-        <section id="press" aria-labelledby="press-heading" className="scroll-mt-28 border-t border-border/60 py-10">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">For journalists</p>
-          <h2 id="press-heading" className="mt-2 text-2xl font-semibold text-foreground">Press desk</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-border/70 p-5">
-              <Quote className="h-5 w-5 text-primary" />
-              <h3 className="mt-3 font-medium text-foreground">How to cite</h3>
-              <p className="mt-2 text-sm text-muted-foreground">Use “Source: Talva Research” and link the dated release page. Each finding page has ready-to-copy citation text.</p>
+        <section
+          id="press"
+          aria-labelledby="press-heading"
+          className="scroll-mt-28 border-t border-border/60 py-10"
+        >
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">
+            For journalists
+          </p>
+          <h2
+            id="press-heading"
+            className="mt-2 text-2xl font-semibold text-foreground"
+          >
+            Press desk
+          </h2>
+          <div className="mt-5 grid gap-8 leading-relaxed text-muted-foreground md:grid-cols-2">
+            <div className="space-y-3">
+              <h3 className="font-semibold text-foreground">Source credit</h3>
+              <p>
+                Credit{" "}
+                <strong className="text-foreground">Talva Research</strong> and
+                link to the dated report. Keep the date, sample size and type of
+                system with the figure.
+              </p>
+              {lead && (
+                <a
+                  className="block text-primary"
+                  href={pqcReleasePath(lead, "en") + "#cite"}
+                >
+                  Copy the lead finding and source link →
+                </a>
+              )}
+              <p>
+                Charts and aggregate data are available for editorial and
+                research reuse with attribution and a link to the release.
+              </p>
             </div>
-            <div className="rounded-xl border border-border/70 p-5">
-              <Image className="h-5 w-5 text-primary" />
-              <h3 className="mt-3 font-medium text-foreground">Charts &amp; data</h3>
-              <p className="mt-2 text-sm text-muted-foreground">Every release includes a share image, SVG/PNG charts and an aggregate CSV. Editorial and research reuse is permitted with attribution.</p>
-            </div>
-            <div className="rounded-xl border border-border/70 p-5">
-              <FileText className="h-5 w-5 text-primary" />
-              <h3 className="mt-3 font-medium text-foreground">Read the scope</h3>
-              <p className="mt-2 text-sm text-muted-foreground">Probability samples carry confidence intervals; exploratory samples do not and should not be generalised. Only aggregate results are published.</p>
-            </div>
-            <div className="rounded-xl border border-border/70 p-5">
-              <Mail className="h-5 w-5 text-primary" />
-              <h3 className="mt-3 font-medium text-foreground">Contact</h3>
-              <p className="mt-2 text-sm text-muted-foreground">Questions, interviews or a region you want covered:</p>
-              <a href="mailto:research@talva.dev?subject=Press%20enquiry" className="mt-2 inline-block text-sm font-medium text-primary hover:underline">research@talva.dev</a>
+            <div className="space-y-3">
+              <h3 className="font-semibold text-foreground">
+                Optional background for editors
+              </h3>
+              <p>{TALVA_ABOUT.en}</p>
+              <p>
+                For interviews, questions about the data or corrections, email{" "}
+                <a className="text-primary" href="mailto:research@talva.dev">
+                  research@talva.dev
+                </a>
+                .
+              </p>
+              <a href="#archive" className="block text-primary">
+                Browse the release archive ↓
+              </a>
             </div>
           </div>
         </section>
 
-        <section id="archive" aria-labelledby="archive-heading" className="scroll-mt-28 border-t border-border/60 py-10">
-          <h2 id="archive-heading" className="text-2xl font-semibold text-foreground">Release archive</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Dated releases never change. Corrections are added openly to the release they affect.</p>
+        <section
+          id="archive"
+          aria-labelledby="archive-heading"
+          className="scroll-mt-28 border-t border-border/60 py-10"
+        >
+          <h2
+            id="archive-heading"
+            className="text-2xl font-semibold text-foreground"
+          >
+            Release archive
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Dated releases never change. Corrections are added openly to the
+            release they affect.
+          </p>
           {months.map(([key, items]) => (
             <div key={key} className="mt-6">
-              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">{monthLabel(key)}</h3>
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                {monthLabel(key)}
+              </h3>
               <ul className="mt-2 divide-y divide-border/60 border-y border-border/60">
                 {items.map((r) => {
                   const f = getPqcReleaseFinding(r);
                   return (
-                    <li key={r.releaseId} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3">
+                    <li
+                      key={r.releaseId}
+                      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3"
+                    >
                       <Link
                         to="/pqc-index/$region/$date/{-$locale}"
-                        params={{ region: r.region.slug, date: r.releaseDate }}
-                        className="min-w-0 truncate text-sm text-foreground hover:text-primary"
+                        params={{
+                          region: r.region.slug,
+                          date: r.releaseDate,
+                          locale:
+                            r.region.defaultLocale === "en" ? undefined : "en",
+                        }}
+                        className="min-w-0 text-sm text-foreground hover:text-primary"
                       >
                         {r.region.displayNameEn} — {r.releaseDate}
                       </Link>
-                      <span className="font-mono text-xs tabular-nums text-muted-foreground">{f.notReadyPct.toFixed(1)}% not ready</span>
+                      <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                        {f.notReadyPct.toFixed(1)}% without hybrid
+                      </span>
                     </li>
                   );
                 })}
@@ -276,6 +416,6 @@ function ResearchPage() {
           ))}
         </section>
       </div>
-    </SiteLayout>
+    </ResearchLayout>
   );
 }

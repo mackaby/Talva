@@ -1,0 +1,161 @@
+import { useState } from "react";
+import { Check, Copy, Download } from "lucide-react";
+import {
+  getPqcReleaseFinding,
+  pqcReferenceFiles,
+  pqcReleaseUrl,
+  pqcReleasePath,
+  type PqcReleaseRecord,
+} from "@/lib/pqc-release";
+import { REGIONAL_UI_COPY, type PqcLocale } from "@/lib/pqc-stats";
+
+const labels = {
+  en: {
+    heading: "Cite this finding",
+    quote: "Copy finding + link",
+    credit: "Copy source",
+    failure: "Copy unavailable. Select the text and copy it manually.",
+    charts: "Charts",
+    method: "Sample details",
+  },
+  sv: {
+    heading: "Citera resultatet",
+    quote: "Kopiera resultat och länk",
+    credit: "Kopiera källa",
+    failure: "Markera och kopiera texten manuellt.",
+    charts: "Diagram",
+    method: "Urval",
+  },
+  de: {
+    heading: "Ergebnis zitieren",
+    quote: "Ergebnis und Link kopieren",
+    credit: "Quelle kopieren",
+    failure: "Bitte den Text markieren und manuell kopieren.",
+    charts: "Grafiken",
+    method: "Stichprobe",
+  },
+};
+
+// Newsroom editors get a linked attribution. Plain-text tools keep the full URL.
+async function copyWithAttribution(text: string, url: string, plain: string) {
+  if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = "Talva Research";
+    const line = document.createElement("p");
+    const start = text.indexOf(link.textContent);
+    if (start >= 0) {
+      line.append(
+        text.slice(0, start),
+        link,
+        text.slice(start + link.textContent.length),
+      );
+      try {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            "text/plain": new Blob([plain], { type: "text/plain" }),
+            "text/html": new Blob([line.outerHTML], { type: "text/html" }),
+          }),
+        ]);
+        return;
+      } catch {
+        // Some browsers support text-only clipboard writes.
+      }
+    }
+  }
+  await navigator.clipboard.writeText(plain);
+}
+
+export function ResearchCitation({
+  release,
+  locale,
+}: {
+  release: PqcReleaseRecord;
+  locale: PqcLocale;
+}) {
+  const finding = getPqcReleaseFinding(release, locale);
+  const files = pqcReferenceFiles(release, locale);
+  const url = pqcReleaseUrl(release, locale);
+  const ui = labels[locale];
+  const [status, setStatus] = useState<"quote" | "credit" | "error" | null>(
+    null,
+  );
+  async function copy(kind: "quote" | "credit") {
+    try {
+      await copyWithAttribution(
+        kind === "quote" ? finding.pressText : finding.sourceCredit,
+        url,
+        kind === "quote" ? `${finding.pressText}\n${url}` : finding.citation,
+      );
+      setStatus(kind);
+    } catch {
+      setStatus("error");
+    }
+  }
+  return (
+    <section
+      id="cite"
+      aria-labelledby="citation-heading"
+      className="my-8 rounded-xl border border-primary/30 bg-primary/[0.055] p-5 sm:p-7"
+    >
+      <h2 id="citation-heading" className="text-xl font-semibold">
+        {ui.heading}
+      </h2>
+      <p className="mt-3 text-lg leading-relaxed">{finding.pressText}</p>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        {finding.sourceCredit}{" "}
+        <a
+          className="mt-1 block text-primary [overflow-wrap:anywhere]"
+          href={pqcReleasePath(release, locale)}
+        >
+          {url}
+        </a>
+      </p>
+      <div className="mt-5 grid gap-3 sm:flex sm:flex-wrap print:hidden">
+        {(["quote", "credit"] as const).map((kind) => {
+          const Icon = status === kind ? Check : Copy;
+          return (
+            <button
+              key={kind}
+              type="button"
+              onClick={() => copy(kind)}
+              className={`inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold ${kind === "quote" ? "bg-primary text-primary-foreground hover:brightness-110" : "border border-primary/40 hover:bg-primary/10"}`}
+            >
+              <Icon size={16} aria-hidden />
+              {ui[kind]}
+            </button>
+          );
+        })}
+      </div>
+      <p role="status" className="mt-2 text-sm text-primary empty:mt-0">
+        {status === "error"
+          ? ui.failure
+          : status
+            ? REGIONAL_UI_COPY[locale].copiedCitation
+            : ""}
+      </p>
+      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-primary/20 pt-4 text-sm text-primary">
+        <a
+          href={release.csvPath}
+          download
+          className="inline-flex items-center gap-1.5"
+        >
+          <Download size={15} aria-hidden /> CSV
+        </a>
+        <a href="#press-charts-heading">{ui.charts}</a>
+        <a href="#methodology-panel-heading">{ui.method}</a>
+        <div className="flex items-center gap-4">
+          {(["bib", "ris"] as const).map((ext) => (
+            <a
+              key={ext}
+              download={`talva-${release.region.slug}-${release.releaseDate}-${locale}.${ext}`}
+              href={`data:text/plain;charset=utf-8,${encodeURIComponent(files[ext])}`}
+            >
+              {ext === "bib" ? "BibTeX" : "RIS"}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

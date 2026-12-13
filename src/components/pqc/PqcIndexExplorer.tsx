@@ -293,23 +293,20 @@ export function PqcIndexExplorer({
           <div>
             <div className="flex items-center justify-between gap-4">
               <h3 className="text-sm font-semibold text-foreground">
-                Readiness ranking
+                Share using hybrid ML-KEM
               </h3>
               <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                Top {Math.min(5, filteredRegions.length)} in current view
+                First {Math.min(5, filteredRegions.length)} in view
               </span>
             </div>
             <div className="mt-4 space-y-3">
-              {filteredRegions.slice(0, 5).map((region, index) => {
+              {filteredRegions.slice(0, 5).map((region) => {
                 const bucket = getPqcLayerBucket(region, layer)!;
                 return (
                   <div
                     key={region.slug}
-                    className="grid grid-cols-[20px_minmax(120px,0.8fr)_minmax(100px,1.4fr)_52px] items-center gap-3 text-xs sm:grid-cols-[24px_220px_1fr_60px]"
+                    className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_48px] items-center gap-2 text-xs sm:grid-cols-[220px_1fr_60px] sm:gap-3"
                   >
-                    <span className="font-mono text-muted-foreground">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                     <Link
                       to="/pqc-index/$region"
                       params={{ region: region.slug }}
@@ -336,9 +333,9 @@ export function PqcIndexExplorer({
               How to read it
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              Ranking follows the selected sort order. A larger sample can make
-              a result more useful, but only stratified probability samples
-              carry a reported confidence interval.
+              Bars follow your chosen sort order. They show the share of tested
+              systems using hybrid ML-KEM. Exploratory samples cannot establish
+              regional rankings.
             </p>
             <div className="mt-4 [&>div]:gap-x-3 [&>div]:text-[10px]">
               <ReadinessLegend />

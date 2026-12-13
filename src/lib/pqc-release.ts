@@ -125,8 +125,7 @@ export function comparePqcReleases(
     ) / 10;
   return {
     previous,
-    notReadyPctChange:
-      percentagePointChange === 0 ? 0 : percentagePointChange,
+    notReadyPctChange: percentagePointChange === 0 ? 0 : percentagePointChange,
     notReadyCountChange:
       currentFinding.notReadyCount - previousFinding.notReadyCount,
     sampleSizeChange: currentFinding.sampleSize - previousFinding.sampleSize,
@@ -174,7 +173,10 @@ export interface PqcReleaseFinding {
   headline: string;
   opening: string;
   chartCaption: string;
+  sourceCredit: string;
   citation: string;
+  pressText: string;
+  title: string;
   description: string;
   confidence: ConfidenceStats | null;
 }
@@ -182,8 +184,14 @@ export interface PqcReleaseFinding {
 function layerLabels(locale: PqcLocale, operational: boolean) {
   if (locale === "sv") {
     return operational
-      ? { sampled: "undersökta operativa tjänster", short: "operativa tjänster" }
-      : { sampled: "undersökta publika webbplatser", short: "publika webbplatser" };
+      ? {
+          sampled: "undersökta operativa tjänster",
+          short: "operativa tjänster",
+        }
+      : {
+          sampled: "undersökta publika webbplatser",
+          short: "publika webbplatser",
+        };
   }
   if (locale === "de") {
     // Dative forms: both are used after "von".
@@ -207,9 +215,9 @@ function layerLabels(locale: PqcLocale, operational: boolean) {
 
 /** Publisher boilerplate that newsrooms can append to a story. Positioning only: no shipped controls. */
 export const TALVA_ABOUT: Record<PqcLocale, string> = {
-  en: "About Talva: Talva (talva.dev) is a post-quantum app platform for AI-native software and the publisher of Talva Research, which tracks how organisations adopt post-quantum cryptography across regions.",
-  sv: "Om Talva: Talva (talva.dev) är en appplattform för AI-nativ mjukvara med fokus på postkvantsäkerhet. Företaget ger ut Talva Research, som följer hur snabbt organisationer i olika regioner går över till kvantsäker kryptering.",
-  de: "Über Talva: Talva (talva.dev) ist eine App-Plattform für KI-native Software mit Schwerpunkt auf Post-Quanten-Sicherheit. Das Unternehmen gibt Talva Research heraus, das verfolgt, wie schnell Organisationen in verschiedenen Regionen auf quantensichere Verschlüsselung umstellen.",
+  en: "Talva publishes Talva Research and builds an app platform for the next generation of AI-driven apps, with a focus on post-quantum security.",
+  sv: "Talva ger ut Talva Research och utvecklar en plattform för nästa generations AI-drivna appar med fokus på postkvantsäkerhet.",
+  de: "Talva veröffentlicht Talva Research und entwickelt eine Plattform für die nächste Generation KI-gestützter Apps mit Schwerpunkt auf Post-Quanten-Sicherheit.",
 };
 
 function formatReleaseDate(date: string, locale: PqcLocale): string {
@@ -237,19 +245,15 @@ export function getPqcReleaseFinding(
   const displayName =
     locale === "en" ? region.displayNameEn : region.displayName;
   const labels = layerLabels(locale, operational);
-  const roundedPct =
-    locale === "en"
-      ? `${Math.round(notReadyPct)}%`
-      : `${Math.round(notReadyPct)} %`;
   const exactPct = formatDecimalPct(notReadyPct, locale);
 
   let headline: string;
   if (locale === "sv") {
-    headline = `${Math.round(notReadyPct)} procent av de undersökta ${operational ? "tjänsterna" : "webbplatserna"} i ${displayName} saknar kvantsäker kryptering`;
+    headline = `${notReadyCount} av ${sampleSize} testade ${operational ? "tjänster" : "webbplatser"} i ${displayName} använde inte hybridnyckelutbyte med ML-KEM`;
   } else if (locale === "de") {
-    headline = `${Math.round(notReadyPct)} Prozent der untersuchten ${operational ? "Dienste" : "Websites"} in ${displayName} sind noch nicht quantensicher verschlüsselt`;
+    headline = `${notReadyCount} von ${sampleSize} getesteten ${operational ? "Diensten" : "Websites"} in ${displayName} nutzten im Test kein hybrides ML-KEM`;
   } else {
-    headline = `${roundedPct} of ${sampleSize} ${labels.sampled} in ${displayName} do not yet use quantum-safe encryption`;
+    headline = `${notReadyCount} of ${sampleSize} ${operational ? "services" : "homepages"} tested in ${displayName} did not use hybrid ML-KEM`;
   }
 
   const studyType = exploratory
@@ -279,24 +283,26 @@ export function getPqcReleaseFinding(
         sampleSize,
         operational ? undefined : region.samplingMetadata.frameSizeN,
       );
-  const confidenceText = confidence
-    ? locale === "sv"
-      ? ` 95 % KI [${confidence.lowerPct.toFixed(1).replace(".", ",")}–${confidence.upperPct.toFixed(1).replace(".", ",")} %].`
+  // The aggregate export retains its original opening. Press copy names the
+  // region and describes the observed handshake, without inferring wider adoption.
+  const pressText =
+    locale === "sv"
+      ? `Den ${when} testade Talva Research ${sampleSize} ${labels.short} i ${displayName}${exploratory ? " i en utforskande studie" : ""}. Vid ${notReadyCount} av testerna (${exactPct}) användes inget hybridnyckelutbyte med ML-KEM i TLS 1.3.`
       : locale === "de"
-        ? ` 95-%-KI [${confidence.lowerPct.toFixed(1).replace(".", ",")}–${confidence.upperPct.toFixed(1).replace(".", ",")} %].`
-        : ` 95% CI [${confidence.lowerPct.toFixed(1)}–${confidence.upperPct.toFixed(1)}%].`
-    : "";
+        ? `Am ${when} stellte Talva Research ${exploratory ? "in einer explorativen Studie " : ""}fest, dass ${notReadyCount} von ${sampleSize} ${labels.sampled} in ${displayName} (${exactPct}) bei der Messung keinen hybriden Schlüsselaustausch mit ML-KEM über TLS 1.3 aushandelten.`
+        : `In ${exploratory ? "an exploratory snapshot" : "a study"} of ${displayName} on ${when}, Talva Research found that ${notReadyCount} of ${sampleSize} ${labels.sampled} (${exactPct}) did not use hybrid ML-KEM for post-quantum key exchange in TLS 1.3.`;
   const source =
     locale === "sv" ? "Källa" : locale === "de" ? "Quelle" : "Source";
-  const chartCaption = `${opening}${confidenceText} ${source}: Talva Research.`;
+  const chartCaption = pressText;
   const title =
     locale === "sv"
       ? `Postkvantindex för ${displayName} — ${release.releaseDate}`
       : locale === "de"
         ? `Post-Quanten-Index für ${displayName} — ${release.releaseDate}`
         : `${displayName} Post-Quantum Readiness Index — ${release.releaseDate}`;
-  const citation = `Talva Research. “${title}.” ${release.releaseDate}. ${opening}${confidenceText} ${source}: Talva Research. ${pqcReleaseUrl(release, locale)} ${TALVA_ABOUT[locale]}`;
-  const description = `${studyType}: ${headline}. Measured ${release.releaseDate}; numerator ${notReadyCount}, denominator ${sampleSize}. Source: Talva Research.`;
+  const sourceCredit = `${source}: Talva Research, ${title}.`;
+  const citation = `${sourceCredit} ${pqcReleaseUrl(release, locale)}`;
+  const description = `${studyType}. ${pressText}`;
 
   return {
     layer: operational ? "operational" : "homepages",
@@ -308,7 +314,10 @@ export function getPqcReleaseFinding(
     headline,
     opening,
     chartCaption,
+    sourceCredit,
     citation,
+    title,
+    pressText,
     description,
     confidence,
   };
@@ -436,6 +445,33 @@ function exploratoryConfidence(
   );
 }
 
+export function pqcReferenceFiles(
+  release: PqcReleaseRecord,
+  locale: PqcLocale,
+) {
+  const { title } = getPqcReleaseFinding(release, locale);
+  const url = pqcReleaseUrl(release, locale);
+  const year = release.releaseDate.slice(0, 4);
+  const key = `talva-${release.region.slug}-${release.releaseDate}-${locale}`;
+  return {
+    bib: `@misc{${key},
+  author = {{Talva Research}},
+  title = {{${title.replaceAll("&", "\\&")}}},
+  year = {${year}},
+  url = {${url}}
+}\n`,
+    ris: `TY  - RPRT\r\nAU  - Talva Research,\r\nTI  - ${title}\r\nPY  - ${year}\r\nUR  - ${url}\r\nER  - \r\n`,
+  };
+}
+
+export const researchCreatorLd = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/research#team`,
+  name: "Talva Research",
+  url: `${SITE_URL}/research`,
+  parentOrganization: { "@id": `${SITE_URL}/#organization` },
+};
+
 export function pqcReleaseDatasetLd(
   release: PqcReleaseRecord,
   locale: PqcLocale,
@@ -445,7 +481,9 @@ export function pqcReleaseDatasetLd(
     "@context": "https://schema.org",
     "@type": "Dataset",
     "@id": `${pqcReleaseUrl(release, locale)}#dataset`,
-    name: `${release.region.displayNameEn} Post-Quantum Readiness Index — ${release.releaseDate}`,
+    name: finding.title,
+    inLanguage: locale,
+    isPartOf: { "@id": `${SITE_URL}/pqc-index#dataset` },
     description: finding.description,
     url: pqcReleaseUrl(release, locale),
     datePublished: release.releaseDate,
@@ -456,11 +494,11 @@ export function pqcReleaseDatasetLd(
       "@type": "Place",
       name: `${release.region.displayNameEn}, ${release.region.country}`,
     },
-    creator: { "@id": `${SITE_URL}/#organization` },
+    creator: researchCreatorLd,
     publisher: { "@id": `${SITE_URL}/#organization` },
     isAccessibleForFree: true,
     measurementTechnique:
-      "Passive TLS 1.3 ClientHello probing to determine whether hybrid ML-KEM key exchange is negotiated.",
+      "TLS 1.3 handshake testing to determine whether hybrid ML-KEM key exchange is negotiated.",
     citation: finding.citation,
     distribution: {
       "@type": "DataDownload",

@@ -201,3 +201,45 @@
   & .footnotes { font-size: 0.9rem; }
   & hr { border-color: var(--color-border); margin-block: 1.25rem; }
 }
+
+/* Research pages keep the brand palette with higher contrast for data and links. */
+.research {
+  --primary: oklch(0.76 0.125 255);
+  --primary-foreground: var(--background);
+  --muted-foreground: oklch(0.765 0.03 253);
+  & :is(a, button):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+  }
+  & a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  & button { cursor: pointer; }
+  & :where(section, h2)[id] { scroll-margin-top: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Each mobile row keeps the segment and its figures together. */
+@media (width < 48rem) {
+  .research-breakdown {
+    & thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & tbody, & tr, & th[scope="row"] { display: block; }
+    & tr { padding-bottom: 0.75rem; }
+    & td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.25rem 0;
+    }
+    & td::before {
+      content: attr(data-label);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--muted-foreground);
+    }
+    & td:nth-child(3) { display: none; }
+  }
+}

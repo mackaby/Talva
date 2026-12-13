@@ -23,6 +23,7 @@ import { Route as PlatformAgentNativeRouteImport } from './routes/platform/agent
 import { Route as PlatformPostQuantumSecurityRouteImport } from './routes/platform/post-quantum-security'
 import { Route as PqcIndexIndexRouteImport } from './routes/pqc-index/index'
 import { Route as PqcIndexRegionRouteImport } from './routes/pqc-index/$region'
+import { Route as ResearchMethodologyRouteImport } from './routes/research_.methodology'
 import { Route as TopicsSlugRouteImport } from './routes/topics/$slug'
 import { Route as TopicsPostQuantumMigrationRouteImport } from './routes/topics/post-quantum-migration'
 import { Route as PqcIndexRegionDateChar123LocaleChar125RouteImport } from './routes/pqc-index/$region_.$date.{-$locale}'
@@ -98,6 +99,11 @@ const PqcIndexRegionRoute = PqcIndexRegionRouteImport.update({
   path: '/pqc-index/$region',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResearchMethodologyRoute = ResearchMethodologyRouteImport.update({
+  id: '/research_/methodology',
+  path: '/research/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TopicsSlugRoute = TopicsSlugRouteImport.update({
   id: '/topics/$slug',
   path: '/topics/$slug',
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/platform/agent-native': typeof PlatformAgentNativeRoute
   '/platform/post-quantum-security': typeof PlatformPostQuantumSecurityRoute
   '/pqc-index/$region': typeof PqcIndexRegionRoute
+  '/research/methodology': typeof ResearchMethodologyRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/topics/post-quantum-migration': typeof TopicsPostQuantumMigrationRoute
   '/apps/': typeof AppsIndexRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/platform/agent-native': typeof PlatformAgentNativeRoute
   '/platform/post-quantum-security': typeof PlatformPostQuantumSecurityRoute
   '/pqc-index/$region': typeof PqcIndexRegionRoute
+  '/research/methodology': typeof ResearchMethodologyRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/topics/post-quantum-migration': typeof TopicsPostQuantumMigrationRoute
   '/apps': typeof AppsIndexRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/platform/agent-native': typeof PlatformAgentNativeRoute
   '/platform/post-quantum-security': typeof PlatformPostQuantumSecurityRoute
   '/pqc-index/$region': typeof PqcIndexRegionRoute
+  '/research_/methodology': typeof ResearchMethodologyRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/topics/post-quantum-migration': typeof TopicsPostQuantumMigrationRoute
   '/apps/': typeof AppsIndexRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/platform/agent-native'
     | '/platform/post-quantum-security'
     | '/pqc-index/$region'
+    | '/research/methodology'
     | '/topics/$slug'
     | '/topics/post-quantum-migration'
     | '/apps/'
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
     | '/platform/agent-native'
     | '/platform/post-quantum-security'
     | '/pqc-index/$region'
+    | '/research/methodology'
     | '/topics/$slug'
     | '/topics/post-quantum-migration'
     | '/apps'
@@ -225,6 +236,7 @@ export interface FileRouteTypes {
     | '/platform/agent-native'
     | '/platform/post-quantum-security'
     | '/pqc-index/$region'
+    | '/research_/methodology'
     | '/topics/$slug'
     | '/topics/post-quantum-migration'
     | '/apps/'
@@ -245,6 +257,7 @@ export interface RootRouteChildren {
   PlatformAgentNativeRoute: typeof PlatformAgentNativeRoute
   PlatformPostQuantumSecurityRoute: typeof PlatformPostQuantumSecurityRoute
   PqcIndexRegionRoute: typeof PqcIndexRegionRoute
+  ResearchMethodologyRoute: typeof ResearchMethodologyRoute
   TopicsSlugRoute: typeof TopicsSlugRoute
   TopicsPostQuantumMigrationRoute: typeof TopicsPostQuantumMigrationRoute
   AppsIndexRoute: typeof AppsIndexRoute
@@ -354,6 +367,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PqcIndexRegionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/research_/methodology': {
+      id: '/research_/methodology'
+      path: '/research/methodology'
+      fullPath: '/research/methodology'
+      preLoaderRoute: typeof ResearchMethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/topics/$slug': {
       id: '/topics/$slug'
       path: '/topics/$slug'
@@ -389,6 +409,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlatformAgentNativeRoute: PlatformAgentNativeRoute,
   PlatformPostQuantumSecurityRoute: PlatformPostQuantumSecurityRoute,
   PqcIndexRegionRoute: PqcIndexRegionRoute,
+  ResearchMethodologyRoute: ResearchMethodologyRoute,
   TopicsSlugRoute: TopicsSlugRoute,
   TopicsPostQuantumMigrationRoute: TopicsPostQuantumMigrationRoute,
   AppsIndexRoute: AppsIndexRoute,

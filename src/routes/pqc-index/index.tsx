@@ -1,17 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteLayout } from "@/components/SiteLayout";
+import { ResearchLayout } from "@/components/pqc/ResearchLayout";
 import { Breadcrumbs } from "@/components/content";
 import { PqcRegionalOverview } from "@/components/pqc/PqcRegionalOverview";
 import { useRef, useState } from "react";
-import { RegionRequestPicker, type RegionRequestPreset } from "@/components/pqc/RegionRequestPicker";
+import {
+  RegionRequestPicker,
+  type RegionRequestPreset,
+} from "@/components/pqc/RegionRequestPicker";
 import { pqcGlobalStats, pqcRegions } from "@/content/pqc-index";
 import { SITE_URL } from "@/content/site";
-import { computeProjectedTargetMoe95, formatDecimalPct } from "@/lib/pqc-stats";
+import { formatDecimalPct } from "@/lib/pqc-stats";
 import {
   getLatestPqcRelease,
   getPqcReleaseFinding,
   pqcReleasePath,
   pqcReleases,
+  researchCreatorLd,
 } from "@/lib/pqc-release";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
 
@@ -20,15 +24,16 @@ const latestReleases = pqcRegions.map(getLatestPqcRelease);
 const datasetLd = {
   "@context": "https://schema.org",
   "@type": "Dataset",
+  "@id": `${SITE_URL}/pqc-index#dataset`,
   name: "Talva Post-Quantum Readiness Index",
   description:
-    "Aggregate passive OpenSSL 4.1 TLS 1.3 + ML-KEM readiness measurements across European and US regions, comparing public homepages against operational endpoints (portals, APIs, login, VPN, webmail).",
+    "Aggregate OpenSSL 4.1 TLS 1.3 + ML-KEM readiness measurements across European and US regions, comparing public homepages against operational endpoints (portals, APIs, login, VPN, webmail).",
   url: `${SITE_URL}/pqc-index`,
-  creator: { "@id": `${SITE_URL}/#organization` },
+  creator: researchCreatorLd,
   dateModified: pqcGlobalStats.latestScanIso,
   isAccessibleForFree: true,
   measurementTechnique:
-    "Passive TLS 1.3 + hybrid ML-KEM (X25519MLKEM768 / SecP256r1MLKEM768 / SecP384r1MLKEM1024) ClientHello probing with wildcard DNS filtering.",
+    "TLS 1.3 + hybrid ML-KEM (X25519MLKEM768 / SecP256r1MLKEM768 / SecP384r1MLKEM1024) ClientHello probing with wildcard DNS filtering.",
   publisher: { "@id": `${SITE_URL}/#organization` },
   distribution: pqcReleases.map((release) => ({
     "@type": "DataDownload",
@@ -67,16 +72,19 @@ function PqcIndexPage() {
   const [preset, setPreset] = useState<RegionRequestPreset | null>(null);
   const requestTrigger = useRef<HTMLElement | null>(null);
   const openRequest = (nextPreset: RegionRequestPreset) => {
-    requestTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    requestTrigger.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     setPreset(nextPreset);
   };
 
   return (
-    <SiteLayout>
+    <ResearchLayout>
       <div className="mx-auto max-w-6xl px-6 py-12 sm:py-14">
         <Breadcrumbs
           items={[
-            { name: "Home", to: "/" },
+            { name: "Research", to: "/research" },
             { name: "Post-Quantum Readiness Index" },
           ]}
         />
@@ -203,7 +211,16 @@ function PqcIndexPage() {
           </div>
         </section>
 
-        {preset && <RegionRequestPicker key={preset.nonce} preset={preset} onClose={() => setPreset(null)} onRestoreFocus={() => requestTrigger.current?.focus({ preventScroll: true })} />}
+        {preset && (
+          <RegionRequestPicker
+            key={preset.nonce}
+            preset={preset}
+            onClose={() => setPreset(null)}
+            onRestoreFocus={() =>
+              requestTrigger.current?.focus({ preventScroll: true })
+            }
+          />
+        )}
 
         <section
           className="mt-12 border-t border-border/60 pt-8"
@@ -223,7 +240,7 @@ function PqcIndexPage() {
           <dl className="mt-6 grid gap-x-10 gap-y-7 text-sm sm:grid-cols-2">
             <div>
               <dt className="font-mono text-xs uppercase tracking-wider text-foreground">
-                Passive TLS 1.3 + ML-KEM probe
+                TLS 1.3 + ML-KEM probe
               </dt>
               <dd className="mt-2 leading-relaxed text-muted-foreground">
                 Standard OpenSSL 4.1 ClientHello advertising{" "}
@@ -247,15 +264,14 @@ function PqcIndexPage() {
                 Sampling design &amp; repeatability
               </dt>
               <dd className="mt-2 leading-relaxed text-muted-foreground">
-                Margins of error (±pp) are reported exclusively for{" "}
-                <strong className="font-medium text-foreground">
-                  stratified probability samples
-                </strong>{" "}
-                drawn deterministically from official registries (scaling to{" "}
-                <strong className="font-medium text-foreground">n = 500</strong>{" "}
-                ~±
-                {computeProjectedTargetMoe95(500, 3500).toFixed(1)} pp or 50% of
-                local firms). Exploratory snapshots report observed counts only.
+                Each report identifies the source of its sample. Exploratory
+                snapshots describe the systems tested. Probability samples
+                select organizations, which can each contribute several
+                endpoints.{" "}
+                <Link to="/research/methodology" className="text-primary">
+                  Read the full methodology
+                </Link>
+                .
               </dd>
             </div>
             <div>
@@ -274,23 +290,16 @@ function PqcIndexPage() {
                 Editorial reuse
               </dt>
               <dd className="mt-2 leading-relaxed text-muted-foreground">
-                Journalists and researchers may link directly to any regional
-                URL and republish the SV/EN/DE SVG or 2x PNG graphics with
-                attribution to Talva Research.
+                Credit Talva Research and link to the permanent dated report
+                when reusing charts or data.{" "}
+                <Link to="/research" hash="press" className="text-primary">
+                  Press desk and citation guidance
+                </Link>
               </dd>
             </div>
           </dl>
-
-          <p className="mt-8 border-t border-border/50 pt-6 text-xs text-muted-foreground">
-            Published by{" "}
-            <Link to="/platform" className="text-primary hover:underline">
-              Talva
-            </Link>{" "}
-            (Malmö, Sweden). Every regional dataset is reproducible from passive
-            TLS probes.
-          </p>
         </section>
       </div>
-    </SiteLayout>
+    </ResearchLayout>
   );
 }

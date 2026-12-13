@@ -8,6 +8,7 @@ import {
   Scripts,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
 } from "@tanstack/react-router";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/toaster";
@@ -46,45 +47,67 @@ const websiteLd = {
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "google-site-verification", content: "DFZ_oqcYf7tkch1iCiZmqDI3h1FmmAbx1VpsrhQevBg" },
-      { title: "Talva — the post-quantum platform for AI-native software" },
-      { name: "description", content: talva.definition },
-      { name: "author", content: "Talva" },
-      { name: "theme-color", content: "#0b0f1a" },
-      { property: "og:site_name", content: "Talva" },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: SHARE_IMAGE },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: SHARE_IMAGE },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
-      { rel: "icon", type: "image/png", href: "/favicon.png", sizes: "48x48" },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap",
-      },
-      { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "LLM summary" },
-    ],
-    scripts: [
-      { type: "application/ld+json", children: JSON.stringify(organizationLd) },
-      { type: "application/ld+json", children: JSON.stringify(websiteLd) },
-    ],
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: NotFound,
-  errorComponent: RootError,
-});
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
+  {
+    head: () => ({
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        {
+          name: "google-site-verification",
+          content: "DFZ_oqcYf7tkch1iCiZmqDI3h1FmmAbx1VpsrhQevBg",
+        },
+        { title: "Talva — the post-quantum platform for AI-native software" },
+        { name: "description", content: talva.definition },
+        { name: "author", content: "Talva" },
+        { name: "theme-color", content: "#0b0f1a" },
+        { property: "og:site_name", content: "Talva" },
+        { property: "og:type", content: "website" },
+        { property: "og:image", content: SHARE_IMAGE },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:image", content: SHARE_IMAGE },
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+        {
+          rel: "icon",
+          type: "image/png",
+          href: "/favicon.png",
+          sizes: "48x48",
+        },
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        {
+          rel: "preconnect",
+          href: "https://fonts.gstatic.com",
+          crossOrigin: "anonymous",
+        },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap",
+        },
+        {
+          rel: "alternate",
+          type: "text/plain",
+          href: "/llms.txt",
+          title: "LLM summary",
+        },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(organizationLd),
+        },
+        { type: "application/ld+json", children: JSON.stringify(websiteLd) },
+      ],
+    }),
+    shellComponent: RootShell,
+    component: RootComponent,
+    notFoundComponent: NotFound,
+    errorComponent: RootError,
+  },
+);
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
@@ -102,13 +125,22 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // Research pages have no commercial forms or beta availability checks.
+  const research = useRouterState({
+    select: ({ location }) =>
+      /^\/(research|pqc-index)(\/|$)/.test(location.pathname),
+  });
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <SignupProvider>
+        {research ? (
           <Outlet />
-        </SignupProvider>
+        ) : (
+          <SignupProvider>
+            <Outlet />
+          </SignupProvider>
+        )}
       </TooltipProvider>
     </QueryClientProvider>
   );
@@ -119,8 +151,12 @@ function NotFound() {
     <SiteLayout>
       <div className="mx-auto max-w-xl px-6 py-32 text-center">
         <p className="mb-3 font-mono text-sm text-primary">404</p>
-        <h1 className="mb-4 text-4xl font-bold text-foreground">Page not found</h1>
-        <p className="mb-8 text-muted-foreground">This page does not exist or has moved.</p>
+        <h1 className="mb-4 text-4xl font-bold text-foreground">
+          Page not found
+        </h1>
+        <p className="mb-8 text-muted-foreground">
+          This page does not exist or has moved.
+        </p>
         <Button asChild>
           <Link to="/">Go to the home page</Link>
         </Button>
@@ -138,8 +174,12 @@ function RootError({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-6">
       <div className="max-w-md text-center">
-        <h1 className="mb-3 text-3xl font-bold text-foreground">This page didn't load</h1>
-        <p className="mb-8 text-muted-foreground">Something went wrong. Try again, or go back home.</p>
+        <h1 className="mb-3 text-3xl font-bold text-foreground">
+          This page didn't load
+        </h1>
+        <p className="mb-8 text-muted-foreground">
+          Something went wrong. Try again, or go back home.
+        </p>
         <div className="flex justify-center gap-3">
           <Button
             onClick={() => {

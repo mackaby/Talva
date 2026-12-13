@@ -4,6 +4,7 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import {
   buildPqcReleaseCsv,
+  pqcReferenceFiles,
   comparePqcReleases,
   getLatestPqcRelease,
   getPqcRelease,
@@ -42,19 +43,46 @@ describe("permanent PQC research releases", () => {
     expect(finding.notReadyPct).toBe(39.5);
     expect(finding.confidence).toBeNull();
     expect(finding.headline).toBe(
-      "40% of 43 sampled operational endpoints in Central Texas & Austin do not yet use quantum-safe encryption",
+      "17 of 43 services tested in Central Texas & Austin did not use hybrid ML-KEM",
     );
     expect(finding.opening).toContain(
       "In a Talva Research exploratory snapshot measured on 7 December 2026, 17 of 43 operational endpoints",
     );
     expect(finding.chartCaption).toContain("exploratory snapshot");
-    expect(finding.citation).toContain("About Talva: Talva (talva.dev)");
-    expect(finding.description).toContain("numerator 17, denominator 43");
+    expect(finding.pressText).toContain("17 of 43");
+    expect(finding.pressText).toContain("exploratory");
+    expect(finding.description).toContain(finding.pressText);
     expect(finding.citation).toContain(pqcReleaseUrl(release, "en"));
     expect(finding.citation).toContain("Source: Talva Research");
   });
 
-  it("uses the exact Skåne operational result and attaches its own confidence interval", () => {
+  it("credits each localized dated release without product copy", () => {
+    for (const release of pqcReleases) {
+      for (const locale of release.region.locales) {
+        const f = getPqcReleaseFinding(release, locale);
+        const url = pqcReleaseUrl(release, locale);
+        const files = pqcReferenceFiles(release, locale);
+        for (const value of [f.citation, files.bib, files.ris]) {
+          expect(value).toContain(url);
+          expect(value).toContain("Talva Research");
+          expect(value).not.toMatch(/platform|plattform|AI-native|95% CI/i);
+        }
+        expect(f.citation).toContain(release.releaseDate);
+        expect(f.pressText).toContain(
+          locale === "en"
+            ? release.region.displayNameEn
+            : release.region.displayName,
+        );
+        expect(f.pressText).toContain("ML-KEM");
+        expect(f.pressText).toContain("Talva Research");
+        expect(pqcReleaseDatasetLd(release, locale).citation).toEqual(
+          f.citation,
+        );
+      }
+    }
+  });
+
+  it("keeps the original endpoint interval out of the press copy", () => {
     const finding = getPqcReleaseFinding(
       requiredRelease("skane-oresund"),
       "en",
@@ -64,7 +92,9 @@ describe("permanent PQC research releases", () => {
     expect(finding.notReadyPct).toBe(59.8);
     expect(finding.exploratory).toBe(false);
     expect(finding.confidence).not.toBeNull();
-    expect(finding.chartCaption).toContain("95% CI");
+    expect(finding.chartCaption).not.toContain("95% CI");
+    expect(finding.pressText).toContain("149 of 249");
+    expect(finding.pressText).toContain("59.8%");
     expect(pqcReleasePath(requiredRelease("skane-oresund"), "sv")).toBe(
       "/pqc-index/skane-oresund/2026-12-07",
     );
@@ -192,7 +222,9 @@ describe("permanent PQC research releases", () => {
         },
       },
     };
-    expect(comparePqcReleases(current, previous).sameSamplingMethod).toBe(false);
+    expect(comparePqcReleases(current, previous).sameSamplingMethod).toBe(
+      false,
+    );
   });
 
   it("creates share cards at the required social-preview size", async () => {

@@ -1,7 +1,7 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Check, Copy, Download, FileDown } from "lucide-react";
-import { SiteLayout } from "@/components/SiteLayout";
+import { ArrowLeft, Download, FileDown } from "lucide-react";
+import { ResearchLayout } from "./ResearchLayout";
+import { ResearchCitation } from "./ResearchCitation";
 import {
   InlineStackedBar,
   ReadinessLegend,
@@ -13,7 +13,6 @@ import {
   pqcReleasePath,
   pqcReleaseUrl,
   type PqcReleaseRecord,
-  TALVA_ABOUT,
 } from "@/lib/pqc-release";
 import { pqcRegions, type PqcBucket } from "@/content/pqc-index";
 import {
@@ -56,8 +55,8 @@ function EditorialBreakdownTable({
 }) {
   const copy = REGIONAL_UI_COPY[locale] ?? REGIONAL_UI_COPY.en;
   return (
-    <div className="overflow-x-auto border-y border-border/60">
-      <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+    <div className="overflow-x-auto border-y border-border/60" tabIndex={0}>
+      <table className="research-breakdown w-full md:min-w-[640px] border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-border/60 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
             <th scope="col" className="py-2.5 pr-4 font-medium">
@@ -96,10 +95,13 @@ function EditorialBreakdownTable({
                   </span>
                 )}
               </th>
-              <td className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-muted-foreground">
+              <td
+                data-label={copy.colReachable}
+                className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-muted-foreground"
+              >
                 {row.bucket.reachable}
               </td>
-              <td className="px-3 py-3">
+              <td data-label="TLS / ML-KEM" className="px-3 py-3">
                 <InlineStackedBar
                   label={row.label}
                   hybridPct={row.bucket.hybrid_pqc_pct}
@@ -107,14 +109,23 @@ function EditorialBreakdownTable({
                   legacyPct={row.bucket.legacy_tls_pct}
                 />
               </td>
-              <td className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-foreground">
+              <td
+                data-label="Hybrid"
+                className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-foreground"
+              >
                 {row.bucket.hybrid_pqc} / {row.bucket.reachable}
               </td>
-              <td className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-foreground">
+              <td
+                data-label="Without hybrid"
+                className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs tabular-nums text-foreground"
+              >
                 {row.bucket.reachable - row.bucket.hybrid_pqc} /{" "}
                 {row.bucket.reachable}
               </td>
-              <td className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs font-semibold tabular-nums text-foreground">
+              <td
+                data-label={copy.colNotReady}
+                className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs font-semibold tabular-nums text-foreground"
+              >
                 {formatDecimalPct(row.bucket.not_pqc_ready_pct, locale)}
                 {typeof row.moePct === "number" && row.moePct > 0 && (
                   <span className="ml-1 block font-normal text-[10px] text-muted-foreground">
@@ -123,7 +134,10 @@ function EditorialBreakdownTable({
                 )}
               </td>
               {extraColHeader && (
-                <td className="whitespace-nowrap py-3 pl-3 text-right font-mono text-xs font-semibold tabular-nums text-foreground">
+                <td
+                  data-label={extraColHeader}
+                  className="whitespace-nowrap py-3 pl-3 text-right font-mono text-xs font-semibold tabular-nums text-foreground"
+                >
                   {row.extraCol ?? "—"}
                 </td>
               )}
@@ -144,7 +158,6 @@ export function PqcReleaseReport({
   locale: PqcLocale;
   mode: "latest" | "dated";
 }) {
-  const [copiedCitation, setCopiedCitation] = useState(false);
   const region = release.region;
   const copy = REGIONAL_UI_COPY[locale] ?? REGIONAL_UI_COPY.en;
   const displayName =
@@ -161,10 +174,6 @@ export function PqcReleaseReport({
         sm.frameSizeN,
       )
     : null;
-  const opCi =
-    isProbability && op
-      ? computeConfidence95(op.reachable - op.hybrid_pqc, op.reachable)
-      : null;
   const projectedMoe = computeProjectedTargetMoe95(
     region.samplingFrame.targetSampleSize,
     region.samplingFrame.estimatedFirmsInScope,
@@ -179,24 +188,13 @@ export function PqcReleaseReport({
     ? getPqcReleaseFinding(change.previous, locale)
     : null;
   const otherRegions = pqcRegions.filter((item) => item.slug !== region.slug);
-  const permanentPath = pqcReleasePath(release, locale);
-  const regulatoryAnchor =
-    region.regulatoryAnchor[locale] ?? region.regulatoryAnchor.en ?? "";
-
-  const handleCopyCitation = async () => {
-    try {
-      await navigator.clipboard.writeText(finding.citation);
-      setCopiedCitation(true);
-      setTimeout(() => setCopiedCitation(false), 2500);
-    } catch {
-      setCopiedCitation(false);
-    }
-  };
-
   return (
-    <SiteLayout>
-      <article className="mx-auto max-w-4xl px-6 py-12 sm:py-14" lang={locale}>
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+    <ResearchLayout locale={locale}>
+      <article
+        className="mx-auto max-w-4xl px-5 py-7 sm:px-6 sm:py-10"
+        lang={locale}
+      >
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
           <Link
             to="/pqc-index"
             className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
@@ -233,12 +231,12 @@ export function PqcReleaseReport({
         </div>
 
         <header>
-          <div className="mb-4 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]">
-            <span className="text-primary">Talva Research</span>
+          <div className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]">
+            <time className="text-primary" dateTime={region.scannedAtUtc}>
+              {release.releaseDate}
+            </time>
             <span className="rounded-full border border-border px-2.5 py-1 text-muted-foreground">
-              {mode === "latest"
-                ? "Latest measurement"
-                : "Permanent dated release"}
+              {mode === "latest" ? "Latest measurement" : "Dated release"}
             </span>
             {finding.exploratory && (
               <span className="rounded-full border border-primary/40 px-2.5 py-1 text-primary">
@@ -246,78 +244,50 @@ export function PqcReleaseReport({
               </span>
             )}
           </div>
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-            {displayName} · {region.country} ·{" "}
-            <time dateTime={region.scannedAtUtc}>{release.releaseDate}</time>
-          </p>
-          <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
+          <h1 className="max-w-4xl text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
             {finding.headline}
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {finding.opening}
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+            {locale === "en" ? (
+              <>
+                {op
+                  ? `Talva Research tested post-quantum key exchange across ${op.orgs_with_operational} organizations. `
+                  : "The test covered public homepages. "}
+                {finding.exploratory
+                  ? "This exploratory sample cannot be generalized to the region."
+                  : "Each service counts separately, even when several belong to one organization."}
+              </>
+            ) : (
+              finding.opening
+            )}
           </p>
-          {regulatoryAnchor && (
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Measurement context: {regulatoryAnchor}.
-            </p>
+          {release.corrections.length > 0 && (
+            <a
+              className="mt-4 block text-primary underline"
+              href="#corrections-heading"
+            >
+              Read the corrections to this release
+            </a>
           )}
         </header>
 
-        <dl className="my-8 grid gap-5 border-y border-border/60 py-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              Measurement date
-            </dt>
-            <dd className="mt-2 font-mono text-sm text-foreground">
-              {release.releaseDate}
-            </dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              Sample and result
-            </dt>
-            <dd className="mt-2 font-mono text-sm text-foreground">
-              {finding.notReadyCount} / {finding.sampleSize} ·{" "}
-              {formatDecimalPct(finding.notReadyPct, locale)}
-            </dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              Sample type
-            </dt>
-            <dd className="mt-2 text-sm text-foreground">
-              {finding.exploratory
-                ? "Exploratory snapshot"
-                : "Stratified probability sample"}
-            </dd>
-            <dd className="mt-1 text-xs text-muted-foreground">
-              {finding.layer === "operational"
-                ? "Operational endpoints"
-                : "Public homepages"}
-            </dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              What was tested
-            </dt>
-            <dd className="mt-2 text-sm text-foreground">
-              TLS 1.3 + hybrid ML-KEM key exchange
-            </dd>
-          </div>
-        </dl>
-
-        <section
-          className="mb-10 border-y border-border/60 py-6"
-          aria-labelledby="release-change-heading"
-        >
-          <h2
-            id="release-change-heading"
-            className="text-lg font-semibold text-foreground"
+        <ResearchCitation
+          key={pqcReleasePath(release, locale)}
+          release={release}
+          locale={locale}
+        />
+        {change && previousFinding && (
+          <section
+            className="mb-10 border-y border-border/60 py-6"
+            aria-labelledby="release-change-heading"
           >
-            Change from the previous measurement
-          </h2>
-          {change && previousFinding ? (
-            change.sameLayer && change.sameSamplingMethod ? (
+            <h2
+              id="release-change-heading"
+              className="text-lg font-semibold text-foreground"
+            >
+              Change from the previous measurement
+            </h2>
+            {change.sameLayer && change.sameSamplingMethod ? (
               <div className="mt-4">
                 <div className="grid gap-5 sm:grid-cols-3">
                   <div>
@@ -390,64 +360,9 @@ export function PqcReleaseReport({
                 primary layer or sampling method, so no direct change is shown.
                 Both dated findings remain available in the archive.
               </p>
-            )
-          ) : (
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              This is the first published measurement for {displayName}. The
-              next dated release will add a percentage-point comparison here.
-            </p>
-          )}
-        </section>
-
-        <section
-          aria-labelledby="citation-heading"
-          className="mb-10 rounded-lg border border-border/70 bg-card/40 p-5"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2
-              id="citation-heading"
-              className="text-lg font-semibold text-foreground"
-            >
-              Suggested citation
-            </h2>
-            <button
-              type="button"
-              onClick={handleCopyCitation}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 font-mono text-xs text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {copiedCitation ? (
-                <Check className="h-3.5 w-3.5" aria-hidden />
-              ) : (
-                <Copy className="h-3.5 w-3.5" aria-hidden />
-              )}
-              {copiedCitation ? copy.copiedCitation : copy.copyCitation}
-            </button>
-          </div>
-          <p className="mt-4 whitespace-normal break-words font-mono text-xs leading-relaxed text-muted-foreground">
-            {finding.citation}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
-            <a
-              href={release.csvPath}
-              download
-              className="inline-flex items-center gap-1.5 text-primary hover:underline"
-            >
-              <FileDown className="h-3.5 w-3.5" aria-hidden /> Aggregate CSV
-            </a>
-            <a
-              href="#methodology-panel-heading"
-              className="text-primary hover:underline"
-            >
-              Methodology
-            </a>
-            <a
-              href="mailto:research@talva.dev?subject=PQC%20Readiness%20Index%20research%20enquiry"
-              className="text-primary hover:underline"
-            >
-              Research contact
-            </a>
-          </div>
-        </section>
+            )}
+          </section>
+        )}
 
         {mode === "latest" && (
           <aside className="mb-10 border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted-foreground">
@@ -500,7 +415,6 @@ export function PqcReleaseReport({
                   label: copy.operationalRow,
                   note: `${op.orgs_with_operational} organizations with verified operational subdomains`,
                   bucket: op,
-                  moePct: opCi?.moePct,
                 },
               ]}
             />
@@ -602,8 +516,7 @@ export function PqcReleaseReport({
               height="630"
             />
             <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Social and press summary: {finding.opening} Source: Talva
-              Research.
+              {finding.pressText}
             </figcaption>
           </figure>
           {activeCharts?.svg && (
@@ -671,6 +584,17 @@ export function PqcReleaseReport({
           >
             Methodology and scope
           </h2>
+          <p className="mb-5 text-sm text-muted-foreground">
+            Read the{" "}
+            <Link to="/research/methodology" className="text-primary">
+              measurement method and limitations
+            </Link>{" "}
+            or{" "}
+            <a href="mailto:research@talva.dev" className="text-primary">
+              contact Talva Research
+            </a>
+            .
+          </p>
           <dl className="divide-y divide-border/50 border-y border-border/60 text-sm">
             <div className="grid gap-1 py-3 sm:grid-cols-3">
               <dt className="text-muted-foreground">Measured outcome</dt>
@@ -678,6 +602,12 @@ export function PqcReleaseReport({
                 Whether each reachable sampled system negotiated TLS 1.3 with
                 hybrid ML-KEM key exchange. Public homepages, operational
                 endpoints, and organizations are reported separately.
+              </dd>
+            </div>
+            <div className="grid gap-1 py-3 sm:grid-cols-3">
+              <dt className="text-muted-foreground">Sample source</dt>
+              <dd className="sm:col-span-2">
+                {sm.frameSources.join(" · ") || "Source unavailable"}
               </dd>
             </div>
             <div className="grid gap-1 py-3 sm:grid-cols-3">
@@ -718,9 +648,13 @@ export function PqcReleaseReport({
                 <dd className="font-mono text-xs text-foreground sm:col-span-2">
                   n = {op.reachable} across {op.orgs_with_operational}{" "}
                   organizations; not hybrid = {op.reachable - op.hybrid_pqc}
-                  {opCi
-                    ? ` · 95% CI [${opCi.lowerPct.toFixed(1)}%, ${opCi.upperPct.toFixed(1)}%] for this operational estimate`
-                    : ""}
+                  {finding.confidence && (
+                    <span className="mt-2 block font-sans text-sm text-muted-foreground">
+                      The CSV’s Wilson interval treats endpoints as independent.
+                      Services within an organization may share settings, so the
+                      interval can overstate precision.
+                    </span>
+                  )}
                 </dd>
               </div>
             )}
@@ -774,38 +708,6 @@ export function PqcReleaseReport({
         )}
 
         <section
-          className="mb-12 border-t border-border/60 pt-8"
-          aria-labelledby="about-research-heading"
-        >
-          <h2
-            id="about-research-heading"
-            className="text-lg font-semibold text-foreground"
-          >
-            About Talva Research
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            {TALVA_ABOUT.en.replace(/^About Talva: /, "")}
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Read the{" "}
-            <Link
-              to="/platform/post-quantum-security"
-              className="text-primary hover:underline"
-            >
-              documented post-quantum controls and deployment scope
-            </Link>
-            , or contact the{" "}
-            <a
-              href="mailto:research@talva.dev"
-              className="text-primary hover:underline"
-            >
-              Talva Research editorial team
-            </a>
-            .
-          </p>
-        </section>
-
-        <section
           id="release-archive"
           className="mb-12 scroll-mt-28 border-t border-border/60 pt-8"
           aria-labelledby="release-archive-heading"
@@ -821,7 +723,7 @@ export function PqcReleaseReport({
             with the preceding measurement.
           </p>
           <div className="mt-4 overflow-x-auto border-y border-border/60">
-            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+            <table className="w-full border-collapse text-left text-sm max-sm:[&_:is(td,th):last-child]:hidden max-sm:[&_:is(td,th)]:px-1">
               <thead>
                 <tr className="border-b border-border/60 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                   <th scope="col" className="py-2.5 pr-4 font-medium">
@@ -875,16 +777,12 @@ export function PqcReleaseReport({
                         {formatDecimalPct(itemFinding.notReadyPct, locale)}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 align-top font-mono text-xs text-muted-foreground">
-                        {itemChange ? (
-                          itemChange.sameLayer &&
-                          itemChange.sameSamplingMethod ? (
-                            `${formatSignedNumber(itemChange.notReadyPctChange, locale)} pp`
-                          ) : (
-                            "Scope changed"
-                          )
-                        ) : (
-                          "Baseline"
-                        )}
+                        {itemChange
+                          ? itemChange.sameLayer &&
+                            itemChange.sameSamplingMethod
+                            ? `${formatSignedNumber(itemChange.notReadyPctChange, locale)} pp`
+                            : "Scope changed"
+                          : "Baseline"}
                       </td>
                       <td className="max-w-md py-3 pl-4 align-top text-xs leading-relaxed text-muted-foreground">
                         {itemFinding.headline}
@@ -932,6 +830,6 @@ export function PqcReleaseReport({
           </p>
         </footer>
       </article>
-    </SiteLayout>
+    </ResearchLayout>
   );
 }

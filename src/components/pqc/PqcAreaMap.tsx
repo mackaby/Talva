@@ -493,13 +493,13 @@ function AreaPanel({
         <button type="button" onClick={onClose} className="text-xs text-muted-foreground hover:text-foreground">All reports</button>
       </div>
 
-      {[...exact, ...covering].map((r) => (
+      {sortReportsByHierarchy([...covering, ...exact]).map((r) => (
         <ReportLink key={r.slug} region={r} note={exact.includes(r) ? "Report for this area" : `Covered by ${r.displayNameEn}`} />
       ))}
       {inside.length > 0 && (
         <div className="mt-4">
           <p className="text-xs text-muted-foreground">Reports for areas inside {area.name}</p>
-          {inside.map((r) => <ReportLink key={r.slug} region={r} />)}
+          {sortReportsByHierarchy(inside).map((r) => <ReportLink key={r.slug} region={r} />)}
         </div>
       )}
 

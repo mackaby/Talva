@@ -16,6 +16,16 @@ import {
 const slugs = (list: { slug: string }[]) => list.map((r) => r.slug).sort();
 
 describe("PQC map areas", () => {
+  it("orders the selected Sydsverige panel from national coverage to its exact report", () => {
+    const { covering, exact, inside } = reportsForArea("SE22", pqcRegions);
+    expect(sortReportsByHierarchy([...covering, ...exact]).map((r) => r.slug)).toEqual([
+      "se-sweden", "se2-sodra-sverige", "se22-sydsverige",
+    ]);
+    expect(sortReportsByHierarchy(inside).map((r) => r.slug)).toEqual([
+      "se221-blekinge-lan", "se224-skane-lan",
+    ]);
+  });
+
   it("lists Swedish reports parent-first and keeps each smaller branch together", () => {
     const codes = ["SE224", "SE22", "SE", "SE2", "SE21", "SE221"];
     const records = codes.map((code) => ({

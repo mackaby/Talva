@@ -14,7 +14,7 @@
 
 ## Frontend design
 
-- Sort the map's published-report list with `sortReportsByHierarchy` so parents precede descendants and geographic branches stay together.
+- Sort both the map's published-report list and selected-area panel with `sortReportsByHierarchy` so wider coverage precedes exact reports and descendants stay grouped.
 
 - SignupProvider owns separate beta and webinar modes. Beta mounts Talva's hosted embed script in a full-width container per dialog open and clears its script/iframe on close; only webinar uses the payload/delivery helpers in src/lib/signup.ts, so webinar interest cannot silently become a beta application.
 

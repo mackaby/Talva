@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   getRegionDisplayName,
   type PqcRegionRecord,
+  type PqcBucket,
 } from "@/content/pqc-index";
 import {
   OP_CATEGORY_LABELS,
+  formatDecimalPct,
   REGIONAL_UI_COPY,
   type PqcLocale,
 } from "@/lib/pqc-stats";
@@ -16,6 +18,7 @@ import {
   usesBigPicture,
   observedWithoutHybrid,
 } from "./report-copy";
+import { InlineStackedBar, ReadinessLegend } from "./ReadinessBar";
 
 const labels = {
   en: {
@@ -24,10 +27,10 @@ const labels = {
     tier: "Organization type",
     service: "Service type",
     sampled: "Sampled",
-    sites: "Homepages",
-    services: "Services",
     reachable: "Tested",
     with: "With hybrid",
+    hpWith: "Homepages with hybrid",
+    hpWithout: "Homepages without hybrid",
     without: "Without hybrid",
     total: "Total",
     scope: (n: number, name: string, sites: number, curated: boolean) =>
@@ -37,7 +40,7 @@ const labels = {
     missing: (n: number) =>
       `Of the sampled homepages, ${n} ${n === 1 ? "was" : "were"} unreachable.`,
     guide:
-      "Each fraction shows systems without hybrid ML-KEM out of those reached. One entry can have several services.",
+      "Homepages and online services are counted separately. One entry can have several services.",
     caution:
       "Small groups can vary widely. These counts describe the sample only.",
   },
@@ -47,10 +50,10 @@ const labels = {
     tier: "Organisationstyp",
     service: "Tjänstetyp",
     sampled: "I urvalet",
-    sites: "Startsidor",
-    services: "Tjänster",
     reachable: "Testade",
     with: "Med hybrid",
+    hpWith: "Startsidor med hybrid",
+    hpWithout: "Startsidor utan hybrid",
     without: "Utan hybrid",
     total: "Totalt",
     scope: (n: number, name: string, sites: number, curated: boolean) =>
@@ -60,7 +63,7 @@ const labels = {
     missing: (n: number) =>
       `Vi kunde inte nå ${n} ${n === 1 ? "startsida" : "startsidor"} i urvalet.`,
     guide:
-      "Andelarna visar hur många av de nåbara systemen som saknade hybridnyckelutbyte med ML-KEM. En post kan omfatta flera tjänster.",
+      "Startsidor och onlinetjänster räknas separat. En post kan omfatta flera tjänster.",
     caution:
       "Små grupper kan ge stora skillnader. Siffrorna gäller bara urvalet.",
   },
@@ -70,10 +73,10 @@ const labels = {
     tier: "Organisationstyp",
     service: "Dienstart",
     sampled: "Ausgewählt",
-    sites: "Startseiten",
-    services: "Dienste",
     reachable: "Getestet",
     with: "Mit Hybrid",
+    hpWith: "Startseiten mit Hybrid",
+    hpWithout: "Startseiten ohne Hybrid",
     without: "Ohne Hybrid",
     total: "Gesamt",
     scope: (n: number, name: string, sites: number, curated: boolean) =>
@@ -83,13 +86,154 @@ const labels = {
     missing: (n: number) =>
       `${n} ${n === 1 ? "Startseite war" : "Startseiten waren"} nicht erreichbar.`,
     guide:
-      "Die Zahlen zeigen, wie viele der erreichbaren Systeme kein hybrides ML-KEM nutzten. Ein Eintrag kann mehrere Dienste umfassen.",
+      "Startseiten und Onlinedienste werden getrennt gezählt. Ein Eintrag kann mehrere Dienste umfassen.",
     caution:
       "Kleine Gruppen können große Unterschiede zeigen. Die Zahlen gelten nur für die Stichprobe.",
   },
 };
 
-type Group = "sector" | "tier" | "service";
+const anchors = {
+  sector: "sectors-heading",
+  tier: "tiers-heading",
+  service: "op-categories-heading",
+};
+type Group = keyof typeof anchors;
+
+type SampleRow = {
+  name: string;
+  bucket: PqcBucket;
+  services?: PqcBucket | null;
+};
+
+function WithoutHybrid({
+  bucket,
+  locale,
+}: {
+  bucket: PqcBucket | null | undefined;
+  locale: PqcLocale;
+}) {
+  if (!bucket?.reachable) return <>—</>;
+  return (
+    <>
+      <span className="font-semibold">
+        {formatDecimalPct(bucket.not_pqc_ready_pct, locale)}
+      </span>
+      <span className="block text-xs text-muted-foreground">
+        {observedWithoutHybrid(bucket, locale)}
+      </span>
+    </>
+  );
+}
+
+function SampleTable({
+  rows,
+  group,
+  locale,
+  hasServices,
+}: {
+  rows: SampleRow[];
+  group: Group;
+  locale: PqcLocale;
+  hasServices: boolean;
+}) {
+  const ui = labels[locale];
+  const serviceView = group === "service";
+  const compare = hasServices && !serviceView;
+  const columns = [
+    serviceView ? ui.reachable : ui.sampled,
+    serviceView ? ui.with : ui.hpWith,
+    serviceView ? ui.without : ui.hpWithout,
+  ];
+  if (compare) columns.push(REGIONAL_UI_COPY[locale].colOpsNotReady);
+  return (
+    <table
+      aria-labelledby={anchors[group]}
+      className="mt-4 w-full text-left text-sm tabular-nums"
+    >
+      <thead className="max-md:sr-only">
+        <tr className="text-xs text-muted-foreground">
+          <th scope="col" className="pb-3 font-normal">
+            {ui[group]}
+          </th>
+          {columns.map((col) => (
+            <th
+              key={col}
+              scope="col"
+              className="max-w-32 pb-3 pl-3 text-right font-normal"
+            >
+              {col}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody className="border-y border-border divide-y divide-border max-md:block">
+        {rows.map(({ name, bucket, services }) => (
+          <tr
+            key={name}
+            className="last:text-primary max-md:grid max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-2 max-md:py-3"
+          >
+            <th
+              scope="row"
+              className="font-medium md:py-3 max-md:col-span-full"
+            >
+              {name}
+            </th>
+            <td className="md:pl-3 md:text-right max-md:col-span-full max-md:flex max-md:justify-between">
+              <span className="text-muted-foreground md:hidden">
+                {columns[0]}
+              </span>
+              {serviceView ? bucket.reachable : bucket.sampled}
+            </td>
+            <td className="text-right md:w-32 md:pl-4 max-md:col-span-full">
+              <div className="mb-1.5 flex justify-between md:justify-end">
+                <span className="text-muted-foreground md:hidden">
+                  {columns[1]}
+                </span>
+                <span>
+                  {bucket.reachable
+                    ? `${bucket.hybrid_pqc} ${reportCopy[locale].of} ${bucket.reachable}`
+                    : "—"}
+                </span>
+              </div>
+              <InlineStackedBar
+                label={name}
+                hybridPct={bucket.hybrid_pqc_pct}
+                classicalPct={bucket.classical_tls13_pct}
+                legacyPct={bucket.legacy_tls_pct}
+              />
+            </td>
+            <td
+              className={
+                compare
+                  ? "md:pl-3 md:text-right"
+                  : "max-md:col-span-full md:pl-3 text-right"
+              }
+            >
+              <span
+                className={
+                  compare
+                    ? "mb-1 block text-xs text-muted-foreground md:hidden"
+                    : "float-left text-muted-foreground md:hidden"
+                }
+              >
+                {columns[2]}
+              </span>
+              <WithoutHybrid bucket={bucket} locale={locale} />
+            </td>
+            {compare && (
+              <td className="text-right md:pl-3">
+                <span className="mb-1 block text-xs text-muted-foreground md:hidden">
+                  {columns[3]}
+                </span>
+                <WithoutHybrid bucket={services} locale={locale} />
+              </td>
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 export function LocalSample({
   region,
@@ -100,158 +244,144 @@ export function LocalSample({
 }) {
   const ui = labels[locale];
   const copy = reportCopy[locale];
+  const titles = REGIONAL_UI_COPY[locale];
   const curated = usesCuratedDomains(region);
   const op = region.operationalSummary;
-  const groups: Group[] = [];
-  if (region.sectors.length) groups.push("sector");
-  if (region.tiers.length) groups.push("tier");
-  if (op && region.operationalCategories.length) groups.push("service");
-  const [active, setActive] = useState(groups[0]);
-  if (!active) return null;
-
-  const sampleSize = region.samplingMetadata.sampledN;
-  const segments = active === "tier" ? region.tiers : region.sectors;
-  const note =
-    active === "tier"
-      ? curated
-        ? copy.curatedGroups
-        : REGIONAL_UI_COPY[locale].tierSectionDesc
-      : active === "sector" &&
-          region.sectors.some(
-            (row) => row.sector === "Higher Education & Research",
-          )
+  const groups: {
+    key: Group;
+    title: string;
+    rows: SampleRow[];
+    note?: string | undefined;
+  }[] = [];
+  if (region.sectors.length)
+    groups.push({
+      key: "sector",
+      title: titles.sectorsTitle,
+      rows: region.sectors.map((row) => ({
+        name: sectorLabel(region, row.sector, locale),
+        bucket: row,
+        services: row.operational,
+      })),
+      note: region.sectors.some(
+        (row) => row.sector === "Higher Education & Research",
+      )
         ? usesBigPicture(region)
           ? copy.education
           : copy.curatedEducation
-        : null;
-  const serviceView = active === "service";
-  const columns = serviceView
-    ? [ui.reachable, ui.with, ui.without]
-    : [ui.sampled, ui.sites, ...(op ? [ui.services] : [])];
-  const rows: { name: string; counts: (number | string)[] }[] = serviceView
-    ? region.operationalCategories.map((row) => ({
+        : undefined,
+    });
+  if (region.tiers.length)
+    groups.push({
+      key: "tier",
+      title: titles.tierSectionTitle,
+      rows: region.tiers.map((row) => ({
+        name: tierLabel(region, row.tier, locale),
+        bucket: row,
+        services: row.operational,
+      })),
+      note: curated ? copy.curatedGroups : titles.tierSectionDesc,
+    });
+  if (op && region.operationalCategories.length)
+    groups.push({
+      key: "service",
+      title: titles.opCategoriesTitle,
+      rows: region.operationalCategories.map((row) => ({
         name: OP_CATEGORY_LABELS[locale][row.category] ?? row.category,
-        counts: [row.reachable, row.hybrid_pqc, row.reachable - row.hybrid_pqc],
-      }))
-    : segments.map((row) => ({
-        name:
-          "tier" in row
-            ? tierLabel(region, row.tier, locale)
-            : sectorLabel(region, row.sector, locale),
-        counts: [
-          row.sampled,
-          observedWithoutHybrid(row, locale),
-          ...(op ? [observedWithoutHybrid(row.operational, locale)] : []),
-        ],
-      }));
-  rows.push({
-    name: ui.total,
-    counts:
-      serviceView && op
-        ? [op.reachable, op.hybrid_pqc, op.reachable - op.hybrid_pqc]
-        : [
-            region.summary.sampled,
-            observedWithoutHybrid(region.summary, locale),
-            ...(op ? [observedWithoutHybrid(op, locale)] : []),
-          ],
-  });
+        bucket: row,
+      })),
+      note: ui.caution,
+    });
+  const [active, setActive] = useState(groups[0]?.key);
+  const controls = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    function reveal() {
+      const id = window.location.hash.slice(1);
+      const group = (Object.keys(anchors) as Group[]).find(
+        (key) => anchors[key] === id,
+      );
+      if (group && document.getElementById(id)) {
+        setActive(group);
+        controls.current?.scrollIntoView();
+      }
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
+  if (!active) return null;
   return (
-    <section aria-labelledby="sample-heading" className="my-10">
-      <h2 id="sample-heading" className="text-2xl font-semibold">
+    <section
+      aria-labelledby="sample-heading"
+      className="mt-6 border-t border-border pt-5"
+    >
+      <h2 id="sample-heading" className="sr-only">
         {ui.title}
       </h2>
-      <p className="mt-3 max-w-[70ch] text-lg leading-relaxed text-muted-foreground">
+      <div
+        ref={controls}
+        role="group"
+        aria-labelledby="sample-heading"
+        className="flex scroll-mt-6 flex-wrap gap-x-2 border-b border-border text-[13px] min-[360px]:gap-x-4 min-[360px]:text-sm sm:gap-x-7 print:hidden [@media(scripting:none)]:hidden"
+      >
+        {groups.map(({ key }) => (
+          <button
+            type="button"
+            key={key}
+            aria-pressed={key === active}
+            aria-controls={key + "-results"}
+            onClick={() => setActive(key)}
+            className="border-b-2 border-transparent py-2.5 font-medium text-muted-foreground hover:text-foreground aria-pressed:border-primary aria-pressed:text-primary"
+          >
+            {ui[key]}
+          </button>
+        ))}
+      </div>
+      <div id="sample-results">
+        {groups.map(({ key, title, rows, note }) => {
+          const total = {
+            name: ui.total,
+            bucket: key === "service" && op ? op : region.summary,
+            services: op,
+          };
+          return (
+            <div
+              key={key}
+              id={key + "-results"}
+              data-breakdown={key}
+              data-active={key === active}
+              className="pt-5 [@media_screen_and_(scripting:enabled)]:data-[active=false]:hidden"
+            >
+              <h3 id={anchors[key]} className="mb-3 text-lg font-semibold">
+                {title}
+              </h3>
+              <ReadinessLegend locale={locale} />
+              <SampleTable
+                rows={[...rows, total]}
+                group={key}
+                locale={locale}
+                hasServices={!!op}
+              />
+              {note && (
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {note}
+                </p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         {ui.scope(
-          sampleSize,
+          region.samplingMetadata.sampledN,
           getRegionDisplayName(region, locale),
           region.summary.reachable,
           curated,
         )}
         {op && ui.additional(op.reachable, op.orgs_with_operational, curated)}.{" "}
         {region.summary.unreachable > 0 &&
-          ui.missing(region.summary.unreachable)}
+          ui.missing(region.summary.unreachable)}{" "}
+        {op && ui.guide}
       </p>
-      {groups.length > 1 && (
-        <div
-          role="group"
-          aria-labelledby="sample-heading"
-          className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-b border-border"
-        >
-          {groups.map((key) => (
-            <button
-              type="button"
-              key={key}
-              aria-pressed={key === active}
-              aria-controls="sample-results"
-              onClick={() => setActive(key)}
-              className="border-b-2 border-transparent py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary aria-pressed:border-primary aria-pressed:text-primary"
-            >
-              {ui[key]}
-            </button>
-          ))}
-        </div>
-      )}
-      <div id="sample-results">
-        <p
-          id="sample-guide"
-          className="my-4 text-sm leading-relaxed text-muted-foreground"
-        >
-          {serviceView ? ui.caution : ui.guide}
-        </p>
-        <table
-          className="w-full text-left text-sm tabular-nums"
-          aria-describedby="sample-guide"
-        >
-          <caption className="sr-only">
-            {ui.title} · {ui[active]}
-          </caption>
-          <thead className="max-sm:sr-only">
-            <tr className="text-muted-foreground">
-              <th scope="col" className="pb-3 font-normal">
-                {ui[active]}
-              </th>
-              {columns.map((col) => (
-                <th
-                  key={col}
-                  scope="col"
-                  className="max-w-36 pb-3 pl-3 text-right font-normal"
-                >
-                  {col}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="border-y border-border/70 divide-y divide-border/70 max-sm:block">
-            {rows.map((row) => (
-              <tr
-                key={row.name}
-                style={{
-                  gridTemplateColumns: op ? "1.15fr 1fr 1fr" : "1fr 1fr",
-                }}
-                className="last:font-semibold last:text-primary max-sm:grid max-sm:items-end max-sm:gap-2 max-sm:py-3"
-              >
-                <th scope="row" className="col-span-full font-medium sm:py-3">
-                  {row.name}
-                </th>
-                {row.counts.map((count, i) => (
-                  <td
-                    key={columns[i]}
-                    data-label={columns[i]}
-                    className="text-right first-of-type:max-sm:text-left max-sm:before:block max-sm:before:mb-1 max-sm:before:text-xs max-sm:before:text-muted-foreground max-sm:before:content-[attr(data-label)] max-sm:[overflow-wrap:anywhere] sm:py-3 sm:pl-3"
-                  >
-                    {count}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {note && (
-          <p className="mt-4 max-w-[75ch] text-sm leading-relaxed text-muted-foreground">
-            {note}
-          </p>
-        )}
-      </div>
     </section>
   );
 }

@@ -12,6 +12,7 @@ import {
 
 export const reportCopy = {
   en: {
+    why: "Why this study?",
     latest: "Latest measurement",
     otherSectors: "Other sectors",
     originals: "Original files",
@@ -75,6 +76,7 @@ export const reportCopy = {
     languages: "Report languages",
   },
   sv: {
+    why: "Varför denna studie?",
     latest: "Senaste mätningen",
     otherSectors: "Övriga branscher",
     originals: "Originalfiler",
@@ -138,6 +140,7 @@ export const reportCopy = {
     languages: "Rapportspråk",
   },
   de: {
+    why: "Warum diese Studie?",
     latest: "Aktuelle Messung",
     otherSectors: "Andere Branchen",
     originals: "Originaldateien",

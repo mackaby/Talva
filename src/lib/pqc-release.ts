@@ -183,9 +183,9 @@ export interface PqcReleaseFinding {
 
 /** Suggested publisher disclosure stays outside the measured finding and report title. */
 export const PQC_PUBLISHER_CREDIT: Record<PqcLocale, string> = {
-  en: "Talva builds an app platform focused on post-quantum readiness for AI-driven applications.",
-  sv: "Talva utvecklar en appplattform med fokus på postkvantberedskap för AI-drivna appar.",
-  de: "Talva entwickelt eine App-Plattform, die KI-Anwendungen auf Post-Quanten-Kryptografie vorbereitet.",
+  en: "Talva is an app platform for building AI-driven systems with post-quantum security.",
+  sv: "Talva är en appplattform för att bygga AI-drivna system med postkvantsäkerhet.",
+  de: "Talva ist eine App-Plattform für KI-gestützte Systeme mit Post-Quanten-Sicherheit.",
 };
 
 /** Publisher boilerplate that newsrooms can append to a story. Positioning only: no shipped controls. */
@@ -274,8 +274,8 @@ export function getPqcReleaseFinding(
       : locale === "de"
         ? `Post-Quanten-Index für ${displayName} — ${release.releaseDate}`
         : `${displayName} Post-Quantum Readiness Index — ${release.releaseDate}`;
-  const sourceCredit = `${source}: Talva Research, ${title}. ${PQC_PUBLISHER_CREDIT[locale]}`;
-  const citation = `${sourceCredit} ${pqcReleaseUrl(release, locale)}`;
+  const sourceCredit = `${source}: Talva Research, ${title}.`;
+  const citation = `${sourceCredit} ${PQC_PUBLISHER_CREDIT[locale]} ${pqcReleaseUrl(release, locale)}`;
   const description = `${studyType}. ${pressText}`;
 
   return {

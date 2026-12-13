@@ -181,38 +181,6 @@ export interface PqcReleaseFinding {
   confidence: ConfidenceStats | null;
 }
 
-function layerLabels(locale: PqcLocale, operational: boolean) {
-  if (locale === "sv") {
-    return operational
-      ? {
-          sampled: "undersökta operativa tjänster",
-          short: "operativa tjänster",
-        }
-      : {
-          sampled: "undersökta publika webbplatser",
-          short: "publika webbplatser",
-        };
-  }
-  if (locale === "de") {
-    // Dative forms: both are used after "von".
-    return operational
-      ? {
-          sampled: "untersuchten operativen Endpunkten",
-          short: "operativen Endpunkten",
-        }
-      : {
-          sampled: "untersuchten öffentlichen Startseiten",
-          short: "öffentlichen Startseiten",
-        };
-  }
-  return operational
-    ? {
-        sampled: "sampled operational endpoints",
-        short: "operational endpoints",
-      }
-    : { sampled: "sampled public homepages", short: "public homepages" };
-}
-
 /** Publisher boilerplate that newsrooms can append to a story. Positioning only: no shipped controls. */
 export const TALVA_ABOUT: Record<PqcLocale, string> = {
   en: "Talva publishes Talva Research and builds an app platform for the next generation of AI-driven apps, with a focus on post-quantum security.",
@@ -220,7 +188,7 @@ export const TALVA_ABOUT: Record<PqcLocale, string> = {
   de: "Talva veröffentlicht Talva Research und entwickelt eine Plattform für die nächste Generation KI-gestützter Apps mit Schwerpunkt auf Post-Quanten-Sicherheit.",
 };
 
-function formatReleaseDate(date: string, locale: PqcLocale): string {
+export function formatReleaseDate(date: string, locale: PqcLocale): string {
   const tag = locale === "sv" ? "sv-SE" : locale === "de" ? "de-DE" : "en-GB";
   return new Intl.DateTimeFormat(tag, {
     day: "numeric",
@@ -244,7 +212,6 @@ export function getPqcReleaseFinding(
     region.samplingMetadata.samplingMethod === "exploratory_snapshot";
   const displayName =
     locale === "en" ? region.displayNameEn : region.displayName;
-  const labels = layerLabels(locale, operational);
   const exactPct = formatDecimalPct(notReadyPct, locale);
 
   let headline: string;
@@ -274,7 +241,7 @@ export function getPqcReleaseFinding(
       ? `Talva Research undersökte ${sampleSize} ${operational ? "tjänster" : "webbplatser"} i ${displayName} den ${when}. ${notReadyCount} av dem (${exactPct}) använder ännu inte hybridkryptering med ML-KEM, som skyddar trafiken mot framtidens kvantdatorer. ${exploratory ? "Mätningen är en utforskande stickprovsundersökning och går inte att räkna upp till hela regionen." : "Undersökningen bygger på ett stratifierat slumpmässigt urval."}`
       : locale === "de"
         ? `Talva Research hat ${sampleSize} ${operational ? "Dienste" : "Websites"} in ${displayName} untersucht (Stand: ${when}). ${notReadyCount} davon (${exactPct}) nutzen noch keinen hybriden Schlüsselaustausch mit ML-KEM, der den Datenverkehr vor künftigen Quantencomputern schützt. ${exploratory ? "Es handelt sich um eine explorative Stichprobe; die Ergebnisse lassen sich nicht auf die gesamte Region hochrechnen." : "Grundlage ist eine geschichtete Zufallsstichprobe."}`
-        : `In a Talva Research ${exploratory ? "exploratory snapshot" : "stratified probability study"} measured on ${when}, ${notReadyCount} of ${sampleSize} ${labels.short} (${exactPct}) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`;
+        : `In a Talva Research ${exploratory ? "exploratory snapshot" : "stratified probability study"} measured on ${when}, ${notReadyCount} of ${sampleSize} ${operational ? "operational endpoints" : "public homepages"} (${exactPct}) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`;
 
   const confidence = exploratory
     ? null
@@ -287,10 +254,10 @@ export function getPqcReleaseFinding(
   // region and describes the observed handshake, without inferring wider adoption.
   const pressText =
     locale === "sv"
-      ? `Den ${when} testade Talva Research ${sampleSize} ${labels.short} i ${displayName}${exploratory ? " i en utforskande studie" : ""}. Vid ${notReadyCount} av testerna (${exactPct}) användes inget hybridnyckelutbyte med ML-KEM i TLS 1.3.`
+      ? `I en ${exploratory ? "utforskande " : ""}studie den ${when} fann Talva Research att ${notReadyCount} av ${sampleSize} testade ${operational ? "onlinetjänster" : "startsidor"} i ${displayName} (${exactPct}) inte använde hybridnyckelutbyte med ML-KEM, ett skydd mot framtida kvantdatorer.`
       : locale === "de"
-        ? `Am ${when} stellte Talva Research ${exploratory ? "in einer explorativen Studie " : ""}fest, dass ${notReadyCount} von ${sampleSize} ${labels.sampled} in ${displayName} (${exactPct}) bei der Messung keinen hybriden Schlüsselaustausch mit ML-KEM über TLS 1.3 aushandelten.`
-        : `In ${exploratory ? "an exploratory snapshot" : "a study"} of ${displayName} on ${when}, Talva Research found that ${notReadyCount} of ${sampleSize} ${labels.sampled} (${exactPct}) did not use hybrid ML-KEM for post-quantum key exchange in TLS 1.3.`;
+        ? `In einer ${exploratory ? "explorativen " : ""}Studie vom ${when} stellte Talva Research fest, dass ${notReadyCount} von ${sampleSize} getesteten ${operational ? "Onlinediensten" : "Startseiten"} in ${displayName} (${exactPct}) kein hybrides ML-KEM zum Schutz vor künftigen Quantencomputern nutzten.`
+        : `In ${exploratory ? "an exploratory snapshot" : "a study"} on ${when}, Talva Research found that ${notReadyCount} of ${sampleSize} ${operational ? "online services" : "public homepages"} tested in ${displayName} (${exactPct}) did not use hybrid ML-KEM, a safeguard against future quantum computers.`;
   const source =
     locale === "sv" ? "Källa" : locale === "de" ? "Quelle" : "Source";
   const chartCaption = pressText;

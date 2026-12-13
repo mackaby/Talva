@@ -20,34 +20,35 @@ const filters: PqcExplorerFilters = {
 describe("PQC interactive explorer", () => {
   it("finds a region by its canonical geographic code", () => {
     const result = filterAndSortPqcRegions(pqcRegions, { ...filters, query: "se224" });
-    expect(result.map((region) => region.slug)).toEqual(["skane-oresund"]);
+    expect(result.map((region) => region.slug)).toEqual(["se224-skane-lan"]);
   });
 
-  it("ranks Central Texas first by homepage PQC-ready share", () => {
+  it("ranks Stockholm first by homepage PQC-ready share", () => {
     const result = filterAndSortPqcRegions(pqcRegions, filters);
-    expect(result[0]?.slug).toBe("us-texas");
-    expect(result[0]?.summary.hybrid_pqc_pct).toBe(79.2);
+    expect(result[0]?.slug).toMatch(/^se110?-stockholm/);
+    expect(result[0]?.summary.hybrid_pqc_pct).toBe(67.0);
   });
 
   it("paginates large results and clamps a page beyond the end", () => {
-    const result = paginatePqcRegions(pqcRegions, 99, 5);
-    expect(result.pageCount).toBe(3);
-    expect(result.page).toBe(3);
-    expect(result.items).toHaveLength(2);
+    const result = paginatePqcRegions(pqcRegions, 99, 10);
+    expect(result.pageCount).toBe(4);
+    expect(result.page).toBe(4);
+    expect(result.items).toHaveLength(1);
   });
 
   it("counts ready systems and reachable systems separately", () => {
     const summary = summarizePqcRegions(pqcRegions, "homepages");
-    expect(summary.systems).toBe(720);
-    expect(summary.ready).toBe(413);
+    expect(summary.systems).toBe(15749);
+    expect(summary.ready).toBe(9320);
   });
 
   it("exports every filtered row with the selected system type", () => {
-    const csv = buildPqcExplorerCsv(pqcRegions.slice(0, 2), "operational");
+    const skane = pqcRegions.filter((r) => r.slug === "se224-skane-lan");
+    const csv = buildPqcExplorerCsv(skane, "operational");
     const lines = csv.split("\n");
-    expect(lines).toHaveLength(3);
-    expect(lines[1]).toContain("Skåne & Öresund");
+    expect(lines).toHaveLength(2);
+    expect(lines[1]).toContain("Skåne län");
     expect(lines[1]).toContain("operational");
-    expect(lines[1]).toContain("/pqc-index/skane-oresund");
+    expect(lines[1]).toContain("/pqc-index/se224-skane-lan");
   });
 });

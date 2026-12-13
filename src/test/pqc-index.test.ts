@@ -42,10 +42,15 @@ const rawGeoCatalog = readFileSync(
 );
 
 describe("PQC Readiness Index dataset & privacy", () => {
-  it("loads all 12 regional editions with aggregate-only verification", () => {
+  it("loads all 31 verified Sweden v2 regional editions with strict partial sampling & aggregate-only verification", () => {
     expect(pqcDatasetMeta.aggregateOnlyVerified).toBe(true);
-    expect(pqcRegions).toHaveLength(12);
-    expect(pqcGlobalStats.totalHomepages).toBeGreaterThan(350);
+    expect(pqcRegions).toHaveLength(31);
+    expect(pqcGlobalStats.totalHomepages).toBeGreaterThan(10_000);
+    for (const r of pqcRegions) {
+      expect(r.samplingMetadata.samplingMethod).toBe("stratified_probability");
+      expect(r.samplingMetadata.sampledN / r.samplingMetadata.frameSizeN).toBeLessThanOrEqual(0.7001);
+      expect(r.samplingMetadata.sampledN).toBeGreaterThanOrEqual(50);
+    }
   });
 
   it("never leaks individual organization domains, registry IDs, or endpoint rows in public dataset JSON", () => {
@@ -64,18 +69,24 @@ describe("PQC Readiness Index dataset & privacy", () => {
     }
   });
 
-  it("includes Skåne & Öresund n=500 stratified probability dataset and press charts on disk", () => {
-    const skane = getPqcRegion("skane-oresund");
+  it("includes Sweden & Skåne stratified probability datasets and neutral SV/EN press charts on disk", () => {
+    const skane = getPqcRegion("se224-skane-lan");
     expect(skane).toBeDefined();
     expect(skane?.hasDualLayer).toBe(true);
     expect(skane?.samplingMetadata.samplingMethod).toBe(
       "stratified_probability",
     );
     expect(skane?.samplingMetadata.sampledN).toBe(500);
-    expect(skane?.summary.reachable).toBeGreaterThanOrEqual(400);
+    expect(skane?.summary.reachable).toBeGreaterThanOrEqual(450);
     expect(skane?.operationalSummary?.reachable).toBeGreaterThanOrEqual(200);
     expect(skane?.tiers).toHaveLength(3);
     expect(skane?.operationalCategories).toHaveLength(5);
+
+    const varmland = getPqcRegion("se311-varmlands-lan");
+    expect(varmland).toBeDefined();
+    expect(varmland?.samplingMetadata.sampledN).toBe(107);
+    expect(varmland?.samplingMetadata.frameSizeN).toBe(154);
+    expect(varmland?.samplingMetadata.suppressedBreakdowns?.tiers).toBe(2);
 
     for (const region of pqcRegions) {
       for (const locale of region.locales) {
@@ -132,12 +143,15 @@ describe("PQC canonical geo catalog", () => {
     expect(pqcSubnationalRegions.length).toBeGreaterThanOrEqual(80);
 
     const skane = findGeoUnitByCode("SE224");
-    expect(skane?.publishedSlug).toBe("skane-oresund");
+    expect(skane?.publishedSlug).toBe("se224-skane-lan");
     expect(skane?.frameSizeN).toBeGreaterThan(1000);
 
     const stockholm = findGeoUnitByCode("SE110");
-    expect(stockholm?.publishedSlug).toBeNull();
+    expect(stockholm?.publishedSlug).toBe("se110-stockholms-lan");
     expect(stockholm?.plannedSampleN).toBe(500);
+
+    const dublin = findGeoUnitByCode("IE061");
+    expect(dublin?.publishedSlug).toBeNull();
 
     expect(rawGeoCatalog).not.toContain('"domain"');
     expect(rawGeoCatalog).not.toContain('"state_matches"');
@@ -188,9 +202,10 @@ describe("PQC Index routing", () => {
     });
     for (const path of [
       "/pqc-index",
-      "/pqc-index/skane-oresund",
-      "/pqc-index/de-munich",
-      "/pqc-index/us-massachusetts",
+      "/pqc-index/se-sweden",
+      "/pqc-index/se224-skane-lan",
+      "/pqc-index/se110-stockholms-lan",
+      "/pqc-index/se311-varmlands-lan",
     ]) {
       const matches = router.matchRoutes(path);
       expect(matches.at(-1)?.routeId, path).not.toBe(rootRouteId);

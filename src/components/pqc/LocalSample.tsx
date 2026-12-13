@@ -382,6 +382,20 @@ export function LocalSample({
         {region.summary.unreachable > 0 &&
           ui.missing(region.summary.unreachable)}{" "}
         {op && ui.guide}
+        {region.samplingMetadata.suppressedBreakdowns &&
+          (region.samplingMetadata.suppressedBreakdowns.tiers > 0 ||
+            region.samplingMetadata.suppressedBreakdowns.sectors > 0 ||
+            region.samplingMetadata.suppressedBreakdowns.operationalCategories >
+              0) && (
+            <>
+              {" "}
+              {locale === "sv"
+                ? `Delgrupper med färre än ${region.samplingMetadata.minSubgroupCellN ?? 15} nåbara enheter redovisas inte separat av anonymitetsskäl.`
+                : locale === "de"
+                  ? `Teilgruppen mit weniger als ${region.samplingMetadata.minSubgroupCellN ?? 15} erreichbaren Einheiten werden aus Anonymitätsgründen nicht gesondert ausgewiesen.`
+                  : `Subgroups with fewer than ${region.samplingMetadata.minSubgroupCellN ?? 15} reachable items are withheld separately to preserve anonymity.`}
+            </>
+          )}
       </p>
     </section>
   );

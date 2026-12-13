@@ -24,116 +24,178 @@ function Methodology() {
     <ResearchLayout>
       <article className="mx-auto max-w-3xl px-5 py-12 sm:px-6 sm:py-16">
         <p className="font-mono text-xs uppercase tracking-widest text-primary">
-          Post-Quantum Readiness Index · Methodology v1
+          Post-Quantum Readiness Index · Methodology v2
         </p>
         <h1 className="mt-4 text-4xl font-semibold sm:text-5xl">
           What the index measures
         </h1>
         <p className="mt-5 text-xl leading-relaxed">
-          The index measures whether a public service used hybrid post-quantum
-          key exchange in a test connection. A single test cannot establish how
-          an entire organization protects its data.
+          The index measures whether a public service negotiated hybrid
+          post-quantum key exchange in a passive TLS test connection. A single
+          external handshake cannot establish how an entire organization
+          protects its internal data.
         </p>
         <div className="prose-talva">
           <h2>Which systems count?</h2>
           <p>
-            We report public homepages separately from services such as login
-            portals, APIs, webmail and VPNs. A homepage may use a different
-            hosting provider or security configuration from the services behind
-            it. Each reachable endpoint counts once within its group. An
-            organization can contribute several endpoints.
+            We report public homepages separately from operational services such
+            as login and SSO portals, customer portals, APIs, webmail and VPN
+            gateways. A homepage often sits behind a CDN or web host with
+            different defaults from the operational services behind it. Wildcard
+            DNS responses are filtered out, and each organization contributes at
+            most four operational endpoints across distinct service categories.
           </p>
           <p>
-            Each dated report lists the measurement date, sample source,
-            reachable counts, software version and key exchange groups. The test
-            checks which group the server and client agreed to use. We count a
-            connection as hybrid when it uses TLS 1.3 with a hybrid ML-KEM
-            group. Other outcomes among reachable systems count toward the
-            percentage without hybrid ML-KEM. A connection can still be
-            encrypted with a classical method.
+            Each dated report lists the measurement window, sampling frame,
+            sample size, reachable counts, OpenSSL version and offered key
+            exchange groups. A connection counts as hybrid post-quantum when it
+            negotiates TLS 1.3 with a hybrid ML-KEM group
+            (<code>X25519MLKEM768</code>, <code>SecP256r1MLKEM768</code> or{" "}
+            <code>SecP384r1MLKEM1024</code>). Reachable connections negotiating
+            classical TLS 1.3 or legacy TLS (1.2 or older) count in the
+            remainder; unreachable hosts stay out of the percentage denominator
+            and are disclosed separately as non-response.
           </p>
-          <h2>How to verify a percentage</h2>
+
+          <h2 id="sampling-and-anonymity">
+            Sampling, geographic attribution and anonymity
+          </h2>
           <p>
-            Download the aggregate CSV from a dated report. Subtract the hybrid
-            count from the reachable count in the same row, divide by the
-            reachable count and multiply by 100. We display one decimal place.
-            Unreachable systems stay out of the denominator.
+            Regional wave studies (Methodology v2, wave <code>2026-12</code>{" "}
+            onward) draw from a headquarters-verified frame of organizations
+            with at least 11 employees, cross-checking{" "}
+            <strong>Overture Maps Places</strong> physical presence against
+            company headquarters records in the{" "}
+            <strong>BigPicture Global Company Dataset</strong>. Organizations
+            with conflicting regional headquarters between sources, ambiguous
+            multi-branch footprints, website-builder or hosting domains, and
+            national multi-region chains (500 or more locations across 20 or
+            more regions) are excluded from local sub-national frames so a local
+            branch office is not mistaken for a regional headquarters.
+          </p>
+          <p>
+            <strong>Never a 100% scan — strict partial random sampling.</strong>{" "}
+            To keep participation genuinely anonymous, we never scan 100% of a
+            region or organization tier. Within every leaf region (Eurostat
+            NUTS-3 county/district or US metropolitan CBSA), we draw a
+            deterministic stratified random sample capped at{" "}
+            <strong>both 500 organizations and at most 70%</strong> of the
+            regional frame and of every sampling stratum. Tiny tiers (fewer than
+            5 organizations in a region) are pooled before sampling so no single
+            organization or tier ever receives a 100% inclusion probability. At
+            least 30% of every eligible regional frame is always left unscanned,
+            so no individual company can know or be shown to have been included.
+          </p>
+          <p>
+            <strong>Small-region and small-cell disclosure control.</strong>{" "}
+            Leaf regions with fewer than <strong>50 sampled organizations</strong>{" "}
+            are not published as standalone regional reports; they are still
+            randomly sampled at 70% or less and rolled up with exact probability
+            weights into parent NUTS-2, NUTS-1, state and national totals so
+            wider figures remain unbiased. Inside published reports, any
+            subgroup breakdown cell (organization tier, sector or service
+            category) with fewer than{" "}
+            <strong>15 reachable organizations or endpoints</strong> is
+            suppressed and masked rather than published, preventing indirect
+            identification of small local cohorts.
+          </p>
+          <p>
+            Public reports, CSV/JSON downloads and press graphics contain
+            strictly aggregate statistics and salted cohort fingerprints — never
+            individual company names or domains.
+          </p>
+
+          <h2 id="estimation">How percentages and confidence intervals work</h2>
+          <p>
+            <strong>Weighted homepage estimates:</strong> In Methodology v2 wave
+            studies, regional and national homepage percentages use a
+            finite-population-corrected{" "}
+            <strong>Horvitz-Thompson stratified proportion estimator</strong>{" "}
+            with explicit 95% confidence intervals. Larger regions sampled at
+            500 organizations are weighted up to their verified frame size when
+            rolling up into wider regions and countries.
+          </p>
+          <p>
+            <strong>Cluster-robust operational estimates:</strong> Because a
+            single organization can contribute up to four operational endpoints
+            that share hosting or security settings, operational endpoint
+            percentages and 95% confidence intervals use a{" "}
+            <strong>Taylor-linearized stratified cluster ratio estimator</strong>{" "}
+            that accounts for both unequal regional sampling weights and
+            intra-organization clustering. Alongside endpoint share, we also
+            report independent organization-level operational readiness (the
+            share of organizations with at least one, or all, measured
+            operational services using hybrid ML-KEM).
+          </p>
+          <p>
+            <strong>Pre-publication verification:</strong> Before any wave is
+            published, automated checks verify zero cross-region headquarters
+            conflicts, zero domain leaks across public files, exact
+            bottom-up frame totals, strict adherence to the 70% sampling cap and
+            15-item cell suppression threshold, and live test-retest
+            reproducibility on a random subsample of 50 domains.
+          </p>
+
+          <h2>How to verify an observed percentage</h2>
+          <p>
+            For single-stratum observed rows and historical CSV exports,
+            subtract the hybrid count from the reachable count in the same row,
+            divide by the reachable count and multiply by 100. We display one
+            decimal place. Unreachable systems stay out of the denominator. For
+            multi-region rollups in Methodology v2, published headline rates are
+            Horvitz-Thompson or cluster-ratio weighted estimates rather than raw
+            unweighted sums across unequally sampled regions.
           </p>
           <p>
             For example, in the{" "}
-            <a href="/pqc-index/skane-oresund/2026-12-07/en">
-              7 December 2026 Skåne &amp; Öresund study
+            <a href="/pqc-index/se224-skane-lan/2026-12-13/en">
+              13 December 2026 Skåne län study
             </a>
-            , 100 of 249 operational endpoints negotiated hybrid ML-KEM. The
-            remaining 149 accounted for 59.8% of the endpoints tested. The full
-            set of 249 endpoints came from 146 sample entries.
+            , 93 of 246 operational endpoints negotiated hybrid ML-KEM. The
+            remaining 153 accounted for 62.2% of the endpoints tested, drawn
+            from 157 organizations within a stratified random sample of 500
+            verified headquarters.
           </p>
-          <h2 id="local-counts">How to read local counts</h2>
+
+          <h2 id="local-counts">How to read sector and tier counts</h2>
           <p>
-            The 7 December 2026 Skåne &amp; Öresund sample uses records from the
-            BigPicture Global Company Dataset (2023 Q4). Its education and
+            Industry categories come from the underlying BigPicture company
+            records cross-checked with Overture Maps Places. The education and
             research group can include schools, libraries, online education
-            providers and research organizations. The original charts use
-            “Universities &amp; research” for this broad group. The data do not
-            give a separate count of universities. The technology and industry
-            group also includes records that matched no other sector.
-          </p>
-          <p>
-            For example, 87 records fell into education and research. Of their
-            87 homepages, 78 responded and 9 were unreachable. Of the 78 that
-            responded, 32 did not use hybrid ML-KEM. Separately, 30 of 46 online
-            services in that group did not use it. A single record can
-            contribute several services or none.
-          </p>
-          <p>
-            The curated samples from the same date count distinct domain
-            entries. A single institution can use more than one domain. The
-            source assigns the public and education sectors to one group and all
-            remaining sectors to another. The original “enterprise” label in
-            these samples does not verify employee numbers.
+            providers and research organizations rather than universities alone.
+            The technology and industry group includes commercial businesses
+            that matched no narrower sector.
           </p>
           <p>
             Add counts down one column within one breakdown. Industry and
-            organization type describe the same sample from different angles.
-            The service breakdown counts only reachable services. Adding these
-            views together would count the same tests more than once.
+            organization type describe the same sample from different angles,
+            while the service breakdown counts only reachable operational
+            services. Adding these views together would count the same tests
+            more than once. Any breakdown row with fewer than 15 reachable
+            organizations or endpoints is withheld separately to preserve
+            anonymity.
           </p>
-          <h2>How to interpret the sample</h2>
+
+          <h2>Comparisons, scope and limitations</h2>
           <p>
-            <strong>Exploratory snapshots</strong> use a curated sample. Report
-            the counts and location together. These findings cannot be
-            generalized to a whole country or region, and we do not assign a
-            confidence interval.
+            Check that reports cover the same system layer, methodology version
+            and sampling frame before comparing percentages. A difference
+            between two samples alone cannot establish a trend, and our sampling
+            frame covers verified organizations with web domains and at least 11
+            employees rather than every registered legal entity or
+            micro-business. Passive TLS probing measures external key exchange
+            only; it does not inspect internal networks, application-layer
+            encryption or post-quantum certificate signatures.
           </p>
-          <p>
-            <strong>Stratified probability samples</strong> select organizations
-            from groups within a defined list. The report identifies the source
-            and size of that list. When provided, the weighted homepage estimate
-            accounts for the sampling strata. Its confidence interval applies
-            only to that estimate.
-          </p>
-          <p>
-            The historical exports include 95% Wilson intervals for observed
-            proportions in probability studies, with a finite population
-            adjustment for homepages. Operational endpoints from the same
-            organization can share settings. The endpoint interval treats them
-            as independent and may overstate precision. We report the observed
-            endpoint counts in press summaries and avoid regional projections.
-          </p>
-          <h2>Comparisons and privacy</h2>
-          <p>
-            Check that reports cover the same type of system, sampling method
-            and organizations before comparing percentages. A difference between
-            samples alone cannot establish a trend. Public downloads contain
-            aggregate counts only. You can check the arithmetic, but cannot
-            reconstruct individual tests from these files.
-          </p>
+
           <h2 id="corrections">Editorial policy and corrections</h2>
           <p>
             Talva Research produces the index. Its publisher,{" "}
             <Link to="/platform">Talva</Link>, develops an app platform with a
             commercial interest in post-quantum security. The index measures
-            public services and does not evaluate Talva’s product.
+            public services neutrally, does not evaluate Talva’s product, and
+            presents regional figures descriptively without singling out regions
+            pejoratively.
           </p>
           <p>
             New measurements get their own dated pages. Corrections appear as

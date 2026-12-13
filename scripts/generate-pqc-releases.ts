@@ -1,7 +1,15 @@
 #!/usr/bin/env bun
 /** Generates immutable dated PQC release snapshots, aggregate CSV, and share cards. */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import {
   pqcSourceMeasurements,
@@ -17,7 +25,7 @@ import {
 } from "../src/lib/pqc-release";
 import type { PqcLocale } from "../src/lib/pqc-stats";
 
-const ROOT = resolve(import.meta.dir, "..");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ARCHIVE_PATH = resolve(ROOT, "src/content/pqc-releases.json");
 const SITEMAP_PATH = resolve(ROOT, "public/sitemap.xml");
 const LLMS_PATH = resolve(ROOT, "public/llms.txt");
@@ -118,11 +126,21 @@ function replaceBlock(
   writeFileSync(filePath, next);
 }
 
+const REPLACE_MODE =
+  process.argv.includes("--replace") || process.env.TALVA_PQC_REPLACE === "1";
+
 async function main() {
-  const existing = existsSync(ARCHIVE_PATH)
-    ? (JSON.parse(readFileSync(ARCHIVE_PATH, "utf8"))
-        .releases as PqcReleaseRecord[])
-    : [];
+  const releasesRoot = resolve(ROOT, "public/pqc-index/releases");
+  if (REPLACE_MODE && existsSync(releasesRoot)) {
+    for (const entry of readdirSync(releasesRoot)) {
+      rmSync(resolve(releasesRoot, entry), { recursive: true, force: true });
+    }
+  }
+  const existing =
+    !REPLACE_MODE && existsSync(ARCHIVE_PATH)
+      ? (JSON.parse(readFileSync(ARCHIVE_PATH, "utf8"))
+          .releases as PqcReleaseRecord[])
+      : [];
   const byId = new Map(existing.map((release) => [release.releaseId, release]));
   const generated: PqcReleaseRecord[] = [];
 
@@ -176,14 +194,27 @@ async function main() {
     `${JSON.stringify({ schemaVersion: 1, releases }, null, 2)}\n`,
   );
 
-  const sitemapEntries = releases
-    .flatMap((release) =>
-      release.region.locales.map((locale) => {
-        const path = pqcReleasePath(release, locale);
-        return `  <url><loc>https://talva.dev${path}</loc><lastmod>${release.corrections.at(-1)?.correctedAt ?? release.releaseDate}</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>`;
-      }),
-    )
-    .join("\n");
+  const rollingSlugs = [...new Set(releases.map((r) => r.region.slug))].sort();
+  const latestDateBySlug = new Map<string, string>();
+  for (const r of releases) {
+    const prev = latestDateBySlug.get(r.region.slug);
+    if (!prev || r.releaseDate > prev) {
+      latestDateBySlug.set(r.region.slug, r.releaseDate);
+    }
+  }
+  const rollingSitemapEntries = rollingSlugs.map(
+    (slug) =>
+      `  <url><loc>https://talva.dev/pqc-index/${slug}</loc><lastmod>${latestDateBySlug.get(slug)}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`,
+  );
+  const datedSitemapEntries = releases.flatMap((release) =>
+    release.region.locales.map((locale) => {
+      const path = pqcReleasePath(release, locale);
+      return `  <url><loc>https://talva.dev${path}</loc><lastmod>${release.corrections.at(-1)?.correctedAt ?? release.releaseDate}</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>`;
+    }),
+  );
+  const sitemapEntries = [...rollingSitemapEntries, ...datedSitemapEntries].join(
+    "\n",
+  );
   replaceBlock(
     SITEMAP_PATH,
     `<!-- ${START} -->`,
@@ -192,12 +223,15 @@ async function main() {
     "</urlset>",
   );
 
-  const llmsEntries = releases
-    .map((release) => {
-      const finding = getPqcReleaseFinding(release, "en");
-      return `- [${release.region.displayNameEn} — ${release.releaseDate}](https://talva.dev${pqcReleasePath(release, "en")}): ${finding.opening} Source: Talva Research. [Aggregate CSV](https://talva.dev${release.csvPath}).`;
-    })
-    .join("\n");
+  const rollingLlmsEntries = rollingSlugs.map((slug) => {
+    const rep = releases.find((r) => r.region.slug === slug)!;
+    return `- [${rep.region.displayNameEn} PQC Readiness Report](https://talva.dev/pqc-index/${slug})`;
+  });
+  const datedLlmsEntries = releases.map((release) => {
+    const finding = getPqcReleaseFinding(release, "en");
+    return `- [${release.region.displayNameEn} — ${release.releaseDate}](https://talva.dev${pqcReleasePath(release, "en")}): ${finding.opening} Source: Talva Research. [Aggregate CSV](https://talva.dev${release.csvPath}).`;
+  });
+  const llmsEntries = [...rollingLlmsEntries, ...datedLlmsEntries].join("\n");
   replaceBlock(LLMS_PATH, `<!-- ${START} -->`, `<!-- ${END} -->`, llmsEntries);
 
   console.log(

@@ -243,12 +243,22 @@ export function getPqcReleaseFinding(
         : "Stratified probability study";
 
   const when = formatReleaseDate(release.releaseDate, locale);
+  const rawObservedPct = sampleSize > 0 ? (100 * notReadyCount) / sampleSize : 0;
+  const isWeightedRollup =
+    !exploratory && sampleSize > 0 && Math.abs(notReadyPct - rawObservedPct) >= 0.3;
+
   const opening =
     locale === "sv"
-      ? `Talva Research undersökte ${sampleSize} ${operational ? "tjänster" : "webbplatser"} i ${displayName} den ${when}. ${notReadyCount} av dem (${exactPct}) använder ännu inte hybridkryptering med ML-KEM, som skyddar trafiken mot framtidens kvantdatorer. ${exploratory ? "Mätningen är en utforskande stickprovsundersökning och går inte att räkna upp till hela regionen." : "Undersökningen bygger på ett stratifierat slumpmässigt urval."}`
+      ? isWeightedRollup
+        ? `Talva Research undersökte ${sampleSize} ${operational ? "tjänster" : "webbplatser"} i ${displayName} den ${when}. Viktat över regionala strata använder uppskattningsvis ${exactPct} (${notReadyCount} av ${sampleSize} observerade) ännu inte hybridkryptering med ML-KEM, som skyddar trafiken mot framtidens kvantdatorer. Undersökningen bygger på ett stratifierat slumpmässigt urval.`
+        : `Talva Research undersökte ${sampleSize} ${operational ? "tjänster" : "webbplatser"} i ${displayName} den ${when}. ${notReadyCount} av dem (${exactPct}) använder ännu inte hybridkryptering med ML-KEM, som skyddar trafiken mot framtidens kvantdatorer. ${exploratory ? "Mätningen är en utforskande stickprovsundersökning och går inte att räkna upp till hela regionen." : "Undersökningen bygger på ett stratifierat slumpmässigt urval."}`
       : locale === "de"
-        ? `Talva Research hat ${sampleSize} ${operational ? "Dienste" : "Websites"} in ${displayName} untersucht (Stand: ${when}). ${notReadyCount} davon (${exactPct}) nutzen noch keinen hybriden Schlüsselaustausch mit ML-KEM, der den Datenverkehr vor künftigen Quantencomputern schützt. ${exploratory ? "Es handelt sich um eine explorative Stichprobe; die Ergebnisse lassen sich nicht auf die gesamte Region hochrechnen." : "Grundlage ist eine geschichtete Zufallsstichprobe."}`
-        : `In a Talva Research ${exploratory ? "exploratory snapshot" : "stratified probability study"} measured on ${when}, ${notReadyCount} of ${sampleSize} ${operational ? "operational endpoints" : "public homepages"} (${exactPct}) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`;
+        ? isWeightedRollup
+          ? `Talva Research hat ${sampleSize} ${operational ? "Dienste" : "Websites"} in ${displayName} untersucht (Stand: ${when}). Gewichtet über regionale Schichten nutzen schätzungsweise ${exactPct} (${notReadyCount} von ${sampleSize} beobachtet) noch keinen hybriden Schlüsselaustausch mit ML-KEM, der den Datenverkehr vor künftigen Quantencomputern schützt. Grundlage ist eine geschichtete Zufallsstichprobe.`
+          : `Talva Research hat ${sampleSize} ${operational ? "Dienste" : "Websites"} in ${displayName} untersucht (Stand: ${when}). ${notReadyCount} davon (${exactPct}) nutzen noch keinen hybriden Schlüsselaustausch mit ML-KEM, der den Datenverkehr vor künftigen Quantencomputern schützt. ${exploratory ? "Es handelt sich um eine explorative Stichprobe; die Ergebnisse lassen sich nicht auf die gesamte Region hochrechnen." : "Grundlage ist eine geschichtete Zufallsstichprobe."}`
+        : isWeightedRollup
+          ? `In a Talva Research stratified probability study measured on ${when}, an estimated ${exactPct} of ${operational ? "operational endpoints" : "public homepages"} in ${displayName} (weighted across regional strata; ${notReadyCount} of ${sampleSize} observed) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`
+          : `In a Talva Research ${exploratory ? "exploratory snapshot" : "stratified probability study"} measured on ${when}, ${notReadyCount} of ${sampleSize} ${operational ? "operational endpoints" : "public homepages"} (${exactPct}) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`;
 
   const confidence = exploratory
     ? null
@@ -258,13 +268,19 @@ export function getPqcReleaseFinding(
         operational ? undefined : region.samplingMetadata.frameSizeN,
       );
   // The aggregate export retains its original opening. Press copy names the
-  // region and describes the observed handshake, without inferring wider adoption.
+  // region and describes the observed handshake (or weighted regional estimate).
   const pressText =
     locale === "sv"
-      ? `I en ${exploratory ? "utforskande " : ""}studie den ${when} fann Talva Research att ${notReadyCount} av ${sampleSize} testade ${operational ? "onlinetjänster" : "startsidor"} i ${displayName} (${exactPct}) inte använde hybridnyckelutbyte med ML-KEM, ett skydd mot framtida kvantdatorer.`
+      ? isWeightedRollup
+        ? `I en studie den ${when} uppskattade Talva Research att ${exactPct} av ${operational ? "onlinetjänsterna" : "startsidorna"} i ${displayName} (viktat; ${notReadyCount} av ${sampleSize} observerade) inte använde hybridnyckelutbyte med ML-KEM, ett skydd mot framtida kvantdatorer.`
+        : `I en ${exploratory ? "utforskande " : ""}studie den ${when} fann Talva Research att ${notReadyCount} av ${sampleSize} testade ${operational ? "onlinetjänster" : "startsidor"} i ${displayName} (${exactPct}) inte använde hybridnyckelutbyte med ML-KEM, ett skydd mot framtida kvantdatorer.`
       : locale === "de"
-        ? `In einer ${exploratory ? "explorativen " : ""}Studie vom ${when} stellte Talva Research fest, dass ${notReadyCount} von ${sampleSize} getesteten ${operational ? "Onlinediensten" : "Startseiten"} in ${displayName} (${exactPct}) kein hybrides ML-KEM zum Schutz vor künftigen Quantencomputern nutzten.`
-        : `In ${exploratory ? "an exploratory snapshot" : "a study"} on ${when}, Talva Research found that ${notReadyCount} of ${sampleSize} ${operational ? "online services" : "public homepages"} tested in ${displayName} (${exactPct}) did not use hybrid ML-KEM, a safeguard against future quantum computers.`;
+        ? isWeightedRollup
+          ? `In einer Studie vom ${when} schätzte Talva Research, dass ${exactPct} der ${operational ? "Onlinedienste" : "Startseiten"} in ${displayName} (gewichtet; ${notReadyCount} von ${sampleSize} beobachtet) kein hybrides ML-KEM zum Schutz vor künftigen Quantencomputern nutzten.`
+          : `In einer ${exploratory ? "explorativen " : ""}Studie vom ${when} stellte Talva Research fest, dass ${notReadyCount} von ${sampleSize} getesteten ${operational ? "Onlinediensten" : "Startseiten"} in ${displayName} (${exactPct}) kein hybrides ML-KEM zum Schutz vor künftigen Quantencomputern nutzten.`
+        : isWeightedRollup
+          ? `In a study on ${when}, Talva Research estimated that ${exactPct} of ${operational ? "online services" : "public homepages"} in ${displayName} (weighted across regional strata; ${notReadyCount} of ${sampleSize} observed) did not use hybrid ML-KEM, a safeguard against future quantum computers.`
+          : `In ${exploratory ? "an exploratory snapshot" : "a study"} on ${when}, Talva Research found that ${notReadyCount} of ${sampleSize} ${operational ? "online services" : "public homepages"} tested in ${displayName} (${exactPct}) did not use hybrid ML-KEM, a safeguard against future quantum computers.`;
   const source =
     locale === "sv" ? "Källa" : locale === "de" ? "Quelle" : "Source";
   const chartCaption = pressText;

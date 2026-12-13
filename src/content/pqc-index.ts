@@ -39,12 +39,20 @@ export interface PqcChartAssets {
 
 export interface PqcSamplingMetadata {
   samplingMethod: "stratified_probability" | "exploratory_snapshot";
+  methodologyVersion?: string;
   geoCode: string;
   frameSources: string[];
   frameSizeN: number;
   sampledN: number;
   domainsResolved: number;
   cohortFingerprint: string;
+  maxSamplingFraction?: number | null;
+  minSubgroupCellN?: number | null;
+  suppressedBreakdowns?: {
+    tiers: number;
+    sectors: number;
+    operationalCategories: number;
+  };
   orgLevelOperationalNotReadyPct: number | null;
   stratifiedHomepageEstimate: {
     weighted_not_ready_pct: number;
@@ -54,6 +62,21 @@ export interface PqcSamplingMetadata {
     ci95_lower_pct: number;
     ci95_upper_pct: number;
   } | null;
+  operationalClusterEstimate?: {
+    weighted_not_ready_pct: number;
+    weighted_hybrid_pqc_pct: number;
+    moe95_pct: number;
+    ci95_lower_pct: number;
+    ci95_upper_pct: number;
+  } | null;
+}
+
+export interface PqcRegionGeographyEntry {
+  latitude: number;
+  longitude: number;
+  countryCodes: string[];
+  admin1Codes: string[];
+  scope: "country" | "subnational";
 }
 
 export interface PqcWaveSnapshot {
@@ -70,6 +93,9 @@ export interface PqcRegionRecord {
   displayNameEn: string;
   country: string;
   continent: "europe" | "north-america" | "other";
+  geoLevel?: string;
+  mapCodes?: string[];
+  geography?: PqcRegionGeographyEntry;
   defaultLocale: PqcLocale;
   locales: PqcLocale[];
   regulatoryAnchor: Partial<Record<PqcLocale, string>>;

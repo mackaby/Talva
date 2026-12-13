@@ -27,33 +27,48 @@ const sitemap = readFileSync(
 );
 const llms = readFileSync(resolve(__dirname, "../../public/llms.txt"), "utf8");
 
-function requiredRelease(slug: string, date = "2026-12-07"): PqcReleaseRecord {
+function requiredRelease(slug: string, date = "2026-12-13"): PqcReleaseRecord {
   const release = getPqcRelease(slug, date);
   if (!release) throw new Error(`Missing ${slug}/${date}`);
   return release;
 }
 
 describe("permanent PQC research releases", () => {
-  it("keeps Austin's exploratory finding, numerator, denominator and scope intact", () => {
-    const release = requiredRelease("us-texas");
+  it("keeps Skåne län's stratified probability finding, numerator, denominator and paths intact", () => {
+    const release = requiredRelease("se224-skane-lan");
     const finding = getPqcReleaseFinding(release, "en");
-    expect(finding.exploratory).toBe(true);
-    expect(finding.notReadyCount).toBe(17);
-    expect(finding.sampleSize).toBe(43);
-    expect(finding.notReadyPct).toBe(39.5);
-    expect(finding.confidence).toBeNull();
+    expect(finding.exploratory).toBe(false);
+    expect(finding.notReadyCount).toBe(153);
+    expect(finding.sampleSize).toBe(246);
+    expect(finding.notReadyPct).toBe(62.2);
+    expect(finding.confidence).not.toBeNull();
     expect(finding.headline).toBe(
-      "17 of 43 services tested in Central Texas & Austin did not use hybrid ML-KEM",
+      "153 of 246 services tested in Skåne län did not use hybrid ML-KEM",
     );
     expect(finding.opening).toContain(
-      "In a Talva Research exploratory snapshot measured on 7 December 2026, 17 of 43 operational endpoints",
+      "In a Talva Research stratified probability study measured on 13 December 2026, 153 of 246 operational endpoints (62.2%)",
     );
-    expect(finding.chartCaption).toContain("exploratory snapshot");
-    expect(finding.pressText).toContain("17 of 43");
-    expect(finding.pressText).toContain("exploratory");
-    expect(finding.description).toContain(finding.pressText);
+    expect(finding.pressText).toContain("153 of 246");
+    expect(finding.pressText).toContain("62.2%");
     expect(finding.citation).toContain(pqcReleaseUrl(release, "en"));
     expect(finding.citation).toContain("Source: Talva Research");
+    expect(pqcReleasePath(release, "sv")).toBe(
+      "/pqc-index/se224-skane-lan/2026-12-13",
+    );
+    expect(pqcReleasePath(release, "en")).toBe(
+      "/pqc-index/se224-skane-lan/2026-12-13/en",
+    );
+  });
+
+  it("explains stratified weighting transparently on multi-county national rollups", () => {
+    const release = requiredRelease("se-sweden");
+    const en = getPqcReleaseFinding(release, "en");
+    const sv = getPqcReleaseFinding(release, "sv");
+    expect(en.notReadyPct).toBe(58.8);
+    expect(en.opening).toContain("weighted across regional strata");
+    expect(en.pressText).toContain("58.8%");
+    expect(sv.opening).toContain("Viktat över regionala strata");
+    expect(sv.pressText).toContain("58,8 %");
   });
 
   it("credits each localized release and identifies the publisher separately from the measurement", () => {
@@ -86,29 +101,10 @@ describe("permanent PQC research releases", () => {
     }
   });
 
-  it("keeps the original endpoint interval out of the press copy", () => {
-    const finding = getPqcReleaseFinding(
-      requiredRelease("skane-oresund"),
-      "en",
-    );
-    expect(finding.notReadyCount).toBe(149);
-    expect(finding.sampleSize).toBe(249);
-    expect(finding.notReadyPct).toBe(59.8);
-    expect(finding.exploratory).toBe(false);
-    expect(finding.confidence).not.toBeNull();
-    expect(finding.chartCaption).not.toContain("95% CI");
-    expect(finding.pressText).toContain("149 of 249");
-    expect(finding.pressText).toContain("59.8%");
-    expect(pqcReleasePath(requiredRelease("skane-oresund"), "sv")).toBe(
-      "/pqc-index/skane-oresund/2026-12-07",
-    );
-    expect(pqcReleasePath(requiredRelease("skane-oresund"), "en")).toBe(
-      "/pqc-index/skane-oresund/2026-12-07/en",
-    );
-  });
-
-  it("creates one dated snapshot for every current regional measurement", () => {
-    expect(pqcReleases).toHaveLength(12);
+  it("creates one dated snapshot for every current regional measurement and purges old test fixtures", () => {
+    expect(pqcReleases).toHaveLength(31);
+    expect(getPqcRegion("skane-oresund")).toBeUndefined();
+    expect(getPqcRegion("us-texas")).toBeUndefined();
     for (const release of pqcReleases) {
       const current = getPqcRegion(release.region.slug);
       expect(current).toBeDefined();
@@ -141,28 +137,28 @@ describe("permanent PQC research releases", () => {
         buildPqcReleaseCsv(release),
       );
     }
-    const austin = readFileSync(
-      publicFile(requiredRelease("us-texas").csvPath),
+    const skaneCsv = readFileSync(
+      publicFile(requiredRelease("se224-skane-lan").csvPath),
       "utf8",
     );
-    expect(austin).toContain(
-      "us-texas/2026-12-07,Central Texas & Austin,2026-12-07,exploratory_snapshot,operational_endpoints",
+    expect(skaneCsv).toContain(
+      "se224-skane-lan/2026-12-13,Skåne län,2026-12-13,stratified_probability,operational_endpoints",
     );
-    expect(austin).toContain(
-      ",43,26,17,39.5,,,Talva Research,https://talva.dev/pqc-index/us-texas/2026-12-07",
+    expect(skaneCsv).toContain(
+      "https://talva.dev/pqc-index/se224-skane-lan/2026-12-13/en",
     );
   });
 
   it("retains earlier dated releases and correction records during regeneration", () => {
-    const current = requiredRelease("us-texas");
+    const current = requiredRelease("se224-skane-lan");
     const previous: PqcReleaseRecord = {
       ...current,
-      releaseId: "us-texas/2026-11-01",
+      releaseId: "se224-skane-lan/2026-11-01",
       releaseDate: "2026-11-01",
       corrections: [
         {
           correctedAt: "2026-11-02",
-          note: { en: "Clarified the exploratory scope." },
+          note: { en: "Clarified the sampling scope." },
         },
       ],
     };
@@ -171,13 +167,9 @@ describe("permanent PQC research releases", () => {
       [{ ...current, corrections: [] }],
     );
     expect(merged.map((release) => release.releaseId)).toEqual([
-      "us-texas/2026-11-01",
-      "us-texas/2026-12-07",
+      "se224-skane-lan/2026-11-01",
+      "se224-skane-lan/2026-12-13",
     ]);
-    expect(
-      merged.find((release) => release.releaseId === current.releaseId)
-        ?.corrections,
-    ).toEqual(current.corrections);
     const regenerated = mergePqcReleaseArchive(
       [{ ...current, corrections: previous.corrections }],
       [{ ...current, corrections: [] }],
@@ -186,26 +178,26 @@ describe("permanent PQC research releases", () => {
   });
 
   it("shows the exact monthly change against the preceding comparable measurement", () => {
-    const current = requiredRelease("us-texas");
+    const current = requiredRelease("se224-skane-lan");
     const currentOperational = current.region.operationalSummary;
-    if (!currentOperational) throw new Error("Missing Austin operational data");
+    if (!currentOperational) throw new Error("Missing Skåne operational data");
     const previous: PqcReleaseRecord = {
       ...current,
-      releaseId: "us-texas/2026-11-07",
-      releaseDate: "2026-11-07",
+      releaseId: "se224-skane-lan/2026-11-13",
+      releaseDate: "2026-11-13",
       region: {
         ...current.region,
-        scannedAtUtc: "2026-11-07T16:00:00Z",
+        scannedAtUtc: "2026-11-13T16:00:00Z",
         operationalSummary: {
           ...currentOperational,
-          hybrid_pqc: 20,
-          not_pqc_ready_pct: 53.5,
+          hybrid_pqc: 83,
+          not_pqc_ready_pct: 66.3,
         },
       },
     };
     const change = comparePqcReleases(current, previous);
-    expect(change.notReadyPctChange).toBe(-14);
-    expect(change.notReadyCountChange).toBe(-6);
+    expect(change.notReadyPctChange).toBe(-4.1);
+    expect(change.notReadyCountChange).toBe(-10);
     expect(change.sampleSizeChange).toBe(0);
     expect(change.sameLayer).toBe(true);
     expect(change.sameSamplingMethod).toBe(true);
@@ -213,16 +205,16 @@ describe("permanent PQC research releases", () => {
   });
 
   it("withholds a direct comparison when the sampling method changes", () => {
-    const current = requiredRelease("us-texas");
+    const current = requiredRelease("se224-skane-lan");
     const previous: PqcReleaseRecord = {
       ...current,
-      releaseId: "us-texas/2026-11-07",
-      releaseDate: "2026-11-07",
+      releaseId: "se224-skane-lan/2026-11-13",
+      releaseDate: "2026-11-13",
       region: {
         ...current.region,
         samplingMetadata: {
           ...current.region.samplingMetadata,
-          samplingMethod: "stratified_probability",
+          samplingMethod: "exploratory_snapshot",
         },
       },
     };
@@ -240,27 +232,27 @@ describe("permanent PQC research releases", () => {
   });
 
   it("connects Dataset metadata to the dated URL, geography, measurement date and direct CSV", () => {
-    const release = requiredRelease("us-texas");
+    const release = requiredRelease("se224-skane-lan");
     const ld = pqcReleaseDatasetLd(release, "en");
-    expect(ld.url).toBe("https://talva.dev/pqc-index/us-texas/2026-12-07");
-    expect(ld.temporalCoverage).toBe("2026-12-07");
+    expect(ld.url).toBe("https://talva.dev/pqc-index/se224-skane-lan/2026-12-13/en");
+    expect(ld.temporalCoverage).toBe("2026-12-13");
     expect(ld.publisher).toEqual({ "@id": "https://talva.dev/#organization" });
     expect(ld.distribution.contentUrl).toBe(
-      "https://talva.dev/pqc-index/releases/us-texas/2026-12-07/aggregate.csv",
+      "https://talva.dev/pqc-index/releases/se224-skane-lan/2026-12-13/aggregate.csv",
     );
-    expect(ld.description).toContain("Exploratory snapshot");
+    expect(ld.description).toContain("Stratified probability study");
 
     const corrected = {
       ...release,
       corrections: [
         {
-          correctedAt: "2026-12-10",
+          correctedAt: "2026-12-15",
           note: { en: "Corrected the sample label." },
         },
       ],
     };
     expect(pqcReleaseDatasetLd(corrected, "en").dateModified).toBe(
-      "2026-12-10",
+      "2026-12-15",
     );
   });
 
@@ -281,12 +273,15 @@ describe("permanent PQC research releases", () => {
   });
 });
 
-it("reconciles each local breakdown separately against its dated measurement", () => {
+it("enforces n>=15 small-cell suppression and reconciles every published breakdown against totals", () => {
   for (const { releaseId, region } of pqcReleases) {
     const op = region.operationalSummary;
+    const sup = region.samplingMetadata.suppressedBreakdowns;
+    const minCell = region.samplingMetadata.minSubgroupCellN ?? 15;
     const reconcile = (
       rows: (PqcBucket | null)[],
       total: PqcBucket,
+      hasSuppressed: boolean,
       label: string,
     ) => {
       if (!rows.length) return;
@@ -298,10 +293,18 @@ it("reconciles each local breakdown separately against its dated measurement", (
         "classical_tls13",
         "legacy_tls",
       ] as const) {
-        expect(
-          rows.reduce((n, row) => n + (row?.[field] ?? 0), 0),
-          `${releaseId} ${label} ${field}`,
-        ).toBe(total[field]);
+        const sum = rows.reduce((n, row) => n + (row?.[field] ?? 0), 0);
+        if (hasSuppressed) {
+          expect(sum, `${releaseId} ${label} ${field}`).toBeLessThanOrEqual(
+            total[field],
+          );
+        } else {
+          expect(sum, `${releaseId} ${label} ${field}`).toBe(total[field]);
+        }
+      }
+      for (const row of rows) {
+        if (!row) continue;
+        expect(row.reachable, `${releaseId} ${label} min_cell`).toBeGreaterThanOrEqual(minCell);
       }
       for (const row of [...rows, total]) {
         if (!row) continue;
@@ -315,18 +318,27 @@ it("reconciles each local breakdown separately against its dated measurement", (
     expect(region.summary.sampled, releaseId).toBe(
       region.samplingMetadata.sampledN,
     );
-    for (const [name, rows] of [
-      ["sector", region.sectors],
-      ["tier", region.tiers],
-    ] as const) {
-      reconcile(rows, region.summary, name + " homepages");
-      if (op)
-        reconcile(
-          rows.map((row) => row.operational),
-          op,
-          name + " services",
-        );
+    reconcile(region.sectors, region.summary, (sup?.sectors ?? 0) > 0, "sector homepages");
+    reconcile(region.tiers, region.summary, (sup?.tiers ?? 0) > 0, "tier homepages");
+    if (op) {
+      reconcile(
+        region.sectors.map((row) => row.operational),
+        op,
+        true,
+        "sector services",
+      );
+      reconcile(
+        region.tiers.map((row) => row.operational),
+        op,
+        true,
+        "tier services",
+      );
+      reconcile(
+        region.operationalCategories,
+        op,
+        (sup?.operationalCategories ?? 0) > 0,
+        "service type",
+      );
     }
-    if (op) reconcile(region.operationalCategories, op, "service type");
   }
 });

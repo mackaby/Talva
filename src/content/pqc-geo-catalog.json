@@ -411,7 +411,7 @@
       "overture_verified_n": 14255,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.3,
-      "published_slug": "sweden-national"
+      "published_slug": "se-sweden"
     },
     {
       "geo_code": "PT",
@@ -1088,7 +1088,7 @@
       "frame_size_n": 3389,
       "overture_verified_n": 0,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1104,7 +1104,7 @@
       "frame_size_n": 3372,
       "overture_verified_n": 1529,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1118,7 +1118,7 @@
       "frame_size_n": 3306,
       "overture_verified_n": 0,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1132,7 +1132,7 @@
       "frame_size_n": 3289,
       "overture_verified_n": 0,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1146,7 +1146,7 @@
       "frame_size_n": 3217,
       "overture_verified_n": 0,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1160,7 +1160,7 @@
       "frame_size_n": 3213,
       "overture_verified_n": 0,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1176,7 +1176,7 @@
       "frame_size_n": 3195,
       "overture_verified_n": 1299,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1192,7 +1192,7 @@
       "frame_size_n": 3110,
       "overture_verified_n": 1530,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1206,7 +1206,7 @@
       "frame_size_n": 3073,
       "overture_verified_n": 0,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1220,7 +1220,7 @@
       "frame_size_n": 2995,
       "overture_verified_n": 0,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1234,7 +1234,7 @@
       "frame_size_n": 2762,
       "overture_verified_n": 0,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1816,7 +1816,7 @@
       "frame_size_n": 606,
       "overture_verified_n": 0,
       "planned_sample_n": 303,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1830,7 +1830,7 @@
       "frame_size_n": 599,
       "overture_verified_n": 0,
       "planned_sample_n": 300,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1844,7 +1844,7 @@
       "frame_size_n": 590,
       "overture_verified_n": 0,
       "planned_sample_n": 295,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -1971,7 +1971,7 @@
       "overture_verified_n": 21523,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.4,
-      "published_slug": "us-massachusetts"
+      "published_slug": null
     },
     {
       "geo_code": "US-NH",
@@ -2067,7 +2067,7 @@
       "overture_verified_n": 51123,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.4,
-      "published_slug": "us-new-york"
+      "published_slug": null
     },
     {
       "geo_code": "US-PA",
@@ -2131,7 +2131,7 @@
       "overture_verified_n": 31533,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.4,
-      "published_slug": "us-illinois"
+      "published_slug": null
     },
     {
       "geo_code": "US-IN",
@@ -2403,7 +2403,7 @@
       "overture_verified_n": 50728,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.4,
-      "published_slug": "us-florida"
+      "published_slug": null
     },
     {
       "geo_code": "US-GA",
@@ -2435,7 +2435,7 @@
       "overture_verified_n": 13876,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.3,
-      "published_slug": "us-maryland"
+      "published_slug": null
     },
     {
       "geo_code": "US-NC",
@@ -2659,7 +2659,7 @@
       "overture_verified_n": 59259,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.4,
-      "published_slug": "us-texas"
+      "published_slug": null
     },
     {
       "geo_code": "US-REG-S",
@@ -2723,7 +2723,7 @@
       "overture_verified_n": 16356,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.3,
-      "published_slug": "us-colorado"
+      "published_slug": null
     },
     {
       "geo_code": "US-ID",
@@ -2754,7 +2754,7 @@
       "frame_size_n": 2954,
       "overture_verified_n": 2121,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -2818,7 +2818,7 @@
       "frame_size_n": 3193,
       "overture_verified_n": 1387,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -2915,7 +2915,7 @@
       "overture_verified_n": 16909,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.3,
-      "published_slug": "us-washington"
+      "published_slug": null
     },
     {
       "geo_code": "US-REG-W",
@@ -3586,7 +3586,7 @@
       "frame_size_n": 3400,
       "overture_verified_n": 3400,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -3602,7 +3602,7 @@
       "frame_size_n": 3333,
       "overture_verified_n": 3333,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -3618,7 +3618,7 @@
       "frame_size_n": 3118,
       "overture_verified_n": 3118,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -3634,7 +3634,7 @@
       "frame_size_n": 2971,
       "overture_verified_n": 2971,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -3650,7 +3650,7 @@
       "frame_size_n": 2847,
       "overture_verified_n": 2847,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -3666,7 +3666,7 @@
       "frame_size_n": 2807,
       "overture_verified_n": 2807,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -3682,7 +3682,7 @@
       "frame_size_n": 2764,
       "overture_verified_n": 2764,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -3698,7 +3698,7 @@
       "frame_size_n": 2758,
       "overture_verified_n": 2758,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -3714,7 +3714,7 @@
       "frame_size_n": 2717,
       "overture_verified_n": 2717,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -5426,7 +5426,7 @@
       "frame_size_n": 606,
       "overture_verified_n": 606,
       "planned_sample_n": 303,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -5442,7 +5442,7 @@
       "frame_size_n": 606,
       "overture_verified_n": 606,
       "planned_sample_n": 303,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -5458,7 +5458,7 @@
       "frame_size_n": 605,
       "overture_verified_n": 605,
       "planned_sample_n": 303,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -5474,7 +5474,7 @@
       "frame_size_n": 599,
       "overture_verified_n": 599,
       "planned_sample_n": 300,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -5490,7 +5490,7 @@
       "frame_size_n": 599,
       "overture_verified_n": 599,
       "planned_sample_n": 300,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -5506,7 +5506,7 @@
       "frame_size_n": 597,
       "overture_verified_n": 597,
       "planned_sample_n": 299,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -5522,7 +5522,7 @@
       "frame_size_n": 596,
       "overture_verified_n": 596,
       "planned_sample_n": 298,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -5538,7 +5538,7 @@
       "frame_size_n": 594,
       "overture_verified_n": 594,
       "planned_sample_n": 297,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -5554,7 +5554,7 @@
       "frame_size_n": 589,
       "overture_verified_n": 589,
       "planned_sample_n": 295,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -6210,7 +6210,7 @@
       "frame_size_n": 392,
       "overture_verified_n": 392,
       "planned_sample_n": 196,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -6226,7 +6226,7 @@
       "frame_size_n": 389,
       "overture_verified_n": 389,
       "planned_sample_n": 195,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -6242,7 +6242,7 @@
       "frame_size_n": 387,
       "overture_verified_n": 387,
       "planned_sample_n": 194,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -6258,7 +6258,7 @@
       "frame_size_n": 387,
       "overture_verified_n": 387,
       "planned_sample_n": 194,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -6274,7 +6274,7 @@
       "frame_size_n": 385,
       "overture_verified_n": 385,
       "planned_sample_n": 193,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -6290,7 +6290,7 @@
       "frame_size_n": 382,
       "overture_verified_n": 382,
       "planned_sample_n": 191,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -6306,7 +6306,7 @@
       "frame_size_n": 382,
       "overture_verified_n": 382,
       "planned_sample_n": 191,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -7170,7 +7170,7 @@
       "frame_size_n": 272,
       "overture_verified_n": 272,
       "planned_sample_n": 136,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -7186,7 +7186,7 @@
       "frame_size_n": 268,
       "overture_verified_n": 268,
       "planned_sample_n": 134,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -7202,7 +7202,7 @@
       "frame_size_n": 267,
       "overture_verified_n": 267,
       "planned_sample_n": 134,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -7218,7 +7218,7 @@
       "frame_size_n": 266,
       "overture_verified_n": 266,
       "planned_sample_n": 133,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -7234,7 +7234,7 @@
       "frame_size_n": 265,
       "overture_verified_n": 265,
       "planned_sample_n": 133,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -7250,7 +7250,7 @@
       "frame_size_n": 263,
       "overture_verified_n": 263,
       "planned_sample_n": 132,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -7826,7 +7826,7 @@
       "frame_size_n": 198,
       "overture_verified_n": 198,
       "planned_sample_n": 99,
-      "expected_moe95_pp": 7.0,
+      "expected_moe95_pp": 7,
       "published_slug": null
     },
     {
@@ -7842,7 +7842,7 @@
       "frame_size_n": 197,
       "overture_verified_n": 197,
       "planned_sample_n": 99,
-      "expected_moe95_pp": 7.0,
+      "expected_moe95_pp": 7,
       "published_slug": null
     },
     {
@@ -7858,7 +7858,7 @@
       "frame_size_n": 196,
       "overture_verified_n": 196,
       "planned_sample_n": 98,
-      "expected_moe95_pp": 7.0,
+      "expected_moe95_pp": 7,
       "published_slug": null
     },
     {
@@ -7874,7 +7874,7 @@
       "frame_size_n": 195,
       "overture_verified_n": 195,
       "planned_sample_n": 98,
-      "expected_moe95_pp": 7.0,
+      "expected_moe95_pp": 7,
       "published_slug": null
     },
     {
@@ -8482,7 +8482,7 @@
       "frame_size_n": 149,
       "overture_verified_n": 149,
       "planned_sample_n": 75,
-      "expected_moe95_pp": 8.0,
+      "expected_moe95_pp": 8,
       "published_slug": null
     },
     {
@@ -8866,7 +8866,7 @@
       "frame_size_n": 120,
       "overture_verified_n": 120,
       "planned_sample_n": 60,
-      "expected_moe95_pp": 9.0,
+      "expected_moe95_pp": 9,
       "published_slug": null
     },
     {
@@ -9251,7 +9251,7 @@
       "overture_verified_n": 16924,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.3,
-      "published_slug": "de-munich"
+      "published_slug": null
     },
     {
       "geo_code": "DE1",
@@ -9555,7 +9555,7 @@
       "overture_verified_n": 8512,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.3,
-      "published_slug": "uk-scotland"
+      "published_slug": null
     },
     {
       "geo_code": "CZ0",
@@ -9603,7 +9603,7 @@
       "overture_verified_n": 7911,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.2,
-      "published_slug": null
+      "published_slug": "se1-ostra-sverige"
     },
     {
       "geo_code": "DE7",
@@ -9811,7 +9811,7 @@
       "overture_verified_n": 5009,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.2,
-      "published_slug": null
+      "published_slug": "se2-sodra-sverige"
     },
     {
       "geo_code": "AT1",
@@ -10066,7 +10066,7 @@
       "frame_size_n": 3365,
       "overture_verified_n": 3365,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -10082,7 +10082,7 @@
       "frame_size_n": 3336,
       "overture_verified_n": 3336,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -10098,7 +10098,7 @@
       "frame_size_n": 3277,
       "overture_verified_n": 3277,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -10114,7 +10114,7 @@
       "frame_size_n": 3251,
       "overture_verified_n": 3251,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -10130,7 +10130,7 @@
       "frame_size_n": 2986,
       "overture_verified_n": 2986,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -10146,7 +10146,7 @@
       "frame_size_n": 2885,
       "overture_verified_n": 2885,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -10531,7 +10531,7 @@
       "overture_verified_n": 1327,
       "planned_sample_n": 500,
       "expected_moe95_pp": 3.5,
-      "published_slug": null
+      "published_slug": "se3-norra-sverige"
     },
     {
       "geo_code": "LU0",
@@ -10754,7 +10754,7 @@
       "frame_size_n": 599,
       "overture_verified_n": 599,
       "planned_sample_n": 300,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -11010,7 +11010,7 @@
       "frame_size_n": 68,
       "overture_verified_n": 68,
       "planned_sample_n": 34,
-      "expected_moe95_pp": 12.0,
+      "expected_moe95_pp": 12,
       "published_slug": null
     },
     {
@@ -11379,7 +11379,7 @@
       "overture_verified_n": 6317,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.2,
-      "published_slug": null
+      "published_slug": "se11-stockholm"
     },
     {
       "geo_code": "UKD3",
@@ -12034,7 +12034,7 @@
       "frame_size_n": 3411,
       "overture_verified_n": 3411,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12050,7 +12050,7 @@
       "frame_size_n": 3360,
       "overture_verified_n": 3360,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12066,7 +12066,7 @@
       "frame_size_n": 3325,
       "overture_verified_n": 3325,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12082,7 +12082,7 @@
       "frame_size_n": 3282,
       "overture_verified_n": 3282,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12098,7 +12098,7 @@
       "frame_size_n": 3261,
       "overture_verified_n": 3261,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12114,7 +12114,7 @@
       "frame_size_n": 3227,
       "overture_verified_n": 3227,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12130,7 +12130,7 @@
       "frame_size_n": 3209,
       "overture_verified_n": 3209,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12146,7 +12146,7 @@
       "frame_size_n": 3133,
       "overture_verified_n": 3133,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12162,7 +12162,7 @@
       "frame_size_n": 3058,
       "overture_verified_n": 3058,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12178,7 +12178,7 @@
       "frame_size_n": 2971,
       "overture_verified_n": 2971,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12194,7 +12194,7 @@
       "frame_size_n": 2893,
       "overture_verified_n": 2893,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12210,7 +12210,7 @@
       "frame_size_n": 2874,
       "overture_verified_n": 2874,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12226,7 +12226,7 @@
       "frame_size_n": 2822,
       "overture_verified_n": 2822,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12242,7 +12242,7 @@
       "frame_size_n": 2787,
       "overture_verified_n": 2787,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12258,7 +12258,7 @@
       "frame_size_n": 2768,
       "overture_verified_n": 2768,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12274,7 +12274,7 @@
       "frame_size_n": 2741,
       "overture_verified_n": 2741,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12290,7 +12290,7 @@
       "frame_size_n": 2732,
       "overture_verified_n": 2732,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12306,7 +12306,7 @@
       "frame_size_n": 2660,
       "overture_verified_n": 2660,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -12691,7 +12691,7 @@
       "overture_verified_n": 2114,
       "planned_sample_n": 500,
       "expected_moe95_pp": 3.8,
-      "published_slug": null
+      "published_slug": "se23-vastsverige"
     },
     {
       "geo_code": "BE10",
@@ -12723,7 +12723,7 @@
       "overture_verified_n": 2083,
       "planned_sample_n": 500,
       "expected_moe95_pp": 3.8,
-      "published_slug": null
+      "published_slug": "se22-sydsverige"
     },
     {
       "geo_code": "DE27",
@@ -13155,7 +13155,7 @@
       "overture_verified_n": 1594,
       "planned_sample_n": 500,
       "expected_moe95_pp": 3.6,
-      "published_slug": null
+      "published_slug": "se12-ostra-mellansverige"
     },
     {
       "geo_code": "PL51",
@@ -14387,7 +14387,7 @@
       "overture_verified_n": 812,
       "planned_sample_n": 406,
       "expected_moe95_pp": 3.4,
-      "published_slug": null
+      "published_slug": "se21-smaland-med-oarna"
     },
     {
       "geo_code": "DEC0",
@@ -14642,7 +14642,7 @@
       "frame_size_n": 590,
       "overture_verified_n": 590,
       "planned_sample_n": 295,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -14659,7 +14659,7 @@
       "overture_verified_n": 580,
       "planned_sample_n": 290,
       "expected_moe95_pp": 4.1,
-      "published_slug": null
+      "published_slug": "se31-norra-mellansverige"
     },
     {
       "geo_code": "ES43",
@@ -14851,7 +14851,7 @@
       "overture_verified_n": 471,
       "planned_sample_n": 236,
       "expected_moe95_pp": 4.5,
-      "published_slug": null
+      "published_slug": "se33-ovre-norrland"
     },
     {
       "geo_code": "BE35",
@@ -15090,7 +15090,7 @@
       "frame_size_n": 387,
       "overture_verified_n": 387,
       "planned_sample_n": 194,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -15106,7 +15106,7 @@
       "frame_size_n": 385,
       "overture_verified_n": 385,
       "planned_sample_n": 193,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -15122,7 +15122,7 @@
       "frame_size_n": 384,
       "overture_verified_n": 384,
       "planned_sample_n": 192,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -15347,7 +15347,7 @@
       "overture_verified_n": 276,
       "planned_sample_n": 138,
       "expected_moe95_pp": 5.9,
-      "published_slug": null
+      "published_slug": "se32-mellersta-norrland"
     },
     {
       "geo_code": "HU33",
@@ -15362,7 +15362,7 @@
       "frame_size_n": 267,
       "overture_verified_n": 267,
       "planned_sample_n": 134,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -15378,7 +15378,7 @@
       "frame_size_n": 267,
       "overture_verified_n": 267,
       "planned_sample_n": 134,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -15394,7 +15394,7 @@
       "frame_size_n": 263,
       "overture_verified_n": 263,
       "planned_sample_n": 132,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -15586,7 +15586,7 @@
       "frame_size_n": 197,
       "overture_verified_n": 197,
       "planned_sample_n": 99,
-      "expected_moe95_pp": 7.0,
+      "expected_moe95_pp": 7,
       "published_slug": null
     },
     {
@@ -15938,7 +15938,7 @@
       "frame_size_n": 80,
       "overture_verified_n": 80,
       "planned_sample_n": 40,
-      "expected_moe95_pp": 11.0,
+      "expected_moe95_pp": 11,
       "published_slug": null
     },
     {
@@ -15954,7 +15954,7 @@
       "frame_size_n": 79,
       "overture_verified_n": 79,
       "planned_sample_n": 40,
-      "expected_moe95_pp": 11.0,
+      "expected_moe95_pp": 11,
       "published_slug": null
     },
     {
@@ -16179,7 +16179,7 @@
       "overture_verified_n": 6317,
       "planned_sample_n": 500,
       "expected_moe95_pp": 4.2,
-      "published_slug": null
+      "published_slug": "se110-stockholms-lan"
     },
     {
       "geo_code": "DE21H",
@@ -16402,7 +16402,7 @@
       "frame_size_n": 3282,
       "overture_verified_n": 3282,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -16418,7 +16418,7 @@
       "frame_size_n": 3262,
       "overture_verified_n": 3262,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -16434,7 +16434,7 @@
       "frame_size_n": 3227,
       "overture_verified_n": 3227,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -16450,7 +16450,7 @@
       "frame_size_n": 3209,
       "overture_verified_n": 3209,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -16466,7 +16466,7 @@
       "frame_size_n": 3156,
       "overture_verified_n": 3156,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -16482,7 +16482,7 @@
       "frame_size_n": 3147,
       "overture_verified_n": 3147,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -16498,7 +16498,7 @@
       "frame_size_n": 2969,
       "overture_verified_n": 2969,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -16514,7 +16514,7 @@
       "frame_size_n": 2919,
       "overture_verified_n": 2919,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -16530,7 +16530,7 @@
       "frame_size_n": 2859,
       "overture_verified_n": 2859,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -16546,7 +16546,7 @@
       "frame_size_n": 2714,
       "overture_verified_n": 2714,
       "planned_sample_n": 500,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -17107,7 +17107,7 @@
       "overture_verified_n": 1999,
       "planned_sample_n": 500,
       "expected_moe95_pp": 3.8,
-      "published_slug": "skane-oresund"
+      "published_slug": "se224-skane-lan"
     },
     {
       "geo_code": "ES617",
@@ -17235,7 +17235,7 @@
       "overture_verified_n": 1840,
       "planned_sample_n": 500,
       "expected_moe95_pp": 3.7,
-      "published_slug": null
+      "published_slug": "se232-vastra-gotalands-lan"
     },
     {
       "geo_code": "ITI14",
@@ -20802,7 +20802,7 @@
       "frame_size_n": 612,
       "overture_verified_n": 612,
       "planned_sample_n": 306,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20818,7 +20818,7 @@
       "frame_size_n": 608,
       "overture_verified_n": 608,
       "planned_sample_n": 304,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20834,7 +20834,7 @@
       "frame_size_n": 606,
       "overture_verified_n": 606,
       "planned_sample_n": 303,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20850,7 +20850,7 @@
       "frame_size_n": 606,
       "overture_verified_n": 606,
       "planned_sample_n": 303,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20866,7 +20866,7 @@
       "frame_size_n": 603,
       "overture_verified_n": 603,
       "planned_sample_n": 302,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20882,7 +20882,7 @@
       "frame_size_n": 602,
       "overture_verified_n": 602,
       "planned_sample_n": 301,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20898,7 +20898,7 @@
       "frame_size_n": 602,
       "overture_verified_n": 602,
       "planned_sample_n": 301,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20914,7 +20914,7 @@
       "frame_size_n": 602,
       "overture_verified_n": 602,
       "planned_sample_n": 301,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20930,7 +20930,7 @@
       "frame_size_n": 595,
       "overture_verified_n": 595,
       "planned_sample_n": 298,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20946,7 +20946,7 @@
       "frame_size_n": 594,
       "overture_verified_n": 594,
       "planned_sample_n": 297,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20962,7 +20962,7 @@
       "frame_size_n": 594,
       "overture_verified_n": 594,
       "planned_sample_n": 297,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20978,7 +20978,7 @@
       "frame_size_n": 593,
       "overture_verified_n": 593,
       "planned_sample_n": 297,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -20994,7 +20994,7 @@
       "frame_size_n": 593,
       "overture_verified_n": 593,
       "planned_sample_n": 297,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -21010,7 +21010,7 @@
       "frame_size_n": 592,
       "overture_verified_n": 592,
       "planned_sample_n": 296,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -21026,7 +21026,7 @@
       "frame_size_n": 590,
       "overture_verified_n": 590,
       "planned_sample_n": 295,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -21042,7 +21042,7 @@
       "frame_size_n": 590,
       "overture_verified_n": 590,
       "planned_sample_n": 295,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -21058,7 +21058,7 @@
       "frame_size_n": 585,
       "overture_verified_n": 585,
       "planned_sample_n": 293,
-      "expected_moe95_pp": 4.0,
+      "expected_moe95_pp": 4,
       "published_slug": null
     },
     {
@@ -21651,7 +21651,7 @@
       "overture_verified_n": 509,
       "planned_sample_n": 255,
       "expected_moe95_pp": 4.3,
-      "published_slug": null
+      "published_slug": "se123-ostergotlands-lan"
     },
     {
       "geo_code": "DEA27",
@@ -22994,7 +22994,7 @@
       "frame_size_n": 390,
       "overture_verified_n": 390,
       "planned_sample_n": 195,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23010,7 +23010,7 @@
       "frame_size_n": 389,
       "overture_verified_n": 389,
       "planned_sample_n": 195,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23026,7 +23026,7 @@
       "frame_size_n": 388,
       "overture_verified_n": 388,
       "planned_sample_n": 194,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23042,7 +23042,7 @@
       "frame_size_n": 387,
       "overture_verified_n": 387,
       "planned_sample_n": 194,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23058,7 +23058,7 @@
       "frame_size_n": 386,
       "overture_verified_n": 386,
       "planned_sample_n": 193,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23074,7 +23074,7 @@
       "frame_size_n": 386,
       "overture_verified_n": 386,
       "planned_sample_n": 193,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23090,7 +23090,7 @@
       "frame_size_n": 385,
       "overture_verified_n": 385,
       "planned_sample_n": 193,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23106,7 +23106,7 @@
       "frame_size_n": 385,
       "overture_verified_n": 385,
       "planned_sample_n": 193,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23122,7 +23122,7 @@
       "frame_size_n": 384,
       "overture_verified_n": 384,
       "planned_sample_n": 192,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23138,7 +23138,7 @@
       "frame_size_n": 383,
       "overture_verified_n": 383,
       "planned_sample_n": 192,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23154,7 +23154,7 @@
       "frame_size_n": 382,
       "overture_verified_n": 382,
       "planned_sample_n": 191,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23170,7 +23170,7 @@
       "frame_size_n": 382,
       "overture_verified_n": 382,
       "planned_sample_n": 191,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23186,7 +23186,7 @@
       "frame_size_n": 381,
       "overture_verified_n": 381,
       "planned_sample_n": 191,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23202,7 +23202,7 @@
       "frame_size_n": 377,
       "overture_verified_n": 377,
       "planned_sample_n": 189,
-      "expected_moe95_pp": 5.0,
+      "expected_moe95_pp": 5,
       "published_slug": null
     },
     {
@@ -23315,7 +23315,7 @@
       "overture_verified_n": 368,
       "planned_sample_n": 184,
       "expected_moe95_pp": 5.1,
-      "published_slug": null
+      "published_slug": "se211-jonkopings-lan"
     },
     {
       "geo_code": "NL125",
@@ -23971,7 +23971,7 @@
       "overture_verified_n": 321,
       "planned_sample_n": 161,
       "expected_moe95_pp": 5.5,
-      "published_slug": null
+      "published_slug": "se121-uppsala-lan"
     },
     {
       "geo_code": "IE041",
@@ -24067,7 +24067,7 @@
       "overture_verified_n": 314,
       "planned_sample_n": 157,
       "expected_moe95_pp": 5.5,
-      "published_slug": null
+      "published_slug": "se124-orebro-lan"
     },
     {
       "geo_code": "UKH16",
@@ -25075,7 +25075,7 @@
       "overture_verified_n": 274,
       "planned_sample_n": 137,
       "expected_moe95_pp": 5.9,
-      "published_slug": null
+      "published_slug": "se231-hallands-lan"
     },
     {
       "geo_code": "DEA43",
@@ -25090,7 +25090,7 @@
       "frame_size_n": 272,
       "overture_verified_n": 272,
       "planned_sample_n": 136,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25106,7 +25106,7 @@
       "frame_size_n": 272,
       "overture_verified_n": 272,
       "planned_sample_n": 136,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25122,7 +25122,7 @@
       "frame_size_n": 270,
       "overture_verified_n": 270,
       "planned_sample_n": 135,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25138,7 +25138,7 @@
       "frame_size_n": 269,
       "overture_verified_n": 269,
       "planned_sample_n": 135,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25154,8 +25154,8 @@
       "frame_size_n": 269,
       "overture_verified_n": 269,
       "planned_sample_n": 135,
-      "expected_moe95_pp": 6.0,
-      "published_slug": null
+      "expected_moe95_pp": 6,
+      "published_slug": "se125-vastmanlands-lan"
     },
     {
       "geo_code": "UKM78",
@@ -25170,7 +25170,7 @@
       "frame_size_n": 269,
       "overture_verified_n": 269,
       "planned_sample_n": 135,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25186,7 +25186,7 @@
       "frame_size_n": 268,
       "overture_verified_n": 268,
       "planned_sample_n": 134,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25202,7 +25202,7 @@
       "frame_size_n": 268,
       "overture_verified_n": 268,
       "planned_sample_n": 134,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25218,7 +25218,7 @@
       "frame_size_n": 267,
       "overture_verified_n": 267,
       "planned_sample_n": 134,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25234,7 +25234,7 @@
       "frame_size_n": 267,
       "overture_verified_n": 267,
       "planned_sample_n": 134,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25250,7 +25250,7 @@
       "frame_size_n": 267,
       "overture_verified_n": 267,
       "planned_sample_n": 134,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25266,7 +25266,7 @@
       "frame_size_n": 266,
       "overture_verified_n": 266,
       "planned_sample_n": 133,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25282,7 +25282,7 @@
       "frame_size_n": 265,
       "overture_verified_n": 265,
       "planned_sample_n": 133,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25298,7 +25298,7 @@
       "frame_size_n": 264,
       "overture_verified_n": 264,
       "planned_sample_n": 132,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25314,7 +25314,7 @@
       "frame_size_n": 264,
       "overture_verified_n": 264,
       "planned_sample_n": 132,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25330,7 +25330,7 @@
       "frame_size_n": 264,
       "overture_verified_n": 264,
       "planned_sample_n": 132,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25346,7 +25346,7 @@
       "frame_size_n": 263,
       "overture_verified_n": 263,
       "planned_sample_n": 132,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25362,7 +25362,7 @@
       "frame_size_n": 263,
       "overture_verified_n": 263,
       "planned_sample_n": 132,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25378,7 +25378,7 @@
       "frame_size_n": 263,
       "overture_verified_n": 263,
       "planned_sample_n": 132,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25394,7 +25394,7 @@
       "frame_size_n": 263,
       "overture_verified_n": 263,
       "planned_sample_n": 132,
-      "expected_moe95_pp": 6.0,
+      "expected_moe95_pp": 6,
       "published_slug": null
     },
     {
@@ -25667,7 +25667,7 @@
       "overture_verified_n": 247,
       "planned_sample_n": 124,
       "expected_moe95_pp": 6.2,
-      "published_slug": null
+      "published_slug": "se331-vasterbottens-lan"
     },
     {
       "geo_code": "FRB05",
@@ -26307,7 +26307,7 @@
       "overture_verified_n": 224,
       "planned_sample_n": 112,
       "expected_moe95_pp": 6.6,
-      "published_slug": null
+      "published_slug": "se332-norrbottens-lan"
     },
     {
       "geo_code": "UKC23",
@@ -26387,7 +26387,7 @@
       "overture_verified_n": 223,
       "planned_sample_n": 112,
       "expected_moe95_pp": 6.5,
-      "published_slug": null
+      "published_slug": "se312-dalarnas-lan"
     },
     {
       "geo_code": "BG421",
@@ -26643,7 +26643,7 @@
       "overture_verified_n": 210,
       "planned_sample_n": 105,
       "expected_moe95_pp": 6.8,
-      "published_slug": null
+      "published_slug": "se212-kronobergs-lan"
     },
     {
       "geo_code": "NO034",
@@ -26787,7 +26787,7 @@
       "overture_verified_n": 203,
       "planned_sample_n": 102,
       "expected_moe95_pp": 6.9,
-      "published_slug": null
+      "published_slug": "se213-kalmar-lan"
     },
     {
       "geo_code": "NO021",
@@ -26899,7 +26899,7 @@
       "overture_verified_n": 199,
       "planned_sample_n": 100,
       "expected_moe95_pp": 6.9,
-      "published_slug": null
+      "published_slug": "se321-vasternorrlands-lan"
     },
     {
       "geo_code": "FRK13",
@@ -26914,7 +26914,7 @@
       "frame_size_n": 197,
       "overture_verified_n": 197,
       "planned_sample_n": 99,
-      "expected_moe95_pp": 7.0,
+      "expected_moe95_pp": 7,
       "published_slug": null
     },
     {
@@ -26930,7 +26930,7 @@
       "frame_size_n": 195,
       "overture_verified_n": 195,
       "planned_sample_n": 98,
-      "expected_moe95_pp": 7.0,
+      "expected_moe95_pp": 7,
       "published_slug": null
     },
     {
@@ -26946,7 +26946,7 @@
       "frame_size_n": 195,
       "overture_verified_n": 195,
       "planned_sample_n": 98,
-      "expected_moe95_pp": 7.0,
+      "expected_moe95_pp": 7,
       "published_slug": null
     },
     {
@@ -26962,7 +26962,7 @@
       "frame_size_n": 193,
       "overture_verified_n": 193,
       "planned_sample_n": 97,
-      "expected_moe95_pp": 7.0,
+      "expected_moe95_pp": 7,
       "published_slug": null
     },
     {
@@ -26978,7 +26978,7 @@
       "frame_size_n": 193,
       "overture_verified_n": 193,
       "planned_sample_n": 97,
-      "expected_moe95_pp": 7.0,
+      "expected_moe95_pp": 7,
       "published_slug": null
     },
     {
@@ -26994,7 +26994,7 @@
       "frame_size_n": 193,
       "overture_verified_n": 193,
       "planned_sample_n": 97,
-      "expected_moe95_pp": 7.0,
+      "expected_moe95_pp": 7,
       "published_slug": null
     },
     {
@@ -27010,8 +27010,8 @@
       "frame_size_n": 193,
       "overture_verified_n": 193,
       "planned_sample_n": 97,
-      "expected_moe95_pp": 7.0,
-      "published_slug": null
+      "expected_moe95_pp": 7,
+      "published_slug": "se311-varmlands-lan"
     },
     {
       "geo_code": "DE143",
@@ -27315,7 +27315,7 @@
       "overture_verified_n": 181,
       "planned_sample_n": 91,
       "expected_moe95_pp": 7.3,
-      "published_slug": null
+      "published_slug": "se122-sodermanlands-lan"
     },
     {
       "geo_code": "UKJ34",
@@ -27971,7 +27971,7 @@
       "overture_verified_n": 164,
       "planned_sample_n": 82,
       "expected_moe95_pp": 7.7,
-      "published_slug": null
+      "published_slug": "se313-gavleborgs-lan"
     },
     {
       "geo_code": "SI034",
@@ -28482,7 +28482,7 @@
       "frame_size_n": 152,
       "overture_verified_n": 152,
       "planned_sample_n": 76,
-      "expected_moe95_pp": 8.0,
+      "expected_moe95_pp": 8,
       "published_slug": null
     },
     {
@@ -28498,7 +28498,7 @@
       "frame_size_n": 152,
       "overture_verified_n": 152,
       "planned_sample_n": 76,
-      "expected_moe95_pp": 8.0,
+      "expected_moe95_pp": 8,
       "published_slug": null
     },
     {
@@ -28514,7 +28514,7 @@
       "frame_size_n": 152,
       "overture_verified_n": 152,
       "planned_sample_n": 76,
-      "expected_moe95_pp": 8.0,
+      "expected_moe95_pp": 8,
       "published_slug": null
     },
     {
@@ -28562,7 +28562,7 @@
       "frame_size_n": 150,
       "overture_verified_n": 150,
       "planned_sample_n": 75,
-      "expected_moe95_pp": 8.0,
+      "expected_moe95_pp": 8,
       "published_slug": null
     },
     {
@@ -28578,7 +28578,7 @@
       "frame_size_n": 150,
       "overture_verified_n": 150,
       "planned_sample_n": 75,
-      "expected_moe95_pp": 8.0,
+      "expected_moe95_pp": 8,
       "published_slug": null
     },
     {
@@ -28594,7 +28594,7 @@
       "frame_size_n": 149,
       "overture_verified_n": 149,
       "planned_sample_n": 75,
-      "expected_moe95_pp": 8.0,
+      "expected_moe95_pp": 8,
       "published_slug": null
     },
     {
@@ -28610,7 +28610,7 @@
       "frame_size_n": 149,
       "overture_verified_n": 149,
       "planned_sample_n": 75,
-      "expected_moe95_pp": 8.0,
+      "expected_moe95_pp": 8,
       "published_slug": null
     },
     {
@@ -28626,7 +28626,7 @@
       "frame_size_n": 149,
       "overture_verified_n": 149,
       "planned_sample_n": 75,
-      "expected_moe95_pp": 8.0,
+      "expected_moe95_pp": 8,
       "published_slug": null
     },
     {
@@ -28642,7 +28642,7 @@
       "frame_size_n": 149,
       "overture_verified_n": 149,
       "planned_sample_n": 75,
-      "expected_moe95_pp": 8.0,
+      "expected_moe95_pp": 8,
       "published_slug": null
     },
     {
@@ -28658,7 +28658,7 @@
       "frame_size_n": 149,
       "overture_verified_n": 149,
       "planned_sample_n": 75,
-      "expected_moe95_pp": 8.0,
+      "expected_moe95_pp": 8,
       "published_slug": null
     },
     {
@@ -30162,7 +30162,7 @@
       "frame_size_n": 120,
       "overture_verified_n": 120,
       "planned_sample_n": 60,
-      "expected_moe95_pp": 9.0,
+      "expected_moe95_pp": 9,
       "published_slug": null
     },
     {
@@ -30178,7 +30178,7 @@
       "frame_size_n": 120,
       "overture_verified_n": 120,
       "planned_sample_n": 60,
-      "expected_moe95_pp": 9.0,
+      "expected_moe95_pp": 9,
       "published_slug": null
     },
     {
@@ -30322,7 +30322,7 @@
       "frame_size_n": 117,
       "overture_verified_n": 117,
       "planned_sample_n": 59,
-      "expected_moe95_pp": 9.0,
+      "expected_moe95_pp": 9,
       "published_slug": null
     },
     {
@@ -30338,7 +30338,7 @@
       "frame_size_n": 117,
       "overture_verified_n": 117,
       "planned_sample_n": 59,
-      "expected_moe95_pp": 9.0,
+      "expected_moe95_pp": 9,
       "published_slug": null
     },
     {
@@ -31554,7 +31554,7 @@
       "frame_size_n": 98,
       "overture_verified_n": 98,
       "planned_sample_n": 49,
-      "expected_moe95_pp": 10.0,
+      "expected_moe95_pp": 10,
       "published_slug": null
     },
     {
@@ -31570,7 +31570,7 @@
       "frame_size_n": 98,
       "overture_verified_n": 98,
       "planned_sample_n": 49,
-      "expected_moe95_pp": 10.0,
+      "expected_moe95_pp": 10,
       "published_slug": null
     },
     {
@@ -31586,7 +31586,7 @@
       "frame_size_n": 98,
       "overture_verified_n": 98,
       "planned_sample_n": 49,
-      "expected_moe95_pp": 10.0,
+      "expected_moe95_pp": 10,
       "published_slug": null
     },
     {
@@ -31730,7 +31730,7 @@
       "frame_size_n": 95,
       "overture_verified_n": 95,
       "planned_sample_n": 48,
-      "expected_moe95_pp": 10.0,
+      "expected_moe95_pp": 10,
       "published_slug": null
     },
     {
@@ -31746,7 +31746,7 @@
       "frame_size_n": 95,
       "overture_verified_n": 95,
       "planned_sample_n": 48,
-      "expected_moe95_pp": 10.0,
+      "expected_moe95_pp": 10,
       "published_slug": null
     },
     {
@@ -31762,7 +31762,7 @@
       "frame_size_n": 95,
       "overture_verified_n": 95,
       "planned_sample_n": 48,
-      "expected_moe95_pp": 10.0,
+      "expected_moe95_pp": 10,
       "published_slug": null
     },
     {
@@ -31778,7 +31778,7 @@
       "frame_size_n": 95,
       "overture_verified_n": 95,
       "planned_sample_n": 48,
-      "expected_moe95_pp": 10.0,
+      "expected_moe95_pp": 10,
       "published_slug": null
     },
     {
@@ -31794,7 +31794,7 @@
       "frame_size_n": 95,
       "overture_verified_n": 95,
       "planned_sample_n": 48,
-      "expected_moe95_pp": 10.0,
+      "expected_moe95_pp": 10,
       "published_slug": null
     },
     {
@@ -31810,7 +31810,7 @@
       "frame_size_n": 95,
       "overture_verified_n": 95,
       "planned_sample_n": 48,
-      "expected_moe95_pp": 10.0,
+      "expected_moe95_pp": 10,
       "published_slug": null
     },
     {
@@ -31826,7 +31826,7 @@
       "frame_size_n": 95,
       "overture_verified_n": 95,
       "planned_sample_n": 48,
-      "expected_moe95_pp": 10.0,
+      "expected_moe95_pp": 10,
       "published_slug": null
     },
     {
@@ -31842,7 +31842,7 @@
       "frame_size_n": 95,
       "overture_verified_n": 95,
       "planned_sample_n": 48,
-      "expected_moe95_pp": 10.0,
+      "expected_moe95_pp": 10,
       "published_slug": null
     },
     {
@@ -32339,7 +32339,7 @@
       "overture_verified_n": 84,
       "planned_sample_n": 42,
       "expected_moe95_pp": 10.8,
-      "published_slug": null
+      "published_slug": "se221-blekinge-lan"
     },
     {
       "geo_code": "DE119",
@@ -32562,7 +32562,7 @@
       "frame_size_n": 80,
       "overture_verified_n": 80,
       "planned_sample_n": 40,
-      "expected_moe95_pp": 11.0,
+      "expected_moe95_pp": 11,
       "published_slug": null
     },
     {
@@ -32578,7 +32578,7 @@
       "frame_size_n": 80,
       "overture_verified_n": 80,
       "planned_sample_n": 40,
-      "expected_moe95_pp": 11.0,
+      "expected_moe95_pp": 11,
       "published_slug": null
     },
     {
@@ -32594,7 +32594,7 @@
       "frame_size_n": 79,
       "overture_verified_n": 79,
       "planned_sample_n": 40,
-      "expected_moe95_pp": 11.0,
+      "expected_moe95_pp": 11,
       "published_slug": null
     },
     {
@@ -33218,7 +33218,7 @@
       "frame_size_n": 68,
       "overture_verified_n": 68,
       "planned_sample_n": 34,
-      "expected_moe95_pp": 12.0,
+      "expected_moe95_pp": 12,
       "published_slug": null
     },
     {
@@ -33234,7 +33234,7 @@
       "frame_size_n": 68,
       "overture_verified_n": 68,
       "planned_sample_n": 34,
-      "expected_moe95_pp": 12.0,
+      "expected_moe95_pp": 12,
       "published_slug": null
     },
     {
@@ -33250,7 +33250,7 @@
       "frame_size_n": 68,
       "overture_verified_n": 68,
       "planned_sample_n": 34,
-      "expected_moe95_pp": 12.0,
+      "expected_moe95_pp": 12,
       "published_slug": null
     },
     {
@@ -33266,7 +33266,7 @@
       "frame_size_n": 68,
       "overture_verified_n": 68,
       "planned_sample_n": 34,
-      "expected_moe95_pp": 12.0,
+      "expected_moe95_pp": 12,
       "published_slug": null
     },
     {
@@ -33282,7 +33282,7 @@
       "frame_size_n": 68,
       "overture_verified_n": 68,
       "planned_sample_n": 34,
-      "expected_moe95_pp": 12.0,
+      "expected_moe95_pp": 12,
       "published_slug": null
     },
     {

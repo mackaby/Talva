@@ -28,27 +28,27 @@ describe("PQC visitor region matching", () => {
     }
   });
 
-  it("matches a Texas network location to Central Texas rather than another US region", () => {
+  it("matches a Skåne ISO region code directly to Skåne län", () => {
     const match = matchPqcRegion(
-      location({ countryCode: "us", regionCode: "tx" }),
+      location({ countryCode: "se", regionCode: "m" }),
       pqcRegions,
     );
-    expect(match?.region.slug).toBe("us-texas");
+    expect(match?.region.slug).toBe("se224-skane-lan");
     expect(match?.basis).toBe("region");
   });
 
-  it("uses coordinates to find the closest published region within the same country", () => {
+  it("uses coordinates to find the closest published region within Sweden", () => {
     const match = matchPqcRegion(
-      location({ countryCode: "US", latitude: 47.61, longitude: -122.33 }),
+      location({ countryCode: "SE", latitude: 55.605, longitude: 13.003 }),
       pqcRegions,
     );
-    expect(match?.region.slug).toBe("us-washington");
+    expect(match?.region.slug).toBe("se224-skane-lan");
     expect(match?.basis).toBe("nearest");
   });
 
   it("uses the national Swedish report when no subnational location is available", () => {
     const match = matchPqcRegion(location({ countryCode: "SE" }), pqcRegions);
-    expect(match?.region.slug).toBe("sweden-national");
+    expect(match?.region.slug).toBe("se-sweden");
     expect(match?.basis).toBe("country");
   });
 

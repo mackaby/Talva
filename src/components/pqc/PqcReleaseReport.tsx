@@ -489,7 +489,33 @@ export function PqcReleaseReport({
                     {formatDecimalPct(weighted.ci95_upper_pct, locale)}]
                   </p>
                 )}
-                {op && <p>{ui.note}</p>}
+                {sm.operationalClusterEstimate ? (
+                  <p>
+                    {locale === "sv"
+                      ? "Klusterrobust skattning för onlinetjänster"
+                      : locale === "de"
+                        ? "Clusterrobuste Schätzung für Onlinedienste"
+                        : "Cluster-robust operational estimate"}{" "}
+                    ·{" "}
+                    {formatDecimalPct(
+                      sm.operationalClusterEstimate.weighted_not_ready_pct,
+                      locale,
+                    )}{" "}
+                    · 95% [
+                    {formatDecimalPct(
+                      sm.operationalClusterEstimate.ci95_lower_pct,
+                      locale,
+                    )}{" "}
+                    –{" "}
+                    {formatDecimalPct(
+                      sm.operationalClusterEstimate.ci95_upper_pct,
+                      locale,
+                    )}
+                    ]
+                  </p>
+                ) : (
+                  op && <p>{ui.note}</p>
+                )}
               </div>
             ) : (
               <p>{ui.noInterval}</p>

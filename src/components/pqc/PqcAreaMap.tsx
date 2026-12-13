@@ -256,7 +256,13 @@ export function PqcAreaMap({
     [regions],
   );
   const shown = useMemo(
-    () => published.filter((r) => (pqcRegionGeography[r.slug]?.countryCodes.includes("US") ?? false) === (view === "us")),
+    () =>
+      published.filter(
+        (r) =>
+          (r.geography?.countryCodes.includes("US") ??
+            pqcRegionGeography[r.slug]?.countryCodes.includes("US") ??
+            r.continent === "north-america") === (view === "us"),
+      ),
     [published, view],
   );
   const hoverArea = hover ? areas?.find((a) => a.code === hover) : undefined;

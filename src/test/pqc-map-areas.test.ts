@@ -1,11 +1,16 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { pqcRegions } from "@/content/pqc-index";
+import { pqcRegions, type PqcRegionRecord } from "@/content/pqc-index";
 import { pqcUsMetros, pqcUsRegions } from "@/content/pqc-us-areas";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
-import { areaChain, areaReportBlueStrength, pqcReportAreas, reportsForArea } from "@/lib/pqc-map-areas";
+import {
+  areaChain,
+  areaReportBlueStrength,
+  pqcReportAreas,
+  reportsForArea,
+} from "@/lib/pqc-map-areas";
 
 const slugs = (list: { slug: string }[]) => list.map((r) => r.slug).sort();
 
@@ -22,75 +27,81 @@ describe("PQC map areas", () => {
       .toEqual(pqcUsMetros.map((area) => area.code).sort());
     for (const area of areas.features) expect(area.geometry).not.toBeNull();
   });
+
   it("uses official county membership rather than approximate major-city groupings", () => {
     const la = pqcUsMetros.find((area) => area.code === "US-M-31080");
     expect(la?.counties).toEqual(["06037", "06059"]);
-    expect(areaChain("US-M-43620")).toContain("US-SD"); // Sioux Falls metropolitan
-    expect(areaChain("US-M-10380")).toEqual(["US-M-10380"]); // Aguadilla, PR is off the map
-    expect(areaChain("US-M-35620")).toContain("US-NJ"); // Cross-state New York metro
+    expect(areaChain("US-M-43620")).toContain("US-SD");
+    expect(areaChain("US-M-10380")).toEqual(["US-M-10380"]);
+    expect(areaChain("US-M-35620")).toContain("US-NJ");
   });
+
   it("keeps an exact state report fully blue and fades it at metro and county levels", () => {
-    const strength = (code: string) => areaReportBlueStrength(code, reportsForArea(code, pqcRegions));
+    const syntheticTx: PqcRegionRecord = {
+      ...pqcRegions[0]!,
+      slug: "us-tx-texas",
+      mapCodes: ["US-TX"],
+    };
+    const strength = (code: string) =>
+      areaReportBlueStrength(code, reportsForArea(code, [syntheticTx]));
     expect(strength("US-TX")).toBe(1);
     expect(strength("US-M-26420")).toBeCloseTo(0.7);
     expect(strength("US-C-48201")).toBeCloseTo(0.49);
-    // A county outside the metro catalog is still two geographic levels below a state.
     expect(strength("US-C-48001")).toBeCloseTo(0.49);
   });
-  it("fades European covering reports for every NUTS level and prefers an exact local report", () => {
-    const strength = (code: string) => areaReportBlueStrength(code, reportsForArea(code, pqcRegions));
+
+  it("fades covering reports for suppressed small leaves (Gotland/Jämtland) while keeping exact counties full blue", () => {
+    const strength = (code: string) =>
+      areaReportBlueStrength(code, reportsForArea(code, pqcRegions));
     expect(strength("SE")).toBe(1);
-    expect(strength("SE1")).toBeCloseTo(0.7);
-    expect(strength("SE11")).toBeCloseTo(0.49);
-    expect(strength("SE110")).toBeCloseTo(0.343);
+    expect(strength("SE1")).toBe(1);
+    expect(strength("SE11")).toBe(1);
+    expect(strength("SE110")).toBe(1);
     expect(strength("SE224")).toBe(1);
+    // Gotland (SE214) and Jämtland (SE322) are suppressed standalone (<50 sampled) and inherit from NUTS 2 (0.7)
+    expect(strength("SE214")).toBeCloseTo(0.7);
+    expect(strength("SE322")).toBeCloseTo(0.7);
     expect(strength("FR10")).toBe(0);
   });
+
   it("maps every published report to at least one map area", () => {
-    for (const r of pqcRegions) expect(pqcReportAreas[r.slug]?.length ?? 0).toBeGreaterThan(0);
+    for (const r of pqcRegions) {
+      expect(pqcReportAreas[r.slug]?.length ?? 0, r.slug).toBeGreaterThan(0);
+    }
   });
-  it("opens Skåne directly and lists it inside Sweden's wider areas", () => {
-    expect(slugs(reportsForArea("SE224", pqcRegions).exact)).toEqual(["skane-oresund"]);
-    expect(slugs(reportsForArea("SE224", pqcRegions).covering)).toEqual(["sweden-national"]);
-    expect(slugs(reportsForArea("SE", pqcRegions).exact)).toEqual(["sweden-national"]);
-    expect(slugs(reportsForArea("SE", pqcRegions).inside)).toEqual(["skane-oresund"]);
+
+  it("opens Skåne directly and links it to its NUTS-2, NUTS-1 and national covering reports", () => {
+    expect(slugs(reportsForArea("SE224", pqcRegions).exact)).toEqual(["se224-skane-lan"]);
+    expect(slugs(reportsForArea("SE224", pqcRegions).covering)).toEqual([
+      "se-sweden",
+      "se2-sodra-sverige",
+      "se22-sydsverige",
+    ]);
+    expect(slugs(reportsForArea("SE", pqcRegions).exact)).toEqual(["se-sweden"]);
+    expect(reportsForArea("SE", pqcRegions).inside).toHaveLength(30);
+    // Gotland has no standalone report but is covered by SE21, SE2 and SE
+    expect(reportsForArea("SE214", pqcRegions).exact).toHaveLength(0);
+    expect(slugs(reportsForArea("SE214", pqcRegions).covering)).toEqual([
+      "se-sweden",
+      "se2-sodra-sverige",
+      "se21-smaland-med-oarna",
+    ]);
   });
+
   it("offers a request for an area with no report", () => {
     const r = reportsForArea("FR10", pqcRegions);
     expect(r.exact.length + r.covering.length + r.inside.length).toBe(0);
   });
-  it("matches US states only to their own report", () => {
-    expect(slugs(reportsForArea("US-TX", pqcRegions).exact)).toEqual(["us-texas"]);
-    expect(reportsForArea("US-CA", pqcRegions).exact).toHaveLength(0);
-  });
-  it("puts a county inside its metro area and state", () => {
+
+  it("nests US states, metros, counties and European NUTS codes cleanly", () => {
     expect(areaChain("US-C-06075")).toEqual(["US-C-06075", "US-M-41860", "US-CA", "US-DIV-PA", "US-REG-W", "US"]);
     expect(areaChain("US-M-41860")).toEqual(["US-M-41860", "US-CA", "US-DIV-PA", "US-REG-W", "US"]);
-    expect(slugs(reportsForArea("US-C-48201", pqcRegions).covering)).toEqual(["us-texas"]);
-  });
-  it("shows a metro area as covered by its state's report", () => {
-    expect(slugs(reportsForArea("US-M-41860", pqcRegions).exact)).toHaveLength(0);
-    expect(slugs(reportsForArea("US-M-41860", pqcRegions).covering)).toHaveLength(0);
-    expect(slugs(reportsForArea("US-M-26420", pqcRegions).covering)).toEqual(["us-texas"]);
-    expect(slugs(reportsForArea("US-M-42660", pqcRegions).covering)).toEqual(["us-washington"]);
-  });
-  it("nests a state inside its division, region and country", () => {
     expect(areaChain("US-TX")).toEqual(["US-TX", "US-DIV-WSC", "US-REG-S", "US"]);
     expect(areaChain("US-DIV-WSC")).toEqual(["US-DIV-WSC", "US-REG-S", "US"]);
     expect(areaChain("US-REG-W")).toEqual(["US-REG-W", "US"]);
     expect(areaChain("SE224")).toEqual(["SE224", "SE22", "SE2", "SE"]);
   });
-  it("lists state reports inside the wider US areas that contain them", () => {
-    expect(slugs(reportsForArea("US-DIV-WSC", pqcRegions).exact)).toHaveLength(0);
-    expect(slugs(reportsForArea("US-DIV-WSC", pqcRegions).inside)).toEqual(["us-texas"]);
-    expect(slugs(reportsForArea("US-DIV-MO", pqcRegions).inside)).toEqual(["us-colorado"]);
-    expect(slugs(reportsForArea("US-REG-W", pqcRegions).inside)).toEqual(["us-colorado", "us-washington"]);
-    expect(reportsForArea("US-REG-W", pqcRegions).inside.some((r) => r.slug === "us-texas")).toBe(false);
-  });
-  it("lists every US report inside the country area", () => {
-    const usReports = Object.keys(pqcReportAreas).filter((s) => s.startsWith("us-"));
-    expect(slugs(reportsForArea("US", pqcRegions).inside)).toEqual(usReports.sort());
-  });
+
   it("ships US boundaries at all four levels", () => {
     const topo = JSON.parse(
       readFileSync(resolve(__dirname, "../../public/pqc-index/geo/us-areas.topo.json"), "utf8"),

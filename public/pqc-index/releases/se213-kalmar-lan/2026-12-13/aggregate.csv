@@ -1,0 +1,11 @@
+# Source: Talva Research. In a Talva Research stratified probability study measured on 13 December 2026, 44 of 73 operational endpoints (60.3%) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.
+release_id,region,measurement_date,sampling_method,layer,segment,sampled,reachable,hybrid_pqc,not_hybrid_pqc,not_hybrid_pqc_pct,ci95_lower_pct,ci95_upper_pct,source,permanent_url
+se213-kalmar-lan/2026-12-13,Kalmar län,2026-12-13,stratified_probability,public_homepages,All sampled organizations' reachable homepages,122,119,71,48,40.2,35.7,45.6,Talva Research,https://talva.dev/pqc-index/se213-kalmar-lan/2026-12-13/en
+se213-kalmar-lan/2026-12-13,Kalmar län,2026-12-13,stratified_probability,operational_endpoints,All sampled reachable operational endpoints,73,73,29,44,60.3,48.8,70.7,Talva Research,https://talva.dev/pqc-index/se213-kalmar-lan/2026-12-13/en
+se213-kalmar-lan/2026-12-13,Kalmar län,2026-12-13,stratified_probability,public_homepages,Size: sme,98,97,57,40,41.2,,,Talva Research,https://talva.dev/pqc-index/se213-kalmar-lan/2026-12-13/en
+se213-kalmar-lan/2026-12-13,Kalmar län,2026-12-13,stratified_probability,operational_endpoints,Size: sme,54,54,24,30,55.6,,,Talva Research,https://talva.dev/pqc-index/se213-kalmar-lan/2026-12-13/en
+se213-kalmar-lan/2026-12-13,Kalmar län,2026-12-13,stratified_probability,public_homepages,Size: public,19,17,10,7,41.2,,,Talva Research,https://talva.dev/pqc-index/se213-kalmar-lan/2026-12-13/en
+se213-kalmar-lan/2026-12-13,Kalmar län,2026-12-13,stratified_probability,operational_endpoints,System: Portals & E-Services,16,16,4,12,75,,,Talva Research,https://talva.dev/pqc-index/se213-kalmar-lan/2026-12-13/en
+se213-kalmar-lan/2026-12-13,Kalmar län,2026-12-13,stratified_probability,operational_endpoints,System: Webmail & Exchange,29,29,12,17,58.6,,,Talva Research,https://talva.dev/pqc-index/se213-kalmar-lan/2026-12-13/en
+se213-kalmar-lan/2026-12-13,Kalmar län,2026-12-13,stratified_probability,public_homepages,Sector: Tech & Industry,90,90,53,37,41.1,,,Talva Research,https://talva.dev/pqc-index/se213-kalmar-lan/2026-12-13/en
+se213-kalmar-lan/2026-12-13,Kalmar län,2026-12-13,stratified_probability,operational_endpoints,Sector: Tech & Industry,59,59,26,33,55.9,,,Talva Research,https://talva.dev/pqc-index/se213-kalmar-lan/2026-12-13/en

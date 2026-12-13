@@ -1,26 +1,22 @@
-import type { PqcRegionRecord } from "@/content/pqc-index";
+import { pqcRegions, type PqcRegionRecord } from "@/content/pqc-index";
 import { pqcUsAreaChain } from "@/content/pqc-us-areas";
 
 export { US_STATE_CODES } from "@/content/pqc-us-areas";
 
 /**
  * Which map areas each published report covers. Europe uses NUTS 2016 codes
- * (prefix hierarchy: SE → SE2 → SE22 → SE224); the US uses ISO 3166-2 codes.
+ * (prefix hierarchy: SE → SE2 → SE22 → SE224); the US uses ISO 3166-2 and CBSA codes.
+ * Derived directly from each published region's `mapCodes` / `samplingMetadata.geoCode`.
  */
-export const pqcReportAreas: Record<string, string[]> = {
-  "skane-oresund": ["SE224", "DK01"],
-  "sweden-national": ["SE"],
-  "uk-scotland": ["UKM"],
-  "de-munich": ["DE2"],
-  "us-massachusetts": ["US-MA"],
-  "us-colorado": ["US-CO"],
-  "us-maryland": ["US-MD"],
-  "us-washington": ["US-WA"],
-  "us-florida": ["US-FL"],
-  "us-illinois": ["US-IL"],
-  "us-new-york": ["US-NY"],
-  "us-texas": ["US-TX"],
-};
+export function reportMapAreas(region: PqcRegionRecord): string[] {
+  if (region.mapCodes && region.mapCodes.length > 0) return region.mapCodes;
+  const code = region.samplingMetadata?.geoCode;
+  return code ? [code] : [];
+}
+
+export const pqcReportAreas: Record<string, string[]> = Object.fromEntries(
+  pqcRegions.map((region) => [region.slug, reportMapAreas(region)]),
+);
 
 export interface AreaReports {
   /** Reports measured for exactly this area. */
@@ -50,7 +46,7 @@ export function reportsForArea(code: string, regions: PqcRegionRecord[]): AreaRe
   const chain = areaChain(code);
   for (const region of regions) {
     let kind: keyof AreaReports | null = null;
-    for (const area of pqcReportAreas[region.slug] ?? []) {
+    for (const area of reportMapAreas(region)) {
       if (area === code) kind = "exact";
       else if (!kind && chain.includes(area)) kind = "covering";
       else if (!kind && areaChain(area).includes(code)) kind = "inside";
@@ -75,7 +71,7 @@ export function areaReportBlueStrength(code: string, reports: AreaReports): numb
   if (reports.exact.length) return 1;
   const chain = areaChain(code);
   const strengths = reports.covering.flatMap((report) =>
-    (pqcReportAreas[report.slug] ?? [])
+    reportMapAreas(report)
       .filter((area) => chain.includes(area))
       .map((area) => 0.7 ** Math.max(0, mapAreaLevel(code) - mapAreaLevel(area))),
   );

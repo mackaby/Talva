@@ -598,6 +598,34 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
     );
   });
 
+  it.each([
+    [
+      "sv",
+      "Om ni vill ha med en kort faktaruta om Talva i artikeln får ni gärna använda texten nedan.",
+      "Om Talva",
+    ],
+    [
+      "en",
+      "If you’d like to include a short fact box about Talva in your article, feel free to use the text below.",
+      "About Talva",
+    ],
+    [
+      "de",
+      "Wenn Sie in Ihrem Artikel einen kurzen Infokasten über Talva aufnehmen möchten, können Sie dafür gern den folgenden Text verwenden.",
+      "Über Talva",
+    ],
+  ] as const)(
+    "offers optional, reusable publisher copy after the dated citation in %s",
+    (locale, invitation, heading) => {
+      const release = requiredRelease("se224-skane-lan");
+      const md = buildPqcReleaseAiMarkdown(release, locale);
+      const credit = getPqcReleaseFinding(release, locale).sourceCredit;
+      expect(md).toContain(
+        `[${credit}](${pqcReleaseUrl(release, locale)})\n\n${invitation}\n\n> **${heading}**\n>\n> ${TALVA_ABOUT[locale]}`,
+      );
+    },
+  );
+
   it("generates localized AI Markdown dossiers byte-for-byte for every release and links them in llms.txt", () => {
     for (const release of pqcReleases) {
       for (const locale of release.region.locales) {

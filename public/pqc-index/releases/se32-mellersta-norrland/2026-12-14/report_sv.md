@@ -109,6 +109,8 @@ Föreslagen källhänvisning vid citering:
 
 [Källa: Talva Research, Postkvantindex för Mellersta Norrland — 2026-12-14.](https://talva.dev/pqc-index/se32-mellersta-norrland/2026-12-14)
 
+Om ni vill ha med en kort faktaruta om Talva i artikeln får ni gärna använda texten nedan.
+
 > **Om Talva**
 >
 > Talva utvecklar en plattform för AI-applikationer med stöd för postkvantkryptering. Företagets forskningsprogram Talva Research står bakom Postkvantindex.

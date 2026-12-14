@@ -42,9 +42,9 @@ const rawGeoCatalog = readFileSync(
 );
 
 describe("PQC Readiness Index dataset & privacy", () => {
-  it("loads all 31 verified Sweden v2 regional editions with strict partial sampling & aggregate-only verification", () => {
+  it("loads all 33 verified Sweden v4 regional editions with strict partial sampling & aggregate-only verification", () => {
     expect(pqcDatasetMeta.aggregateOnlyVerified).toBe(true);
-    expect(pqcRegions).toHaveLength(31);
+    expect(pqcRegions).toHaveLength(33);
     expect(pqcGlobalStats.totalHomepages).toBeGreaterThan(10_000);
     for (const r of pqcRegions) {
       expect(r.samplingMetadata.samplingMethod).toBe("stratified_probability");
@@ -79,14 +79,14 @@ describe("PQC Readiness Index dataset & privacy", () => {
     expect(skane?.samplingMetadata.sampledN).toBe(500);
     expect(skane?.summary.reachable).toBeGreaterThanOrEqual(450);
     expect(skane?.operationalSummary?.reachable).toBeGreaterThanOrEqual(200);
-    expect(skane?.tiers).toHaveLength(3);
+    expect(skane?.tiers).toHaveLength(2);
     expect(skane?.operationalCategories).toHaveLength(5);
 
     const varmland = getPqcRegion("se311-varmlands-lan");
     expect(varmland).toBeDefined();
-    expect(varmland?.samplingMetadata.sampledN).toBe(107);
-    expect(varmland?.samplingMetadata.frameSizeN).toBe(154);
-    expect(varmland?.samplingMetadata.suppressedBreakdowns?.tiers).toBe(2);
+    expect(varmland?.samplingMetadata.sampledN).toBe(500);
+    expect(varmland?.samplingMetadata.frameSizeN).toBe(988);
+    expect(varmland?.samplingMetadata.suppressedBreakdowns?.tiers).toBe(1);
 
     for (const region of pqcRegions) {
       for (const locale of region.locales) {

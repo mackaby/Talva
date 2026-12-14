@@ -82,7 +82,7 @@ describe("PQC map areas", () => {
     expect(strength("US-C-48001")).toBeCloseTo(0.49);
   });
 
-  it("fades covering reports for suppressed small leaves (Gotland/Jämtland) while keeping exact counties full blue", () => {
+  it("keeps all 21 published Swedish counties full blue while leaving uncovered areas unshaded", () => {
     const strength = (code: string) =>
       areaReportBlueStrength(code, reportsForArea(code, pqcRegions));
     expect(strength("SE")).toBe(1);
@@ -90,9 +90,9 @@ describe("PQC map areas", () => {
     expect(strength("SE11")).toBe(1);
     expect(strength("SE110")).toBe(1);
     expect(strength("SE224")).toBe(1);
-    // Gotland (SE214) and Jämtland (SE322) are suppressed standalone (<50 sampled) and inherit from NUTS 2 (0.7)
-    expect(strength("SE214")).toBeCloseTo(0.7);
-    expect(strength("SE322")).toBeCloseTo(0.7);
+    // Gotland (SE214) and Jämtland (SE322) now reach standalone publication in v4 (full blue = 1)
+    expect(strength("SE214")).toBe(1);
+    expect(strength("SE322")).toBe(1);
     expect(strength("FR10")).toBe(0);
   });
 
@@ -110,9 +110,11 @@ describe("PQC map areas", () => {
       "se22-sydsverige",
     ]);
     expect(slugs(reportsForArea("SE", pqcRegions).exact)).toEqual(["se-sweden"]);
-    expect(reportsForArea("SE", pqcRegions).inside).toHaveLength(30);
-    // Gotland has no standalone report but is covered by SE21, SE2 and SE
-    expect(reportsForArea("SE214", pqcRegions).exact).toHaveLength(0);
+    expect(reportsForArea("SE", pqcRegions).inside).toHaveLength(32);
+    // Gotland now has its own standalone county report plus SE21, SE2 and SE covering reports
+    expect(slugs(reportsForArea("SE214", pqcRegions).exact)).toEqual([
+      "se214-gotlands-lan",
+    ]);
     expect(slugs(reportsForArea("SE214", pqcRegions).covering)).toEqual([
       "se-sweden",
       "se2-sodra-sverige",

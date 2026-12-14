@@ -59,6 +59,7 @@
   <url><loc>https://talva.dev/pqc-index/se211-jonkopings-lan</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/se212-kronobergs-lan</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/se213-kalmar-lan</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://talva.dev/pqc-index/se214-gotlands-lan</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/se22-sydsverige</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/se221-blekinge-lan</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/se224-skane-lan</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -72,6 +73,7 @@
   <url><loc>https://talva.dev/pqc-index/se313-gavleborgs-lan</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/se32-mellersta-norrland</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/se321-vasternorrlands-lan</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://talva.dev/pqc-index/se322-jamtlands-lan</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/se33-ovre-norrland</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/se331-vasterbottens-lan</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://talva.dev/pqc-index/se332-norrbottens-lan</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -105,6 +107,8 @@
   <url><loc>https://talva.dev/pqc-index/se212-kronobergs-lan/2026-12-14/en</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://talva.dev/pqc-index/se213-kalmar-lan/2026-12-14</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://talva.dev/pqc-index/se213-kalmar-lan/2026-12-14/en</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/se214-gotlands-lan/2026-12-14</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/se214-gotlands-lan/2026-12-14/en</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://talva.dev/pqc-index/se22-sydsverige/2026-12-14</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://talva.dev/pqc-index/se22-sydsverige/2026-12-14/en</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://talva.dev/pqc-index/se221-blekinge-lan/2026-12-14</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
@@ -131,6 +135,8 @@
   <url><loc>https://talva.dev/pqc-index/se32-mellersta-norrland/2026-12-14/en</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://talva.dev/pqc-index/se321-vasternorrlands-lan/2026-12-14</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://talva.dev/pqc-index/se321-vasternorrlands-lan/2026-12-14/en</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/se322-jamtlands-lan/2026-12-14</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://talva.dev/pqc-index/se322-jamtlands-lan/2026-12-14/en</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://talva.dev/pqc-index/se33-ovre-norrland/2026-12-14</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://talva.dev/pqc-index/se33-ovre-norrland/2026-12-14/en</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://talva.dev/pqc-index/se331-vasterbottens-lan/2026-12-14</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>

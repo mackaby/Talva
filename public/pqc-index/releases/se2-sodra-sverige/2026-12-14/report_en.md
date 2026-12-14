@@ -5,8 +5,8 @@
 ## Metadata & Sources
 - **Region:** Södra Sverige (`SE2`, `se2-sodra-sverige`)
 - **Release ID:** `se2-sodra-sverige/2026-12-14`
-- **Measurement date:** 14 December 2026 (`2026-12-14T09:31:23Z`)
-- **Methodology:** v3 (stratified_probability)
+- **Measurement date:** 14 December 2026 (`2026-12-14T20:37:53Z`)
+- **Methodology:** v4 (stratified_probability)
 - **Report URL:** https://talva.dev/pqc-index/se2-sodra-sverige/2026-12-14/en
 - **Markdown edition:** https://talva.dev/pqc-index/releases/se2-sodra-sverige/2026-12-14/report_en.md
 - **Aggregate CSV:** https://talva.dev/pqc-index/releases/se2-sodra-sverige/2026-12-14/aggregate.csv
@@ -17,82 +17,80 @@
 
 ## Headline Results (both with and without hybrid ML-KEM)
 
-Talva Research tested connections in Södra Sverige on 14 December 2026. In the sample, 607 of 994 online services did not use hybrid ML-KEM for post-quantum protection. The weighted estimate for the region is 59.8%.
+Talva Research tested connections in Södra Sverige on 14 December 2026. In the sample, 881 of 1,453 online services did not use hybrid ML-KEM for post-quantum protection. The weighted estimate for the region is 58.6%.
 
-**Scope note:** The online-services metric specifically measures **organization-hosted services on the organization's own domain** (discovered across 562 of 1,688 organizations with reachable homepages), not third-party SaaS domains (such as Microsoft 365 or Google Workspace).
+**Scope note:** The online-services metric specifically measures **organization-hosted services on the organization's own domain** (discovered across 863 of 3,241 organizations with reachable homepages), not third-party SaaS domains (such as Microsoft 365 or Google Workspace).
 
-- **Public homepages** (weighted estimate): **60.5%** with hybrid ML-KEM / **39.5%** without hybrid ML-KEM. Observed in sample: 1,009 with hybrid ML-KEM, 562 classical TLS 1.3 (32.9%), 117 legacy TLS ≤ 1.2 (6.6%) out of 1,688 reachable homepages (1,727 sampled; 39 unreachable).
-- **Online services (organization-hosted subdomains)** (weighted estimate): **40.2%** with hybrid ML-KEM / **59.8%** without hybrid ML-KEM. Observed in sample: 387 with hybrid ML-KEM, 411 classical TLS 1.3 (41.0%), 196 legacy TLS ≤ 1.2 (18.8%) across 994 reachable organization-hosted endpoints linked to 562 sampled organizations.
-- **Dual-layer gap (online services minus homepages):** +20.3 percentage points higher share without hybrid ML-KEM on organization-hosted services than on public homepages.
+- **Public homepages** (weighted estimate): **54.1%** with hybrid ML-KEM / **45.9%** without hybrid ML-KEM. Observed in sample: 1,777 with hybrid ML-KEM, 1,286 classical TLS 1.3 (40.6%), 178 legacy TLS ≤ 1.2 (5.3%) out of 3,241 reachable homepages (3,526 sampled; 285 unreachable).
+- **Online services (organization-hosted subdomains)** (weighted estimate): **41.4%** with hybrid ML-KEM / **58.6%** without hybrid ML-KEM. Observed in sample: 572 with hybrid ML-KEM, 617 classical TLS 1.3 (44.9%), 264 legacy TLS ≤ 1.2 (13.7%) across 1,453 reachable organization-hosted endpoints linked to 863 sampled organizations.
+- **Dual-layer gap (online services minus homepages):** +12.7 percentage points higher share without hybrid ML-KEM on organization-hosted services than on public homepages.
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Public homepages | 1,688 | 60.5% (1,009) | 32.9% (562) | 6.6% (117) | 39.5% (679) |
-| Online services (organization-hosted subdomains) | 994 | 40.2% (387) | 41.0% (411) | 18.8% (196) | 59.8% (607) |
+| Public homepages | 3,241 | 54.1% (1,777) | 40.6% (1,286) | 5.3% (178) | 45.9% (1,464) |
+| Online services (organization-hosted subdomains) | 1,453 | 41.4% (572) | 44.9% (617) | 13.7% (264) | 58.6% (881) |
 
 ## Statistical Confidence (95% Confidence Intervals)
-- **Homepages (weighted estimate):** 39.5% without hybrid ML-KEM (95% CI: 37.4% – 41.6%, ±2.1 pp) / 60.5% with hybrid ML-KEM.
-- **Online services (cluster-robust weighted estimate):** 59.8% without hybrid ML-KEM (95% CI: 56.4% – 63.2%, ±3.4 pp) / 40.2% with hybrid ML-KEM.
-- **Organization-level operational exposure:** 49.8% of organizations with reachable operational services had at least one service without hybrid ML-KEM.
-- **Weighting in single counties vs. multi-county rollups:** Within a single county, sampling is proportional across size strata (self-weighting), so the weighted point estimate matches the raw sample rate while the estimator supplies finite-population-corrected, cluster-robust confidence intervals. Across multi-county rollups (NUTS 2/1 and national totals), weighting adjusts the point estimate itself for unequal county sampling fractions.
+- **Homepages (weighted estimate):** 45.9% without hybrid ML-KEM (95% CI: 43.2% – 48.6%, ±2.7 pp) / 54.1% with hybrid ML-KEM.
+- **Online services (cluster-robust weighted estimate):** 58.6% without hybrid ML-KEM (95% CI: 53.8% – 63.4%, ±4.8 pp) / 41.4% with hybrid ML-KEM.
+- **Organization-level operational exposure:** 54.4% of organizations with reachable operational services had at least one service without hybrid ML-KEM.
+- **About weighting (disproportionate stratified design):** Established organizations (≥11 employees and public institutions) are oversampled within each county (up to 65% of the county sample, capped at ≤70% per stratum) to increase operational-endpoint precision, and exact Horvitz-Thompson / cluster-ratio weights (N_h / n_h) re-weight every stratum to its true regional share. As a result, weighted regional estimates can differ from unweighted raw counts even within a single county.
 
 ## Breakdown by Service Type (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 542, portals n = 843, APIs n = 500, auth n = 279), see the Sweden national report (`se-sweden`, n = 4,068): https://talva.dev/pqc-index/se-sweden/2026-12-14/en.*
+*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 660, portals n = 1,048, APIs n = 578, auth n = 333), see the Sweden national report (`se-sweden`, n = 9,882): https://talva.dev/pqc-index/se-sweden/2026-12-14/en.*
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Auth & Login (SSO / IdP) | 119 | 45.4% (54) | 32.8% (39) | 21.8% (26) | 54.6% (65) |
-| Portals & E-Services | 361 | 43.8% (158) | 37.7% (136) | 18.6% (67) | 56.2% (203) |
-| APIs & Applications | 196 | 50.0% (98) | 35.7% (70) | 14.3% (28) | 50.0% (98) |
-| VPN & Remote Access | 239 | 21.3% (51) | 49.8% (119) | 28.9% (69) | 78.7% (188) |
-| Webmail & Exchange | 79 | 32.9% (26) | 59.5% (47) | 7.6% (6) | 67.1% (53) |
+| Auth & Login (SSO / IdP) | 116 | 32.8% (38) | 37.1% (43) | 30.2% (35) | 67.2% (78) |
+| Portals & E-Services | 392 | 40.8% (160) | 38.5% (151) | 20.7% (81) | 59.2% (232) |
+| APIs & Applications | 213 | 49.8% (106) | 34.7% (74) | 15.5% (33) | 50.2% (107) |
+| VPN & Remote Access | 267 | 22.5% (60) | 47.9% (128) | 29.6% (79) | 77.5% (207) |
+| Webmail & Exchange | 465 | 44.7% (208) | 47.5% (221) | 7.7% (36) | 55.3% (257) |
 
 ## Breakdown by Organization Type (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 542, portals n = 843, APIs n = 500, auth n = 279), see the Sweden national report (`se-sweden`, n = 4,068): https://talva.dev/pqc-index/se-sweden/2026-12-14/en.*
+*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 660, portals n = 1,048, APIs n = 578, auth n = 333), see the Sweden national report (`se-sweden`, n = 9,882): https://talva.dev/pqc-index/se-sweden/2026-12-14/en.*
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Large enterprise (Homepages) | 70 | 71.4% (50) | 15.7% (11) | 12.9% (9) | 28.6% (20) |
-| Large enterprise (Online services) | 76 | 53.9% (41) | 40.8% (31) | 5.3% (4) | 46.1% (35) |
-| SME & mid-market (Homepages) | 1,468 | 58.9% (864) | 34.5% (507) | 6.6% (97) | 41.1% (604) |
-| SME & mid-market (Online services) | 728 | 40.1% (292) | 41.6% (303) | 18.3% (133) | 59.9% (436) |
-| Public, education & research (Homepages) | 150 | 63.3% (95) | 29.3% (44) | 7.3% (11) | 36.7% (55) |
-| Public, education & research (Online services) | 190 | 28.4% (54) | 40.5% (77) | 31.1% (59) | 71.6% (136) |
+| Large enterprise (Homepages) | 49 | 65.3% (32) | 24.5% (12) | 10.2% (5) | 34.7% (17) |
+| Large enterprise (Online services) | 50 | 48.0% (24) | 46.0% (23) | 6.0% (3) | 52.0% (26) |
+| SME & mid-market (Homepages) | 2,813 | 54.5% (1,534) | 40.4% (1,136) | 5.1% (143) | 45.5% (1,279) |
+| SME & mid-market (Online services) | 1,121 | 41.8% (469) | 42.4% (475) | 15.8% (177) | 58.2% (652) |
+| Public, education & research (Homepages) | 379 | 55.7% (211) | 36.4% (138) | 7.9% (30) | 44.3% (168) |
+| Public, education & research (Online services) | 282 | 28.0% (79) | 42.2% (119) | 29.8% (84) | 72.0% (203) |
 
 ## Breakdown by Sector (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 542, portals n = 843, APIs n = 500, auth n = 279), see the Sweden national report (`se-sweden`, n = 4,068): https://talva.dev/pqc-index/se-sweden/2026-12-14/en.*
+*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 660, portals n = 1,048, APIs n = 578, auth n = 333), see the Sweden national report (`se-sweden`, n = 9,882): https://talva.dev/pqc-index/se-sweden/2026-12-14/en.*
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Public & municipal (Homepages) | 88 | 60.2% (53) | 29.5% (26) | 10.2% (9) | 39.8% (35) |
-| Public & municipal (Online services) | 156 | 24.4% (38) | 39.7% (62) | 35.9% (56) | 75.6% (118) |
-| Healthcare & life science (Homepages) | 110 | 57.3% (63) | 37.3% (41) | 5.5% (6) | 42.7% (47) |
-| Healthcare & life science (Online services) | 53 | 50.9% (27) | 41.5% (22) | 7.5% (4) | 49.1% (26) |
-| Finance & insurance (Homepages) | 38 | 71.1% (27) | 26.3% (10) | 2.6% (1) | 28.9% (11) |
-| Finance & insurance (Online services) | < 15 (withheld) | — | — | — | — |
-| Tech, industry & other sectors (Homepages) | 1,390 | 59.3% (824) | 33.6% (467) | 7.1% (99) | 40.7% (566) |
-| Tech, industry & other sectors (Online services) | 742 | 40.6% (301) | 41.9% (311) | 17.5% (130) | 59.4% (441) |
-| Education & research (Homepages) | 62 | 67.7% (42) | 29.0% (18) | 3.2% (2) | 32.3% (20) |
-| Education & research (Online services) | 34 | 47.1% (16) | 44.1% (15) | 8.8% (3) | 52.9% (18) |
-
-*Subgroups with fewer than 15 reachable items are withheld for anonymity (including operational sub-rows in sector or tier tables below 15).*
+| Public & municipal (Homepages) | 291 | 55.0% (160) | 36.4% (106) | 8.6% (25) | 45.0% (131) |
+| Public & municipal (Online services) | 241 | 26.1% (63) | 39.8% (96) | 34.0% (82) | 73.9% (178) |
+| Healthcare & life science (Homepages) | 247 | 55.5% (137) | 41.7% (103) | 2.8% (7) | 44.5% (110) |
+| Healthcare & life science (Online services) | 88 | 31.8% (28) | 61.4% (54) | 6.8% (6) | 68.2% (60) |
+| Finance & insurance (Homepages) | 90 | 64.4% (58) | 32.2% (29) | 3.3% (3) | 35.6% (32) |
+| Finance & insurance (Online services) | 34 | 61.8% (21) | 26.5% (9) | 11.8% (4) | 38.2% (13) |
+| Tech, industry & other sectors (Homepages) | 2,543 | 54.3% (1,380) | 40.3% (1,024) | 5.5% (139) | 45.7% (1,163) |
+| Tech, industry & other sectors (Online services) | 1,051 | 42.2% (444) | 41.6% (437) | 16.2% (170) | 57.8% (607) |
+| Education & research (Homepages) | 70 | 60.0% (42) | 34.3% (24) | 5.7% (4) | 40.0% (28) |
+| Education & research (Online services) | 39 | 41.0% (16) | 53.8% (21) | 5.1% (2) | 59.0% (23) |
 
 ## Sampling, Methodology & Limitations
 - **Sampling frame sources:** Overture Maps Places (2026-11-18.0) + BigPicture Global Company Dataset (2023 Q4)
-- **Frame size (N) vs. sampled organizations (n):** 1,727 sampled out of 4,692 HQ-verified organizations with at least 11 employees (1,727 domains resolved). Micro-businesses (0–10 employees) and ambiguous multi-branch chains are excluded from the sampling frame.
-- **Strict partial sampling & anonymity:** Each leaf county and stratum is capped at ≤70% of verified organizations and ≤500 per county (at least 30% are always excluded). Subgroups with < 15 reachable endpoints are withheld (1 withheld subgroup/service row in this release). Individual company names and domains are never published.
+- **Frame size (N) vs. sampled organizations (n):** 3,526 drawn via disproportionate stratified probability sampling from 18,449 HQ-verified organizations in **Overture Maps Places (2026-11-18.0)** and BigPicture (3,526 domains resolved). Covers local B2B firms, healthcare, education, and public institutions (excluding national chains, retail/hospitality, clubs, and housing associations), oversampling established ≥11-employee and public strata (capped at ≤70% per stratum) and re-weighting with exact Horvitz-Thompson / cluster-ratio estimators.
+- **Strict partial sampling & anonymity:** Each leaf county and stratum is capped at ≤70% of verified organizations and ≤500 per county (at least 30% are always excluded). Subgroups with < 15 reachable endpoints are withheld (0 withheld subgroup/service rows in this release). Individual company names and domains are never published.
 - **Passive TLS measurement:** OpenSSL 4.1.0 probing `X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1` on TCP/443 (standard passive TLS handshake only — no invasive scanning, login attempts, or vulnerability probing).
-- **Cohort fingerprint:** `968e49bfc04809c7945cad2b`
-- **Operational subdomain discovery:** 92 bilingual Swedish and English service prefixes (VPN, Citrix, RDS, intranet, ADFS, portals, APIs, webmail) via wildcard-guarded DNS (853 reachable endpoints) combined with same-domain links from public homepages (141 reachable endpoints). **MX-verified webmail filter:** 316 stale/orphan `webmail.*`/`mail.*` endpoints on organizations whose active DNS MX points to Microsoft 365 or Google Workspace were excluded so only MX-consistent webmail servers are counted.
-- **Email infrastructure (public DNS MX across all sampled orgs, n = 1,727):** Microsoft 365: 70.8% (1,223) · Other Third-Party MX: 7.9% (136) · Google Workspace: 6.6% (114) · No MX: 5.6% (97) · Nordic/Managed Webhost: 5.1% (88) · Cloud Email Security Gateway: 2.3% (39) · Self-Hosted Domain MX: 1.7% (30).
+- **Cohort fingerprint:** `8b41db2a1bfb0ac898dd9eb4`
+- **Operational subdomain discovery:** 92 bilingual Swedish and English service prefixes (VPN, Citrix, RDS, intranet, ADFS, portals, APIs, webmail) via wildcard-guarded DNS (1,311 reachable endpoints) combined with same-domain links from public homepages (142 reachable endpoints). **MX-verified webmail filter:** 447 stale/orphan `webmail.*`/`mail.*` endpoints on organizations whose active DNS MX points to Microsoft 365 or Google Workspace were excluded so only MX-consistent webmail servers are counted.
+- **Email infrastructure (public DNS MX across all sampled orgs, n = 3,526):** Microsoft 365: 45.5% (1,606) · Nordic/Managed Webhost: 18.7% (658) · No MX: 11.6% (409) · Other Third-Party MX: 11.3% (397) · Google Workspace: 7.6% (268) · Self-Hosted Domain MX: 4.3% (152) · Cloud Email Security Gateway: 1.0% (36).
 
 ## Technical Interpretation & Caveats
-- **How online services are discovered (selection toward self-hosted subdomains):** Online services are discovered passively via common service subdomains under each organization's own domain (`vpn.*`, `mail.*`, `portal.*`, `login.*`, `api.*`, etc.). Organizations relying purely on third-party SaaS domains (e.g., Microsoft 365 or Google Workspace without custom subdomains) are not captured in this layer. That explains why operational endpoints are observed for a subset of organizations (562 of 1,688 with reachable homepages) — the layer specifically measures **organization-hosted subdomains**.
-- **Category composition of the operational headline:** The operational headline aggregates all discovered endpoints; in this region, *Portals & E-Services* accounts for the largest share (36.3%, 361 of 994). Comparison: *Webmail & Exchange* is at 32.9% with hybrid ML-KEM (7.6% legacy TLS ≤ 1.2), whereas the remaining 915 endpoints **excluding webmail** (auth, portals, APIs, VPN) are at 39.5% with hybrid ML-KEM (20.8% legacy TLS ≤ 1.2). Inspect individual service-type rows separately.
-- **Registry vintage & broad sector bucket:** `BigPicture Global Company Dataset (2023 Q4)` provides the company-domain/sector crosswalk and is cross-verified against current **Overture Maps Places (2026-11-18.0)** to confirm active HQ presence; companies founded after Q4 2023 are underrepresented. *Tech, industry & other sectors* is a broad general-business bucket covering commercial organizations outside Public, Healthcare, Finance, and Higher Education.
+- **How online services are discovered (selection toward self-hosted subdomains):** Online services are discovered passively via common service subdomains under each organization's own domain (`vpn.*`, `mail.*`, `portal.*`, `login.*`, `api.*`, etc.). Organizations relying purely on third-party SaaS domains (e.g., Microsoft 365 or Google Workspace without custom subdomains) are not captured in this layer. That explains why operational endpoints are observed for a subset of organizations (863 of 3,241 with reachable homepages) — the layer specifically measures **organization-hosted subdomains**.
+- **Category composition of the operational headline:** The operational headline aggregates all discovered endpoints; in this region, *Webmail & Exchange* accounts for the largest share (32.0%, 465 of 1,453). Comparison: *Webmail & Exchange* is at 44.7% with hybrid ML-KEM (7.7% legacy TLS ≤ 1.2), whereas the remaining 988 endpoints **excluding webmail** (auth, portals, APIs, VPN) are at 36.8% with hybrid ML-KEM (23.1% legacy TLS ≤ 1.2). Inspect individual service-type rows separately.
+- **Data sources & broad sector bucket:** The sampling frame combines current **Overture Maps Places (2026-11-18.0)** (strictly single-county B2B, healthcare, education, and public organizations) with `BigPicture Global Company Dataset (2023 Q4)` for size-band stratification of established enterprises. *Tech, industry & other sectors* is a broad general-business bucket covering commercial organizations outside Public, Healthcare, Finance, and Higher Education.
 - **“Without hybrid ML-KEM” does not mean unencrypted today:** Endpoints in *Classical TLS 1.3* remain secure against today's classical computers, but lack post-quantum protection against *Harvest Now, Decrypt Later*. Endpoints in *Legacy TLS ≤ 1.2* cannot negotiate hybrid ML-KEM at all without upgrading to TLS 1.3.
 - **What the VPN figures measure:** Measurements cover HTTPS/SSL VPN gateways on TCP/443 (e.g., Cisco, Fortinet, Palo Alto, Citrix, Ivanti), where TLS carries the tunnel or login/session-key bootstrap. UDP-only IPSec/IKEv2 and WireGuard tunnels are outside this TLS measurement.
 - **Why homepages typically lead online services:** Public homepages frequently sit behind major CDNs and managed web hosts that enabled hybrid ML-KEM automatically, whereas sign-in portals, webmail, and VPN gateways rely on self-managed or vendor-specific infrastructure that requires active migration.

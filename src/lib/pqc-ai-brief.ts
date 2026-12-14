@@ -183,7 +183,7 @@ export function buildPqcReleaseAiMarkdown(
         attribution: "Föreslagen källhänvisning vid citering:",
         cols: "| Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |",
         subgroupWarning: isSwedishSubnational
-          ? `*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 542, portaler n = 843, API:er n = 500, inloggning n = 279), se riksrapporten för Sverige (\`se-sweden\`, n = 4 068): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}.*`
+          ? `*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 660, portaler n = 1 048, API:er n = 578, inloggning n = 333), se riksrapporten för Sverige (\`se-sweden\`, n = 9 882): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}.*`
           : "*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter).*",
         scopeLead: op
           ? `**Avgränsning:** Siffran för digitala tjänster avser specifikt **egenhostade tjänster på organisationens egen domän** (upptäckta hos ${intFmt(op.orgs_with_operational, locale)} av ${intFmt(hp.reachable, locale)} organisationer med nåbar hemsida), inte externa molntjänster på tredjepartsdomäner (som Microsoft 365 eller Google Workspace).`
@@ -218,7 +218,9 @@ export function buildPqcReleaseAiMarkdown(
           `- **Exponering på organisationsnivå:** ${p} av organisationerna med nåbara digitala tjänster hade minst en tjänst utan hybrid ML-KEM.`,
         frameSources: "Urvalsramens källor",
         frameVsSample: (s: string, f: string, d: string) =>
-          `- **Urvalsram (N) och urval (n):** ${s} slumpvis utvalda av ${f} huvudkontorsverifierade organisationer med minst 11 anställda (${d} lösta domäner). Enmans- och mikroföretag (0–10 anställda) samt tvetydiga flerfilialkedjor ingår inte i urvalsramen.`,
+          sm.methodologyVersion === "v4"
+            ? `- **Urvalsram (N) och urval (n):** ${s} stratifierat slumpvis utvalda av ${f} huvudkontorsverifierade organisationer i **Overture Maps Places (2026-11-18.0)** och BigPicture (${d} lösta domäner). Urvalsramen omfattar lokala B2B-företag, vård, skola/utbildning och offentlig sektor (utan rikskedjor, konsumenthandel, restauranger, klubbar/BRF:er), med SCB-inspirerad stratifiering där etablerade organisationer (≥11 anställda och offentlig sektor) översamplas upp till 65 % av länets urval (max 70 % per stratum) och därefter viktas tillbaka med exakta Horvitz-Thompson-vikter.`
+            : `- **Urvalsram (N) och urval (n):** ${s} slumpvis utvalda av ${f} huvudkontorsverifierade organisationer med minst 11 anställda (${d} lösta domäner). Enmans- och mikroföretag (0–10 anställda) samt tvetydiga flerfilialkedjor ingår inte i urvalsramen.`,
         anonymityLine: (maxF: number, minC: number, sup: number) =>
           `- **Strikt partiellt urval & anonymitet:** Varje län och stratum begränsas till högst ${maxF} % av verifierade organisationer och högst 500 per län (minst ${100 - maxF} % exkluderas alltid). Delgrupper med färre än ${minC} nåbara enheter maskeras (${sup} ${sup === 1 ? "maskerad delgrupp/tjänsterad" : "maskerade delgrupper/tjänsterader"} i denna rapport). Enskilda företagsnamn och domäner publiceras aldrig.`,
         passiveLine: (ossl: string, groups: string) =>
@@ -248,7 +250,7 @@ export function buildPqcReleaseAiMarkdown(
           attribution: "Empfohlene Quellenangabe bei Zitierung:",
           cols: "| Segment | Getestet (n) | Mit hybridem ML-KEM | Klassisches TLS 1.3 | Älteres TLS ≤ 1.2 | Ohne hybrides ML-KEM |",
           subgroupWarning: isSwedishSubnational
-            ? `*Hinweis: Die folgenden Untergruppen sind ungewichtete Stichprobenzahlen ohne regionale Konfidenzintervalle. Kleine Gruppen (n = 15–35, insbesondere bei mehreren Diensten pro Organisation) weisen große Fehlerspannen (±15–20 Prozentpunkte) auf. Für größere Untergruppenstichproben siehe den nationalen Schweden-Bericht (\`se-sweden\`, n = 4.068): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}/en.*`
+            ? `*Hinweis: Die folgenden Untergruppen sind ungewichtete Stichprobenzahlen ohne regionale Konfidenzintervalle. Kleine Gruppen (n = 15–35, insbesondere bei mehreren Diensten pro Organisation) weisen große Fehlerspannen (±15–20 Prozentpunkte) auf. Für größere Untergruppenstichproben siehe den nationalen Schweden-Bericht (\`se-sweden\`, n = 9.882): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}/en.*`
             : "*Hinweis: Die folgenden Untergruppen sind ungewichtete Stichprobenzahlen ohne regionale Konfidenzintervalle. Kleine Gruppen (n = 15–35, insbesondere bei mehreren Diensten pro Organisation) weisen große Fehlerspannen (±15–20 Prozentpunkte) auf.*",
           scopeLead: op
             ? `**Abgrenzung:** Die Kennzahl für Onlinedienste bezieht sich ausdrücklich auf **selbst gehostete Dienste unter der eigenen Domain** (gefunden bei ${intFmt(op.orgs_with_operational, locale)} von ${intFmt(hp.reachable, locale)} Organisationen mit erreichbarer Startseite), nicht auf reine Drittanbieter-SaaS-Domains (wie Microsoft 365 oder Google Workspace).`
@@ -283,7 +285,9 @@ export function buildPqcReleaseAiMarkdown(
             `- **Betroffenheit auf Organisationsebene:** ${p} der Organisationen mit erreichbaren Onlinediensten hatten mindestens einen Dienst ohne hybrides ML-KEM.`,
           frameSources: "Quellen der Grundgesamtheit",
           frameVsSample: (s: string, f: string, d: string) =>
-            `- **Grundgesamtheit (N) und Stichprobe (n):** ${s} zufällig ausgewählt aus ${f} geprüften Organisationen mit mindestens 11 Beschäftigten (${d} aufgelöste Domains). Kleinstbetriebe (0–10 Beschäftigte) sind nicht enthalten.`,
+            sm.methodologyVersion === "v4"
+              ? `- **Grundgesamtheit (N) und Stichprobe (n):** ${s} geschichtet zufällig ausgewählt aus ${f} geprüften Organisationen in **Overture Maps Places (2026-11-18.0)** und BigPicture (${d} aufgelöste Domains), gewichtet per Horvitz-Thompson-Schätzer.`
+              : `- **Grundgesamtheit (N) und Stichprobe (n):** ${s} zufällig ausgewählt aus ${f} geprüften Organisationen mit mindestens 11 Beschäftigten (${d} aufgelöste Domains). Kleinstbetriebe (0–10 Beschäftigte) sind nicht enthalten.`,
           anonymityLine: (maxF: number, minC: number, sup: number) =>
             `- **Strikte Teilstichprobe & Anonymität:** Jede Region ist auf höchstens ${maxF} % und 500 Organisationen begrenzt (mindestens ${100 - maxF} % bleiben ausgeschlossen). Untergruppen mit weniger als ${minC} erreichbaren Endpunkten werden unterdrückt (${sup} ${sup === 1 ? "unterdrückte Untergruppe/Dienstzeile" : "unterdrückte Untergruppen/Dienstzeilen"}). Einzelne Unternehmen werden nie genannt.`,
           passiveLine: (ossl: string, groups: string) =>
@@ -310,7 +314,7 @@ export function buildPqcReleaseAiMarkdown(
           attribution: "Suggested source citation:",
           cols: "| Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |",
           subgroupWarning: isSwedishSubnational
-            ? `*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 542, portals n = 843, APIs n = 500, auth n = 279), see the Sweden national report (\`se-sweden\`, n = 4,068): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}/en.*`
+            ? `*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 660, portals n = 1,048, APIs n = 578, auth n = 333), see the Sweden national report (\`se-sweden\`, n = 9,882): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}/en.*`
             : "*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points).*",
           scopeLead: op
             ? `**Scope note:** The online-services metric specifically measures **organization-hosted services on the organization's own domain** (discovered across ${intFmt(op.orgs_with_operational, locale)} of ${intFmt(hp.reachable, locale)} organizations with reachable homepages), not third-party SaaS domains (such as Microsoft 365 or Google Workspace).`
@@ -345,7 +349,9 @@ export function buildPqcReleaseAiMarkdown(
             `- **Organization-level operational exposure:** ${p} of organizations with reachable operational services had at least one service without hybrid ML-KEM.`,
           frameSources: "Sampling frame sources",
           frameVsSample: (s: string, f: string, d: string) =>
-            `- **Frame size (N) vs. sampled organizations (n):** ${s} sampled out of ${f} HQ-verified organizations with at least 11 employees (${d} domains resolved). Micro-businesses (0–10 employees) and ambiguous multi-branch chains are excluded from the sampling frame.`,
+            sm.methodologyVersion === "v4"
+              ? `- **Frame size (N) vs. sampled organizations (n):** ${s} drawn via disproportionate stratified probability sampling from ${f} HQ-verified organizations in **Overture Maps Places (2026-11-18.0)** and BigPicture (${d} domains resolved). Covers local B2B firms, healthcare, education, and public institutions (excluding national chains, retail/hospitality, clubs, and housing associations), oversampling established ≥11-employee and public strata (capped at ≤70% per stratum) and re-weighting with exact Horvitz-Thompson / cluster-ratio estimators.`
+              : `- **Frame size (N) vs. sampled organizations (n):** ${s} sampled out of ${f} HQ-verified organizations with at least 11 employees (${d} domains resolved). Micro-businesses (0–10 employees) and ambiguous multi-branch chains are excluded from the sampling frame.`,
           anonymityLine: (maxF: number, minC: number, sup: number) =>
             `- **Strict partial sampling & anonymity:** Each leaf county and stratum is capped at ≤${maxF}% of verified organizations and ≤500 per county (at least ${100 - maxF}% are always excluded). Subgroups with < ${minC} reachable endpoints are withheld (${sup} ${sup === 1 ? "withheld subgroup/service row" : "withheld subgroup/service rows"} in this release). Individual company names and domains are never published.`,
           passiveLine: (ossl: string, groups: string) =>
@@ -438,15 +444,21 @@ export function buildPqcReleaseAiMarkdown(
   }
   if (isSv) {
     lines.push(
-      "- **Om viktning i enskilda län vs. flerlänssammanslagningar:** Inom ett enskilt län är urvalet proportionellt mellan storleksgrupper (självviktande), vilket gör att den viktade punktskattningen sammanfaller med urvalssiffran medan estimatorn ger korrekta klusterrobusta konfidensintervall. I sammanslagningar över flera län (t.ex. NUTS 2/1 och hela Sverige) justerar viktningen även själva punktskattningen för länens olika urvalsgrader.",
+      sm.methodologyVersion === "v4"
+        ? "- **Om viktning (SCB-stratifierat urval):** Etablerade organisationer (≥11 anställda och offentlig sektor) översamplas inom varje län (upp till 65 % av urvalet, max 70 % per stratum) för hög precision på egenhostade driftstjänster, varefter Horvitz-Thompson- och klusterkvotsviktningen viktar tillbaka varje stratum med dess exakta urvalssannolikhet (N_h / n_h). Därför kan den viktade skattningen skilja sig från det oviktade urvalet även inom ett enskilt län."
+        : "- **Om viktning i enskilda län vs. flerlänssammanslagningar:** Inom ett enskilt län är urvalet proportionellt mellan storleksgrupper (självviktande), vilket gör att den viktade punktskattningen sammanfaller med urvalssiffran medan estimatorn ger korrekta klusterrobusta konfidensintervall. I sammanslagningar över flera län (t.ex. NUTS 2/1 och hela Sverige) justerar viktningen även själva punktskattningen för länens olika urvalsgrader.",
     );
   } else if (isDe) {
     lines.push(
-      "- **Gewichtung auf Einzelregions- vs. Mehrregionsebene:** Innerhalb einer einzelnen Region ist die Stichprobe proportional geschichtet (selbstgewichtend), sodass der Punktschätzer mit der Stichprobenquote übereinstimmt, während der Schätzer clusterrobuste Konfidenzintervalle liefert. Bei Zusammenfassungen mehrerer Regionen passt die Gewichtung auch den Punktschätzer an unterschiedliche Stichprobenanteile an.",
+      sm.methodologyVersion === "v4"
+        ? "- **Zur Gewichtung (disproportional geschichtete Stichprobe):** Etablierte Organisationen (≥11 Beschäftigte und öffentlicher Sektor) werden pro Region überrepräsentiert und anschließend über exakte Horvitz-Thompson- und Cluster-Ratio-Gewichte (N_h / n_h) zurückgewichtet, sodass gewichtete Schätzwerte auch innerhalb einer einzelnen Region von den ungewichteten Rohzahlen abweichen können."
+        : "- **Gewichtung auf Einzelregions- vs. Mehrregionsebene:** Innerhalb einer einzelnen Region ist die Stichprobe proportional geschichtet (selbstgewichtend), sodass der Punktschätzer mit der Stichprobenquote übereinstimmt, während der Schätzer clusterrobuste Konfidenzintervalle liefert. Bei Zusammenfassungen mehrerer Regionen passt die Gewichtung auch den Punktschätzer an unterschiedliche Stichprobenanteile an.",
     );
   } else {
     lines.push(
-      "- **Weighting in single counties vs. multi-county rollups:** Within a single county, sampling is proportional across size strata (self-weighting), so the weighted point estimate matches the raw sample rate while the estimator supplies finite-population-corrected, cluster-robust confidence intervals. Across multi-county rollups (NUTS 2/1 and national totals), weighting adjusts the point estimate itself for unequal county sampling fractions.",
+      sm.methodologyVersion === "v4"
+        ? "- **About weighting (disproportionate stratified design):** Established organizations (≥11 employees and public institutions) are oversampled within each county (up to 65% of the county sample, capped at ≤70% per stratum) to increase operational-endpoint precision, and exact Horvitz-Thompson / cluster-ratio weights (N_h / n_h) re-weight every stratum to its true regional share. As a result, weighted regional estimates can differ from unweighted raw counts even within a single county."
+        : "- **Weighting in single counties vs. multi-county rollups:** Within a single county, sampling is proportional across size strata (self-weighting), so the weighted point estimate matches the raw sample rate while the estimator supplies finite-population-corrected, cluster-robust confidence intervals. Across multi-county rollups (NUTS 2/1 and national totals), weighting adjusts the point estimate itself for unequal county sampling fractions.",
     );
   }
   lines.push("");
@@ -636,7 +648,9 @@ export function buildPqcReleaseAiMarkdown(
       );
     }
     lines.push(
-      "- **Registerålder och branschkategorier:** Företagsregistret från BigPicture (Q4 2023) används som domän- och branschkoppling och dubbelverifieras mot aktuella **Overture Maps Places (2026-11-18.0)** för att bekräfta aktiv fysisk närvaro; bolag grundade efter Q4 2023 är dock underrepresenterade. Kategorin *Teknik, industri & övriga branscher* är en bred samlingsgrupp för kommersiella bolag utanför offentlig sektor, vård, finans och högre utbildning.",
+      sm.methodologyVersion === "v4"
+        ? "- **Datakällor och branschkategorier:** Urvalsramen kombinerar färska **Overture Maps Places (2026-11-18.0)** (en-länsverifierade B2B-företag, vård, skola och offentliga verksamheter) med företagsregistret från BigPicture (Q4 2023) för storleks- och branschklassning av etablerade bolag. Kategorin *Teknik, industri & övriga branscher* är en bred samlingsgrupp för kommersiella bolag utanför offentlig sektor, vård, finans och högre utbildning."
+        : "- **Registerålder och branschkategorier:** Företagsregistret från BigPicture (Q4 2023) används som domän- och branschkoppling och dubbelverifieras mot aktuella **Overture Maps Places (2026-11-18.0)** för att bekräfta aktiv fysisk närvaro; bolag grundade efter Q4 2023 är dock underrepresenterade. Kategorin *Teknik, industri & övriga branscher* är en bred samlingsgrupp för kommersiella bolag utanför offentlig sektor, vård, finans och högre utbildning.",
     );
     lines.push(
       "- **”Utan hybrid ML-KEM” betyder inte okrypterat i dag:** Anslutningar i kategorin *Klassisk TLS 1.3* använder modern kryptering som är säker mot dagens klassiska datorer, men saknar postkvantskydd mot framtida kvantdatorer (*Harvest Now, Decrypt Later*). Anslutningar i *Äldre TLS ≤ 1.2* saknar helt stöd för TLS 1.3 och kan inte slå på hybrid ML-KEM utan uppgradering.",
@@ -663,7 +677,9 @@ export function buildPqcReleaseAiMarkdown(
       );
     }
     lines.push(
-      "- **Datenstand und Branchenkategorien:** BigPicture (Q4 2023) liefert die Domain-/Branchenzuordnung und wird gegen aktuelle **Overture Maps Places (2026-11-18.0)** gegengeprüft; nach 2023 gegründete Unternehmen sind unterrepräsentiert. *Technik, Industrie & übrige Branchen* ist eine breite Sammelgruppe außerhalb von öffentlichem Sektor, Gesundheit, Finanzen und Hochschulen.",
+      sm.methodologyVersion === "v4"
+        ? "- **Datenquellen und Branchenkategorien:** Die Grundgesamtheit kombiniert aktuelle **Overture Maps Places (2026-11-18.0)** (eindeutig regional zugeordnete B2B-, Gesundheits-, Bildungs- und öffentliche Organisationen) mit BigPicture (Q4 2023) für Größenklassen etablierter Unternehmen. *Technik, Industrie & übrige Branchen* ist eine breite Sammelgruppe außerhalb von öffentlichem Sektor, Gesundheit, Finanzen und Hochschulen."
+        : "- **Datenstand und Branchenkategorien:** BigPicture (Q4 2023) liefert die Domain-/Branchenzuordnung und wird gegen aktuelle **Overture Maps Places (2026-11-18.0)** gegengeprüft; nach 2023 gegründete Unternehmen sind unterrepräsentiert. *Technik, Industrie & übrige Branchen* ist eine breite Sammelgruppe außerhalb von öffentlichem Sektor, Gesundheit, Finanzen und Hochschulen.",
     );
     lines.push(
       "- **„Ohne hybrides ML-KEM“ bedeutet nicht unverschlüsselt:** Verbindungen mit *klassischem TLS 1.3* sind gegen heutige klassische Computer weiterhin geschützt, bieten aber keinen Post-Quanten-Schutz gegen *Harvest Now, Decrypt Later*. Verbindungen mit *älterem TLS ≤ 1.2* können hybrides ML-KEM ohne Upgrade gar nicht aushandeln.",
@@ -687,7 +703,9 @@ export function buildPqcReleaseAiMarkdown(
       );
     }
     lines.push(
-      "- **Registry vintage & broad sector bucket:** `BigPicture Global Company Dataset (2023 Q4)` provides the company-domain/sector crosswalk and is cross-verified against current **Overture Maps Places (2026-11-18.0)** to confirm active HQ presence; companies founded after Q4 2023 are underrepresented. *Tech, industry & other sectors* is a broad general-business bucket covering commercial organizations outside Public, Healthcare, Finance, and Higher Education.",
+      sm.methodologyVersion === "v4"
+        ? "- **Data sources & broad sector bucket:** The sampling frame combines current **Overture Maps Places (2026-11-18.0)** (strictly single-county B2B, healthcare, education, and public organizations) with `BigPicture Global Company Dataset (2023 Q4)` for size-band stratification of established enterprises. *Tech, industry & other sectors* is a broad general-business bucket covering commercial organizations outside Public, Healthcare, Finance, and Higher Education."
+        : "- **Registry vintage & broad sector bucket:** `BigPicture Global Company Dataset (2023 Q4)` provides the company-domain/sector crosswalk and is cross-verified against current **Overture Maps Places (2026-11-18.0)** to confirm active HQ presence; companies founded after Q4 2023 are underrepresented. *Tech, industry & other sectors* is a broad general-business bucket covering commercial organizations outside Public, Healthcare, Finance, and Higher Education.",
     );
     lines.push(
       "- **“Without hybrid ML-KEM” does not mean unencrypted today:** Endpoints in *Classical TLS 1.3* remain secure against today's classical computers, but lack post-quantum protection against *Harvest Now, Decrypt Later*. Endpoints in *Legacy TLS ≤ 1.2* cannot negotiate hybrid ML-KEM at all without upgrading to TLS 1.3.",

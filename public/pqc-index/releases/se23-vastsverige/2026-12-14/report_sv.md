@@ -5,8 +5,8 @@
 ## Metadata & källor
 - **Region:** Västsverige (`SE23`, `se23-vastsverige`)
 - **Release ID:** `se23-vastsverige/2026-12-14`
-- **Mätdatum:** 14 december 2026 (`2026-12-14T09:31:23Z`)
-- **Metod:** v3 (stratified_probability)
+- **Mätdatum:** 14 december 2026 (`2026-12-14T20:37:46Z`)
+- **Metod:** v4 (stratified_probability)
 - **Rapport-URL:** https://talva.dev/pqc-index/se23-vastsverige/2026-12-14
 - **Markdown-version:** https://talva.dev/pqc-index/releases/se23-vastsverige/2026-12-14/report_sv.md
 - **Öppen data (CSV):** https://talva.dev/pqc-index/releases/se23-vastsverige/2026-12-14/aggregate.csv
@@ -17,82 +17,82 @@
 
 ## Huvudresultat (både med och utan hybrid ML-KEM)
 
-Den 14 december 2026 testade Talva Research anslutningar i Västsverige. 270 av 438 digitala tjänster i urvalet använde inte postkvantskydd med ML-KEM. Den viktade uppskattningen för regionen är 60,6 %.
+Den 14 december 2026 testade Talva Research anslutningar i Västsverige. 281 av 478 digitala tjänster i urvalet använde inte postkvantskydd med ML-KEM. Den viktade uppskattningen för regionen är 58,2 %.
 
-**Avgränsning:** Siffran för digitala tjänster avser specifikt **egenhostade tjänster på organisationens egen domän** (upptäckta hos 240 av 660 organisationer med nåbar hemsida), inte externa molntjänster på tredjepartsdomäner (som Microsoft 365 eller Google Workspace).
+**Avgränsning:** Siffran för digitala tjänster avser specifikt **egenhostade tjänster på organisationens egen domän** (upptäckta hos 268 av 919 organisationer med nåbar hemsida), inte externa molntjänster på tredjepartsdomäner (som Microsoft 365 eller Google Workspace).
 
-- **Hemsidor (publik huvudsida)** (viktad skattning): **62,5 %** med hybrid ML-KEM / **37,5 %** utan hybrid ML-KEM. Observerat i urvalet: 407 med hybrid ML-KEM, 202 klassisk TLS 1.3 (30,3 %), 51 äldre TLS ≤ 1.2 (7,2 %) av 660 nåbara hemsidor (669 i urvalet, 9 ej nåbara).
-- **Digitala tjänster (egenhostade subdomäner)** (viktad skattning): **39,4 %** med hybrid ML-KEM / **60,6 %** utan hybrid ML-KEM. Observerat i urvalet: 168 med hybrid ML-KEM, 194 klassisk TLS 1.3 (43,4 %), 76 äldre TLS ≤ 1.2 (17,2 %) av 438 nåbara egenhostade digitala tjänster hos 240 organisationer i urvalet.
-- **Skillnad (digitala tjänster minus hemsidor):** +23,1 procentenheter högre andel utan hybrid ML-KEM på egenhostade digitala tjänster jämfört med hemsidor.
+- **Hemsidor (publik huvudsida)** (viktad skattning): **54,2 %** med hybrid ML-KEM / **45,8 %** utan hybrid ML-KEM. Observerat i urvalet: 521 med hybrid ML-KEM, 335 klassisk TLS 1.3 (39,7 %), 63 äldre TLS ≤ 1.2 (6,1 %) av 919 nåbara hemsidor (1 000 i urvalet, 81 ej nåbara).
+- **Digitala tjänster (egenhostade subdomäner)** (viktad skattning): **41,8 %** med hybrid ML-KEM / **58,2 %** utan hybrid ML-KEM. Observerat i urvalet: 197 med hybrid ML-KEM, 200 klassisk TLS 1.3 (44,3 %), 81 äldre TLS ≤ 1.2 (13,9 %) av 478 nåbara egenhostade digitala tjänster hos 268 organisationer i urvalet.
+- **Skillnad (digitala tjänster minus hemsidor):** +12,4 procentenheter högre andel utan hybrid ML-KEM på egenhostade digitala tjänster jämfört med hemsidor.
 
 | Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Hemsidor (publik huvudsida) | 660 | 62,5 % (407) | 30,3 % (202) | 7,2 % (51) | 37,5 % (253) |
-| Digitala tjänster (egenhostade subdomäner) | 438 | 39,4 % (168) | 43,4 % (194) | 17,2 % (76) | 60,6 % (270) |
+| Hemsidor (publik huvudsida) | 919 | 54,2 % (521) | 39,7 % (335) | 6,1 % (63) | 45,8 % (398) |
+| Digitala tjänster (egenhostade subdomäner) | 478 | 41,8 % (197) | 44,3 % (200) | 13,9 % (81) | 58,2 % (281) |
 
 ## Statistisk osäkerhet (95 % konfidensintervall)
-- **Hemsidor (viktad skattning):** 37,5 % utan hybrid ML-KEM (95% CI: 34,3 % – 40,7 %, ±3.2 pp) / 62,5 % med hybrid ML-KEM.
-- **Digitala tjänster (klusterrobust viktad skattning):** 60,6 % utan hybrid ML-KEM (95% CI: 55,5 % – 65,7 %, ±5.1 pp) / 39,4 % med hybrid ML-KEM.
-- **Exponering på organisationsnivå:** 49,6 % av organisationerna med nåbara digitala tjänster hade minst en tjänst utan hybrid ML-KEM.
-- **Om viktning i enskilda län vs. flerlänssammanslagningar:** Inom ett enskilt län är urvalet proportionellt mellan storleksgrupper (självviktande), vilket gör att den viktade punktskattningen sammanfaller med urvalssiffran medan estimatorn ger korrekta klusterrobusta konfidensintervall. I sammanslagningar över flera län (t.ex. NUTS 2/1 och hela Sverige) justerar viktningen även själva punktskattningen för länens olika urvalsgrader.
+- **Hemsidor (viktad skattning):** 45,8 % utan hybrid ML-KEM (95% CI: 41,2 % – 50,4 %, ±4.6 pp) / 54,2 % med hybrid ML-KEM.
+- **Digitala tjänster (klusterrobust viktad skattning):** 58,2 % utan hybrid ML-KEM (95% CI: 51,3 % – 65,1 %, ±6.9 pp) / 41,8 % med hybrid ML-KEM.
+- **Exponering på organisationsnivå:** 51,7 % av organisationerna med nåbara digitala tjänster hade minst en tjänst utan hybrid ML-KEM.
+- **Om viktning (SCB-stratifierat urval):** Etablerade organisationer (≥11 anställda och offentlig sektor) översamplas inom varje län (upp till 65 % av urvalet, max 70 % per stratum) för hög precision på egenhostade driftstjänster, varefter Horvitz-Thompson- och klusterkvotsviktningen viktar tillbaka varje stratum med dess exakta urvalssannolikhet (N_h / n_h). Därför kan den viktade skattningen skilja sig från det oviktade urvalet även inom ett enskilt län.
 
 ## Uppdelning per tjänstetyp (oviktat urval)
 
-*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 542, portaler n = 843, API:er n = 500, inloggning n = 279), se riksrapporten för Sverige (`se-sweden`, n = 4 068): https://talva.dev/pqc-index/se-sweden/2026-12-14.*
+*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 660, portaler n = 1 048, API:er n = 578, inloggning n = 333), se riksrapporten för Sverige (`se-sweden`, n = 9 882): https://talva.dev/pqc-index/se-sweden/2026-12-14.*
 
 | Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Inloggning & SSO / IdP | 45 | 42,2 % (19) | 35,6 % (16) | 22,2 % (10) | 57,8 % (26) |
-| Portaler & e-tjänster | 157 | 45,2 % (71) | 43,9 % (69) | 10,8 % (17) | 54,8 % (86) |
-| API:er & applikationer | 96 | 52,1 % (50) | 30,2 % (29) | 17,7 % (17) | 47,9 % (46) |
-| VPN & fjärråtkomst | 100 | 14,0 % (14) | 55,0 % (55) | 31,0 % (31) | 86,0 % (86) |
-| Webbmejl & Exchange | 40 | 35,0 % (14) | 62,5 % (25) | 2,5 % (1) | 65,0 % (26) |
+| Inloggning & SSO / IdP | 46 | 28,3 % (13) | 41,3 % (19) | 30,4 % (14) | 71,7 % (33) |
+| Portaler & e-tjänster | 142 | 42,3 % (60) | 42,3 % (60) | 15,5 % (22) | 57,7 % (82) |
+| API:er & applikationer | 83 | 57,8 % (48) | 30,1 % (25) | 12,0 % (10) | 42,2 % (35) |
+| VPN & fjärråtkomst | 89 | 14,6 % (13) | 53,9 % (48) | 31,5 % (28) | 85,4 % (76) |
+| Webbmejl & Exchange | 118 | 53,4 % (63) | 40,7 % (48) | 5,9 % (7) | 46,6 % (55) |
 
 ## Uppdelning per organisationstyp (oviktat urval)
 
-*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 542, portaler n = 843, API:er n = 500, inloggning n = 279), se riksrapporten för Sverige (`se-sweden`, n = 4 068): https://talva.dev/pqc-index/se-sweden/2026-12-14.*
+*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 660, portaler n = 1 048, API:er n = 578, inloggning n = 333), se riksrapporten för Sverige (`se-sweden`, n = 9 882): https://talva.dev/pqc-index/se-sweden/2026-12-14.*
 
 | Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Storbolag / enterprise (Hemsidor) | 30 | 66,7 % (20) | 20,0 % (6) | 13,3 % (4) | 33,3 % (10) |
-| Storbolag / enterprise (Digitala tjänster) | 38 | 42,1 % (16) | 47,4 % (18) | 10,5 % (4) | 57,9 % (22) |
-| Små & medelstora företag (SMF) (Hemsidor) | 572 | 61,2 % (350) | 31,1 % (178) | 7,7 % (44) | 38,8 % (222) |
-| Små & medelstora företag (SMF) (Digitala tjänster) | 328 | 40,2 % (132) | 43,3 % (142) | 16,5 % (54) | 59,8 % (196) |
-| Offentlig sektor, utbildning & forskning (Hemsidor) | 58 | 63,8 % (37) | 31,0 % (18) | 5,2 % (3) | 36,2 % (21) |
-| Offentlig sektor, utbildning & forskning (Digitala tjänster) | 72 | 27,8 % (20) | 47,2 % (34) | 25,0 % (18) | 72,2 % (52) |
+| Storbolag / enterprise (Hemsidor) | 19 | 68,4 % (13) | 21,1 % (4) | 10,5 % (2) | 31,6 % (6) |
+| Storbolag / enterprise (Digitala tjänster) | 31 | 38,7 % (12) | 54,8 % (17) | 6,5 % (2) | 61,3 % (19) |
+| Små & medelstora företag (SMF) (Hemsidor) | 779 | 56,6 % (441) | 36,5 % (284) | 6,9 % (54) | 43,4 % (338) |
+| Små & medelstora företag (SMF) (Digitala tjänster) | 351 | 47,0 % (165) | 39,3 % (138) | 13,7 % (48) | 53,0 % (186) |
+| Offentlig sektor, utbildning & forskning (Hemsidor) | 121 | 55,4 % (67) | 38,8 % (47) | 5,8 % (7) | 44,6 % (54) |
+| Offentlig sektor, utbildning & forskning (Digitala tjänster) | 96 | 20,8 % (20) | 46,9 % (45) | 32,3 % (31) | 79,2 % (76) |
 
 ## Uppdelning per bransch (oviktat urval)
 
-*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 542, portaler n = 843, API:er n = 500, inloggning n = 279), se riksrapporten för Sverige (`se-sweden`, n = 4 068): https://talva.dev/pqc-index/se-sweden/2026-12-14.*
+*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 660, portaler n = 1 048, API:er n = 578, inloggning n = 333), se riksrapporten för Sverige (`se-sweden`, n = 9 882): https://talva.dev/pqc-index/se-sweden/2026-12-14.*
 
 | Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Offentlig sektor & kommuner (Hemsidor) | 35 | 60,0 % (21) | 34,3 % (12) | 5,7 % (2) | 40,0 % (14) |
-| Offentlig sektor & kommuner (Digitala tjänster) | 52 | 23,1 % (12) | 48,1 % (25) | 28,8 % (15) | 76,9 % (40) |
-| Sjukvård & life science (Hemsidor) | 41 | 51,2 % (21) | 46,3 % (19) | 2,4 % (1) | 48,8 % (20) |
-| Sjukvård & life science (Digitala tjänster) | 25 | 40,0 % (10) | 52,0 % (13) | 8,0 % (2) | 60,0 % (15) |
-| Bank, finans & försäkring (Hemsidor) | 19 | 57,9 % (11) | 36,8 % (7) | 5,3 % (1) | 42,1 % (8) |
-| Bank, finans & försäkring (Digitala tjänster) | < 15 (maskerad) | — | — | — | — |
-| Teknik, industri & övriga branscher (Hemsidor) | 542 | 62,4 % (338) | 29,2 % (158) | 8,5 % (46) | 37,6 % (204) |
-| Teknik, industri & övriga branscher (Digitala tjänster) | 336 | 40,5 % (136) | 43,5 % (146) | 16,1 % (54) | 59,5 % (200) |
-| Utbildning & forskning (Hemsidor) | 23 | 69,6 % (16) | 26,1 % (6) | 4,3 % (1) | 30,4 % (7) |
-| Utbildning & forskning (Digitala tjänster) | 20 | 40,0 % (8) | 45,0 % (9) | 15,0 % (3) | 60,0 % (12) |
+| Offentlig sektor & kommuner (Hemsidor) | 93 | 58,1 % (54) | 37,6 % (35) | 4,3 % (4) | 41,9 % (39) |
+| Offentlig sektor & kommuner (Digitala tjänster) | 82 | 20,7 % (17) | 43,9 % (36) | 35,4 % (29) | 79,3 % (65) |
+| Sjukvård & life science (Hemsidor) | 65 | 47,7 % (31) | 44,6 % (29) | 7,7 % (5) | 52,3 % (34) |
+| Sjukvård & life science (Digitala tjänster) | 28 | 35,7 % (10) | 57,1 % (16) | 7,1 % (2) | 64,3 % (18) |
+| Bank, finans & försäkring (Hemsidor) | 29 | 79,3 % (23) | 17,2 % (5) | 3,4 % (1) | 20,7 % (6) |
+| Bank, finans & försäkring (Digitala tjänster) | 15 | 46,7 % (7) | 33,3 % (5) | 20,0 % (3) | 53,3 % (8) |
+| Teknik, industri & övriga branscher (Hemsidor) | 711 | 56,7 % (403) | 36,1 % (257) | 7,2 % (51) | 43,3 % (308) |
+| Teknik, industri & övriga branscher (Digitala tjänster) | 339 | 47,2 % (160) | 39,5 % (134) | 13,3 % (45) | 52,8 % (179) |
+| Utbildning & forskning (Hemsidor) | 21 | 47,6 % (10) | 42,9 % (9) | 9,5 % (2) | 52,4 % (11) |
+| Utbildning & forskning (Digitala tjänster) | < 15 (maskerad) | — | — | — | — |
 
 *Delgrupper med färre än 15 nåbara enheter redovisas inte separat av anonymitetsskäl (inklusive rader för digitala tjänster inom enskilda branscher/storlekar som understiger 15).*
 
 ## Urval, metod & begränsningar
 - **Urvalsramens källor:** Overture Maps Places (2026-11-18.0) + BigPicture Global Company Dataset (2023 Q4)
-- **Urvalsram (N) och urval (n):** 669 slumpvis utvalda av 1 991 huvudkontorsverifierade organisationer med minst 11 anställda (669 lösta domäner). Enmans- och mikroföretag (0–10 anställda) samt tvetydiga flerfilialkedjor ingår inte i urvalsramen.
+- **Urvalsram (N) och urval (n):** 1 000 stratifierat slumpvis utvalda av 8 339 huvudkontorsverifierade organisationer i **Overture Maps Places (2026-11-18.0)** och BigPicture (1 000 lösta domäner). Urvalsramen omfattar lokala B2B-företag, vård, skola/utbildning och offentlig sektor (utan rikskedjor, konsumenthandel, restauranger, klubbar/BRF:er), med SCB-inspirerad stratifiering där etablerade organisationer (≥11 anställda och offentlig sektor) översamplas upp till 65 % av länets urval (max 70 % per stratum) och därefter viktas tillbaka med exakta Horvitz-Thompson-vikter.
 - **Strikt partiellt urval & anonymitet:** Varje län och stratum begränsas till högst 70 % av verifierade organisationer och högst 500 per län (minst 30 % exkluderas alltid). Delgrupper med färre än 15 nåbara enheter maskeras (1 maskerad delgrupp/tjänsterad i denna rapport). Enskilda företagsnamn och domäner publiceras aldrig.
 - **Passiv TLS-mätning:** OpenSSL 4.1.0 mot `X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1` på TCP/443 (endast standardiserad passiv TLS-handskakning — ingen inloggning eller aktiv sårbarhetsskanning).
-- **Urvalets fingeravtryck:** `3f91a887fa16b2c9a5c5e77b`
-- **Upptäcktsmetod för digitala tjänster:** 92 svenska och engelska standardnamn (VPN, Citrix, RDS, intranät, ADFS, portaler, API:er, mejl) via wildcard-skyddad DNS (380 nåbara slutpunkter) kombinerat med publika länkar från organisationernas egna hemsidor (58 nåbara slutpunkter). **MX-verifierat webbmejlfilter:** 123 vilande/kvarlämnade `webmail.*`/`mail.*`-subdomäner på organisationer vars aktiva DNS MX pekar på Microsoft 365 eller Google Workspace har exkluderats så att endast MX-verifierad webbmejl räknas.
-- **E-postinfrastruktur (publik DNS MX, n = 669):** Microsoft 365: 71,2 % (476) · Other Third-Party MX: 6,9 % (46) · Google Workspace: 6,9 % (46) · No MX: 5,5 % (37) · Nordic/Managed Webhost: 4,8 % (32) · Cloud Email Security Gateway: 3,0 % (20) · Self-Hosted Domain MX: 1,8 % (12).
+- **Urvalets fingeravtryck:** `47265e2955b8323783270c25`
+- **Upptäcktsmetod för digitala tjänster:** 92 svenska och engelska standardnamn (VPN, Citrix, RDS, intranät, ADFS, portaler, API:er, mejl) via wildcard-skyddad DNS (430 nåbara slutpunkter) kombinerat med publika länkar från organisationernas egna hemsidor (48 nåbara slutpunkter). **MX-verifierat webbmejlfilter:** 153 vilande/kvarlämnade `webmail.*`/`mail.*`-subdomäner på organisationer vars aktiva DNS MX pekar på Microsoft 365 eller Google Workspace har exkluderats så att endast MX-verifierad webbmejl räknas.
+- **E-postinfrastruktur (publik DNS MX, n = 1 000):** Microsoft 365: 52,2 % (522) · Nordic/Managed Webhost: 16,0 % (160) · No MX: 11,1 % (111) · Other Third-Party MX: 9,0 % (90) · Google Workspace: 8,0 % (80) · Self-Hosted Domain MX: 2,6 % (26) · Cloud Email Security Gateway: 1,1 % (11).
 
 ## Teknisk tolkning & begränsningar
-- **Hur digitala tjänster hittas (urvalseffekt mot egenhostad drift):** Digitala tjänster identifieras passivt via vanliga tjänstesubdomäner under organisationens egen domän (`vpn.*`, `mail.*`, `portal.*`, `login.*`, `api.*` m.fl.). Organisationer som enbart använder molntjänster på tredjepartsdomäner (t.ex. Microsoft 365 eller Google Workspace utan egna subdomäner) fångas inte upp i denna kategori. Det är huvudskälet till att digitala tjänster hittas hos en delmängd av organisationerna (240 av 660 med nåbar hemsida) — lagret mäter specifikt **egenhostade eller domänbundna tjänster**.
-- **Tjänstefördelning i totalen:** Totalsiffran för digitala tjänster väger samman alla upptäckta egenhostade slutpunkter. I denna region utgör *Portaler & e-tjänster* den största enskilda andelen (35,8 %, 157 av 438). Jämförelse: *Webbmejl & Exchange* har 35,0 % med hybrid ML-KEM (2,5 % äldre TLS ≤ 1.2), medan övriga 398 tjänster **exklusive webbmejl** (inloggning, portaler, API:er, VPN) har 38,7 % med hybrid ML-KEM (18,8 % äldre TLS ≤ 1.2). Se respektive tjänstetyp separat i tabellen ovan.
-- **Registerålder och branschkategorier:** Företagsregistret från BigPicture (Q4 2023) används som domän- och branschkoppling och dubbelverifieras mot aktuella **Overture Maps Places (2026-11-18.0)** för att bekräfta aktiv fysisk närvaro; bolag grundade efter Q4 2023 är dock underrepresenterade. Kategorin *Teknik, industri & övriga branscher* är en bred samlingsgrupp för kommersiella bolag utanför offentlig sektor, vård, finans och högre utbildning.
+- **Hur digitala tjänster hittas (urvalseffekt mot egenhostad drift):** Digitala tjänster identifieras passivt via vanliga tjänstesubdomäner under organisationens egen domän (`vpn.*`, `mail.*`, `portal.*`, `login.*`, `api.*` m.fl.). Organisationer som enbart använder molntjänster på tredjepartsdomäner (t.ex. Microsoft 365 eller Google Workspace utan egna subdomäner) fångas inte upp i denna kategori. Det är huvudskälet till att digitala tjänster hittas hos en delmängd av organisationerna (268 av 919 med nåbar hemsida) — lagret mäter specifikt **egenhostade eller domänbundna tjänster**.
+- **Tjänstefördelning i totalen:** Totalsiffran för digitala tjänster väger samman alla upptäckta egenhostade slutpunkter. I denna region utgör *Portaler & e-tjänster* den största enskilda andelen (29,7 %, 142 av 478). Jämförelse: *Webbmejl & Exchange* har 53,4 % med hybrid ML-KEM (5,9 % äldre TLS ≤ 1.2), medan övriga 360 tjänster **exklusive webbmejl** (inloggning, portaler, API:er, VPN) har 37,2 % med hybrid ML-KEM (20,6 % äldre TLS ≤ 1.2). Se respektive tjänstetyp separat i tabellen ovan.
+- **Datakällor och branschkategorier:** Urvalsramen kombinerar färska **Overture Maps Places (2026-11-18.0)** (en-länsverifierade B2B-företag, vård, skola och offentliga verksamheter) med företagsregistret från BigPicture (Q4 2023) för storleks- och branschklassning av etablerade bolag. Kategorin *Teknik, industri & övriga branscher* är en bred samlingsgrupp för kommersiella bolag utanför offentlig sektor, vård, finans och högre utbildning.
 - **”Utan hybrid ML-KEM” betyder inte okrypterat i dag:** Anslutningar i kategorin *Klassisk TLS 1.3* använder modern kryptering som är säker mot dagens klassiska datorer, men saknar postkvantskydd mot framtida kvantdatorer (*Harvest Now, Decrypt Later*). Anslutningar i *Äldre TLS ≤ 1.2* saknar helt stöd för TLS 1.3 och kan inte slå på hybrid ML-KEM utan uppgradering.
 - **Vad VPN-siffrorna mäter:** Mätningen avser HTTPS/SSL-VPN-portaler på TCP/443 (exempelvis Cisco, Fortinet, Palo Alto, Citrix, Ivanti) där TLS utgör tunneln eller inloggnings-/nyckelutbyteslagret. UDP-baserade IPSec/IKEv2- och WireGuard-tunnlar mäts inte i denna TLS-studie.
 - **Varför hemsidor ofta ligger före digitala tjänster:** Publika hemsidor drivs ofta via stora CDN- och webbhotellstjänster som aktiverar hybrid ML-KEM automatiskt, medan inloggning, portaler, mejl och VPN oftare drivs i egen eller leverantörsspecifik infrastruktur som kräver aktiv uppdatering.

@@ -19,7 +19,7 @@ const copy = {
     stepLabel: (n: number) => `Step ${n}`,
     step1Title: "Verified organizations",
     step1Desc:
-      "Organizations with at least 11 employees and headquarters in the area, listed in Overture Maps and BigPicture.",
+      "Organizations headquartered in the area from Overture Maps Places (Nov 2026) and BigPicture, excluding consumer retail/hospitality and national chains.",
     step2Title: "Random sample",
     step2TitleAgg: "Combined sample",
     step2Badge: (pct: number) => `${pct}% of eligible organizations`,
@@ -49,7 +49,7 @@ const copy = {
     stepLabel: (n: number) => `Steg ${n}`,
     step1Title: "Verifierade organisationer",
     step1Desc:
-      "Organisationer med minst 11 anställda och huvudkontor i området enligt Overture Maps och BigPicture.",
+      "Organisationer med verifierat lokalt huvudkontor i området enligt Overture Maps Places (nov 2026) och BigPicture, utan rikskedjor eller konsumenthandel/restauranger.",
     step2Title: "Slumpmässigt urval",
     step2TitleAgg: "Samlat urval",
     step2Badge: (pct: number) => `${pct} % av organisationerna`,
@@ -79,7 +79,7 @@ const copy = {
     stepLabel: (n: number) => `Schritt ${n}`,
     step1Title: "Verifizierte Organisationen",
     step1Desc:
-      "Organisationen mit mindestens 11 Beschäftigten und Hauptsitz in der Region laut Overture Maps und BigPicture.",
+      "Organisationen mit verifiziertem Hauptsitz in der Region laut Overture Maps Places (Nov. 2026) und BigPicture, ohne überregionale Ketten oder Gastronomie/Einzelhandel.",
     step2Title: "Zufallsstichprobe",
     step2TitleAgg: "Gemeinsame Stichprobe",
     step2Badge: (pct: number) => `${pct} % der Organisationen`,

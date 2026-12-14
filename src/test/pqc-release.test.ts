@@ -41,16 +41,16 @@ describe("permanent PQC research releases", () => {
     const release = requiredRelease("se224-skane-lan");
     const finding = getPqcReleaseFinding(release, "en");
     expect(finding.exploratory).toBe(false);
-    expect(finding.notReadyCount).toBe(144);
-    expect(finding.sampleSize).toBe(252);
-    expect(finding.notReadyPct).toBe(57.1);
+    expect(finding.notReadyCount).toBe(114);
+    expect(finding.sampleSize).toBe(213);
+    expect(finding.notReadyPct).toBe(55.9);
     expect(finding.confidence).not.toBeNull();
     expect(finding.headline).toBe("Post-Quantum Readiness in Skåne län");
     expect(finding.introduction).toContain(
-      "489 homepages and 252 online services",
+      "469 homepages and 213 online services",
     );
-    expect(finding.pressText).toContain("144 of 252");
-    expect(finding.pressText).toContain("57.1%");
+    expect(finding.pressText).toContain("114 of 213");
+    expect(finding.pressText).toContain("55.9%");
     expect(finding.citation).toContain(pqcReleaseUrl(release, "en"));
     expect(finding.citation).toContain("Source: Talva Research");
     expect(pqcReleasePath(release, "sv")).toBe(
@@ -65,31 +65,31 @@ describe("permanent PQC research releases", () => {
     const release = requiredRelease("se-sweden");
     const en = getPqcReleaseFinding(release, "en");
     const sv = getPqcReleaseFinding(release, "sv");
-    expect(en.notReadyPct).toBe(53.9);
+    expect(en.notReadyPct).toBe(55.6);
     expect(en.pressText).toContain("weighted estimate");
-    expect(en.pressText).toContain("53.9%");
+    expect(en.pressText).toContain("55.6%");
     expect(sv.pressText).toContain("viktade uppskattningen");
-    expect(sv.pressText).toContain("53,9 %");
+    expect(sv.pressText).toContain("55,6 %");
   });
 
   it("uses local report titles and separates the weighted estimate from observed counts", () => {
     const release = requiredRelease("se122-sodermanlands-lan");
     const sv = getPqcReleaseFinding(release, "sv");
     expect(sv.headline).toBe("Postkvantskydd i Södermanlands län");
-    expect(sv.introduction).toContain("107 hemsidor och 59 digitala tjänster");
+    expect(sv.introduction).toContain("448 hemsidor och 151 digitala tjänster");
     expect(sv.description).toContain("Talva Research");
-    expect(sv.pressText).toContain("40 av 59");
+    expect(sv.pressText).toContain("94 av 151");
     expect(sv.pressText).toContain(
-      "viktade uppskattningen för regionen är 67,9 %",
+      "viktade uppskattningen för regionen är 61,7 %",
     );
-    expect(sv.pressText).not.toContain("59 (67,9 %)");
+    expect(sv.pressText).not.toContain("151 (61,7 %)");
     const de = getPqcReleaseFinding(
       { ...release, region: { ...release.region, displayName: "Bayern" } },
       "de",
     );
     expect(de.headline).toBe("Post-Quanten-Kryptografie in Bayern");
-    expect(de.introduction).toContain("107 Startseiten und 59 Onlinedienste");
-    expect(de.pressText).toContain("40 von 59");
+    expect(de.introduction).toContain("448 Startseiten und 151 Onlinedienste");
+    expect(de.pressText).toContain("94 von 151");
     expect(de.pressText).toContain("gewichtete Schätzwert");
   });
 
@@ -121,7 +121,7 @@ describe("permanent PQC research releases", () => {
     };
     for (const locale of ["en", "sv", "de"] as const) {
       const f = getPqcReleaseFinding(release, locale);
-      expect(f.introduction).toContain("107");
+      expect(f.introduction).toContain("448");
       expect(f.introduction + f.pressText).not.toMatch(
         /tjänst|dienst|services|weighted|viktad|gewichtet|webb?mail|webbmejl|startsid/i,
       );
@@ -167,7 +167,7 @@ describe("permanent PQC research releases", () => {
   });
 
   it("creates one dated snapshot for every current regional measurement and purges old test fixtures", () => {
-    expect(pqcReleases).toHaveLength(31);
+    expect(pqcReleases).toHaveLength(33);
     expect(getPqcRegion("skane-oresund")).toBeUndefined();
     expect(getPqcRegion("us-texas")).toBeUndefined();
     for (const release of pqcReleases) {
@@ -261,7 +261,7 @@ describe("permanent PQC research releases", () => {
       },
     };
     const change = comparePqcReleases(current, previous);
-    expect(change.notReadyPctChange).toBe(-4.0);
+    expect(change.notReadyPctChange).toBe(-5.2);
     expect(change.notReadyCountChange).toBe(-10);
     expect(change.sampleSizeChange).toBe(0);
     expect(change.sameLayer).toBe(true);
@@ -462,10 +462,10 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
       publicFile(requiredRelease("se-sweden").csvPath),
       "utf8",
     );
-    expect(swedenCsv).toContain(",63.2,1349,30.6,246,6.2,1595,36.8,34.8,38.8,");
-    expect(swedenCsv).toContain(",46.1,970,35.4,493,18.5,1463,53.9,50.6,57.2,");
+    expect(swedenCsv).toContain(",57.4,3517,37.8,456,4.8,3973,42.6,40.8,44.4,");
+    expect(swedenCsv).toContain(",44.4,1629,40.5,716,15.2,2345,55.6,51.8,59.4,");
     expect(swedenCsv).toContain(
-      "System: VPN & Remote Access,542,542,113,20.8,273,50.4,156,28.8,429,79.2",
+      "System: VPN & Remote Access,660,660,143,21.7,327,49.5,190,28.8,517,78.3",
     );
   });
 
@@ -500,16 +500,16 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
       publicFile(pqcReleaseMarkdownPath(requiredRelease("se-sweden"), "sv")),
       "utf8",
     );
-    expect(svBrief).toContain("63,2 %");
-    expect(svBrief).toContain("46,1 %");
-    expect(svBrief).toContain("20,8 %");
-    expect(svBrief).toContain("50,4 %");
+    expect(svBrief).toContain("57,4 %");
+    expect(svBrief).toContain("44,4 %");
+    expect(svBrief).toContain("21,7 %");
+    expect(svBrief).toContain("49,5 %");
     expect(svBrief).toContain("28,8 %");
-    expect(svBrief).toContain("34,8 % – 38,8 %");
-    expect(svBrief).toContain("50,6 % – 57,2 %");
-    expect(svBrief).toContain("Microsoft 365: 69,7 %");
+    expect(svBrief).toContain("40,8 % – 44,4 %");
+    expect(svBrief).toContain("51,8 % – 59,4 %");
+    expect(svBrief).toContain("Microsoft 365: 45,6 %");
     expect(svBrief).toContain("MX-verifierat webbmejlfilter");
-    expect(svBrief).toContain("710");
+    expect(svBrief).toContain("1 206");
     expect(svBrief).toContain("Kommersiell upplysning");
     expect(svBrief).toContain("Föreslagen källhänvisning vid citering:");
     expect(svBrief).not.toContain("Ta med faktarutan");
@@ -524,19 +524,19 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
     expect(sthlmBrief).not.toContain("0 maskerade delgrupper");
     expect(sthlmBrief).toContain("2 maskerade delgrupper/tjänsterader");
     expect(sthlmBrief).toContain("< 15 (maskerad)");
-    expect(sthlmBrief).toContain("självviktande");
-    expect(sthlmBrief).toContain("minst 11 anställda");
-    expect(sthlmBrief).toContain("84");
+    expect(sthlmBrief).toContain("SCB-stratifierat urval");
+    expect(sthlmBrief).toContain("Overture Maps Places (2026-11-18.0)");
+    expect(sthlmBrief).toContain("54");
     expect(sthlmBrief).toContain("±15–20 procentenheter");
     expect(sthlmBrief).toContain("Teknik, industri & övriga branscher");
     expect(sthlmBrief).toContain(
       "egenhostade tjänster på organisationens egen domän",
     );
     expect(sthlmBrief).toContain("exklusive webbmejl");
-    expect(sthlmBrief).toContain("54,3 %");
+    expect(sthlmBrief).toContain("53,6 %");
     expect(sthlmBrief).toContain(
       "https://talva.dev/pqc-index/se-sweden/2026-12-14",
     );
-    expect(svBrief).toContain("39,6 %");
+    expect(svBrief).toContain("36,7 %");
   });
 });

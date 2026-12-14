@@ -24,7 +24,7 @@ function Methodology() {
     <ResearchLayout>
       <article className="mx-auto max-w-3xl px-5 py-12 sm:px-6 sm:py-16">
         <p className="font-mono text-xs uppercase tracking-widest text-primary">
-          Post-Quantum Readiness Index · Methodology v3
+          Post-Quantum Readiness Index · Methodology v4
         </p>
         <h1 className="mt-4 text-4xl font-semibold sm:text-5xl">
           What the index measures
@@ -42,7 +42,7 @@ function Methodology() {
             operational services such as login and SSO portals, intranets and
             customer portals, APIs, webmail and SSL/HTTPS VPN gateways. A
             homepage often sits behind a CDN or web host with different defaults
-            from the self-hosted services behind it. In Methodology v3,
+            from the self-hosted services behind it. In Methodology v4,
             operational subdomains on an organization’s own domain are
             discovered passively through two sources: (1) wildcard-guarded DNS
             checks across 92 bilingual Swedish and English service prefixes
@@ -77,17 +77,20 @@ function Methodology() {
             Sampling, geographic attribution and anonymity
           </h2>
           <p>
-            Regional wave studies (Methodology v2, wave <code>2026-12</code>{" "}
-            onward) draw from a headquarters-verified frame of organizations
-            with at least 11 employees, cross-checking{" "}
-            <strong>Overture Maps Places</strong> physical presence against
-            company headquarters records in the{" "}
+            Regional wave studies (Methodology v4, wave <code>2026-12</code>)
+            draw from a headquarters-verified frame built from current{" "}
+            <strong>Overture Maps Places (2026-11-18.0)</strong> (strictly
+            single-county B2B, healthcare, education and public organizations)
+            combined with established ≥11-employee headquarters records in the{" "}
             <strong>BigPicture Global Company Dataset</strong>. Organizations
-            with conflicting regional headquarters between sources, ambiguous
-            multi-branch footprints, website-builder or hosting domains, and
-            national multi-region chains (500 or more locations across 20 or
-            more regions) are excluded from local sub-national frames so a local
-            branch office is not mistaken for a regional headquarters.
+            with conflicting regional headquarters between sources, multi-county
+            national chains, consumer retail/hospitality, clubs/associations and
+            website-builder domains are excluded so a local branch office is not
+            mistaken for a regional headquarters. Within each county, we use
+            disproportionate stratified sampling (oversampling established
+            ≥11-employee and public strata up to 65% of the county budget while
+            capping every stratum at ≤70%) and compute unbiased regional
+            estimates using exact Horvitz-Thompson and cluster-ratio weights.
           </p>
           <p>
             <strong>Never a 100% scan — strict partial random sampling.</strong>{" "}
@@ -167,16 +170,17 @@ function Methodology() {
             <a href="/pqc-index/se224-skane-lan/2026-12-14/en">
               14 December 2026 Skåne län study
             </a>
-            , 108 of 252 MX-verified operational endpoints negotiated hybrid
-            ML-KEM. The remaining 144 accounted for 57.1% of the endpoints
-            tested, drawn from 147 organizations within a stratified random
-            sample of 500 verified headquarters.
+            , 99 of 213 MX-verified operational endpoints negotiated hybrid
+            ML-KEM in the sample (drawn from 127 organizations within a
+            stratified random sample of 500 verified local organizations), giving
+            a cluster-weighted regional estimate of 44.1% with hybrid ML-KEM
+            (55.9% without).
           </p>
 
           <h2 id="local-counts">How to read sector and tier counts</h2>
           <p>
-            Industry categories come from the underlying BigPicture company
-            records cross-checked with Overture Maps Places. The education and
+            Industry categories come from Overture Maps Places (2026-11-18.0)
+            and BigPicture company records. The education and
             research group can include schools, libraries, online education
             providers and research organizations rather than universities alone.
             The technology and industry group includes commercial businesses
@@ -197,9 +201,10 @@ function Methodology() {
             Check that reports cover the same system layer, methodology version
             and sampling frame before comparing percentages. A difference
             between two samples alone cannot establish a trend, and our sampling
-            frame covers verified organizations with web domains and at least 11
-            employees rather than every registered legal entity or
-            micro-business. Passive TLS probing measures external key exchange
+            frame covers verified local B2B, healthcare, education and public
+            organizations with active web domains rather than consumer retail,
+            hospitality or unregistered entities. Passive TLS probing measures
+            external key exchange
             only; it does not inspect internal networks, application-layer
             encryption or post-quantum certificate signatures.
           </p>

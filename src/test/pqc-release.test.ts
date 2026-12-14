@@ -37,6 +37,49 @@ function requiredRelease(slug: string, date = "2026-12-14"): PqcReleaseRecord {
 }
 
 describe("permanent PQC research releases", () => {
+  it.each(["sv", "en"] as const)(
+    "shows three distinct TLS shares per service in Sweden's %s press graphic",
+    (locale) => {
+      const { region } = requiredRelease("se-sweden");
+      const svg = readFileSync(publicFile(region.charts[locale]!.svg!), "utf8");
+      const chart = new DOMParser()
+        .parseFromString(svg, "image/svg+xml")
+        .querySelector("#layer-chart")!;
+      const legend = Array.from(chart.querySelectorAll(":scope > rect"));
+      expect(legend.map((key) => key.nextElementSibling?.textContent)).toEqual([
+        "Hybrid ML-KEM (TLS 1.3)",
+        locale === "sv" ? "Klassisk TLS 1.3" : "Classical TLS 1.3",
+        locale === "sv" ? "TLS 1.2 eller äldre" : "TLS 1.2 or older",
+      ]);
+      const colors = legend.map((key) => key.getAttribute("fill"));
+      expect(new Set(colors).size).toBe(3);
+      const format = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      });
+      for (const service of region.operationalCategories) {
+        const row = chart.querySelector(
+          `g[data-category="${service.category}"]`,
+        )!;
+        const bars = Array.from(row.querySelectorAll("rect"));
+        expect(bars.map((bar) => bar.getAttribute("fill"))).toEqual(colors);
+        const widths = bars.map((bar) => Number(bar.getAttribute("width")));
+        const total = widths.reduce((a, b) => a + b, 0);
+        const counts = [
+          service.hybrid_pqc,
+          service.classical_tls13,
+          service.legacy_tls,
+        ];
+        const shares = counts.map((count, i) => {
+          const fraction = count / service.reachable;
+          expect(widths[i]! / total).toBeCloseTo(fraction, 3);
+          return format.format(100 * fraction);
+        });
+        expect(row.textContent?.match(/\d+[.,]\d(?=\s*%)/g)).toEqual(shares);
+      }
+    },
+  );
+
   it("keeps Skåne län's stratified probability finding, numerator, denominator and paths intact", () => {
     const release = requiredRelease("se224-skane-lan");
     const finding = getPqcReleaseFinding(release, "en");
@@ -463,7 +506,9 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
       "utf8",
     );
     expect(swedenCsv).toContain(",57.4,3517,37.8,456,4.8,3973,42.6,40.8,44.4,");
-    expect(swedenCsv).toContain(",44.4,1629,40.5,716,15.2,2345,55.6,51.8,59.4,");
+    expect(swedenCsv).toContain(
+      ",44.4,1629,40.5,716,15.2,2345,55.6,51.8,59.4,",
+    );
     expect(swedenCsv).toContain(
       "System: VPN & Remote Access,660,660,143,21.7,327,49.5,190,28.8,517,78.3",
     );

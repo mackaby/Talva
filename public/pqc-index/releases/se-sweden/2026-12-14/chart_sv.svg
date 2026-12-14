@@ -40,34 +40,62 @@
 </g>
   <g id="layer-chart">
   <line x1="416" y1="48" x2="416" y2="508" stroke="#DCD9D1" stroke-width="1"/>
-  <text x="450" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#555B62">Sverige — Andel nåbara driftssystem med hybrid ML-KEM per kategori</text>
+  <text x="450" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#555B62">Sverige — Kryptering per typ av digital tjänst</text>
   <rect x="450" y="82" width="12" height="12" rx="2" fill="#1B365D"/>
   <text x="468" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#555B62" font-weight="500">Hybrid ML-KEM (TLS 1.3)</text>
   <rect x="659.6" y="82" width="12" height="12" rx="2" fill="#B6C2CE"/>
-  <text x="677.6" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#555B62" font-weight="500">Övrig TLS (klassisk TLS 1.3 / ≤1.2)</text>
-  <text x="450" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1D21">API:er &amp; appar <tspan font-weight="400" font-size="12" fill="#555B62">(n=578)</tspan></text>
-  <rect x="450" y="140" width="274.9" height="28" rx="2" fill="#1B365D"/>
-  <rect x="724.9" y="140" width="300.1" height="28" fill="#B6C2CE"/>
-  <text x="1039" y="159" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1B365D">47,8% ML-KEM</text>
-  <text x="450" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1D21">Webbmejl &amp; Exchange <tspan font-weight="400" font-size="12" fill="#555B62">(n=1207)</tspan></text>
-  <rect x="450" y="214" width="248.4" height="28" rx="2" fill="#1B365D"/>
-  <rect x="698.4" y="214" width="326.6" height="28" fill="#B6C2CE"/>
-  <text x="1039" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1B365D">43,2% ML-KEM</text>
-  <text x="450" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1D21">Portaler &amp; e-tjänster <tspan font-weight="400" font-size="12" fill="#555B62">(n=1048)</tspan></text>
-  <rect x="450" y="288" width="233.4" height="28" rx="2" fill="#1B365D"/>
-  <rect x="683.5" y="288" width="341.6" height="28" fill="#B6C2CE"/>
-  <text x="1039" y="307" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1B365D">40,6% ML-KEM</text>
-  <text x="450" y="353" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1D21">Inloggning &amp; SSO <tspan font-weight="400" font-size="12" fill="#555B62">(n=333)</tspan></text>
-  <rect x="450" y="362" width="200.1" height="28" rx="2" fill="#1B365D"/>
-  <rect x="650.1" y="362" width="374.9" height="28" fill="#B6C2CE"/>
-  <text x="1039" y="381" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1B365D">34,8% ML-KEM</text>
-  <text x="450" y="427" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1D21">VPN &amp; fjärråtkomst <tspan font-weight="400" font-size="12" fill="#555B62">(n=660)</tspan></text>
-  <rect x="450" y="436" width="124.8" height="28" rx="2" fill="#1B365D"/>
-  <rect x="574.8" y="436" width="450.2" height="28" fill="#B6C2CE"/>
-  <text x="1039" y="455" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1B365D">21,7% ML-KEM</text>
+  <text x="677.6" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#555B62" font-weight="500">Klassisk TLS 1.3</text>
+  <rect x="818.8" y="82" width="12" height="12" rx="2" fill="#DED8CC"/>
+  <text x="836.8" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#555B62" font-weight="500">TLS 1.2 eller äldre</text>
+  <g data-category="APIs &amp; Apps">
+    <text x="450" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1D21">API:er &amp; appar <tspan font-weight="400" font-size="12" fill="#555B62">(n=578)</tspan></text>
+    <rect x="450.00" y="140" width="337.12" height="28" fill="#1B365D"/>
+    <text x="618.56" y="159" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">47,8 %</text>
+    <rect x="787.12" y="140" width="257.73" height="28" fill="#B6C2CE"/>
+    <text x="915.98" y="159" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1D21">36,5 %</text>
+    <rect x="1044.85" y="140" width="111.15" height="28" fill="#DED8CC"/>
+    <text x="1100.42" y="159" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1D21">15,7 %</text>
+  </g>
+  <g data-category="Webmail &amp; Exchange">
+    <text x="450" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1D21">Webbmejl &amp; Exchange <tspan font-weight="400" font-size="12" fill="#555B62">(n=1 207)</tspan></text>
+    <rect x="450.00" y="214" width="304.74" height="28" fill="#1B365D"/>
+    <text x="602.37" y="233" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">43,2 %</text>
+    <rect x="754.74" y="214" width="336.91" height="28" fill="#B6C2CE"/>
+    <text x="923.20" y="233" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1D21">47,7 %</text>
+    <rect x="1091.66" y="214" width="64.34" height="28" fill="#DED8CC"/>
+    <text x="1123.83" y="233" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1D21">9,1 %</text>
+  </g>
+  <g data-category="Portals &amp; E-Services">
+    <text x="450" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1D21">Portaler &amp; e-tjänster <tspan font-weight="400" font-size="12" fill="#555B62">(n=1 048)</tspan></text>
+    <rect x="450.00" y="288" width="286.31" height="28" fill="#1B365D"/>
+    <text x="593.15" y="307" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">40,6 %</text>
+    <rect x="736.31" y="288" width="263.40" height="28" fill="#B6C2CE"/>
+    <text x="868.01" y="307" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1D21">37,3 %</text>
+    <rect x="999.71" y="288" width="156.29" height="28" fill="#DED8CC"/>
+    <text x="1077.85" y="307" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1D21">22,1 %</text>
+  </g>
+  <g data-category="Auth &amp; Login">
+    <text x="450" y="353" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1D21">Inloggning &amp; SSO <tspan font-weight="400" font-size="12" fill="#555B62">(n=333)</tspan></text>
+    <rect x="450.00" y="362" width="245.93" height="28" fill="#1B365D"/>
+    <text x="572.97" y="381" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">34,8 %</text>
+    <rect x="695.93" y="362" width="262.89" height="28" fill="#B6C2CE"/>
+    <text x="827.38" y="381" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1D21">37,2 %</text>
+    <rect x="958.83" y="362" width="197.17" height="28" fill="#DED8CC"/>
+    <text x="1057.41" y="381" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1D21">27,9 %</text>
+  </g>
+  <g data-category="VPN &amp; Remote Access">
+    <text x="450" y="427" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1D21">VPN &amp; fjärråtkomst <tspan font-weight="400" font-size="12" fill="#555B62">(n=660)</tspan></text>
+    <rect x="450.00" y="436" width="152.97" height="28" fill="#1B365D"/>
+    <text x="526.48" y="455" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">21,7 %</text>
+    <rect x="602.97" y="436" width="349.79" height="28" fill="#B6C2CE"/>
+    <text x="777.86" y="455" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1D21">49,5 %</text>
+    <rect x="952.76" y="436" width="203.24" height="28" fill="#DED8CC"/>
+    <text x="1054.38" y="455" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1D21">28,8 %</text>
+  </g>
+  <text x="450" y="499" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#555B62">Andelarna gäller de testade tjänsterna i varje grupp. Avrundning kan göra att summan avviker från 100 %.</text>
 </g>
     <g id="layer-annotations">
-    <text x="44" y="554" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555B62">Källa: Talva Post-Quantum Readiness Index (2026-12-v4) · Slumpurval n=9 882 av 44 659 verifierade huvudkontor (9 048 nåbara) · 95 % KI [40,6–48,2 %]</text>
+    <text x="44" y="554" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555B62">Källa: Talva Research · Post-Quantum Readiness Index (2026-12-v4) · 3 826 nåbara digitala tjänster hos 2 220 organisationer</text>
     <text x="1156" y="554" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#878D94">talva.dev/pqc-index</text>
   </g>
 </svg>

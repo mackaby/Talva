@@ -244,12 +244,14 @@ export function getPqcReleaseFinding(
   const hp = count.format(region.summary.reachable);
   const op = count.format(sampleSize);
   const observed = count.format(notReadyCount);
-  const { headline, introduction, pressText } = {
+  const { headline, description, distinction, pressText } = {
     sv: {
       headline: `Postkvantskydd i ${displayName}`,
-      introduction: `Talva Research har undersökt hur vanligt postkvantskydd är i ${displayName}. Studien omfattar ${hp} ${region.summary.reachable === 1 ? "startsida" : "startsidor"}${operational ? ` och ${op} ${sampleSize === 1 ? "digital tjänst" : "digitala tjänster"}` : ""}.`,
+      description: `Talva Research testade ${hp} ${region.summary.reachable === 1 ? "hemsida" : "hemsidor"}${operational ? ` och ${op} ${sampleSize === 1 ? "digital tjänst" : "digitala tjänster"}` : ""} i ${displayName} för att mäta hur vanligt postkvantskydd är.`,
+      distinction:
+        "Med hemsida menar vi den sida du ser när du går till organisationens webbadress. Digitala tjänster är till exempel inloggningssidor, kundportaler och webbmejl.",
       pressText:
-        `Den ${when} testade Talva Research anslutningar i ${displayName}. ${observed} av ${op} ${operational ? "digitala tjänster" : "startsidor"} i urvalet använde inte postkvantskydd med ML-KEM.` +
+        `Den ${when} testade Talva Research anslutningar i ${displayName}. ${observed} av ${op} ${operational ? "digitala tjänster" : "hemsidor"} i urvalet använde inte postkvantskydd med ML-KEM.` +
         (weighted
           ? ` Den viktade uppskattningen för regionen är ${exactPct}.`
           : exploratory
@@ -258,7 +260,9 @@ export function getPqcReleaseFinding(
     },
     de: {
       headline: `Post-Quanten-Kryptografie in ${displayName}`,
-      introduction: `Talva Research hat untersucht, wie verbreitet Post-Quanten-Kryptografie in ${displayName} ist. Die Studie umfasst ${hp} ${region.summary.reachable === 1 ? "Startseite" : "Startseiten"}${operational ? ` und ${op} ${sampleSize === 1 ? "Onlinedienst" : "Onlinedienste"}` : ""}.`,
+      description: `Talva Research hat in ${displayName} ${hp} ${region.summary.reachable === 1 ? "Startseite" : "Startseiten"}${operational ? ` und ${op} ${sampleSize === 1 ? "Onlinedienst" : "Onlinedienste"}` : ""} auf Post-Quanten-Schutz geprüft.`,
+      distinction:
+        "Die Startseite ist der Einstieg in die Website einer Organisation. Zu den Onlinediensten zählen zum Beispiel Anmeldeseiten, Kundenportale und Webmail.",
       pressText:
         `Talva Research hat am ${when} Verbindungen in ${displayName} geprüft. In der Stichprobe kam bei ${observed} von ${op} ${operational ? "Onlinediensten" : "Startseiten"} kein hybrider Schlüsselaustausch mit ML-KEM zum Einsatz.` +
         (weighted
@@ -269,7 +273,9 @@ export function getPqcReleaseFinding(
     },
     en: {
       headline: `Post-Quantum Readiness in ${displayName}`,
-      introduction: `Talva Research tested ${hp} ${region.summary.reachable === 1 ? "homepage" : "homepages"}${operational ? ` and ${op} online ${sampleSize === 1 ? "service" : "services"}` : ""} in ${displayName} to measure how often connections used post-quantum protection.`,
+      description: `Talva Research tested ${hp} ${region.summary.reachable === 1 ? "homepage" : "homepages"}${operational ? ` and ${op} online ${sampleSize === 1 ? "service" : "services"}` : ""} in ${displayName} to measure how often connections used post-quantum protection.`,
+      distinction:
+        "We tested the main page of each website separately from online services such as sign-in pages, customer portals and webmail.",
       pressText:
         `Talva Research tested connections in ${displayName} on ${when}. In the sample, ${observed} of ${op} ${operational ? "online services" : "homepages"} did not use hybrid ML-KEM for post-quantum protection.` +
         (weighted
@@ -297,7 +303,9 @@ export function getPqcReleaseFinding(
   const source = { sv: "Källa", de: "Quelle", en: "Source" }[locale];
   const sourceCredit = `${source}: Talva Research, ${title}.`;
   const citation = `${sourceCredit} ${PQC_PUBLISHER_CREDIT[locale]} ${pqcReleaseUrl(release, locale)}`;
-  const description = introduction;
+  const introduction = operational
+    ? `${description} ${distinction}`
+    : description;
 
   return {
     layer: operational ? "operational" : "homepages",

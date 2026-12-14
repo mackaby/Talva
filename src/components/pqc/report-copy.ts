@@ -40,7 +40,7 @@ export const reportCopy = {
       "The estimates account for each organization’s chance of being selected.",
     meaning: "What this means",
     explanation:
-      "A homepage can run on different servers from a login page or webmail. A test of the homepage alone can miss differences in how those services protect connections.",
+      "When you click “Sign in” on a homepage, your browser may connect to a different server. We test the two connections separately because they can use different protection.",
     scope:
       "We checked for a specific form of post-quantum protection that combines ML-KEM with a conventional key exchange. Connections without this protection can still be encrypted.",
     limit:
@@ -100,7 +100,7 @@ export const reportCopy = {
     chart: "Andel utan postkvantskydd",
     download: "Ladda ned diagram",
     services: "Digitala tjänster",
-    homepages: "Startsidor",
+    homepages: "Hemsidor",
     of: "av",
     inSample: "i urvalet",
     estimate: "Viktad uppskattning",
@@ -108,7 +108,7 @@ export const reportCopy = {
       "Viktningen tar hänsyn till hur stor chans varje organisation hade att komma med i urvalet.",
     meaning: "Vad innebär resultatet?",
     explanation:
-      "En webbplats kan använda olika servrar för startsidan och för inloggningen. Därför kan skyddet skilja sig åt även när du besöker samma webbplats.",
+      "När du går från en organisations hemsida till inloggningen kan du ansluta till en annan server. Därför testar vi anslutningarna var för sig.",
     scope:
       "Vi undersökte en form av postkvantskydd där en ny teknik, ML-KEM, kombineras med ett traditionellt sätt att utbyta krypteringsnycklar. Även en anslutning utan det här skyddet kan vara krypterad.",
     limit:
@@ -122,8 +122,8 @@ export const reportCopy = {
     design: "Poster i urvalet",
     engine: "Testinställningar",
     methodLink: "Metod och begränsningar (engelska)",
-    weighted: "Viktad uppskattning för startsidor",
-    observed: "Uppmätt andel för startsidor",
+    weighted: "Viktad uppskattning för hemsidor",
+    observed: "Uppmätt andel för hemsidor",
     projected: "Beräknad felmarginal vid planerad urvalsstorlek",
     note: "Wilsonintervallet för tjänster i CSV-filen förutsätter oberoende observationer. Tjänster inom samma organisation kan ha samma inställningar, vilket kan göra att precisionen överskattas.",
     noInterval:
@@ -176,7 +176,7 @@ export const reportCopy = {
       "Die Gewichtung berücksichtigt, wie wahrscheinlich es war, dass eine Organisation ausgewählt wurde.",
     meaning: "Was bedeuten die Ergebnisse?",
     explanation:
-      "Die Startseite einer Organisation kann auf anderen Servern laufen als ihr Anmeldeportal oder Webmail. Wer nur die Startseite prüft, kann Unterschiede beim Schutz der Verbindungen übersehen.",
+      "Wenn Sie auf der Startseite auf „Anmelden“ klicken, kann Ihr Browser eine Verbindung zu einem anderen Server aufbauen. Wir prüfen die Verbindungen getrennt, weil sie unterschiedlich geschützt sein können.",
     scope:
       "Als Post-Quanten-Schutz gilt in dieser Studie die Kombination von ML-KEM mit einem herkömmlichen Schlüsselaustausch. Auch ohne diesen Schutz kann eine Verbindung verschlüsselt sein.",
     limit:
@@ -231,7 +231,7 @@ export function comparisonText(
   if (locale === "sv")
     return gap === 0
       ? "Andelen var lika stor i båda grupperna."
-      : `Andelen var ${points} procentenheter ${gap > 0 ? "högre" : "lägre"} för digitala tjänster än för startsidor.`;
+      : `Andelen var ${points} procentenheter ${gap > 0 ? "högre" : "lägre"} för digitala tjänster än för hemsidor.`;
   if (locale === "de")
     return gap === 0
       ? "Der Anteil war in beiden Gruppen gleich."
@@ -313,14 +313,14 @@ const summaryPhrases: Record<PqcLocale, SummaryPhrases> = {
   sv: {
     total: (f) =>
       f.services
-        ? `I urvalet för ${f.name} saknade ${f.services} digitala tjänster och ${f.homepages} startsidor postkvantskydd.`
-        : `I urvalet för ${f.name} saknade ${f.homepages} startsidor postkvantskydd.`,
+        ? `I urvalet för ${f.name} saknade ${f.services} digitala tjänster och ${f.homepages} hemsidor postkvantskydd.`
+        : `I urvalet för ${f.name} saknade ${f.homepages} hemsidor postkvantskydd.`,
     gap: (f) =>
       f.gap === "similar"
         ? "Andelarna var ungefär lika stora i båda grupperna."
-        : `Postkvantskydd var vanligare ${f.gap === "higher" ? "på startsidor än i digitala tjänster" : "i digitala tjänster än på startsidor"}.`,
+        : `Postkvantskydd var vanligare ${f.gap === "higher" ? "på hemsidor än i digitala tjänster" : "i digitala tjänster än på hemsidor"}.`,
     spread: (s) =>
-      `I kategorin ”${s.low}” saknade ${s.lowPct} av de testade ${s.operational ? "digitala tjänsterna" : "startsidorna"} postkvantskydd. Motsvarande andel i ”${s.high}” var ${s.highPct}.`,
+      `I kategorin ”${s.low}” saknade ${s.lowPct} av de testade ${s.operational ? "digitala tjänsterna" : "hemsidorna"} postkvantskydd. Motsvarande andel i ”${s.high}” var ${s.highPct}.`,
   },
   de: {
     total: (f) =>

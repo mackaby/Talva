@@ -300,6 +300,10 @@ it("distinguishes weighted estimates and sample counts in Swedish reports and do
   await openPage("/pqc-index/se122-sodermanlands-lan/2026-12-13");
   const title = await screen.findByRole("heading", { level: 1 });
   expect(title).toHaveTextContent("Postkvantskydd i Södermanlands län");
+  expect(title.parentElement).toHaveTextContent(
+    "inloggningssidor, kundportaler och webbmejl",
+  );
+  expect(title.closest("article")).not.toHaveTextContent(/startsid/i);
   const chart = title.closest("article")!.querySelector("figure")!;
   expect(chart).toHaveTextContent("41 av 58 i urvalet");
   expect(chart).toHaveTextContent("Viktad uppskattning");
@@ -307,6 +311,7 @@ it("distinguishes weighted estimates and sample counts in Swedish reports and do
   const svg = decodeURIComponent(chart.querySelector("a")!.href);
   expect(svg).toContain("Viktad uppskattning");
   expect(svg).toContain("41 av 58 i urvalet");
+  expect(svg).toContain("Hemsidor");
   expect(document.querySelector("#service-results")).toHaveTextContent(
     "70,7 %",
   );

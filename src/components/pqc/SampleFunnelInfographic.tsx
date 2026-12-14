@@ -57,7 +57,7 @@ const copy = {
       "Vi valde ut högst 500 organisationer och som mest 70 % av dem som uppfyllde kraven.",
     step2DescAgg:
       "Från varje område ingår högst 500 organisationer och som mest 70 % av dem som uppfyllde kraven.",
-    step3Title: "Testade startsidor",
+    step3Title: "Testade hemsidor",
     step3Badge: (reachPctStr: string, unreach: number) =>
       unreach > 0
         ? `${reachPctStr} svarade · ${unreach} gick inte att nå`

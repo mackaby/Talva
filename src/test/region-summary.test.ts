@@ -28,7 +28,7 @@ it("never names the catch-all industry bucket when comparing groups", () => {
 it("compares two named sectors without claiming the range covers every row", () => {
   const stockholm = regions.find((r) => r.slug === "se110-stockholms-lan")!;
   for (const [locale, services, homepages] of [
-    ["sv", "digitala tjänsterna", "startsidorna"],
+    ["sv", "digitala tjänsterna", "hemsidorna"],
     ["en", "online services", "homepages"],
     ["de", "Onlinedienste", "Startseiten"],
   ] as const) {

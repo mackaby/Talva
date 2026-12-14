@@ -73,9 +73,7 @@ describe("permanent PQC research releases", () => {
     const release = requiredRelease("se122-sodermanlands-lan");
     const sv = getPqcReleaseFinding(release, "sv");
     expect(sv.headline).toBe("Postkvantskydd i Södermanlands län");
-    expect(sv.introduction).toContain(
-      "108 startsidor och 58 digitala tjänster",
-    );
+    expect(sv.introduction).toContain("108 hemsidor och 58 digitala tjänster");
     expect(sv.description).toContain("Talva Research");
     expect(sv.pressText).toContain("41 av 58");
     expect(sv.pressText).toContain(
@@ -90,6 +88,19 @@ describe("permanent PQC research releases", () => {
     expect(de.introduction).toContain("108 Startseiten und 58 Onlinedienste");
     expect(de.pressText).toContain("41 von 58");
     expect(de.pressText).toContain("gewichtete Schätzwert");
+  });
+
+  it("defines homepages and gives familiar service examples before the results", () => {
+    const release = requiredRelease("se122-sodermanlands-lan");
+    for (const [locale, page, examples] of [
+      ["sv", "hemsida", ["inloggningssidor", "kundportaler", "webbmejl"]],
+      ["en", "main page", ["sign-in pages", "customer portals", "webmail"]],
+      ["de", "Startseite", ["Anmeldeseiten", "Kundenportale", "Webmail"]],
+    ] as const) {
+      const { introduction } = getPqcReleaseFinding(release, locale);
+      expect(introduction).toContain(page);
+      for (const example of examples) expect(introduction).toContain(example);
+    }
   });
 
   it("keeps exploratory homepage-only copy scoped to the sample", () => {
@@ -109,7 +120,7 @@ describe("permanent PQC research releases", () => {
       const f = getPqcReleaseFinding(release, locale);
       expect(f.introduction).toContain("108");
       expect(f.introduction + f.pressText).not.toMatch(
-        /tjänst|dienst|services|weighted|viktad|gewichtet/i,
+        /tjänst|dienst|services|weighted|viktad|gewichtet|webb?mail|webbmejl|startsid/i,
       );
       expect(f.pressText).toMatch(/sample|urval|Stichprobe/);
     }

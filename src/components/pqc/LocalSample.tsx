@@ -55,19 +55,19 @@ const labels = {
     sampled: "I urvalet",
     reachable: "Testade",
     with: "Med skydd",
-    hpWith: "Startsidor med skydd",
-    hpWithout: "Startsidor utan skydd",
+    hpWith: "Hemsidor med skydd",
+    hpWithout: "Hemsidor utan skydd",
     without: "Utan skydd",
     total: "Totalt (organisationer i urvalet)",
     totalServices: "Totalt (digitala tjänster)",
     scope: (n: number, name: string, sites: number, curated: boolean) =>
-      `Talva Research valde ut ${n} ${curated ? "domäner" : "organisationer"} i ${name}. Vi nådde ${sites} startsidor`,
+      `Talva Research valde ut ${n} ${curated ? "domäner" : "organisationer"} i ${name}. Vi nådde ${sites} hemsidor`,
     additional: (n: number, orgs: number, curated: boolean) =>
       ` och testade ${n} digitala tjänster kopplade till ${orgs} ${curated ? "domäner" : "organisationer"}`,
     missing: (n: number) =>
-      `Vi kunde inte nå ${n} ${n === 1 ? "startsida" : "startsidor"} i urvalet.`,
+      `Vi kunde inte nå ${n} ${n === 1 ? "hemsida" : "hemsidor"} i urvalet.`,
     guide:
-      "Startsidor och digitala tjänster räknas separat. En organisation kan erbjuda flera tjänster.",
+      "Hemsidor och digitala tjänster räknas separat. En organisation kan erbjuda flera tjänster.",
     caution:
       "I små grupper kan ett enskilt resultat påverka andelen mycket. Siffrorna gäller bara urvalet.",
   },

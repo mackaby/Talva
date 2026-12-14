@@ -24,6 +24,21 @@ export function observedShares(bucket: PqcBucket) {
   };
 }
 
+/** Stratified v4 totals use survey weights even if the source omits the CI. */
+export function isWeightedResult(
+  region: PqcRegionRecord,
+  operational: boolean,
+) {
+  const sm = region.samplingMetadata;
+  const bucket = operational ? region.operationalSummary : region.summary;
+  return (
+    !!bucket?.reachable &&
+    sm.samplingMethod === "stratified_probability" &&
+    (sm.methodologyVersion === "v4" ||
+      publishedEstimate(region, operational) !== null)
+  );
+}
+
 /** Only pair a published interval with its matching layer and point estimate. */
 export function publishedEstimate(
   region: PqcRegionRecord,
@@ -38,7 +53,9 @@ export function publishedEstimate(
   return estimate &&
     bucket?.reachable &&
     estimate.weighted_not_ready_pct === bucket.not_pqc_ready_pct &&
-    estimate.weighted_hybrid_pqc_pct === bucket.hybrid_pqc_pct
+    estimate.weighted_hybrid_pqc_pct === bucket.hybrid_pqc_pct &&
+    estimate.ci95_lower_pct <= bucket.not_pqc_ready_pct &&
+    estimate.ci95_upper_pct >= bucket.not_pqc_ready_pct
     ? estimate
     : null;
 }

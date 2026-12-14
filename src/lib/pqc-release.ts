@@ -4,6 +4,7 @@ import { SITE_URL } from "@/content/site";
 import {
   computeConfidence95,
   publishedEstimate,
+  isWeightedResult,
   observedShares,
   formatDecimalPct,
   type ConfidenceStats,
@@ -232,12 +233,7 @@ export function formatReleaseDate(date: string, locale: PqcLocale): string {
 }
 
 /** Weighting is part of the study design, even if a rounded estimate matches the sample. */
-export function isWeightedResult(
-  region: PqcRegionRecord,
-  operational: boolean,
-) {
-  return publishedEstimate(region, operational) !== null;
-}
+export { isWeightedResult };
 
 export function getPqcReleaseFinding(
   release: PqcReleaseRecord,
@@ -515,6 +511,7 @@ function exploratoryConfidence(
       fpc: 1,
     };
   }
+  if (isWeightedResult(release.region, operational)) return null;
   return computeConfidence95(
     bucket.reachable - bucket.hybrid_pqc,
     bucket.reachable,

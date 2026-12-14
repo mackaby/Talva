@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { pqcRegions } from "@/content/pqc-index";
+import { getLatestPqcRelease, getPqcReleaseFinding } from "@/lib/pqc-release";
 import {
   buildPqcExplorerCsv,
   filterAndSortPqcRegions,
@@ -138,8 +139,11 @@ describe("PQC interactive explorer", () => {
     ]);
   });
 
-  it("does not present a Wilson fallback as a published cluster interval", () => {
-    const region = pqcRegions[0]!;
+  it("keeps v4 rates weighted even when no cluster interval was published", () => {
+    const release = getLatestPqcRelease(
+      pqcRegions.find((r) => r.slug === "se-sweden")!,
+    );
+    const region = release.region;
     const withoutCI = {
       ...region,
       samplingMetadata: {
@@ -151,6 +155,13 @@ describe("PQC interactive explorer", () => {
       .split("\n")[1]!
       .split(",");
     expect(row.slice(-2)).toEqual(["", ""]);
+    expect([row[6], row[13], row[14]]).toEqual(["44.4", "weighted", "38.7"]);
+    expect(
+      getPqcReleaseFinding({ ...release, region: withoutCI }, "en"),
+    ).toMatchObject({
+      weighted: true,
+      confidence: null,
+    });
   });
 
   it("exports every filtered row with the selected system type", () => {

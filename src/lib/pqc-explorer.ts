@@ -4,7 +4,11 @@ import {
   summarizePqcRegions,
   type PqcLayer,
 } from "./pqc-coverage";
-import { observedShares, publishedEstimate } from "./pqc-stats";
+import {
+  isWeightedResult,
+  observedShares,
+  publishedEstimate,
+} from "./pqc-stats";
 
 export { getPqcLayerBucket, summarizePqcRegions, type PqcLayer };
 export type PqcContinentFilter = "all" | PqcRegionRecord["continent"];
@@ -136,7 +140,9 @@ export function buildPqcExplorerCsv(
       region.scannedAtUtc,
       `/pqc-index/${region.slug}`,
       summary ? (summary.counted.has(region) ? "yes" : "no") : "unavailable",
-      estimate ? "weighted" : "observed",
+      isWeightedResult(region, layer === "operational")
+        ? "weighted"
+        : "observed",
       observed?.hybridPct ?? "",
       observed?.classicalPct ?? "",
       observed?.legacyPct ?? "",

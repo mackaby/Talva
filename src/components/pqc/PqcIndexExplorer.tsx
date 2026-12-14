@@ -28,6 +28,7 @@ import {
   type PqcSort,
 } from "@/lib/pqc-explorer";
 import {
+  isWeightedResult,
   observedPct,
   observedShares,
   publishedEstimate,
@@ -89,8 +90,10 @@ export function PqcIndexExplorer({
     summary?.counted.size === 1
       ? summary.counted.values().next().value
       : undefined;
-  const estimate =
-    covering && publishedEstimate(covering, layer === "operational");
+  const weightedBucket =
+    covering && isWeightedResult(covering, layer === "operational")
+      ? getPqcLayerBucket(covering, layer)
+      : null;
   const samplePct = summary?.systems
     ? observedPct(summary.ready, summary.systems).toFixed(1) + "%"
     : "—";
@@ -179,7 +182,7 @@ export function PqcIndexExplorer({
         />
         <SummaryCell
           label={
-            estimate
+            weightedBucket
               ? "PQC-ready in sample (" + samplePct + ")"
               : "PQC-ready in sample"
           }
@@ -187,11 +190,13 @@ export function PqcIndexExplorer({
         />
         <SummaryCell
           label={
-            estimate ? "Weighted PQC-ready share" : "Sample PQC-ready share"
+            weightedBucket
+              ? "Weighted PQC-ready share"
+              : "Sample PQC-ready share"
           }
           value={
-            estimate
-              ? estimate.weighted_hybrid_pqc_pct.toFixed(1) + "%"
+            weightedBucket
+              ? weightedBucket.hybrid_pqc_pct.toFixed(1) + "%"
               : samplePct
           }
           accent
@@ -444,7 +449,7 @@ export function PqcIndexExplorer({
                     </button>
                   </div>
                   <p className="mt-4 text-xs text-muted-foreground">
-                    {published
+                    {isWeightedResult(region, layer === "operational")
                       ? "Weighted PQC-ready share"
                       : "PQC-ready in sample"}
                   </p>
@@ -577,7 +582,9 @@ export function PqcIndexExplorer({
                         {bucket.hybrid_pqc_pct.toFixed(1)}%
                       </span>
                       <p className="mt-1 font-mono text-[10px] tabular-nums text-muted-foreground">
-                        {published ? "Weighted" : "Observed"}
+                        {isWeightedResult(region, layer === "operational")
+                          ? "Weighted"
+                          : "Observed"}
                       </p>
                     </td>
                     <td className="px-4 py-4">

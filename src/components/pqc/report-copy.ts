@@ -282,7 +282,13 @@ export interface RegionSummaryFacts {
   services: string | null;
   homepages: string;
   gap: "higher" | "lower" | "similar" | null;
-  spread: { high: string; highPct: string; low: string; lowPct: string } | null;
+  spread: {
+    operational: boolean;
+    high: string;
+    highPct: string;
+    low: string;
+    lowPct: string;
+  } | null;
 }
 
 type SummaryPhrases = {
@@ -302,7 +308,7 @@ const summaryPhrases: Record<PqcLocale, SummaryPhrases> = {
         ? "The shares were similar for both groups."
         : `Post-quantum protection was more common on ${f.gap === "higher" ? "homepages than on online services" : "online services than on homepages"}.`,
     spread: (s) =>
-      `Among the industries shown, the share without this protection ranged from ${s.lowPct} (${s.low}) to ${s.highPct} (${s.high}).`,
+      `The share of tested ${s.operational ? "online services" : "homepages"} without post-quantum protection was ${s.lowPct} in “${s.low}” and ${s.highPct} in “${s.high}”.`,
   },
   sv: {
     total: (f) =>
@@ -314,7 +320,7 @@ const summaryPhrases: Record<PqcLocale, SummaryPhrases> = {
         ? "Andelarna var ungefär lika stora i båda grupperna."
         : `Postkvantskydd var vanligare ${f.gap === "higher" ? "på startsidor än i digitala tjänster" : "i digitala tjänster än på startsidor"}.`,
     spread: (s) =>
-      `Bland de branscher som redovisas varierade andelen utan postkvantskydd från ${s.lowPct} (${s.low}) till ${s.highPct} (${s.high}).`,
+      `I kategorin ”${s.low}” saknade ${s.lowPct} av de testade ${s.operational ? "digitala tjänsterna" : "startsidorna"} postkvantskydd. Motsvarande andel i ”${s.high}” var ${s.highPct}.`,
   },
   de: {
     total: (f) =>
@@ -326,7 +332,7 @@ const summaryPhrases: Record<PqcLocale, SummaryPhrases> = {
         ? "Die Anteile waren in beiden Gruppen ähnlich."
         : `Bei ${f.gap === "higher" ? "Startseiten" : "Onlinediensten"} war der Schutz häufiger als bei ${f.gap === "higher" ? "Onlinediensten" : "Startseiten"}.`,
     spread: (s) =>
-      `In den ausgewiesenen Branchen lag der Anteil ohne diesen Schutz zwischen ${s.lowPct} (${s.low}) und ${s.highPct} (${s.high}).`,
+      `Der Anteil der getesteten ${s.operational ? "Onlinedienste" : "Startseiten"} ohne Post-Quanten-Schutz lag in der Kategorie „${s.low}“ bei ${s.lowPct} und in der Kategorie „${s.high}“ bei ${s.highPct}.`,
   },
 };
 
@@ -368,6 +374,7 @@ export function regionSummaryFacts(
   const spread =
     low && high && groups.length >= 2 && rate(high.b) - rate(low.b) > 0.0001
       ? {
+          operational: !!op,
           low: low.name,
           lowPct: pct(low.b),
           high: high.name,

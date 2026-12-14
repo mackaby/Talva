@@ -24,3 +24,24 @@ it("never names the catch-all industry bucket when comparing groups", () => {
     expect(text).not.toContain("Teknik, industri & övriga branscher");
   }
 });
+
+it("compares two named sectors without claiming the range covers every row", () => {
+  const stockholm = regions.find((r) => r.slug === "se110-stockholms-lan")!;
+  for (const [locale, services, homepages] of [
+    ["sv", "digitala tjänsterna", "startsidorna"],
+    ["en", "online services", "homepages"],
+    ["de", "Onlinedienste", "Startseiten"],
+  ] as const) {
+    const comparison = regionSummary(stockholm, locale).at(-1)!;
+    expect(comparison).toContain(services);
+    expect(comparison).toMatch(/56[.,]3/);
+    expect(comparison).toMatch(/68[.,]4/);
+    expect(comparison).not.toMatch(/45[.,]3|ranged|varierade|zwischen/);
+    const hpOnly = regionSummary(
+      { ...stockholm, operationalSummary: null },
+      locale,
+    ).at(-1)!;
+    expect(hpOnly).toContain(homepages);
+    expect(hpOnly).not.toContain(services);
+  }
+});

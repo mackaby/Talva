@@ -2,8 +2,6 @@
 
 > **Structured data export (Markdown) from Talva Research.** Commercial disclosure: Talva builds software and platforms with post-quantum security. Aggregate measurements only; individual organizations are never named.
 
-**Correction (2026-12-14)** · We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged.
-
 ## Metadata & Sources
 - **Region:** Östra Sverige (`SE1`, `se1-ostra-sverige`)
 - **Release ID:** `se1-ostra-sverige/2026-12-14`

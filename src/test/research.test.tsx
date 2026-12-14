@@ -113,11 +113,12 @@ it("links Talva Research to the dated report when pasting into rich text", async
   expect(await formats["text/plain"]!.text()).toContain(url);
 });
 
-it("shows the two observed rates, cluster-robust CI and Overture frame for Skåne län", async () => {
+it("shows the two weighted estimates, cluster-robust CI and Overture frame for Skåne län", async () => {
   await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
   const heading = await screen.findByRole("heading", { level: 1 });
-  expect(heading.textContent).toMatch(
-    /62\.2% of services tested in Skåne län/i,
+  expect(heading.textContent).toBe("Post-Quantum Readiness in Skåne län");
+  expect(heading.parentElement).toHaveTextContent(
+    "479 homepages and 246 online services",
   );
   const article = heading.closest("article")!;
   const purpose = article.querySelector("#purpose")!;
@@ -227,9 +228,9 @@ it("keeps all three Swedish breakdowns in the primary results with their origina
     .closest("article")!
     .querySelector("#primary-results")!;
   for (const [label, id, heading] of [
-    ["Bransch", "sectors-heading", "Fördelning per bransch / sektor"],
+    ["Bransch", "sectors-heading", "Fördelning per bransch"],
     ["Organisationstyp", "tiers-heading", "Fördelning per organisationstyp"],
-    ["Tjänstetyp", "op-categories-heading", "Operativa system per tjänstetyp"],
+    ["Tjänstetyp", "op-categories-heading", "Resultat per tjänstetyp"],
   ] as const) {
     fireEvent.click(screen.getByRole("button", { name: label }));
     const target = card.querySelector("#" + id)!;
@@ -251,14 +252,14 @@ it("keeps all three Swedish breakdowns in the primary results with their origina
 it("renders the 4-step sample funnel infographic explaining 500 sampled orgs vs 263 online services in Stockholm", async () => {
   await openPage("/pqc-index/se110-stockholms-lan/2026-12-13/en");
   const funnel = await screen.findByRole("figure", {
-    name: /How the numbers connect/i,
+    name: /How we selected the sample/i,
   });
   expect(funnel).toHaveTextContent("6,239");
   expect(funnel).toHaveTextContent("500");
-  expect(funnel).toHaveTextContent("8% of frame");
+  expect(funnel).toHaveTextContent("8% of eligible organizations");
   expect(funnel).toHaveTextContent("488");
   expect(funnel).toHaveTextContent("263");
-  expect(funnel).toHaveTextContent("across 164 of 500 sampled orgs (33%)");
+  expect(funnel).toHaveTextContent("from 164 of 500 organizations (33%)");
   const section = await screen.findByRole("region", {
     name: "The local sample",
   });
@@ -268,11 +269,13 @@ it("renders the 4-step sample funnel infographic explaining 500 sampled orgs vs 
 it("explains county aggregation in the funnel when a NUTS-2 or national rollup exceeds 500 sampled orgs", async () => {
   await openPage("/pqc-index/se22-sydsverige");
   const funnel = await screen.findByRole("figure", {
-    name: /Så hänger siffrorna ihop/i,
+    name: /Så gjorde vi urvalet/i,
   });
   expect(funnel).toHaveTextContent("551");
-  expect(funnel).toHaveTextContent("Sammanlagt länsurval");
-  expect(funnel).toHaveTextContent("varje län begränsat till max 500 & ≤70 %");
+  expect(funnel).toHaveTextContent("Samlat urval");
+  expect(funnel).toHaveTextContent(
+    "Från varje område ingår högst 500 organisationer",
+  );
 });
 
 it("discloses Methodology v2 partial sampling, anonymity caps and small-cell suppression", async () => {
@@ -291,4 +294,25 @@ it("discloses Methodology v2 partial sampling, anonymity caps and small-cell sup
   expect(article.querySelector("#sampling-and-anonymity")).toBeTruthy();
   expect(article.querySelector("#local-counts")).toBeTruthy();
   expect(article.querySelector("#corrections")).toBeTruthy();
+});
+
+it("distinguishes weighted estimates and sample counts in Swedish reports and downloads", async () => {
+  await openPage("/pqc-index/se122-sodermanlands-lan/2026-12-13");
+  const title = await screen.findByRole("heading", { level: 1 });
+  expect(title).toHaveTextContent("Postkvantskydd i Södermanlands län");
+  expect(title.parentElement).toHaveTextContent(
+    "inloggningssidor, kundportaler och webbmejl",
+  );
+  expect(title.closest("article")).not.toHaveTextContent(/startsid/i);
+  const chart = title.closest("article")!.querySelector("figure")!;
+  expect(chart).toHaveTextContent("41 av 58 i urvalet");
+  expect(chart).toHaveTextContent("Viktad uppskattning");
+  expect(chart).toHaveTextContent("70,8 %");
+  const svg = decodeURIComponent(chart.querySelector("a")!.href);
+  expect(svg).toContain("Viktad uppskattning");
+  expect(svg).toContain("41 av 58 i urvalet");
+  expect(svg).toContain("Hemsidor");
+  expect(document.querySelector("#service-results")).toHaveTextContent(
+    "70,7 %",
+  );
 });

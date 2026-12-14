@@ -17,6 +17,8 @@ import {
   usesCuratedDomains,
   usesBigPicture,
   observedWithoutHybrid,
+  observedWithoutPct,
+  sampleBar,
 } from "./report-copy";
 import { InlineStackedBar, ReadinessLegend } from "./ReadinessBar";
 
@@ -28,20 +30,20 @@ const labels = {
     service: "Service type",
     sampled: "Sampled",
     reachable: "Tested",
-    with: "With hybrid",
-    hpWith: "Homepages with hybrid",
-    hpWithout: "Homepages without hybrid",
-    without: "Without hybrid",
+    with: "With protection",
+    hpWith: "Homepages with protection",
+    hpWithout: "Homepages without protection",
+    without: "Without protection",
     total: "Total (sampled organizations)",
     totalServices: "Total (online services)",
     scope: (n: number, name: string, sites: number, curated: boolean) =>
-      `Talva Research sampled ${n} ${curated ? "domains" : "records"} for ${name}. We reached ${sites} public homepages`,
+      `Talva Research sampled ${n} ${curated ? "domains" : "organizations"} for ${name}. We reached ${sites} public homepages`,
     additional: (n: number, orgs: number, curated: boolean) =>
-      ` and tested ${n} online services linked to ${orgs} ${curated ? "domains" : "records"}`,
+      ` and tested ${n} online services linked to ${orgs} ${curated ? "domains" : "organizations"}`,
     missing: (n: number) =>
       `Of the sampled homepages, ${n} ${n === 1 ? "was" : "were"} unreachable.`,
     guide:
-      "Homepages and online services are counted separately. One entry can have several services.",
+      "Homepages and online services are counted separately. One organization can have several services.",
     caution:
       "Small groups can vary widely. These counts describe the sample only.",
   },
@@ -52,22 +54,22 @@ const labels = {
     service: "Tjänstetyp",
     sampled: "I urvalet",
     reachable: "Testade",
-    with: "Med hybrid",
-    hpWith: "Startsidor med hybrid",
-    hpWithout: "Startsidor utan hybrid",
-    without: "Utan hybrid",
+    with: "Med skydd",
+    hpWith: "Hemsidor med skydd",
+    hpWithout: "Hemsidor utan skydd",
+    without: "Utan skydd",
     total: "Totalt (organisationer i urvalet)",
-    totalServices: "Totalt (onlinetjänster)",
+    totalServices: "Totalt (digitala tjänster)",
     scope: (n: number, name: string, sites: number, curated: boolean) =>
-      `Talva Research valde ut ${n} ${curated ? "domäner" : "poster"} för ${name}. Vi nådde ${sites} publika startsidor`,
+      `Talva Research valde ut ${n} ${curated ? "domäner" : "organisationer"} i ${name}. Vi nådde ${sites} hemsidor`,
     additional: (n: number, orgs: number, curated: boolean) =>
-      ` och testade ${n} onlinetjänster kopplade till ${orgs} ${curated ? "domäner" : "poster"}`,
+      ` och testade ${n} digitala tjänster kopplade till ${orgs} ${curated ? "domäner" : "organisationer"}`,
     missing: (n: number) =>
-      `Vi kunde inte nå ${n} ${n === 1 ? "startsida" : "startsidor"} i urvalet.`,
+      `Vi kunde inte nå ${n} ${n === 1 ? "hemsida" : "hemsidor"} i urvalet.`,
     guide:
-      "Startsidor och onlinetjänster räknas separat. En post kan omfatta flera tjänster.",
+      "Hemsidor och digitala tjänster räknas separat. En organisation kan erbjuda flera tjänster.",
     caution:
-      "Små grupper kan ge stora skillnader. Siffrorna gäller bara urvalet.",
+      "I små grupper kan ett enskilt resultat påverka andelen mycket. Siffrorna gäller bara urvalet.",
   },
   de: {
     title: "Die lokale Stichprobe",
@@ -76,22 +78,22 @@ const labels = {
     service: "Dienstart",
     sampled: "Ausgewählt",
     reachable: "Getestet",
-    with: "Mit Hybrid",
-    hpWith: "Startseiten mit Hybrid",
-    hpWithout: "Startseiten ohne Hybrid",
-    without: "Ohne Hybrid",
+    with: "Mit Schutz",
+    hpWith: "Startseiten mit Schutz",
+    hpWithout: "Startseiten ohne Schutz",
+    without: "Ohne Schutz",
     total: "Gesamt (Organisationen)",
     totalServices: "Gesamt (Onlinedienste)",
     scope: (n: number, name: string, sites: number, curated: boolean) =>
-      `Talva Research wählte ${n} ${curated ? "Domains" : "Einträge"} für ${name} aus. Wir erreichten ${sites} öffentliche Startseiten`,
+      `Talva Research wählte ${n} ${curated ? "Domains" : "Organisationen"} für ${name} aus. Wir erreichten ${sites} öffentliche Startseiten`,
     additional: (n: number, orgs: number, curated: boolean) =>
-      ` und testeten ${n} Onlinedienste von ${orgs} ${curated ? "Domains" : "Einträgen"}`,
+      ` und testeten ${n} Onlinedienste von ${orgs} ${curated ? "Domains" : "Organisationen"}`,
     missing: (n: number) =>
       `${n} ${n === 1 ? "Startseite war" : "Startseiten waren"} nicht erreichbar.`,
     guide:
-      "Startseiten und Onlinedienste werden getrennt gezählt. Ein Eintrag kann mehrere Dienste umfassen.",
+      "Startseiten und Onlinedienste werden getrennt gezählt. Eine Organisation kann mehrere Dienste anbieten.",
     caution:
-      "Kleine Gruppen können große Unterschiede zeigen. Die Zahlen gelten nur für die Stichprobe.",
+      "In kleinen Gruppen können einzelne Ergebnisse den Anteil stark beeinflussen. Die Zahlen gelten nur für die Stichprobe.",
   },
 };
 
@@ -119,7 +121,7 @@ function WithoutHybrid({
   return (
     <>
       <span className="font-semibold">
-        {formatDecimalPct(bucket.not_pqc_ready_pct, locale)}
+        {formatDecimalPct(observedWithoutPct(bucket), locale)}
       </span>
       <span className="block text-xs text-muted-foreground">
         {observedWithoutHybrid(bucket, locale)}
@@ -200,9 +202,8 @@ function SampleTable({
               </div>
               <InlineStackedBar
                 label={name}
-                hybridPct={bucket.hybrid_pqc_pct}
-                classicalPct={bucket.classical_tls13_pct}
-                legacyPct={bucket.legacy_tls_pct}
+                locale={locale}
+                {...sampleBar(bucket)}
               />
             </td>
             <td

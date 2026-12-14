@@ -4,7 +4,9 @@ import {
   regionSummary,
   comparisonText,
   reportCopy,
-  reportHeadline,
+  observedWithoutHybrid,
+  observedWithoutPct,
+  sampleBar,
 } from "./report-copy";
 import { ArrowLeft, ChevronDown, Quote, Download } from "lucide-react";
 import { reportChart, reportRows } from "./report-chart";
@@ -110,9 +112,8 @@ function EditorialBreakdownTable({
                 <td data-label="TLS / ML-KEM" className="px-3 py-3">
                   <InlineStackedBar
                     label={row.label}
-                    hybridPct={row.bucket.hybrid_pqc_pct}
-                    classicalPct={row.bucket.classical_tls13_pct}
-                    legacyPct={row.bucket.legacy_tls_pct}
+                    locale={locale}
+                    {...sampleBar(row.bucket)}
                   />
                 </td>
                 <td
@@ -132,7 +133,7 @@ function EditorialBreakdownTable({
                   data-label={copy.colNotReady}
                   className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs font-semibold tabular-nums text-foreground"
                 >
-                  {formatDecimalPct(row.bucket.not_pqc_ready_pct, locale)}
+                  {formatDecimalPct(observedWithoutPct(row.bucket), locale)}
                   {typeof row.moePct === "number" && row.moePct > 0 && (
                     <span className="ml-1 block font-normal text-[10px] text-muted-foreground">
                       95% CI ±{row.moePct.toFixed(1)} pp
@@ -178,11 +179,13 @@ function ReportDetails({
 }
 
 function RateBar({
+  weighted,
   label,
   bucket,
   locale,
 }: {
   label: string;
+  weighted: boolean;
   bucket: PqcBucket;
   locale: PqcLocale;
 }) {
@@ -193,11 +196,16 @@ function RateBar({
         <div className="flex flex-wrap items-baseline gap-x-3">
           <span className="font-medium sm:text-lg">{label}</span>
           <span className="text-sm text-muted-foreground">
-            {bucket.reachable - bucket.hybrid_pqc} {reportCopy[locale].of}{" "}
-            {bucket.reachable}
+            {observedWithoutHybrid(bucket, locale)}{" "}
+            {reportCopy[locale].inSample}
           </span>
         </div>
         <strong className="whitespace-nowrap font-display text-2xl font-semibold sm:text-3xl">
+          {weighted && (
+            <span className="block text-right font-sans text-xs font-normal text-muted-foreground">
+              {reportCopy[locale].estimate}
+            </span>
+          )}
           {formatDecimalPct(pct, locale)}
         </strong>
       </div>
@@ -320,8 +328,11 @@ export function PqcReleaseReport({
             </span>
           </div>
           <h1 className="mt-4 text-balance font-display text-[clamp(2rem,4.2vw,3.35rem)] font-semibold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere]">
-            {reportHeadline(region, locale)}
+            {finding.headline}
           </h1>
+          <p className="mt-4 max-w-[70ch] text-lg leading-relaxed text-muted-foreground">
+            {finding.introduction}
+          </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               href="#cite"
@@ -371,13 +382,15 @@ export function PqcReleaseReport({
                 <RateBar key={row.label} {...row} locale={locale} />
               ))}
             </div>
-            {op && (
+            {(op || finding.weighted) && (
               <p className="mt-5 text-base leading-relaxed">
-                {comparisonText(
-                  op.not_pqc_ready_pct,
-                  hp.not_pqc_ready_pct,
-                  locale,
-                )}
+                {op &&
+                  comparisonText(
+                    op.not_pqc_ready_pct,
+                    hp.not_pqc_ready_pct,
+                    locale,
+                  )}{" "}
+                {finding.weighted && ui.weighting}
               </p>
             )}
           </figure>
@@ -481,8 +494,8 @@ export function PqcReleaseReport({
               <div className="space-y-3">
                 <p>
                   {ui.observed} ·{" "}
-                  {formatDecimalPct(hp.not_pqc_ready_pct, locale)} · 95% Wilson
-                  [{formatDecimalPct(hpCi.lowerPct, locale)} –{" "}
+                  {formatDecimalPct(observedWithoutPct(hp), locale)} · 95%
+                  Wilson [{formatDecimalPct(hpCi.lowerPct, locale)} –{" "}
                   {formatDecimalPct(hpCi.upperPct, locale)}]
                 </p>
                 {weighted && (
@@ -558,10 +571,7 @@ export function PqcReleaseReport({
                       : index === 0
                         ? ` · ${ui.last}`
                         : ""}
-                    <p>
-                      {result.headline} (
-                      {formatDecimalPct(result.notReadyPct, lang)})
-                    </p>
+                    <p>{result.pressText}</p>
                     {change && previous && (
                       <div
                         id={

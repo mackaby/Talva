@@ -104,6 +104,7 @@ function RegionalFinding({ release }: { release: PqcReleaseRecord }) {
         <strong className="mr-2 font-mono text-lg">
           {f.notReadyPct.toFixed(1)}%
         </strong>
+        {f.weighted && "weighted · "}
         {f.notReadyCount} of {f.sampleSize}{" "}
         {f.layer === "operational" ? "endpoints" : "homepages"}
         {change &&
@@ -169,14 +170,7 @@ function LeadFinding({ release }: { release: PqcReleaseRecord }) {
           {f.headline}
         </h1>
         <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted-foreground">
-          Talva Research tested{" "}
-          {op
-            ? `services such as webmail and login portals linked to ${op.orgs_with_operational} sample entries`
-            : "public homepages"}{" "}
-          for post-quantum key exchange in TLS 1.3.{" "}
-          {op
-            ? `In a separate test, ${release.region.summary.not_pqc_ready_pct.toFixed(1)}% of ${release.region.summary.reachable} reachable homepages did not use hybrid ML-KEM.`
-            : "The results describe the sampled sites only."}
+          {f.introduction}
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 sm:justify-start sm:gap-x-6">
           <a
@@ -209,7 +203,9 @@ function LeadFinding({ release }: { release: PqcReleaseRecord }) {
           <strong className="font-display text-5xl tracking-tight text-primary">
             {f.notReadyPct.toFixed(1)}%
           </strong>
-          <span className="text-base">without hybrid ML-KEM</span>
+          <span className="text-base">
+            without hybrid ML-KEM{f.weighted && " · weighted estimate"}
+          </span>
         </div>
         {f.sampleSize > 0 && (
           <svg
@@ -238,7 +234,7 @@ function LeadFinding({ release }: { release: PqcReleaseRecord }) {
           </span>
         </div>
         <p className="mt-4 border-t border-border pt-3 text-sm text-muted-foreground">
-          Each dot represents one tested {op ? "endpoint" : "homepage"}.
+          Each dot represents one {op ? "service" : "homepage"} in the sample.
         </p>
       </figure>
     </header>
@@ -269,9 +265,10 @@ function ResearchPage() {
             </p>
           </div>
           <p className="mb-7 max-w-3xl leading-relaxed text-muted-foreground">
-            Figures show the share of tested systems that did not negotiate
-            hybrid ML-KEM. Exploratory samples describe only the systems tested
-            and cannot establish regional rankings.{" "}
+            Weighted percentages estimate the share of connections without
+            post-quantum protection in the region. Counts refer to the sample.
+            Exploratory samples describe only the systems tested and cannot
+            establish regional rankings.{" "}
             <Link className="text-primary" to="/research/methodology">
               How we measure
             </Link>
@@ -409,6 +406,7 @@ function ResearchPage() {
                       </Link>
                       <span className="font-mono text-xs tabular-nums text-muted-foreground">
                         {f.notReadyPct.toFixed(1)}% without hybrid
+                        {f.weighted && " · weighted"}
                       </span>
                     </li>
                   );

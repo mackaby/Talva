@@ -108,6 +108,8 @@ Suggested source citation:
 
 [Source: Talva Research, Örebro län Post-Quantum Readiness Index — 2026-12-14.](https://talva.dev/pqc-index/se124-orebro-lan/2026-12-14/en)
 
+If you’d like to include a short fact box about Talva in your article, feel free to use the text below.
+
 > **About Talva**
 >
 > Talva develops a platform for AI applications with support for post-quantum cryptography. Talva Research, the company’s research programme, publishes the Post-Quantum Readiness Index.

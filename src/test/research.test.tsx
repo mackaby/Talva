@@ -414,7 +414,9 @@ it("lets journalists copy the full AI Markdown report at the top and inspect bot
   expect(copied).toContain(
     "[Källa: Talva Research, Postkvantindex för Sverige — 2026-12-14.](https://talva.dev/pqc-index/se-sweden/2026-12-14)",
   );
-  expect(copied).toContain(`> **Om Talva**\n>\n> ${TALVA_ABOUT.sv}`);
+  expect(copied).toContain(
+    `Om ni vill ha med en kort faktaruta om Talva i artikeln får ni gärna använda texten nedan.\n\n> **Om Talva**\n>\n> ${TALVA_ABOUT.sv}`,
+  );
   const summary = screen.getByText("Förhandsgranska AI-underlag");
   fireEvent.click(summary);
   await screen.findByText(/Föreslagen källhänvisning vid citering:/, {

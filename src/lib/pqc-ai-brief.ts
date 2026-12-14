@@ -160,6 +160,8 @@ export function buildPqcReleaseAiMarkdown(
         caveatsTitle: "## Teknisk tolkning & begränsningar",
         citeTitle: "## Källa och utgivare",
         attribution: "Föreslagen källhänvisning vid citering:",
+        aboutInvitation:
+          "Om ni vill ha med en kort faktaruta om Talva i artikeln får ni gärna använda texten nedan.",
         cols: "| Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |",
         subgroupWarning:
           "*Delgrupperna visar oviktade resultat i urvalet. I små grupper kan enstaka observationer påverka andelen mycket. Flera tjänster kan tillhöra samma organisation.*",
@@ -219,6 +221,8 @@ export function buildPqcReleaseAiMarkdown(
           caveatsTitle: "## Technische Einordnung & Einschränkungen",
           citeTitle: "## Quelle und Herausgeber",
           attribution: "Empfohlene Quellenangabe bei Zitierung:",
+          aboutInvitation:
+            "Wenn Sie in Ihrem Artikel einen kurzen Infokasten über Talva aufnehmen möchten, können Sie dafür gern den folgenden Text verwenden.",
           cols: "| Segment | Getestet (n) | Mit hybridem ML-KEM | Klassisches TLS 1.3 | Älteres TLS ≤ 1.2 | Ohne hybrides ML-KEM |",
           subgroupWarning:
             "*Die Ergebnisse der Teilgruppen sind ungewichtet. In kleinen Gruppen können einzelne Beobachtungen den Anteil stark beeinflussen. Mehrere Dienste können zu derselben Organisation gehören.*",
@@ -275,6 +279,8 @@ export function buildPqcReleaseAiMarkdown(
           caveatsTitle: "## Technical Interpretation & Caveats",
           citeTitle: "## Source and publisher",
           attribution: "Suggested source citation:",
+          aboutInvitation:
+            "If you’d like to include a short fact box about Talva in your article, feel free to use the text below.",
           cols: "| Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |",
           subgroupWarning:
             "*Subgroup rates describe the unweighted sample. Individual observations can materially change small-group rates. Several services may belong to the same organization.*",
@@ -711,6 +717,8 @@ export function buildPqcReleaseAiMarkdown(
   lines.push(t.attribution);
   lines.push("");
   lines.push(`[${finding.sourceCredit}](${pageUrl})`);
+  lines.push("");
+  lines.push(t.aboutInvitation);
   lines.push("");
   lines.push(`> **${TALVA_ABOUT_HEADING[locale]}**`);
   lines.push(">");

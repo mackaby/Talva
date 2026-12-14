@@ -78,6 +78,7 @@ export interface PqcSamplingMetadata {
     dnsPrefix: number;
     htmlLink: number;
     probedPrefixCount: number;
+    excludedOrphanWebmail?: number;
   } | null;
 }
 

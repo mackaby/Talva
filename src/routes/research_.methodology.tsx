@@ -54,7 +54,12 @@ function Methodology() {
             category). Alongside TLS handshakes, public DNS <code>MX</code>{" "}
             records are classified to document the share of sampled
             organizations using major cloud email providers (such as Microsoft
-            365 or Google Workspace) versus self-hosted mail infrastructure.
+            365 or Google Workspace) versus self-hosted mail infrastructure. To
+            avoid counting stale or dormant webhost subdomains,{" "}
+            <code>Webmail &amp; Exchange</code> endpoints on domains whose
+            active DNS <code>MX</code> points to Microsoft 365 or Google
+            Workspace are excluded from the operational layer (and the exact
+            excluded count is disclosed per report).
           </p>
           <p>
             Each dated report lists the measurement window, sampling frame,
@@ -162,10 +167,10 @@ function Methodology() {
             <a href="/pqc-index/se224-skane-lan/2026-12-14/en">
               14 December 2026 Skåne län study
             </a>
-            , 143 of 347 operational endpoints negotiated hybrid ML-KEM. The
-            remaining 204 accounted for 58.8% of the endpoints tested, drawn
-            from 197 organizations within a stratified random sample of 500
-            verified headquarters.
+            , 108 of 252 MX-verified operational endpoints negotiated hybrid
+            ML-KEM. The remaining 144 accounted for 57.1% of the endpoints
+            tested, drawn from 147 organizations within a stratified random
+            sample of 500 verified headquarters.
           </p>
 
           <h2 id="local-counts">How to read sector and tier counts</h2>

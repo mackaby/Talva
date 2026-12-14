@@ -216,7 +216,7 @@ export function buildPqcReleaseAiMarkdown(
           `- **Exponering på organisationsnivå:** ${p} av organisationerna med nåbara digitala tjänster hade minst en tjänst utan hybrid ML-KEM.`,
         frameSources: "Urvalsramens källor",
         frameVsSample: (s: string, f: string, d: string) =>
-          `- **Urvalsram (N) och urval (n):** ${s} slumpvis utvalda av ${f} huvudkontorsverifierade organisationer (${d} lösta domäner).`,
+          `- **Urvalsram (N) och urval (n):** ${s} slumpvis utvalda av ${f} huvudkontorsverifierade organisationer med minst 11 anställda (${d} lösta domäner). Enmans- och mikroföretag (0–10 anställda) samt tvetydiga flerfilialkedjor ingår inte i urvalsramen.`,
         anonymityLine: (maxF: number, minC: number, sup: number) =>
           `- **Strikt partiellt urval & anonymitet:** Varje län och stratum begränsas till högst ${maxF} % av verifierade organisationer och högst 500 per län (minst ${100 - maxF} % exkluderas alltid). Delgrupper med färre än ${minC} nåbara enheter maskeras (${sup} ${sup === 1 ? "maskerad delgrupp/tjänsterad" : "maskerade delgrupper/tjänsterader"} i denna rapport). Enskilda företagsnamn och domäner publiceras aldrig.`,
         passiveLine: (ossl: string, groups: string) =>
@@ -277,7 +277,7 @@ export function buildPqcReleaseAiMarkdown(
             `- **Betroffenheit auf Organisationsebene:** ${p} der Organisationen mit erreichbaren Onlinediensten hatten mindestens einen Dienst ohne hybrides ML-KEM.`,
           frameSources: "Quellen der Grundgesamtheit",
           frameVsSample: (s: string, f: string, d: string) =>
-            `- **Grundgesamtheit (N) und Stichprobe (n):** ${s} zufällig ausgewählt aus ${f} geprüften Organisationen (${d} aufgelöste Domains).`,
+            `- **Grundgesamtheit (N) und Stichprobe (n):** ${s} zufällig ausgewählt aus ${f} geprüften Organisationen mit mindestens 11 Beschäftigten (${d} aufgelöste Domains). Kleinstbetriebe (0–10 Beschäftigte) sind nicht enthalten.`,
           anonymityLine: (maxF: number, minC: number, sup: number) =>
             `- **Strikte Teilstichprobe & Anonymität:** Jede Region ist auf höchstens ${maxF} % und 500 Organisationen begrenzt (mindestens ${100 - maxF} % bleiben ausgeschlossen). Untergruppen mit weniger als ${minC} erreichbaren Endpunkten werden unterdrückt (${sup} ${sup === 1 ? "unterdrückte Untergruppe/Dienstzeile" : "unterdrückte Untergruppen/Dienstzeilen"}). Einzelne Unternehmen werden nie genannt.`,
           passiveLine: (ossl: string, groups: string) =>
@@ -337,7 +337,7 @@ export function buildPqcReleaseAiMarkdown(
             `- **Organization-level operational exposure:** ${p} of organizations with reachable operational services had at least one service without hybrid ML-KEM.`,
           frameSources: "Sampling frame sources",
           frameVsSample: (s: string, f: string, d: string) =>
-            `- **Frame size (N) vs. sampled organizations (n):** ${s} sampled out of ${f} HQ-verified organizations (${d} domains resolved).`,
+            `- **Frame size (N) vs. sampled organizations (n):** ${s} sampled out of ${f} HQ-verified organizations with at least 11 employees (${d} domains resolved). Micro-businesses (0–10 employees) and ambiguous multi-branch chains are excluded from the sampling frame.`,
           anonymityLine: (maxF: number, minC: number, sup: number) =>
             `- **Strict partial sampling & anonymity:** Each leaf county and stratum is capped at ≤${maxF}% of verified organizations and ≤500 per county (at least ${100 - maxF}% are always excluded). Subgroups with < ${minC} reachable endpoints are withheld (${sup} ${sup === 1 ? "withheld subgroup/service row" : "withheld subgroup/service rows"} in this release). Individual company names and domains are never published.`,
           passiveLine: (ossl: string, groups: string) =>
@@ -427,6 +427,19 @@ export function buildPqcReleaseAiMarkdown(
   }
   if (sm.orgLevelOperationalNotReadyPct !== null) {
     lines.push(t.orgExposure(pct(sm.orgLevelOperationalNotReadyPct, locale)));
+  }
+  if (isSv) {
+    lines.push(
+      "- **Om viktning i enskilda län vs. flerlänssammanslagningar:** Inom ett enskilt län är urvalet proportionellt mellan storleksgrupper (självviktande), vilket gör att den viktade punktskattningen sammanfaller med urvalssiffran medan estimatorn ger korrekta klusterrobusta konfidensintervall. I sammanslagningar över flera län (t.ex. NUTS 2/1 och hela Sverige) justerar viktningen även själva punktskattningen för länens olika urvalsgrader.",
+    );
+  } else if (isDe) {
+    lines.push(
+      "- **Gewichtung auf Einzelregions- vs. Mehrregionsebene:** Innerhalb einer einzelnen Region ist die Stichprobe proportional geschichtet (selbstgewichtend), sodass der Punktschätzer mit der Stichprobenquote übereinstimmt, während der Schätzer clusterrobuste Konfidenzintervalle liefert. Bei Zusammenfassungen mehrerer Regionen passt die Gewichtung auch den Punktschätzer an unterschiedliche Stichprobenanteile an.",
+    );
+  } else {
+    lines.push(
+      "- **Weighting in single counties vs. multi-county rollups:** Within a single county, sampling is proportional across size strata (self-weighting), so the weighted point estimate matches the raw sample rate while the estimator supplies finite-population-corrected, cluster-robust confidence intervals. Across multi-county rollups (NUTS 2/1 and national totals), weighting adjusts the point estimate itself for unequal county sampling fractions.",
+    );
   }
   lines.push("");
 
@@ -540,17 +553,30 @@ export function buildPqcReleaseAiMarkdown(
   lines.push(`- **${t.cohortLabel}:** \`${sm.cohortFingerprint}\``);
   if (sm.operationalDiscovery) {
     const od = sm.operationalDiscovery;
+    const orphanN = od.excludedOrphanWebmail ?? 0;
     if (isSv) {
+      const orphanTxt =
+        orphanN > 0
+          ? ` **MX-verifierat webbmejlfilter:** ${intFmt(orphanN, locale)} vilande/kvarlämnade \`webmail.*\`/\`mail.*\`-subdomäner på organisationer vars aktiva DNS MX pekar på Microsoft 365 eller Google Workspace har exkluderats så att endast MX-verifierad webbmejl räknas.`
+          : "";
       lines.push(
-        `- **Upptäcktsmetod för digitala tjänster:** ${intFmt(od.probedPrefixCount, locale)} svenska och engelska standardnamn (VPN, Citrix, RDS, intranät, ADFS, portaler, API:er, mejl) via wildcard-skyddad DNS (${intFmt(od.dnsPrefix, locale)} nåbara slutpunkter) kombinerat med publika länkar från organisationernas egna hemsidor (${intFmt(od.htmlLink, locale)} nåbara slutpunkter).`,
+        `- **Upptäcktsmetod för digitala tjänster:** ${intFmt(od.probedPrefixCount, locale)} svenska och engelska standardnamn (VPN, Citrix, RDS, intranät, ADFS, portaler, API:er, mejl) via wildcard-skyddad DNS (${intFmt(od.dnsPrefix, locale)} nåbara slutpunkter) kombinerat med publika länkar från organisationernas egna hemsidor (${intFmt(od.htmlLink, locale)} nåbara slutpunkter).${orphanTxt}`,
       );
     } else if (isDe) {
+      const orphanTxt =
+        orphanN > 0
+          ? ` **MX-geprüfter Webmail-Filter:** ${intFmt(orphanN, locale)} veraltete \`webmail.*\`/\`mail.*\`-Subdomains bei Organisationen mit aktivem Microsoft-365- oder Google-Workspace-MX wurden ausgeschlossen.`
+          : "";
       lines.push(
-        `- **Erkennung von Onlinediensten:** ${intFmt(od.probedPrefixCount, locale)} schwedische und englische Standardnamen über Wildcard-geschütztes DNS (${intFmt(od.dnsPrefix, locale)} Endpunkte) kombiniert mit öffentlichen Links von den eigenen Startseiten (${intFmt(od.htmlLink, locale)} Endpunkte).`,
+        `- **Erkennung von Onlinediensten:** ${intFmt(od.probedPrefixCount, locale)} schwedische und englische Standardnamen über Wildcard-geschütztes DNS (${intFmt(od.dnsPrefix, locale)} Endpunkte) kombiniert mit öffentlichen Links von den eigenen Startseiten (${intFmt(od.htmlLink, locale)} Endpunkte).${orphanTxt}`,
       );
     } else {
+      const orphanTxt =
+        orphanN > 0
+          ? ` **MX-verified webmail filter:** ${intFmt(orphanN, locale)} stale/orphan \`webmail.*\`/\`mail.*\` endpoints on organizations whose active DNS MX points to Microsoft 365 or Google Workspace were excluded so only MX-consistent webmail servers are counted.`
+          : "";
       lines.push(
-        `- **Operational subdomain discovery:** ${intFmt(od.probedPrefixCount, locale)} bilingual Swedish and English service prefixes (VPN, Citrix, RDS, intranet, ADFS, portals, APIs, webmail) via wildcard-guarded DNS (${intFmt(od.dnsPrefix, locale)} reachable endpoints) combined with same-domain links from public homepages (${intFmt(od.htmlLink, locale)} reachable endpoints).`,
+        `- **Operational subdomain discovery:** ${intFmt(od.probedPrefixCount, locale)} bilingual Swedish and English service prefixes (VPN, Citrix, RDS, intranet, ADFS, portals, APIs, webmail) via wildcard-guarded DNS (${intFmt(od.dnsPrefix, locale)} reachable endpoints) combined with same-domain links from public homepages (${intFmt(od.htmlLink, locale)} reachable endpoints).${orphanTxt}`,
       );
     }
   }

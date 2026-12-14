@@ -546,6 +546,9 @@ async function syncFromV2BatchReports() {
               probedPrefixCount: Array.isArray(md.operational_subdomains_probed)
                 ? md.operational_subdomains_probed.length
                 : 0,
+              excludedOrphanWebmail: Number(
+                md.excluded_orphan_webmail_endpoints ?? 0,
+              ),
             }
           : null,
       },

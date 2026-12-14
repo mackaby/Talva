@@ -532,6 +532,22 @@ async function syncFromV2BatchReports() {
         orgLevelOperationalNotReadyPct,
         stratifiedHomepageEstimate,
         operationalClusterEstimate,
+        emailInfrastructure: md.email_infrastructure
+          ? {
+              sampledOrgs: Number(md.email_infrastructure.sampled_orgs ?? hp.sampled),
+              counts: md.email_infrastructure.counts ?? {},
+              percentages: md.email_infrastructure.percentages ?? {},
+            }
+          : null,
+        operationalDiscovery: md.operational_discovery_sources
+          ? {
+              dnsPrefix: Number(md.operational_discovery_sources.dns_prefix ?? 0),
+              htmlLink: Number(md.operational_discovery_sources.html_link ?? 0),
+              probedPrefixCount: Array.isArray(md.operational_subdomains_probed)
+                ? md.operational_subdomains_probed.length
+                : 0,
+            }
+          : null,
       },
       waves: [
         {

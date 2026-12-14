@@ -42,34 +42,34 @@
   <rect x="810.8" y="84" width="12" height="12" rx="2" fill="#DED8CC"/>
   <text x="828.8" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#555B62" font-weight="500">TLS 1.2 eller äldre</text>
   <text x="446" y="149" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#1A1D21">Publika hemsidor</text>
-  <text x="446" y="167" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#555B62">Front-door / webbhotell &amp; CDN (n=47)</text>
-  <rect x="446" y="180" width="286.6" height="44" fill="#1B365D" rx="2"/>
-  <rect x="732.6" y="180" width="260.3" height="44" fill="#B6C2CE"/>
+  <text x="446" y="167" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#555B62">Front-door / webbhotell &amp; CDN (n=46)</text>
+  <rect x="446" y="180" width="293.7" height="44" fill="#1B365D" rx="2"/>
+  <rect x="739.7" y="180" width="253.3" height="44" fill="#B6C2CE"/>
   <rect x="993.0" y="180" width="38.0" height="44" fill="#DED8CC"/>
-  <text x="458" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">49,0%</text>
-  <text x="1049" y="201" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#1B365D">49,0%</text>
+  <text x="458" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">50,2%</text>
+  <text x="1049" y="201" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#1B365D">50,2%</text>
   <text x="1049" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#555B62">ML-KEM</text>
-  <line x1="811.6" y1="175" x2="811.6" y2="242" stroke="#1A1D21" stroke-width="1.4" stroke-dasharray="3,3"/>
-  <text x="811.6" y="257" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1A1D21">Rikssnitt (62,5%)</text>
-  <line x1="685.3" y1="232" x2="780.0" y2="232" stroke="#1B365D" stroke-width="1.8"/>
-  <line x1="685.3" y1="229" x2="685.3" y2="235" stroke="#1B365D" stroke-width="1.8"/>
-  <line x1="780.0" y1="229" x2="780.0" y2="235" stroke="#1B365D" stroke-width="1.8"/>
+  <line x1="815.7" y1="175" x2="815.7" y2="242" stroke="#1A1D21" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <text x="815.7" y="257" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1A1D21">Rikssnitt (63,2%)</text>
+  <line x1="693.5" y1="232" x2="785.9" y2="232" stroke="#1B365D" stroke-width="1.8"/>
+  <line x1="693.5" y1="229" x2="693.5" y2="235" stroke="#1B365D" stroke-width="1.8"/>
+  <line x1="785.9" y1="229" x2="785.9" y2="235" stroke="#1B365D" stroke-width="1.8"/>
   <text x="446" y="319" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#1A1D21">Operativa driftssystem</text>
-  <text x="446" y="337" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#555B62">Inloggning, portaler, API, VPN, webbmejl (n=27)</text>
-  <rect x="446" y="350" width="174.3" height="44" fill="#1B365D" rx="2"/>
-  <rect x="620.3" y="350" width="367.4" height="44" fill="#B6C2CE"/>
-  <rect x="987.7" y="350" width="43.3" height="44" fill="#DED8CC"/>
-  <text x="458" y="378" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">29,8%</text>
-  <text x="1049" y="371" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#1B365D">29,8%</text>
+  <text x="446" y="337" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#555B62">Inloggning, portaler, API, VPN, webbmejl (n=34)</text>
+  <rect x="446" y="350" width="225.8" height="44" fill="#1B365D" rx="2"/>
+  <rect x="671.8" y="350" width="308.3" height="44" fill="#B6C2CE"/>
+  <rect x="980.1" y="350" width="50.9" height="44" fill="#DED8CC"/>
+  <text x="458" y="378" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">38,6%</text>
+  <text x="1049" y="371" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#1B365D">38,6%</text>
   <text x="1049" y="389" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#555B62">ML-KEM</text>
-  <line x1="687.0" y1="345" x2="687.0" y2="412" stroke="#1A1D21" stroke-width="1.4" stroke-dasharray="3,3"/>
-  <text x="687.0" y="427" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1A1D21">Rikssnitt (41,2%)</text>
-  <line x1="556.0" y1="402" x2="684.7" y2="402" stroke="#1B365D" stroke-width="1.8"/>
-  <line x1="556.0" y1="399" x2="556.0" y2="405" stroke="#1B365D" stroke-width="1.8"/>
-  <line x1="684.7" y1="399" x2="684.7" y2="405" stroke="#1B365D" stroke-width="1.8"/>
+  <line x1="708.7" y1="345" x2="708.7" y2="412" stroke="#1A1D21" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <text x="708.7" y="427" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1A1D21">Rikssnitt (44,9%)</text>
+  <line x1="604.0" y1="402" x2="739.7" y2="402" stroke="#1B365D" stroke-width="1.8"/>
+  <line x1="604.0" y1="399" x2="604.0" y2="405" stroke="#1B365D" stroke-width="1.8"/>
+  <line x1="739.7" y1="399" x2="739.7" y2="405" stroke="#1B365D" stroke-width="1.8"/>
 </g>
     <g id="layer-annotations">
-    <text x="44" y="554" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555B62">Källa: Talva Post-Quantum Readiness Index (2026-12) · Slumpurval n=51 av 74 verifierade huvudkontor (47 nåbara) · 95 % KI [40,9–57,1 %]</text>
+    <text x="44" y="554" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555B62">Källa: Talva Post-Quantum Readiness Index (2026-12-v3) · Slumpurval n=51 av 74 verifierade huvudkontor (46 nåbara) · 95 % KI [42,3–58,1 %]</text>
     <text x="1156" y="554" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#878D94">talva.dev/pqc-index</text>
   </g>
 </svg>

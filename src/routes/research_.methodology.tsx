@@ -24,7 +24,7 @@ function Methodology() {
     <ResearchLayout>
       <article className="mx-auto max-w-3xl px-5 py-12 sm:px-6 sm:py-16">
         <p className="font-mono text-xs uppercase tracking-widest text-primary">
-          Post-Quantum Readiness Index · Methodology v2
+          Post-Quantum Readiness Index · Methodology v3
         </p>
         <h1 className="mt-4 text-4xl font-semibold sm:text-5xl">
           What the index measures
@@ -38,12 +38,23 @@ function Methodology() {
         <div className="prose-talva">
           <h2>Which systems count?</h2>
           <p>
-            We report public homepages separately from operational services such
-            as login and SSO portals, customer portals, APIs, webmail and VPN
-            gateways. A homepage often sits behind a CDN or web host with
-            different defaults from the operational services behind it. Wildcard
-            DNS responses are filtered out, and each organization contributes at
-            most four operational endpoints across distinct service categories.
+            We report public homepages separately from organization-hosted
+            operational services such as login and SSO portals, intranets and
+            customer portals, APIs, webmail and SSL/HTTPS VPN gateways. A
+            homepage often sits behind a CDN or web host with different defaults
+            from the self-hosted services behind it. In Methodology v3,
+            operational subdomains on an organization’s own domain are
+            discovered passively through two sources: (1) wildcard-guarded DNS
+            checks across 92 bilingual Swedish and English service prefixes
+            (covering VPN/Citrix/RDS, intranet/portals, ADFS/SSO/BankID, APIs
+            and webmail), and (2) same-domain links extracted from a single
+            normal fetch of the organization’s public homepage (filtering out
+            marketing, CDN, job and test subdomains). Each organization
+            contributes at most six operational endpoints (up to two per service
+            category). Alongside TLS handshakes, public DNS <code>MX</code>{" "}
+            records are classified to document the share of sampled
+            organizations using major cloud email providers (such as Microsoft
+            365 or Google Workspace) versus self-hosted mail infrastructure.
           </p>
           <p>
             Each dated report lists the measurement window, sampling frame,
@@ -117,7 +128,7 @@ function Methodology() {
           </p>
           <p>
             <strong>Cluster-robust operational estimates:</strong> Because a
-            single organization can contribute up to four operational endpoints
+            single organization can contribute up to six operational endpoints
             that share hosting or security settings, operational endpoint
             percentages and 95% confidence intervals use a{" "}
             <strong>Taylor-linearized stratified cluster ratio estimator</strong>{" "}
@@ -148,12 +159,12 @@ function Methodology() {
           </p>
           <p>
             For example, in the{" "}
-            <a href="/pqc-index/se224-skane-lan/2026-12-13/en">
-              13 December 2026 Skåne län study
+            <a href="/pqc-index/se224-skane-lan/2026-12-14/en">
+              14 December 2026 Skåne län study
             </a>
-            , 93 of 246 operational endpoints negotiated hybrid ML-KEM. The
-            remaining 153 accounted for 62.2% of the endpoints tested, drawn
-            from 157 organizations within a stratified random sample of 500
+            , 143 of 347 operational endpoints negotiated hybrid ML-KEM. The
+            remaining 204 accounted for 58.8% of the endpoints tested, drawn
+            from 197 organizations within a stratified random sample of 500
             verified headquarters.
           </p>
 

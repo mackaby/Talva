@@ -34,9 +34,9 @@ it("compares two named sectors without claiming the range covers every row", () 
   ] as const) {
     const comparison = regionSummary(stockholm, locale).at(-1)!;
     expect(comparison).toContain(services);
-    expect(comparison).toMatch(/56[.,]3/);
-    expect(comparison).toMatch(/68[.,]4/);
-    expect(comparison).not.toMatch(/45[.,]3|ranged|varierade|zwischen/);
+    expect(comparison).toMatch(/55[.,]6/);
+    expect(comparison).toMatch(/64[.,]9/);
+    expect(comparison).not.toMatch(/46[.,]2|ranged|varierade|zwischen/);
     const hpOnly = regionSummary(
       { ...stockholm, operationalSummary: null },
       locale,

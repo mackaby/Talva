@@ -181,7 +181,7 @@ export function buildPqcReleaseAiMarkdown(
         citeTitle: "## Källhänvisning & kommersiell upplysning",
         cols: "| Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |",
         subgroupWarning: isSwedishSubnational
-          ? "*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 407, portaler n = 375, offentlig sektor n = 283, storbolag n = 121), se riksrapporten för Sverige (`se-sweden`, n = 4 068): https://talva.dev/pqc-index/se-sweden/2026-12-13.*"
+          ? `*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 542, portaler n = 843, API:er n = 500, inloggning n = 279), se riksrapporten för Sverige (\`se-sweden\`, n = 4 068): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}.*`
           : "*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter).*",
         scopeLead: op
           ? `**Avgränsning:** Siffran för digitala tjänster avser specifikt **egenhostade tjänster på organisationens egen domän** (upptäckta hos ${intFmt(op.orgs_with_operational, locale)} av ${intFmt(hp.reachable, locale)} organisationer med nåbar hemsida), inte externa molntjänster på tredjepartsdomäner (som Microsoft 365 eller Google Workspace).`
@@ -242,7 +242,7 @@ export function buildPqcReleaseAiMarkdown(
           citeTitle: "## Quellenangabe & kommerzieller Hinweis",
           cols: "| Segment | Getestet (n) | Mit hybridem ML-KEM | Klassisches TLS 1.3 | Älteres TLS ≤ 1.2 | Ohne hybrides ML-KEM |",
           subgroupWarning: isSwedishSubnational
-            ? "*Hinweis: Die folgenden Untergruppen sind ungewichtete Stichprobenzahlen ohne regionale Konfidenzintervalle. Kleine Gruppen (n = 15–35, insbesondere bei mehreren Diensten pro Organisation) weisen große Fehlerspannen (±15–20 Prozentpunkte) auf. Für größere Untergruppenstichproben siehe den nationalen Schweden-Bericht (`se-sweden`, n = 4.068): https://talva.dev/pqc-index/se-sweden/2026-12-13/en.*"
+            ? `*Hinweis: Die folgenden Untergruppen sind ungewichtete Stichprobenzahlen ohne regionale Konfidenzintervalle. Kleine Gruppen (n = 15–35, insbesondere bei mehreren Diensten pro Organisation) weisen große Fehlerspannen (±15–20 Prozentpunkte) auf. Für größere Untergruppenstichproben siehe den nationalen Schweden-Bericht (\`se-sweden\`, n = 4.068): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}/en.*`
             : "*Hinweis: Die folgenden Untergruppen sind ungewichtete Stichprobenzahlen ohne regionale Konfidenzintervalle. Kleine Gruppen (n = 15–35, insbesondere bei mehreren Diensten pro Organisation) weisen große Fehlerspannen (±15–20 Prozentpunkte) auf.*",
           scopeLead: op
             ? `**Abgrenzung:** Die Kennzahl für Onlinedienste bezieht sich ausdrücklich auf **selbst gehostete Dienste unter der eigenen Domain** (gefunden bei ${intFmt(op.orgs_with_operational, locale)} von ${intFmt(hp.reachable, locale)} Organisationen mit erreichbarer Startseite), nicht auf reine Drittanbieter-SaaS-Domains (wie Microsoft 365 oder Google Workspace).`
@@ -302,7 +302,7 @@ export function buildPqcReleaseAiMarkdown(
           citeTitle: "## Citation & Commercial Disclosure",
           cols: "| Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |",
           subgroupWarning: isSwedishSubnational
-            ? "*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 407, portals n = 375, public sector n = 283, enterprise n = 121), see the Sweden national report (`se-sweden`, n = 4,068): https://talva.dev/pqc-index/se-sweden/2026-12-13/en.*"
+            ? `*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 542, portals n = 843, APIs n = 500, auth n = 279), see the Sweden national report (\`se-sweden\`, n = 4,068): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}/en.*`
             : "*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points).*",
           scopeLead: op
             ? `**Scope note:** The online-services metric specifically measures **organization-hosted services on the organization's own domain** (discovered across ${intFmt(op.orgs_with_operational, locale)} of ${intFmt(hp.reachable, locale)} organizations with reachable homepages), not third-party SaaS domains (such as Microsoft 365 or Google Workspace).`
@@ -538,6 +538,41 @@ export function buildPqcReleaseAiMarkdown(
     ),
   );
   lines.push(`- **${t.cohortLabel}:** \`${sm.cohortFingerprint}\``);
+  if (sm.operationalDiscovery) {
+    const od = sm.operationalDiscovery;
+    if (isSv) {
+      lines.push(
+        `- **Upptäcktsmetod för digitala tjänster:** ${intFmt(od.probedPrefixCount, locale)} svenska och engelska standardnamn (VPN, Citrix, RDS, intranät, ADFS, portaler, API:er, mejl) via wildcard-skyddad DNS (${intFmt(od.dnsPrefix, locale)} nåbara slutpunkter) kombinerat med publika länkar från organisationernas egna hemsidor (${intFmt(od.htmlLink, locale)} nåbara slutpunkter).`,
+      );
+    } else if (isDe) {
+      lines.push(
+        `- **Erkennung von Onlinediensten:** ${intFmt(od.probedPrefixCount, locale)} schwedische und englische Standardnamen über Wildcard-geschütztes DNS (${intFmt(od.dnsPrefix, locale)} Endpunkte) kombiniert mit öffentlichen Links von den eigenen Startseiten (${intFmt(od.htmlLink, locale)} Endpunkte).`,
+      );
+    } else {
+      lines.push(
+        `- **Operational subdomain discovery:** ${intFmt(od.probedPrefixCount, locale)} bilingual Swedish and English service prefixes (VPN, Citrix, RDS, intranet, ADFS, portals, APIs, webmail) via wildcard-guarded DNS (${intFmt(od.dnsPrefix, locale)} reachable endpoints) combined with same-domain links from public homepages (${intFmt(od.htmlLink, locale)} reachable endpoints).`,
+      );
+    }
+  }
+  if (sm.emailInfrastructure && Object.keys(sm.emailInfrastructure.percentages).length > 0) {
+    const entries = Object.entries(sm.emailInfrastructure.percentages)
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `${k}: ${pct(v, locale)} (${intFmt(sm.emailInfrastructure!.counts[k] ?? 0, locale)})`)
+      .join(" · ");
+    if (isSv) {
+      lines.push(
+        `- **E-postinfrastruktur (publik DNS MX, n = ${intFmt(sm.emailInfrastructure.sampledOrgs, locale)}):** ${entries}.`,
+      );
+    } else if (isDe) {
+      lines.push(
+        `- **E-Mail-Infrastruktur (öffentliches DNS MX, n = ${intFmt(sm.emailInfrastructure.sampledOrgs, locale)}):** ${entries}.`,
+      );
+    } else {
+      lines.push(
+        `- **Email infrastructure (public DNS MX across all sampled orgs, n = ${intFmt(sm.emailInfrastructure.sampledOrgs, locale)}):** ${entries}.`,
+      );
+    }
+  }
   lines.push("");
 
   // Technical caveats & methodological limitations
@@ -551,7 +586,7 @@ export function buildPqcReleaseAiMarkdown(
         OP_CATEGORY_LABELS.sv?.[topCategory.category] ?? topCategory.category;
       const exMailNote =
         webmailCat && nonMailSummary
-          ? ` Webbmejl drar dock inte ned snittet: *Webbmejl & Exchange* har ${pct(webmailCat.hybrid_pqc_pct, locale)} med hybrid ML-KEM (${pct(webmailCat.legacy_tls_pct, locale)} äldre TLS ≤ 1.2), medan övriga ${intFmt(nonMailSummary.n, locale)} tjänster **exklusive webbmejl** (inloggning, portaler, API:er, VPN) har ${pct(nonMailSummary.hybridPct, locale)} med hybrid ML-KEM (${pct(nonMailSummary.legacyPct, locale)} äldre TLS ≤ 1.2).`
+          ? ` Jämförelse: *Webbmejl & Exchange* har ${pct(webmailCat.hybrid_pqc_pct, locale)} med hybrid ML-KEM (${pct(webmailCat.legacy_tls_pct, locale)} äldre TLS ≤ 1.2), medan övriga ${intFmt(nonMailSummary.n, locale)} tjänster **exklusive webbmejl** (inloggning, portaler, API:er, VPN) har ${pct(nonMailSummary.hybridPct, locale)} med hybrid ML-KEM (${pct(nonMailSummary.legacyPct, locale)} äldre TLS ≤ 1.2).`
           : "";
       lines.push(
         `- **Tjänstefördelning i totalen:** Totalsiffran för digitala tjänster väger samman alla upptäckta egenhostade slutpunkter. I denna region utgör *${topLbl}* den största enskilda andelen (${pct(topCategoryShare, locale)}, ${intFmt(topCategory.reachable, locale)} av ${intFmt(op!.reachable, locale)}).${exMailNote} Se respektive tjänstetyp separat i tabellen ovan.`,
@@ -578,7 +613,7 @@ export function buildPqcReleaseAiMarkdown(
         OP_CATEGORY_LABELS.de?.[topCategory.category] ?? topCategory.category;
       const exMailNote =
         webmailCat && nonMailSummary
-          ? ` Webmail zieht den Gesamtwert jedoch nicht nach unten: *Webmail & Exchange* erreicht ${pct(webmailCat.hybrid_pqc_pct, locale)} mit hybridem ML-KEM (${pct(webmailCat.legacy_tls_pct, locale)} älteres TLS ≤ 1.2), während die übrigen ${intFmt(nonMailSummary.n, locale)} Dienste **ohne Webmail** bei ${pct(nonMailSummary.hybridPct, locale)} mit hybridem ML-KEM (${pct(nonMailSummary.legacyPct, locale)} älteres TLS ≤ 1.2) liegen.`
+          ? ` Vergleich: *Webmail & Exchange* erreicht ${pct(webmailCat.hybrid_pqc_pct, locale)} mit hybridem ML-KEM (${pct(webmailCat.legacy_tls_pct, locale)} älteres TLS ≤ 1.2), während die übrigen ${intFmt(nonMailSummary.n, locale)} Dienste **ohne Webmail** bei ${pct(nonMailSummary.hybridPct, locale)} mit hybridem ML-KEM (${pct(nonMailSummary.legacyPct, locale)} älteres TLS ≤ 1.2) liegen.`
           : "";
       lines.push(
         `- **Zusammensetzung der Gesamtzahl:** Die Gesamtzahl der Onlinedienste fasst alle entdeckten Endpunkte zusammen; *${topLbl}* stellt hier den größten Einzelanteil (${pct(topCategoryShare, locale)}, ${intFmt(topCategory.reachable, locale)} von ${intFmt(op!.reachable, locale)}).${exMailNote}`,
@@ -602,7 +637,7 @@ export function buildPqcReleaseAiMarkdown(
         OP_CATEGORY_LABELS.en?.[topCategory.category] ?? topCategory.category;
       const exMailNote =
         webmailCat && nonMailSummary
-          ? ` Webmail does not drag the headline down: *Webmail & Exchange* is at ${pct(webmailCat.hybrid_pqc_pct, locale)} with hybrid ML-KEM (${pct(webmailCat.legacy_tls_pct, locale)} legacy TLS ≤ 1.2), whereas the remaining ${intFmt(nonMailSummary.n, locale)} endpoints **excluding webmail** (auth, portals, APIs, VPN) are at ${pct(nonMailSummary.hybridPct, locale)} with hybrid ML-KEM (${pct(nonMailSummary.legacyPct, locale)} legacy TLS ≤ 1.2).`
+          ? ` Comparison: *Webmail & Exchange* is at ${pct(webmailCat.hybrid_pqc_pct, locale)} with hybrid ML-KEM (${pct(webmailCat.legacy_tls_pct, locale)} legacy TLS ≤ 1.2), whereas the remaining ${intFmt(nonMailSummary.n, locale)} endpoints **excluding webmail** (auth, portals, APIs, VPN) are at ${pct(nonMailSummary.hybridPct, locale)} with hybrid ML-KEM (${pct(nonMailSummary.legacyPct, locale)} legacy TLS ≤ 1.2).`
           : "";
       lines.push(
         `- **Category composition of the operational headline:** The operational headline aggregates all discovered endpoints; in this region, *${topLbl}* accounts for the largest share (${pct(topCategoryShare, locale)}, ${intFmt(topCategory.reachable, locale)} of ${intFmt(op!.reachable, locale)}).${exMailNote} Inspect individual service-type rows separately.`,

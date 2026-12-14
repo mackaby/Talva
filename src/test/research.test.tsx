@@ -34,7 +34,7 @@ it("keeps service type first and selected when Blekinge's category breakdowns ar
   expect(controls.querySelector("button")).toBe(service);
   const panel = document.getElementById("service-results")!;
   expect(panel).toHaveAttribute("data-active", "true");
-  expect(panel.querySelector("tbody")).toHaveTextContent("8 av 27");
+  expect(panel.querySelector("tbody")).toHaveTextContent("13 av 34");
   expect(panel.querySelectorAll("tbody tr")).toHaveLength(1);
 });
 
@@ -47,10 +47,10 @@ it("links the English newsroom to verified Swedish reports without loading sales
   ).toHaveAttribute("href", expect.stringContaining("www.nsa.gov/"));
   expect(
     await screen.findByRole("link", { name: "Cite finding" }),
-  ).toHaveAttribute("href", "/pqc-index/se-sweden/2026-12-13/en#cite");
+  ).toHaveAttribute("href", "/pqc-index/se-sweden/2026-12-14/en#cite");
   expect(screen.getByRole("link", { name: "Cite Skåne län" })).toHaveAttribute(
     "href",
-    "/pqc-index/se224-skane-lan/2026-12-13/en#cite",
+    "/pqc-index/se224-skane-lan/2026-12-14/en#cite",
   );
   expect(requests).not.toHaveBeenCalled();
 });
@@ -58,14 +58,14 @@ it("links the English newsroom to verified Swedish reports without loading sales
 it("copies one research reference with the dated link and About Talva", async () => {
   const writeText = vi.fn().mockResolvedValue(undefined);
   vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
-  const requests = await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
+  const requests = await openPage("/pqc-index/se224-skane-lan/2026-12-14/en");
   fireEvent.click(
     await screen.findByRole("button", { name: "Copy reference + About Talva" }),
   );
   await screen.findByText("Citation copied");
   expect(writeText).toHaveBeenCalledWith(
-    "Source: Talva Research, Skåne län Post-Quantum Readiness Index — 2026-12-13.\n" +
-      "https://talva.dev/pqc-index/se224-skane-lan/2026-12-13/en\n\n" +
+    "Source: Talva Research, Skåne län Post-Quantum Readiness Index — 2026-12-14.\n" +
+      "https://talva.dev/pqc-index/se224-skane-lan/2026-12-14/en\n\n" +
       TALVA_ABOUT.en,
   );
   const box = within(screen.getByRole("region", { name: "About Talva" }));
@@ -79,7 +79,7 @@ it("leaves source text selectable when clipboard access fails", async () => {
     ...navigator,
     clipboard: { writeText: vi.fn().mockRejectedValue(new Error("denied")) },
   });
-  await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
+  await openPage("/pqc-index/se224-skane-lan/2026-12-14/en");
   fireEvent.click(
     await screen.findByRole("button", { name: "Copy reference + About Talva" }),
   );
@@ -100,13 +100,13 @@ it("links Talva Research to the dated report when pasting into rich text", async
   );
   const write = vi.fn().mockResolvedValue(undefined);
   vi.stubGlobal("navigator", { ...navigator, clipboard: { write } });
-  await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
+  await openPage("/pqc-index/se224-skane-lan/2026-12-14/en");
   fireEvent.click(
     await screen.findByRole("button", { name: "Copy reference + About Talva" }),
   );
   await vi.waitFor(() => expect(write).toHaveBeenCalledOnce());
   const html = await formats["text/html"]!.text();
-  const url = "https://talva.dev/pqc-index/se224-skane-lan/2026-12-13/en";
+  const url = "https://talva.dev/pqc-index/se224-skane-lan/2026-12-14/en";
   expect(html).toContain(`<a href="${url}">Talva Research</a>`);
   expect(html).toContain("Skåne län");
   expect(html).toContain(TALVA_ABOUT.en);
@@ -114,21 +114,21 @@ it("links Talva Research to the dated report when pasting into rich text", async
 });
 
 it("shows the two weighted estimates, cluster-robust CI and Overture frame for Skåne län", async () => {
-  await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
+  await openPage("/pqc-index/se224-skane-lan/2026-12-14/en");
   const heading = await screen.findByRole("heading", { level: 1 });
   expect(heading.textContent).toBe("Post-Quantum Readiness in Skåne län");
   expect(heading.parentElement).toHaveTextContent(
-    "479 homepages and 246 online services",
+    "489 homepages and 347 online services",
   );
   const article = heading.closest("article")!;
   const purpose = article.querySelector("#purpose")!;
   expect(purpose).toHaveTextContent("baseline for future measurements");
   const chart = article.querySelector("figure")!;
-  expect(chart).toHaveTextContent("153 of 246");
-  expect(chart).toHaveTextContent("201 of 479");
-  expect(chart).toHaveTextContent("62.2%");
-  expect(chart).toHaveTextContent("42.0%");
-  expect(chart).toHaveTextContent("20.2 percentage points");
+  expect(chart).toHaveTextContent("204 of 347");
+  expect(chart).toHaveTextContent("198 of 489");
+  expect(chart).toHaveTextContent("58.8%");
+  expect(chart).toHaveTextContent("40.5%");
+  expect(chart).toHaveTextContent("18.3 percentage points");
   const press = article.querySelector("#press-charts-heading")!;
   expect(press.querySelector("a[href$='chart_en.svg']")).toBeTruthy();
   expect(article.querySelector('a[href="#cite"]')).toHaveTextContent(
@@ -143,7 +143,7 @@ it("shows the two weighted estimates, cluster-robust CI and Overture frame for S
   );
   expect(article.querySelector("details#release-archive a")).toHaveAttribute(
     "href",
-    "/pqc-index/se224-skane-lan/2026-12-13/en",
+    "/pqc-index/se224-skane-lan/2026-12-14/en",
   );
 });
 
@@ -153,8 +153,8 @@ it("localizes Sweden national and Värmland county reports cleanly with small-ce
     "article",
   )!;
   expect(article.lang).toBe("sv");
-  expect(article.querySelector("figure")).toHaveTextContent("76,3 %");
-  expect(article.querySelector("figure")).toHaveTextContent("55,1 %");
+  expect(article.querySelector("figure")).toHaveTextContent("79,4 %");
+  expect(article.querySelector("figure")).toHaveTextContent("54,2 %");
   const section = await screen.findByRole("region", {
     name: "Det lokala urvalet",
   });
@@ -164,7 +164,7 @@ it("localizes Sweden national and Värmland county reports cleanly with small-ce
 });
 
 it("reopens the sample panel when following the same citation link again", async () => {
-  await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
+  await openPage("/pqc-index/se224-skane-lan/2026-12-14/en");
   fireEvent.click(await screen.findByText("Downloads and research details"));
   const link = await screen.findByRole("link", { name: "Sample details" });
   const panel = document.querySelector<HTMLDetailsElement>(
@@ -207,7 +207,7 @@ it("compares the displayed percentages even for lower or matching service rates"
 });
 
 it("selects the Service type tab by default and places it first", async () => {
-  await openPage("/pqc-index/se224-skane-lan/2026-12-13/en");
+  await openPage("/pqc-index/se224-skane-lan/2026-12-14/en");
   const section = await screen.findByRole("region", {
     name: "The local sample",
   });
@@ -249,17 +249,17 @@ it("keeps all three Swedish breakdowns in the primary results with their origina
   }
 });
 
-it("renders the 4-step sample funnel infographic explaining 500 sampled orgs vs 263 online services in Stockholm", async () => {
-  await openPage("/pqc-index/se110-stockholms-lan/2026-12-13/en");
+it("renders the 4-step sample funnel infographic explaining 500 sampled orgs vs 422 online services in Stockholm", async () => {
+  await openPage("/pqc-index/se110-stockholms-lan/2026-12-14/en");
   const funnel = await screen.findByRole("figure", {
     name: /How we selected the sample/i,
   });
   expect(funnel).toHaveTextContent("6,239");
   expect(funnel).toHaveTextContent("500");
   expect(funnel).toHaveTextContent("8% of eligible organizations");
-  expect(funnel).toHaveTextContent("488");
-  expect(funnel).toHaveTextContent("263");
-  expect(funnel).toHaveTextContent("from 164 of 500 organizations (33%)");
+  expect(funnel).toHaveTextContent("485");
+  expect(funnel).toHaveTextContent("422");
+  expect(funnel).toHaveTextContent("from 207 of 500 organizations (41%)");
   const section = await screen.findByRole("region", {
     name: "The local sample",
   });
@@ -282,7 +282,7 @@ it("discloses Methodology v2 partial sampling, anonymity caps and small-cell sup
   await openPage("/research/methodology");
   const heading = await screen.findByRole("heading", { level: 1 });
   const article = heading.closest("article")!;
-  expect(article).toHaveTextContent("Methodology v2");
+  expect(article).toHaveTextContent("Methodology v3");
   expect(article).toHaveTextContent("Overture Maps Places");
   expect(article).toHaveTextContent("both 500 organizations and at most 70%");
   expect(article).toHaveTextContent("50 sampled organizations");
@@ -297,7 +297,7 @@ it("discloses Methodology v2 partial sampling, anonymity caps and small-cell sup
 });
 
 it("distinguishes weighted estimates and sample counts in Swedish reports and downloads", async () => {
-  await openPage("/pqc-index/se122-sodermanlands-lan/2026-12-13");
+  await openPage("/pqc-index/se122-sodermanlands-lan/2026-12-14");
   const title = await screen.findByRole("heading", { level: 1 });
   expect(title).toHaveTextContent("Postkvantskydd i Södermanlands län");
   expect(title.parentElement).toHaveTextContent(
@@ -305,51 +305,52 @@ it("distinguishes weighted estimates and sample counts in Swedish reports and do
   );
   expect(title.closest("article")).not.toHaveTextContent(/startsid/i);
   const chart = title.closest("article")!.querySelector("figure")!;
-  expect(chart).toHaveTextContent("41 av 58 i urvalet");
+  expect(chart).toHaveTextContent("50 av 77 i urvalet");
   expect(chart).toHaveTextContent("Viktad uppskattning");
-  expect(chart).toHaveTextContent("70,8 %");
+  expect(chart).toHaveTextContent("65,0 %");
   const svg = decodeURIComponent(chart.querySelector("a")!.href);
   expect(svg).toContain("Viktad uppskattning");
-  expect(svg).toContain("41 av 58 i urvalet");
+  expect(svg).toContain("50 av 77 i urvalet");
   expect(svg).toContain("Hemsidor");
   expect(document.querySelector("#service-results")).toHaveTextContent(
-    "70,7 %",
+    "64,9 %",
   );
 });
 
 it("lets journalists copy the full AI Markdown report at the top and inspect both with/without & TLS 1.3/1.2 figures", async () => {
   const writeText = vi.fn().mockResolvedValue(undefined);
   vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
-  await openPage("/pqc-index/se-sweden/2026-12-13");
+  await openPage("/pqc-index/se-sweden/2026-12-14");
   const copyBtn = await screen.findByRole("button", {
     name: "Kopiera hela rapporten för AI",
   });
   const mdLink = screen.getByRole("link", { name: "Öppna AI-version (.md)" });
   expect(mdLink).toHaveAttribute(
     "href",
-    "/pqc-index/releases/se-sweden/2026-12-13/report_sv.md",
+    "/pqc-index/releases/se-sweden/2026-12-14/report_sv.md",
   );
 
   // Both with-protection and without-protection headline numbers are visible
   const chart = document.querySelector("article figure")!;
-  expect(chart).toHaveTextContent("62,5 % med skydd");
-  expect(chart).toHaveTextContent("41,2 % med skydd");
-  expect(chart).toHaveTextContent("58,8 %");
+  expect(chart).toHaveTextContent("63,2 % med skydd");
+  expect(chart).toHaveTextContent("44,9 % med skydd");
+  expect(chart).toHaveTextContent("55,1 %");
 
   // Service type breakdown shows with-protection %, classical TLS 1.3 %, and legacy TLS <=1.2 %
   const serviceTable = document.querySelector("#service-results")!;
-  expect(serviceTable).toHaveTextContent("20,1 %");
-  expect(serviceTable).toHaveTextContent("TLS 1.3 49,6 %");
-  expect(serviceTable).toHaveTextContent("≤1.2 30,2 %");
+  expect(serviceTable).toHaveTextContent("20,8 %");
+  expect(serviceTable).toHaveTextContent("TLS 1.3 50,4 %");
+  expect(serviceTable).toHaveTextContent("≤1.2 28,8 %");
 
   fireEvent.click(copyBtn);
   await screen.findByText(/Kopierad — klistra in i din AI/);
   expect(writeText).toHaveBeenCalledOnce();
   const copied = writeText.mock.calls[0]![0] as string;
-  expect(copied).toContain("# Postkvantskydd i Sverige (2026-12-13)");
-  expect(copied).toContain("62,5 %");
-  expect(copied).toContain("41,2 %");
-  expect(copied).toContain("49,6 %");
-  expect(copied).toContain("30,2 %");
-  expect(copied).toContain("55,4 % – 62,2 %");
+  expect(copied).toContain("# Postkvantskydd i Sverige (2026-12-14)");
+  expect(copied).toContain("63,2 %");
+  expect(copied).toContain("44,9 %");
+  expect(copied).toContain("50,4 %");
+  expect(copied).toContain("28,8 %");
+  expect(copied).toContain("52,1 % – 58,1 %");
+  expect(copied).toContain("Microsoft 365: 69,7 %");
 });

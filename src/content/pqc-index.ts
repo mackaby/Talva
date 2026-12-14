@@ -69,6 +69,16 @@ export interface PqcSamplingMetadata {
     ci95_lower_pct: number;
     ci95_upper_pct: number;
   } | null;
+  emailInfrastructure?: {
+    sampledOrgs: number;
+    counts: Record<string, number>;
+    percentages: Record<string, number>;
+  } | null;
+  operationalDiscovery?: {
+    dnsPrefix: number;
+    htmlLink: number;
+    probedPrefixCount: number;
+  } | null;
 }
 
 export interface PqcRegionGeographyEntry {

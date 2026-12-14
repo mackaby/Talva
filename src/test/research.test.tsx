@@ -125,6 +125,12 @@ it("shows the two weighted estimates, cluster-robust CI and Overture frame for S
   expect(purpose).toHaveTextContent("baseline for future measurements");
   const chart = article.querySelector("figure")!;
   expect(chart).toHaveTextContent("99 of 213");
+  expect(chart).toHaveTextContent("99 of 213 in the sample (46.5%)");
+  expect(chart).toHaveTextContent("53.5% without");
+  expect(chart).toHaveTextContent("55.9% without");
+  expect(article.querySelector("#tier-results")).toHaveTextContent(
+    "included in the total",
+  );
   expect(chart).toHaveTextContent("273 of 469");
   expect(chart).toHaveTextContent("44.1%");
   expect(chart).toHaveTextContent("54.8%");

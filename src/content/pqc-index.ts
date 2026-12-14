@@ -53,6 +53,7 @@ export interface PqcSamplingMetadata {
     sectors: number;
     operationalCategories: number;
   };
+  /** Weighted share with zero hybrid services among organizations with at least one measured service. */
   orgLevelOperationalNotReadyPct: number | null;
   stratifiedHomepageEstimate: {
     weighted_not_ready_pct: number;

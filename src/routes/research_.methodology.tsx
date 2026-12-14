@@ -65,8 +65,8 @@ function Methodology() {
             Each dated report lists the measurement window, sampling frame,
             sample size, reachable counts, OpenSSL version and offered key
             exchange groups. A connection counts as hybrid post-quantum when it
-            negotiates TLS 1.3 with a hybrid ML-KEM group
-            (<code>X25519MLKEM768</code>, <code>SecP256r1MLKEM768</code> or{" "}
+            negotiates TLS 1.3 with a hybrid ML-KEM group (
+            <code>X25519MLKEM768</code>, <code>SecP256r1MLKEM768</code> or{" "}
             <code>SecP384r1MLKEM1024</code>). Reachable connections negotiating
             classical TLS 1.3 or legacy TLS (1.2 or older) count in the
             remainder; unreachable hosts stay out of the percentage denominator
@@ -89,8 +89,8 @@ function Methodology() {
             mistaken for a regional headquarters. Within each county, we use
             disproportionate stratified sampling (oversampling established
             ≥11-employee and public strata up to 65% of the county budget while
-            capping every stratum at ≤70%) and compute unbiased regional
-            estimates using exact Horvitz-Thompson and cluster-ratio weights.
+            capping every stratum at ≤70%) and compute regional estimates using
+            exact Horvitz-Thompson and cluster-ratio weights.
           </p>
           <p>
             <strong>Never a 100% scan — strict partial random sampling.</strong>{" "}
@@ -107,13 +107,13 @@ function Methodology() {
           </p>
           <p>
             <strong>Small-region and small-cell disclosure control.</strong>{" "}
-            Leaf regions with fewer than <strong>50 sampled organizations</strong>{" "}
-            are not published as standalone regional reports; they are still
-            randomly sampled at 70% or less and rolled up with exact probability
-            weights into parent NUTS-2, NUTS-1, state and national totals so
-            wider figures remain unbiased. Inside published reports, any
-            subgroup breakdown cell (organization tier, sector or service
-            category) with fewer than{" "}
+            Leaf regions with fewer than{" "}
+            <strong>50 sampled organizations</strong> are not published as
+            standalone regional reports; they are still randomly sampled at 70%
+            or less and rolled up with exact probability weights into parent
+            NUTS-2, NUTS-1, state and national totals to account for differences
+            in sampling rates. Inside published reports, any subgroup breakdown
+            cell (organization tier, sector or service category) with fewer than{" "}
             <strong>15 reachable organizations or endpoints</strong> is
             suppressed and masked rather than published, preventing indirect
             identification of small local cohorts.
@@ -126,7 +126,7 @@ function Methodology() {
 
           <h2 id="estimation">How percentages and confidence intervals work</h2>
           <p>
-            <strong>Weighted homepage estimates:</strong> In Methodology v2 wave
+            <strong>Weighted homepage estimates:</strong> In Methodology v4 wave
             studies, regional and national homepage percentages use a
             finite-population-corrected{" "}
             <strong>Horvitz-Thompson stratified proportion estimator</strong>{" "}
@@ -139,52 +139,61 @@ function Methodology() {
             single organization can contribute up to six operational endpoints
             that share hosting or security settings, operational endpoint
             percentages and 95% confidence intervals use a{" "}
-            <strong>Taylor-linearized stratified cluster ratio estimator</strong>{" "}
+            <strong>
+              Taylor-linearized stratified cluster ratio estimator
+            </strong>{" "}
             that accounts for both unequal regional sampling weights and
-            intra-organization clustering. Alongside endpoint share, we also
-            report independent organization-level operational readiness (the
-            share of organizations with at least one, or all, measured
-            operational services using hybrid ML-KEM).
+            intra-organization clustering. The organization-level estimate uses
+            only organizations with at least one tested service. It describes
+            the share where none of the tested services used hybrid ML-KEM.
           </p>
           <p>
             <strong>Pre-publication verification:</strong> Before any wave is
             published, automated checks verify zero cross-region headquarters
-            conflicts, zero domain leaks across public files, exact
-            bottom-up frame totals, strict adherence to the 70% sampling cap and
-            15-item cell suppression threshold, and live test-retest
-            reproducibility on a random subsample of 50 domains.
+            conflicts, zero domain leaks across public files, exact bottom-up
+            frame totals, strict adherence to the 70% sampling cap and 15-item
+            cell suppression threshold, and live test-retest reproducibility on
+            a random subsample of 50 domains.
           </p>
 
           <h2>How to verify an observed percentage</h2>
           <p>
-            For single-stratum observed rows and historical CSV exports,
-            subtract the hybrid count from the reachable count in the same row,
-            divide by the reachable count and multiply by 100. We display one
-            decimal place. Unreachable systems stay out of the denominator. For
-            multi-region rollups in Methodology v2, published headline rates are
-            Horvitz-Thompson or cluster-ratio weighted estimates rather than raw
-            unweighted sums across unequally sampled regions.
+            Divide the count in each category by the reachable count on that row
+            and multiply by 100. The CSV columns beginning with{" "}
+            <code>observed_</code> show these sample rates, rounded to one
+            decimal place. The local breakdown tables use the same calculation.
+            Groups withheld for privacy still contribute to totals.
+          </p>
+          <p>
+            The column <code>percentage_basis</code> identifies how to read the
+            original percentage columns. In v4, overall and organization-type
+            estimates use sampling weights. Service-type and industry rows show
+            observed shares. The two CSV confidence bounds apply to{" "}
+            <code>not_hybrid_pqc_pct</code>, the share without hybrid ML-KEM.
+            The regional press graphics show the corresponding intervals for the
+            share with hybrid ML-KEM. A difference between two estimates alone
+            does not establish a statistically significant difference.
           </p>
           <p>
             For example, in the{" "}
             <a href="/pqc-index/se224-skane-lan/2026-12-14/en">
               14 December 2026 Skåne län study
             </a>
-            , 99 of 213 MX-verified operational endpoints negotiated hybrid
-            ML-KEM in the sample (drawn from 127 organizations within a
-            stratified random sample of 500 verified local organizations), giving
-            a cluster-weighted regional estimate of 44.1% with hybrid ML-KEM
-            (55.9% without).
+            , we found 213 services across 127 of the 500 sampled organizations.
+            Of these services, 99 used hybrid ML-KEM (46.5%) and 114 did not
+            (53.5%). After weighting, the regional estimates were 44.1% with
+            hybrid ML-KEM and 55.9% without (95% confidence interval for the
+            latter, 45.4% to 66.4%).
           </p>
 
           <h2 id="local-counts">How to read sector and tier counts</h2>
           <p>
             Industry categories come from Overture Maps Places (2026-11-18.0)
-            and BigPicture company records. The education and
-            research group can include schools, libraries, online education
-            providers and research organizations rather than universities alone.
-            The technology and industry group includes commercial businesses
-            that matched no narrower sector.
+            and BigPicture company records. The education and research group can
+            include schools, libraries, online education providers and research
+            organizations rather than universities alone. The technology and
+            industry group includes commercial businesses that matched no
+            narrower sector.
           </p>
           <p>
             Add counts down one column within one breakdown. Industry and
@@ -204,9 +213,8 @@ function Methodology() {
             frame covers verified local B2B, healthcare, education and public
             organizations with active web domains rather than consumer retail,
             hospitality or unregistered entities. Passive TLS probing measures
-            external key exchange
-            only; it does not inspect internal networks, application-layer
-            encryption or post-quantum certificate signatures.
+            external key exchange only; it does not inspect internal networks,
+            application-layer encryption or post-quantum certificate signatures.
           </p>
 
           <h2 id="corrections">Editorial policy and corrections</h2>

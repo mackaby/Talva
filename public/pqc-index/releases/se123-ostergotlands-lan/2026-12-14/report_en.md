@@ -2,6 +2,8 @@
 
 > **Structured data export (Markdown) from Talva Research.** Commercial disclosure: Talva builds software and platforms with post-quantum security. Aggregate measurements only; individual organizations are never named.
 
+**Correction (2026-12-14)** · We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged.
+
 ## Metadata & Sources
 - **Region:** Östergötlands län (`SE123`, `se123-ostergotlands-lan`)
 - **Release ID:** `se123-ostergotlands-lan/2026-12-14`
@@ -17,40 +19,46 @@
 
 ## Headline Results (both with and without hybrid ML-KEM)
 
-Talva Research tested connections in Östergötlands län on 14 December 2026. In the sample, 154 of 251 online services did not use hybrid ML-KEM for post-quantum protection. The weighted estimate for the region is 56.2%.
+Talva Research tested connections in Östergötlands län on 14 December 2026. In the sample, 154 of 251 online services did not use hybrid ML-KEM for post-quantum protection. That is 61.4% of the sample. The weighted estimate for the region is 56.2% (95% CI 47.3%–65.1%).
 
-**Scope note:** The online-services metric specifically measures **organization-hosted services on the organization's own domain** (discovered across 129 of 475 organizations with reachable homepages), not third-party SaaS domains (such as Microsoft 365 or Google Workspace).
+**Scope note:** The online-services metric specifically measures **organization-hosted services on the organization's own domain** (discovered across 129 of 500 sampled organizations), not third-party SaaS domains (such as Microsoft 365 or Google Workspace).
 
-- **Public homepages** (weighted estimate): **52.7%** with hybrid ML-KEM / **47.3%** without hybrid ML-KEM. Observed in sample: 257 with hybrid ML-KEM, 194 classical TLS 1.3 (41.9%), 24 legacy TLS ≤ 1.2 (5.4%) out of 475 reachable homepages (500 sampled; 25 unreachable).
-- **Online services (organization-hosted subdomains)** (weighted estimate): **43.8%** with hybrid ML-KEM / **56.2%** without hybrid ML-KEM. Observed in sample: 97 with hybrid ML-KEM, 98 classical TLS 1.3 (40.4%), 56 legacy TLS ≤ 1.2 (15.8%) across 251 reachable organization-hosted endpoints linked to 129 sampled organizations.
-- **Dual-layer gap (online services minus homepages):** +8.9 percentage points higher share without hybrid ML-KEM on organization-hosted services than on public homepages.
+- **Public homepages** (weighted estimate): **52.7%** with hybrid ML-KEM / **47.3%** without hybrid ML-KEM.
+- **Online services (organization-hosted subdomains)** (weighted estimate): **43.8%** with hybrid ML-KEM / **56.2%** without hybrid ML-KEM.
+- **Difference in shares without hybrid ML-KEM** (online services minus homepages): +8.9 percentage points. The difference could reflect sampling variation.
+
+### Observed sample counts and percentages (unweighted)
+
+Unreachable homepages (25) are excluded from these percentages.
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Public homepages | 475 | 52.7% (257) | 41.9% (194) | 5.4% (24) | 47.3% (218) |
-| Online services (organization-hosted subdomains) | 251 | 43.8% (97) | 40.4% (98) | 15.8% (56) | 56.2% (154) |
+| Public homepages | 475 | 54.1% (257) | 40.8% (194) | 5.1% (24) | 45.9% (218) |
+| Online services (organization-hosted subdomains) | 251 | 38.6% (97) | 39.0% (98) | 22.3% (56) | 61.4% (154) |
 
 ## Statistical Confidence (95% Confidence Intervals)
 - **Homepages (weighted estimate):** 47.3% without hybrid ML-KEM (95% CI: 42.4% – 52.2%, ±4.9 pp) / 52.7% with hybrid ML-KEM.
 - **Online services (cluster-robust weighted estimate):** 56.2% without hybrid ML-KEM (95% CI: 47.3% – 65.1%, ±8.9 pp) / 43.8% with hybrid ML-KEM.
-- **Organization-level operational exposure:** 52.5% of organizations with reachable operational services had at least one service without hybrid ML-KEM.
+- **Weighted organization estimate:** At 52.5% of organizations with at least one tested online service, none of the tested services used hybrid ML-KEM.
 - **About weighting (disproportionate stratified design):** Established organizations (≥11 employees and public institutions) are oversampled within each county (up to 65% of the county sample, capped at ≤70% per stratum) to increase operational-endpoint precision, and exact Horvitz-Thompson / cluster-ratio weights (N_h / n_h) re-weight every stratum to its true regional share. As a result, weighted regional estimates can differ from unweighted raw counts even within a single county.
+
+See the [national report for Sweden](https://talva.dev/pqc-index/se-sweden/2026-12-14/en).
 
 ## Breakdown by Service Type (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 660, portals n = 1,048, APIs n = 578, auth n = 333), see the Sweden national report (`se-sweden`, n = 9,882): https://talva.dev/pqc-index/se-sweden/2026-12-14/en.*
+*Subgroup rates describe the unweighted sample. Individual observations can materially change small-group rates. Several services may belong to the same organization.*
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Auth & Login (SSO / IdP) | 29 | 41.4% (12) | 27.6% (8) | 31.0% (9) | 58.6% (17) |
 | Portals & E-Services | 66 | 36.4% (24) | 37.9% (25) | 25.8% (17) | 63.6% (42) |
-| APIs & Applications | 48 | 56.3% (27) | 31.3% (15) | 12.5% (6) | 43.8% (21) |
+| APIs & Applications | 48 | 56.2% (27) | 31.2% (15) | 12.5% (6) | 43.8% (21) |
 | VPN & Remote Access | 49 | 18.4% (9) | 46.9% (23) | 34.7% (17) | 81.6% (40) |
 | Webmail & Exchange | 59 | 42.4% (25) | 45.8% (27) | 11.9% (7) | 57.6% (34) |
 
 ## Breakdown by Organization Type (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 660, portals n = 1,048, APIs n = 578, auth n = 333), see the Sweden national report (`se-sweden`, n = 9,882): https://talva.dev/pqc-index/se-sweden/2026-12-14/en.*
+*Subgroup rates describe the unweighted sample. Individual observations can materially change small-group rates. Several services may belong to the same organization.*
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -59,11 +67,11 @@ Talva Research tested connections in Östergötlands län on 14 December 2026. I
 | Public, education & research (Homepages) | 62 | 51.6% (32) | 43.5% (27) | 4.8% (3) | 48.4% (30) |
 | Public, education & research (Online services) | 53 | 22.6% (12) | 34.0% (18) | 43.4% (23) | 77.4% (41) |
 
-*Subgroups with fewer than 15 reachable items are withheld for anonymity (including operational sub-rows in sector or tier tables below 15).*
+*Subgroups with fewer than 15 reachable items are withheld for anonymity (including operational sub-rows in sector or tier tables below 15). They are included in totals, so visible rows may add up to less than the total.*
 
 ## Breakdown by Sector (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 660, portals n = 1,048, APIs n = 578, auth n = 333), see the Sweden national report (`se-sweden`, n = 9,882): https://talva.dev/pqc-index/se-sweden/2026-12-14/en.*
+*Subgroup rates describe the unweighted sample. Individual observations can materially change small-group rates. Several services may belong to the same organization.*
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -76,7 +84,7 @@ Talva Research tested connections in Östergötlands län on 14 December 2026. I
 | Education & research (Homepages) | 15 | 66.7% (10) | 33.3% (5) | 0.0% (0) | 33.3% (5) |
 | Education & research (Online services) | < 15 (withheld) | — | — | — | — |
 
-*Subgroups with fewer than 15 reachable items are withheld for anonymity (including operational sub-rows in sector or tier tables below 15).*
+*Subgroups with fewer than 15 reachable items are withheld for anonymity (including operational sub-rows in sector or tier tables below 15). They are included in totals, so visible rows may add up to less than the total.*
 
 ## Sampling, Methodology & Limitations
 - **Sampling frame sources:** Overture Maps Places (2026-11-18.0) + BigPicture Global Company Dataset (2023 Q4)
@@ -88,7 +96,7 @@ Talva Research tested connections in Östergötlands län on 14 December 2026. I
 - **Email infrastructure (public DNS MX across all sampled orgs, n = 500):** Microsoft 365: 53.4% (267) · Nordic/Managed Webhost: 12.2% (61) · No MX: 9.4% (47) · Google Workspace: 9.4% (47) · Other Third-Party MX: 8.4% (42) · Self-Hosted Domain MX: 5.0% (25) · Cloud Email Security Gateway: 2.2% (11).
 
 ## Technical Interpretation & Caveats
-- **How online services are discovered (selection toward domain-bound subdomains):** Online services are discovered passively via common service subdomains under each organization's own domain (`vpn.*`, `mail.*`, `portal.*`, `login.*`, `api.*`, etc.). Organizations relying purely on third-party SaaS domains (e.g., Microsoft 365 or Google Workspace without custom subdomains) are not captured in this layer. That explains why operational endpoints are observed for a subset of organizations (129 of 475 with reachable homepages) — the layer specifically measures **domain-bound services (self-hosted and managed-host subdomains under the organization's own domain)**.
+- **How online services are discovered (selection toward domain-bound subdomains):** Online services are discovered passively via common service subdomains under each organization's own domain (`vpn.*`, `mail.*`, `portal.*`, `login.*`, `api.*`, etc.). Organizations relying purely on third-party SaaS domains (e.g., Microsoft 365 or Google Workspace without custom subdomains) are not captured in this layer. That explains why operational endpoints are observed for a subset of organizations (129 of 500 sampled) — the layer specifically measures **domain-bound services (self-hosted and managed-host subdomains under the organization's own domain)**.
 - **Category composition of the operational headline:** The operational headline aggregates all discovered endpoints; in this region, *Portals & E-Services* accounts for the largest share (26.3%, 66 of 251). Comparison: *Webmail & Exchange* is at 42.4% with hybrid ML-KEM (11.9% legacy TLS ≤ 1.2), whereas the remaining 192 endpoints **excluding webmail** (auth, portals, APIs, VPN) are at 37.5% with hybrid ML-KEM (25.5% legacy TLS ≤ 1.2). Inspect individual service-type rows separately.
 - **Data sources & broad sector bucket:** The sampling frame combines current **Overture Maps Places (2026-11-18.0)** (strictly single-county B2B, healthcare, education, and public organizations) with `BigPicture Global Company Dataset (2023 Q4)` for size-band stratification of established enterprises. *Tech, industry & other sectors* is a broad general-business bucket covering commercial organizations outside Public, Healthcare, Finance, and Higher Education.
 - **“Without hybrid ML-KEM” does not mean unencrypted today:** Endpoints in *Classical TLS 1.3* remain secure against today's classical computers, but lack post-quantum protection against *Harvest Now, Decrypt Later*. Endpoints in *Legacy TLS ≤ 1.2* cannot negotiate hybrid ML-KEM at all without upgrading to TLS 1.3.

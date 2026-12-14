@@ -4,6 +4,7 @@ import {
   type PqcBucket,
 } from "@/content/pqc-index";
 import {
+  observedShares,
   SECTOR_LABELS,
   TIER_LABELS,
   formatDecimalPct,
@@ -36,6 +37,9 @@ export const reportCopy = {
     of: "of",
     inSample: "in the sample",
     estimate: "Weighted estimate",
+    withoutProtection: "without protection",
+    intervalScope: "These intervals refer to the share without hybrid ML-KEM.",
+    gapCaution: "The difference could reflect sampling variation.",
     weighting:
       "The estimates account for each organization’s chance of being selected.",
     meaning: "What this means",
@@ -104,6 +108,10 @@ export const reportCopy = {
     of: "av",
     inSample: "i urvalet",
     estimate: "Viktad uppskattning",
+    withoutProtection: "utan skydd",
+    intervalScope: "Intervallen gäller andelen utan postkvantskydd med ML-KEM.",
+    gapCaution:
+      "Skillnaden kan bero på vilka organisationer som kom med i urvalet.",
     weighting:
       "Viktningen tar hänsyn till hur stor chans varje organisation hade att komma med i urvalet.",
     meaning: "Vad innebär resultatet?",
@@ -172,6 +180,11 @@ export const reportCopy = {
     of: "von",
     inSample: "in der Stichprobe",
     estimate: "Gewichtete Schätzung",
+    withoutProtection: "ohne Schutz",
+    intervalScope:
+      "Die Intervalle beziehen sich auf den Anteil ohne hybrides ML-KEM.",
+    gapCaution:
+      "Der Unterschied kann durch die Stichprobenauswahl bedingt sein.",
     weighting:
       "Die Gewichtung berücksichtigt, wie wahrscheinlich es war, dass eine Organisation ausgewählt wurde.",
     meaning: "Was bedeuten die Ergebnisse?",
@@ -231,14 +244,14 @@ export function comparisonText(
   if (locale === "sv")
     return gap === 0
       ? "Andelen var lika stor i båda grupperna."
-      : `Andelen var ${points} procentenheter ${gap > 0 ? "högre" : "lägre"} för digitala tjänster än för hemsidor.`;
+      : `Andelen med skydd var ${points} procentenheter ${gap > 0 ? "högre" : "lägre"} för digitala tjänster än för hemsidor.`;
   if (locale === "de")
     return gap === 0
       ? "Der Anteil war in beiden Gruppen gleich."
-      : `Bei Onlinediensten war der Anteil um ${points} Prozentpunkte ${gap > 0 ? "höher" : "niedriger"} als bei Startseiten.`;
+      : `Bei Onlinediensten war der Anteil mit Schutz um ${points} Prozentpunkte ${gap > 0 ? "höher" : "niedriger"} als bei Startseiten.`;
   return gap === 0
     ? "Both groups had the same rate."
-    : `The rate was ${points} percentage points ${gap > 0 ? "higher" : "lower"} for online services than for homepages.`;
+    : `The share with protection was ${points} percentage points ${gap > 0 ? "higher" : "lower"} for online services than for homepages.`;
 }
 
 export function usesCuratedDomains(region: PqcRegionRecord) {
@@ -347,7 +360,8 @@ export function regionSummaryFacts(
   const op = region.operationalSummary?.reachable
     ? region.operationalSummary
     : null;
-  const pct = (b: PqcBucket) => formatDecimalPct(observedWithPct(b), locale);
+  const pct = (b: PqcBucket) =>
+    formatDecimalPct(observedShares(b).hybridPct, locale);
   const readyRate = (b: PqcBucket) => b.hybrid_pqc / b.reachable;
   let gap: RegionSummaryFacts["gap"] = null;
   if (op) {
@@ -372,7 +386,10 @@ export function regionSummaryFacts(
   const low = groups[0];
   const high = groups[groups.length - 1];
   const spread =
-    low && high && groups.length >= 2 && readyRate(high.b) - readyRate(low.b) > 0.0001
+    low &&
+    high &&
+    groups.length >= 2 &&
+    readyRate(high.b) - readyRate(low.b) > 0.0001
       ? {
           operational: !!op,
           low: low.name,
@@ -401,22 +418,6 @@ export function regionSummary(region: PqcRegionRecord, locale: PqcLocale) {
   ].filter((x): x is string => Boolean(x));
 }
 
-// Sample tables and diagrams show the actual observations. Published top-line
-// rates can instead be weighted regional estimates.
-export function sampleBar(bucket: PqcBucket) {
-  const pct = (n: number) =>
-    bucket.reachable ? (100 * n) / bucket.reachable : 0;
-  return {
-    hybridPct: pct(bucket.hybrid_pqc),
-    classicalPct: pct(bucket.classical_tls13),
-    legacyPct: pct(bucket.legacy_tls),
-  };
-}
-
-export function observedWithPct(bucket: PqcBucket) {
-  return bucket.reachable ? (100 * bucket.hybrid_pqc) / bucket.reachable : 0;
-}
-
 export function observedWithHybrid(
   bucket: PqcBucket | null,
   locale: PqcLocale,
@@ -424,12 +425,6 @@ export function observedWithHybrid(
   if (!bucket?.reachable) return "—";
   const count = new Intl.NumberFormat(locale);
   return `${count.format(bucket.hybrid_pqc)} ${reportCopy[locale].of} ${count.format(bucket.reachable)}`;
-}
-
-export function observedWithoutPct(bucket: PqcBucket) {
-  return bucket.reachable
-    ? (100 * (bucket.reachable - bucket.hybrid_pqc)) / bucket.reachable
-    : 0;
 }
 
 export function observedWithoutHybrid(

@@ -93,7 +93,8 @@ describe("permanent PQC research releases", () => {
       "469 homepages and 213 online services",
     );
     expect(finding.pressText).toContain("114 of 213");
-    expect(finding.pressText).toContain("55.9%");
+    expect(finding.pressText).toContain("53.5% of the sample");
+    expect(finding.pressText).toContain("55.9% (95% CI 45.4%–66.4%)");
     expect(finding.citation).toContain(pqcReleaseUrl(release, "en"));
     expect(finding.citation).toContain("Source: Talva Research");
     expect(pqcReleasePath(release, "sv")).toBe(
@@ -469,6 +470,70 @@ it("enforces n>=15 small-cell suppression and reconciles every published breakdo
 });
 
 describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
+  it("distinguishes weighted tier rates from observed shares even when they round alike", () => {
+    const csv = buildPqcReleaseCsv(requiredRelease("se224-skane-lan"));
+    const [, header, ...rows] = csv.trim().split("\n");
+    expect(header).toContain(
+      "percentage_basis,observed_hybrid_pqc_pct,observed_classical_tls13_pct,observed_legacy_tls_pct,observed_not_hybrid_pqc_pct",
+    );
+    expect(rows[1]).toMatch(/,weighted,46\.5,39\.9,13\.6,53\.5$/);
+    expect(rows.find((r) => r.includes("public_homepages,Size: sme,"))).toMatch(
+      /,weighted,57\.6,37\.6,4\.8,42\.4$/,
+    );
+    expect(
+      rows.find((r) => r.includes("public_homepages,Size: public,")),
+    ).toMatch(/,weighted,60\.3,33\.3,6\.3,39\.7$/);
+    expect(rows.find((r) => r.includes("System: VPN"))).toMatch(
+      /,observed,30\.3,45\.5,24\.2,69\.7$/,
+    );
+  });
+
+  it("keeps discovery coverage, weighted organization exposure and observed TLS counts distinct", () => {
+    const release = requiredRelease("se224-skane-lan");
+    for (const [locale, coverage, exposure] of [
+      ["sv", "127 av 500", "ingen av de testade tjänsterna"],
+      ["en", "127 of 500", "none of the tested services"],
+      ["de", "127 von 500", "keiner der getesteten Dienste"],
+    ] as const) {
+      const md = buildPqcReleaseAiMarkdown(release, locale);
+      expect(md).toContain(coverage);
+      expect(md).not.toMatch(/127 (av|of|von) 469/);
+      expect(
+        md
+          .split("\n")
+          .find((line) => /55[.,]1\s*%/.test(line))
+          ?.toLowerCase(),
+      ).toContain(exposure.toLowerCase());
+      expect(md).toMatch(/39[.,]9\s*% \(85\)/);
+      expect(md).not.toMatch(/45[.,]3\s*% \(85\)|85 [^(\n]+\(45[.,]3\s*%\)/);
+    }
+  });
+
+  it("labels both hybrid intervals in each regional press graphic", () => {
+    for (const { region } of pqcReleases) {
+      if (region.slug === "se-sweden") continue;
+      const sm = region.samplingMetadata;
+      for (const locale of region.locales) {
+        const svg = readFileSync(
+          publicFile(region.charts[locale]!.svg!),
+          "utf8",
+        );
+        const intervals = Array.from(
+          svg.matchAll(/95\s*% (?:KI|CI) \[([\d.,]+)–([\d.,]+)\s*%\]/g),
+          (m) => m.slice(1).map((n) => Number(n.replace(",", "."))),
+        );
+        expect(intervals, region.slug).toEqual(
+          [sm.stratifiedHomepageEstimate!, sm.operationalClusterEstimate!].map(
+            (e) => [
+              Number((100 - e.ci95_upper_pct).toFixed(1)),
+              Number((100 - e.ci95_lower_pct).toFixed(1)),
+            ],
+          ),
+        );
+      }
+    }
+  });
+
   it("keeps weighted point estimates inside their CSV 95% CI and exports 3-way TLS columns", () => {
     for (const release of pqcReleases) {
       const csv = readFileSync(publicFile(release.csvPath), "utf8");
@@ -487,6 +552,25 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
       const idxHigh = header.indexOf("ci95_upper_pct");
       for (const rowLine of lines.slice(1)) {
         const cols = rowLine.split(",");
+        const basis = cols[header.indexOf("percentage_basis")];
+        const count = Number(cols[header.indexOf("reachable")]);
+        for (const field of [
+          "hybrid_pqc",
+          "classical_tls13",
+          "legacy_tls",
+          "not_hybrid_pqc",
+        ]) {
+          const value = Number(
+            cols[header.indexOf("observed_" + field + "_pct")],
+          );
+          expect(
+            Math.abs(
+              value - (100 * Number(cols[header.indexOf(field)])) / count,
+            ),
+          ).toBeLessThanOrEqual(0.05000001);
+          if (basis === "observed")
+            expect(value).toBe(Number(cols[header.indexOf(field + "_pct")]));
+        }
         if (cols[idxLow] && cols[idxHigh]) {
           const point = Number(cols[idxPct]);
           const low = Number(cols[idxLow]);
@@ -573,7 +657,8 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
     expect(sthlmBrief).not.toContain("SCB");
     expect(sthlmBrief).toContain("Overture Maps Places (2026-11-18.0)");
     expect(sthlmBrief).toContain("54");
-    expect(sthlmBrief).toContain("±15–20 procentenheter");
+    expect(sthlmBrief).toContain("I små grupper");
+    expect(sthlmBrief).not.toContain("±15–20 procentenheter");
     expect(sthlmBrief).toContain("Teknik, industri & övriga branscher");
     expect(sthlmBrief).toContain(
       "domänbundna tjänster på organisationens egen domän (egen drift och webbhotell)",

@@ -1,4 +1,28 @@
+import type { PqcBucket } from "@/content/pqc-index";
+
 export type PqcLocale = "en" | "sv" | "de";
+
+/** Match the source export: round exact half-tenths to the even tenth. */
+export function observedPct(count: number, total: number) {
+  if (!total) return 0;
+  const tenths = (1000 * count) / total;
+  const lower = Math.floor(tenths);
+  return (
+    (tenths - lower === 0.5 && lower % 2 === 0 ? lower : Math.round(tenths)) /
+    10
+  );
+}
+
+/** Count-based percentages, independent of the survey weights on a bucket. */
+export function observedShares(bucket: PqcBucket) {
+  const rate = (n: number) => observedPct(n, bucket.reachable);
+  return {
+    hybridPct: rate(bucket.hybrid_pqc),
+    classicalPct: rate(bucket.classical_tls13),
+    legacyPct: rate(bucket.legacy_tls),
+    withoutPct: rate(bucket.reachable - bucket.hybrid_pqc),
+  };
+}
 
 export interface ConfidenceStats {
   /** Wilson score 95% CI lower bound (0..100) */

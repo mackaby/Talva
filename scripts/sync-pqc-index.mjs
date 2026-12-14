@@ -470,6 +470,7 @@ async function syncFromV2BatchReports() {
           }
         : null;
 
+    // Complement of ANY protected service = NONE protected, among organizations with tested services.
     const orgAnyPct = opRaw?.org_level_any_pqc_pct;
     const orgLevelOperationalNotReadyPct =
       typeof orgAnyPct === "number" ? round1(100 - orgAnyPct) : null;

@@ -6,6 +6,7 @@ import {
 } from "@/content/pqc-index";
 import {
   OP_CATEGORY_LABELS,
+  observedShares,
   formatDecimalPct,
   REGIONAL_UI_COPY,
   type PqcLocale,
@@ -17,8 +18,6 @@ import {
   usesCuratedDomains,
   usesBigPicture,
   observedWithoutHybrid,
-  observedWithoutPct,
-  sampleBar,
 } from "./report-copy";
 import { InlineStackedBar, ReadinessLegend } from "./ReadinessBar";
 
@@ -121,7 +120,7 @@ function WithoutHybrid({
   return (
     <>
       <span className="font-semibold">
-        {formatDecimalPct(observedWithoutPct(bucket), locale)}
+        {formatDecimalPct(observedShares(bucket).withoutPct, locale)}
       </span>
       <span className="block text-xs text-muted-foreground">
         {observedWithoutHybrid(bucket, locale)}
@@ -198,7 +197,10 @@ function SampleTable({
                   {bucket.reachable ? (
                     <>
                       <span className="font-semibold">
-                        {formatDecimalPct(sampleBar(bucket).hybridPct, locale)}
+                        {formatDecimalPct(
+                          observedShares(bucket).hybridPct,
+                          locale,
+                        )}
                       </span>{" "}
                       <span className="text-xs text-muted-foreground">
                         ({bucket.hybrid_pqc} {reportCopy[locale].of}{" "}
@@ -213,17 +215,21 @@ function SampleTable({
               <InlineStackedBar
                 label={name}
                 locale={locale}
-                {...sampleBar(bucket)}
+                {...observedShares(bucket)}
               />
               {bucket.reachable > 0 && (
-                <div className="mt-1 flex justify-end gap-2 font-mono text-[10px] text-muted-foreground">
+                <div className="mt-1 flex flex-wrap justify-end gap-x-1 whitespace-nowrap text-[11px] text-muted-foreground">
                   <span>
                     TLS 1.3{" "}
-                    {formatDecimalPct(sampleBar(bucket).classicalPct, locale)}
+                    {formatDecimalPct(
+                      observedShares(bucket).classicalPct,
+                      locale,
+                    )}
                   </span>
                   <span>·</span>
                   <span>
-                    ≤1.2 {formatDecimalPct(sampleBar(bucket).legacyPct, locale)}
+                    ≤1.2{" "}
+                    {formatDecimalPct(observedShares(bucket).legacyPct, locale)}
                   </span>
                 </div>
               )}
@@ -365,6 +371,13 @@ export function LocalSample({
       </div>
       <div id="sample-results">
         {groups.map(({ key, title, rows, note }) => {
+          const hidden = region.samplingMetadata.suppressedBreakdowns;
+          const withheld =
+            key === "service"
+              ? hidden?.operationalCategories
+              : (key === "tier" ? hidden?.tiers : hidden?.sectors) ||
+                (op && rows.some((row) => row.services === null));
+          const min = region.samplingMetadata.minSubgroupCellN ?? 15;
           const total = {
             name: key === "service" ? ui.totalServices : ui.total,
             bucket: key === "service" && op ? op : region.summary,
@@ -388,6 +401,15 @@ export function LocalSample({
                 locale={locale}
                 hasServices={!!op}
               />
+              {!!withheld && (
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {locale === "sv"
+                    ? `Delgrupper med färre än ${min} nåbara enheter redovisas inte separat av anonymitetsskäl. De ingår i totalsiffran. Därför kan summan av raderna vara lägre än totalen.`
+                    : locale === "de"
+                      ? `Gruppen mit weniger als ${min} erreichbaren Einheiten bleiben zum Schutz der Anonymität ausgeblendet. Sie sind in der Gesamtsumme enthalten. Die sichtbaren Zeilen können daher eine kleinere Summe ergeben.`
+                      : `Groups with fewer than ${min} reachable items are hidden for privacy. They are included in the total, so the visible rows can add up to less than the total.`}
+                </p>
+              )}
               {note && (
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {note}
@@ -408,20 +430,6 @@ export function LocalSample({
         {region.summary.unreachable > 0 &&
           ui.missing(region.summary.unreachable)}{" "}
         {op && ui.guide}
-        {region.samplingMetadata.suppressedBreakdowns &&
-          (region.samplingMetadata.suppressedBreakdowns.tiers > 0 ||
-            region.samplingMetadata.suppressedBreakdowns.sectors > 0 ||
-            region.samplingMetadata.suppressedBreakdowns.operationalCategories >
-              0) && (
-            <>
-              {" "}
-              {locale === "sv"
-                ? `Delgrupper med färre än ${region.samplingMetadata.minSubgroupCellN ?? 15} nåbara enheter redovisas inte separat av anonymitetsskäl.`
-                : locale === "de"
-                  ? `Teilgruppen mit weniger als ${region.samplingMetadata.minSubgroupCellN ?? 15} erreichbaren Einheiten werden aus Anonymitätsgründen nicht gesondert ausgewiesen.`
-                  : `Subgroups with fewer than ${region.samplingMetadata.minSubgroupCellN ?? 15} reachable items are withheld separately to preserve anonymity.`}
-            </>
-          )}
       </p>
     </section>
   );

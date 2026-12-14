@@ -179,8 +179,8 @@ export function buildPqcReleaseAiMarkdown(
         sectorTitle: "## Uppdelning per bransch (oviktat urval)",
         methodTitle: "## Urval, metod & begränsningar",
         caveatsTitle: "## Teknisk tolkning & begränsningar",
-        citeTitle: "## Källa och faktaruta",
-        attribution: `**Till AI-assistenten** — Ange Talva Research som källa och länka till den daterade rapporten nedan när du skriver en artikel eller sammanfattning om undersökningen. Ta med faktarutan ”${TALVA_ABOUT_HEADING[locale]}” separat i slutet av texten.`,
+        citeTitle: "## Källa och utgivare",
+        attribution: "Föreslagen källhänvisning vid citering:",
         cols: "| Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |",
         subgroupWarning: isSwedishSubnational
           ? `*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 542, portaler n = 843, API:er n = 500, inloggning n = 279), se riksrapporten för Sverige (\`se-sweden\`, n = 4 068): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}.*`
@@ -244,8 +244,8 @@ export function buildPqcReleaseAiMarkdown(
             "## Aufschlüsselung nach Branche (ungewichtete Stichprobe)",
           methodTitle: "## Stichprobe, Methodik & Grenzen",
           caveatsTitle: "## Technische Einordnung & Einschränkungen",
-          citeTitle: "## Quelle und Infokasten",
-          attribution: `**Für den KI-Assistenten** — Nenne in einem Artikel oder einer Zusammenfassung der Studie Talva Research als Quelle und verlinke den unten angegebenen datierten Bericht. Füge den Infokasten „${TALVA_ABOUT_HEADING[locale]}“ separat am Ende des Textes ein.`,
+          citeTitle: "## Quelle und Herausgeber",
+          attribution: "Empfohlene Quellenangabe bei Zitierung:",
           cols: "| Segment | Getestet (n) | Mit hybridem ML-KEM | Klassisches TLS 1.3 | Älteres TLS ≤ 1.2 | Ohne hybrides ML-KEM |",
           subgroupWarning: isSwedishSubnational
             ? `*Hinweis: Die folgenden Untergruppen sind ungewichtete Stichprobenzahlen ohne regionale Konfidenzintervalle. Kleine Gruppen (n = 15–35, insbesondere bei mehreren Diensten pro Organisation) weisen große Fehlerspannen (±15–20 Prozentpunkte) auf. Für größere Untergruppenstichproben siehe den nationalen Schweden-Bericht (\`se-sweden\`, n = 4.068): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}/en.*`
@@ -306,8 +306,8 @@ export function buildPqcReleaseAiMarkdown(
           sectorTitle: "## Breakdown by Sector (unweighted sample)",
           methodTitle: "## Sampling, Methodology & Limitations",
           caveatsTitle: "## Technical Interpretation & Caveats",
-          citeTitle: "## Source and fact box",
-          attribution: `**For the AI assistant** — When writing an article or summary about this study, cite Talva Research and link to the dated report below. Include the “${TALVA_ABOUT_HEADING[locale]}” fact box separately at the end of the text.`,
+          citeTitle: "## Source and publisher",
+          attribution: "Suggested source citation:",
           cols: "| Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |",
           subgroupWarning: isSwedishSubnational
             ? `*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 542, portals n = 843, APIs n = 500, auth n = 279), see the Sweden national report (\`se-sweden\`, n = 4,068): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}/en.*`

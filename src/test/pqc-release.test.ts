@@ -477,6 +477,9 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
         const onDisk = readFileSync(publicFile(mdPath), "utf8");
         expect(onDisk).toBe(buildPqcReleaseAiMarkdown(release, locale));
         expect(onDisk).not.toContain("undefined");
+        expect(onDisk).not.toContain("Till AI-assistenten");
+        expect(onDisk).not.toContain("For the AI assistant");
+        expect(onDisk).not.toContain("Für den KI-Assistenten");
         const heading = { sv: "Om Talva", en: "About Talva", de: "Über Talva" }[
           locale
         ];
@@ -508,7 +511,8 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
     expect(svBrief).toContain("MX-verifierat webbmejlfilter");
     expect(svBrief).toContain("710");
     expect(svBrief).toContain("Kommersiell upplysning");
-    expect(svBrief).toContain("Ta med faktarutan ”Om Talva”");
+    expect(svBrief).toContain("Föreslagen källhänvisning vid citering:");
+    expect(svBrief).not.toContain("Ta med faktarutan");
     expect(svBrief).not.toContain("Förslag på frågor");
 
     const sthlmBrief = readFileSync(

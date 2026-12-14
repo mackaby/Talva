@@ -354,14 +354,17 @@ it("lets journalists copy the full AI Markdown report at the top and inspect bot
   expect(copied).toContain("28,8 %");
   expect(copied).toContain("50,6 % – 57,2 %");
   expect(copied).toContain("Microsoft 365: 69,7 %");
-  expect(copied).toContain("Ange Talva Research som källa");
-  expect(copied).toContain("Ta med faktarutan ”Om Talva”");
+  expect(copied).toContain("Föreslagen källhänvisning vid citering:");
+  expect(copied).not.toContain("Till AI-assistenten");
+  expect(copied).not.toContain("Ta med faktarutan");
   expect(copied).toContain(
     "[Källa: Talva Research, Postkvantindex för Sverige — 2026-12-14.](https://talva.dev/pqc-index/se-sweden/2026-12-14)",
   );
   expect(copied).toContain(`> **Om Talva**\n>\n> ${TALVA_ABOUT.sv}`);
   const summary = screen.getByText("Förhandsgranska AI-underlag");
   fireEvent.click(summary);
-  await screen.findByText(/Ta med faktarutan ”Om Talva”/, { selector: "pre" });
+  await screen.findByText(/Föreslagen källhänvisning vid citering:/, {
+    selector: "pre",
+  });
   expect(summary.parentElement?.querySelector("pre")?.textContent).toBe(copied);
 });

@@ -16,6 +16,7 @@ import {
   pqcReleasePath,
   pqcReleases,
   pqcReleaseUrl,
+  TALVA_ABOUT,
   type PqcReleaseRecord,
 } from "@/lib/pqc-release";
 import { buildPqcReleaseAiMarkdown } from "@/lib/pqc-ai-brief";
@@ -447,8 +448,13 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
           const point = Number(cols[idxPct]);
           const low = Number(cols[idxLow]);
           const high = Number(cols[idxHigh]);
-          expect(point, `${release.releaseId} ${cols[4]}`).toBeGreaterThanOrEqual(low);
-          expect(point, `${release.releaseId} ${cols[4]}`).toBeLessThanOrEqual(high);
+          expect(
+            point,
+            `${release.releaseId} ${cols[4]}`,
+          ).toBeGreaterThanOrEqual(low);
+          expect(point, `${release.releaseId} ${cols[4]}`).toBeLessThanOrEqual(
+            high,
+          );
         }
       }
     }
@@ -458,7 +464,9 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
     );
     expect(swedenCsv).toContain(",63.2,1349,30.6,246,6.2,1595,36.8,34.8,38.8,");
     expect(swedenCsv).toContain(",46.1,970,35.4,493,18.5,1463,53.9,50.6,57.2,");
-    expect(swedenCsv).toContain("System: VPN & Remote Access,542,542,113,20.8,273,50.4,156,28.8,429,79.2");
+    expect(swedenCsv).toContain(
+      "System: VPN & Remote Access,542,542,113,20.8,273,50.4,156,28.8,429,79.2",
+    );
   });
 
   it("generates localized AI Markdown dossiers byte-for-byte for every release and links them in llms.txt", () => {
@@ -469,6 +477,17 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
         const onDisk = readFileSync(publicFile(mdPath), "utf8");
         expect(onDisk).toBe(buildPqcReleaseAiMarkdown(release, locale));
         expect(onDisk).not.toContain("undefined");
+        const heading = { sv: "Om Talva", en: "About Talva", de: "Über Talva" }[
+          locale
+        ];
+        const credit = getPqcReleaseFinding(release, locale).sourceCredit;
+        expect(onDisk).toContain(
+          `[${credit}](${pqcReleaseUrl(release, locale)})`,
+        );
+        expect(onDisk).toContain(
+          `> **${heading}**\n>\n> ${TALVA_ABOUT[locale]}`,
+        );
+        expect(onDisk.split(TALVA_ABOUT[locale])).toHaveLength(2);
       }
       expect(llms).toContain(
         `https://talva.dev${pqcReleaseMarkdownPath(release, "en")}`,
@@ -489,7 +508,7 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
     expect(svBrief).toContain("MX-verifierat webbmejlfilter");
     expect(svBrief).toContain("710");
     expect(svBrief).toContain("Kommersiell upplysning");
-    expect(svBrief).not.toContain("Instruktion till din AI-assistent");
+    expect(svBrief).toContain("Ta med faktarutan ”Om Talva”");
     expect(svBrief).not.toContain("Förslag på frågor");
 
     const sthlmBrief = readFileSync(
@@ -506,10 +525,14 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
     expect(sthlmBrief).toContain("84");
     expect(sthlmBrief).toContain("±15–20 procentenheter");
     expect(sthlmBrief).toContain("Teknik, industri & övriga branscher");
-    expect(sthlmBrief).toContain("egenhostade tjänster på organisationens egen domän");
+    expect(sthlmBrief).toContain(
+      "egenhostade tjänster på organisationens egen domän",
+    );
     expect(sthlmBrief).toContain("exklusive webbmejl");
     expect(sthlmBrief).toContain("54,3 %");
-    expect(sthlmBrief).toContain("https://talva.dev/pqc-index/se-sweden/2026-12-14");
+    expect(sthlmBrief).toContain(
+      "https://talva.dev/pqc-index/se-sweden/2026-12-14",
+    );
     expect(svBrief).toContain("39,6 %");
   });
 });

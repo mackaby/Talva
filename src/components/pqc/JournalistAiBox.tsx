@@ -11,32 +11,35 @@ const copy = {
   sv: {
     kicker: "För journalister & AI-agenter",
     heading: "Ställ frågor om rapporten i din egen AI",
-    body: "Kopiera hela rapporten — alla siffror, TLS 1.3/1.2-uppdelning, metod, konfidensintervall och begränsningar — och klistra in direkt i ChatGPT, Claude eller Gemini.",
+    body: "Kopiera rapporten med siffror, metod och begränsningar. Texten ber din AI att länka till undersökningen och ta med faktarutan ”Om Talva” i artiklar och sammanfattningar.",
     button: "Kopiera hela rapporten för AI",
     openMd: "Öppna AI-version (.md)",
     preview: "Förhandsgranska AI-underlag",
     copied: "Kopierad — klistra in i din AI",
-    failed: "Kunde inte kopiera automatiskt. Öppna förhandsgranskningen eller .md-filen nedan.",
+    failed:
+      "Kunde inte kopiera automatiskt. Öppna förhandsgranskningen eller .md-filen nedan.",
   },
   en: {
     kicker: "For journalists & AI agents",
     heading: "Ask your own AI about this report",
-    body: "Copy the complete report — all figures, TLS 1.3/1.2 breakdown, methodology, confidence intervals, and caveats — and paste it into ChatGPT, Claude, or Gemini.",
+    body: "Copy the report, including the figures, methods and limitations. The text asks your AI to link to the study and include the “About Talva” fact box in articles and summaries.",
     button: "Copy full report for AI",
     openMd: "Open AI version (.md)",
     preview: "Preview AI brief",
     copied: "Copied — paste into your AI",
-    failed: "Copy unavailable. Open the preview or .md file below to copy manually.",
+    failed:
+      "Copy unavailable. Open the preview or .md file below to copy manually.",
   },
   de: {
     kicker: "Für Redaktionen & KI-Agenten",
     heading: "Fragen zum Bericht mit eigener KI stellen",
-    body: "Kopieren Sie den vollständigen Bericht — alle Zahlen, TLS-1.3/1.2-Aufschlüsselung, Methodik, Konfidenzintervalle und Hinweise — für ChatGPT, Claude oder Gemini.",
+    body: "Kopieren Sie den Bericht mit Zahlen, Methodik und Grenzen der Studie. Der Text bittet Ihre KI, in Artikeln und Zusammenfassungen die Studie zu verlinken und den Infokasten „Über Talva“ aufzunehmen.",
     button: "Gesamten Bericht für KI kopieren",
     openMd: "KI-Version öffnen (.md)",
     preview: "KI-Unterlage anzeigen",
     copied: "Kopiert — in Ihre KI einfügen",
-    failed: "Automatisches Kopieren nicht möglich. Öffnen Sie die Vorschau oder die .md-Datei.",
+    failed:
+      "Automatisches Kopieren nicht möglich. Öffnen Sie die Vorschau oder die .md-Datei.",
   },
 };
 

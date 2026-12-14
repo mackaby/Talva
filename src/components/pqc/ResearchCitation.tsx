@@ -4,6 +4,7 @@ import { Check, Copy, Download } from "lucide-react";
 import {
   getPqcReleaseFinding,
   TALVA_ABOUT,
+  TALVA_ABOUT_HEADING,
   pqcReferenceFiles,
   pqcReleaseUrl,
   pqcReleasePath,
@@ -13,7 +14,6 @@ import { REGIONAL_UI_COPY, type PqcLocale } from "@/lib/pqc-stats";
 
 const labels = {
   en: {
-    heading: "About Talva",
     about: "Copy reference + About Talva",
     failure: "Copy unavailable. Select the text and copy it manually.",
     charts: "Charts",
@@ -21,7 +21,6 @@ const labels = {
     resources: "Downloads and research details",
   },
   sv: {
-    heading: "Om Talva",
     about: "Kopiera källa och Om Talva",
     failure: "Markera och kopiera texten manuellt.",
     charts: "Diagram",
@@ -29,7 +28,6 @@ const labels = {
     resources: "Nedladdningar och undersökningsdetaljer",
   },
   de: {
-    heading: "Über Talva",
     about: "Quelle und Über Talva kopieren",
     failure: "Bitte den Text markieren und manuell kopieren.",
     charts: "Grafiken",
@@ -107,7 +105,7 @@ export function ResearchCitation({
       className="my-12 rounded-xl border border-border bg-card p-5 sm:p-8"
     >
       <h2 id="citation-heading" className="text-2xl font-semibold">
-        {ui.heading}
+        {TALVA_ABOUT_HEADING[locale]}
       </h2>
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
         {finding.sourceCredit}

@@ -501,5 +501,10 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
     expect(sthlmBrief).toContain("44,5 %");
     expect(sthlmBrief).toContain("±15–20 procentenheter");
     expect(sthlmBrief).toContain("Teknik, industri & övriga branscher");
+    expect(sthlmBrief).toContain("egenhostade tjänster på organisationens egen domän");
+    expect(sthlmBrief).toContain("exklusive webbmejl");
+    expect(sthlmBrief).toContain("49,3 %");
+    expect(sthlmBrief).toContain("https://talva.dev/pqc-index/se-sweden/2026-12-13");
+    expect(svBrief).toContain("31,4 %");
   });
 });

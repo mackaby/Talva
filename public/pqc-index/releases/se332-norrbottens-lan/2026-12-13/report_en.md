@@ -19,6 +19,8 @@
 
 Talva Research tested connections in Norrbottens län on 13 December 2026. In the sample, 59 of 83 online services did not use hybrid ML-KEM for post-quantum protection. The weighted estimate for the region is 71.2%.
 
+**Scope note:** The online-services metric specifically measures **organization-hosted services on the organization's own domain** (discovered across 54 of 136 organizations with reachable homepages), not third-party SaaS domains (such as Microsoft 365 or Google Workspace).
+
 - **Public homepages** (weighted estimate): **62.5%** with hybrid ML-KEM / **37.5%** without hybrid ML-KEM. Observed in sample: 85 with hybrid ML-KEM, 47 classical TLS 1.3 (34.6%), 4 legacy TLS ≤ 1.2 (3.0%) out of 136 reachable homepages (142 sampled; 6 unreachable).
 - **Online services (organization-hosted subdomains)** (weighted estimate): **28.8%** with hybrid ML-KEM / **71.2%** without hybrid ML-KEM. Observed in sample: 24 with hybrid ML-KEM, 42 classical TLS 1.3 (50.6%), 17 legacy TLS ≤ 1.2 (20.6%) across 83 reachable organization-hosted endpoints linked to 54 sampled organizations.
 - **Dual-layer gap (online services minus homepages):** +33.7 percentage points higher share without hybrid ML-KEM on organization-hosted services than on public homepages.
@@ -35,7 +37,7 @@ Talva Research tested connections in Norrbottens län on 13 December 2026. In th
 
 ## Breakdown by Service Type (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points).*
+*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 407, portals n = 375, public sector n = 283, enterprise n = 121), see the Sweden national report (`se-sweden`, n = 4,068): https://talva.dev/pqc-index/se-sweden/2026-12-13/en.*
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -46,7 +48,7 @@ Talva Research tested connections in Norrbottens län on 13 December 2026. In th
 
 ## Breakdown by Organization Type (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points).*
+*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 407, portals n = 375, public sector n = 283, enterprise n = 121), see the Sweden national report (`se-sweden`, n = 4,068): https://talva.dev/pqc-index/se-sweden/2026-12-13/en.*
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -59,7 +61,7 @@ Talva Research tested connections in Norrbottens län on 13 December 2026. In th
 
 ## Breakdown by Sector (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points).*
+*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 407, portals n = 375, public sector n = 283, enterprise n = 121), see the Sweden national report (`se-sweden`, n = 4,068): https://talva.dev/pqc-index/se-sweden/2026-12-13/en.*
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |

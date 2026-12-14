@@ -19,6 +19,8 @@
 
 Talva Research tested connections in Blekinge län on 13 December 2026. In the sample, 19 of 27 online services did not use hybrid ML-KEM for post-quantum protection. The weighted estimate for the region is 70.2%.
 
+**Scope note:** The online-services metric specifically measures **organization-hosted services on the organization's own domain** (discovered across 18 of 47 organizations with reachable homepages), not third-party SaaS domains (such as Microsoft 365 or Google Workspace).
+
 - **Public homepages** (weighted estimate): **49.0%** with hybrid ML-KEM / **51.0%** without hybrid ML-KEM. Observed in sample: 23 with hybrid ML-KEM, 21 classical TLS 1.3 (44.5%), 3 legacy TLS ≤ 1.2 (6.4%) out of 47 reachable homepages (51 sampled; 4 unreachable).
 - **Online services (organization-hosted subdomains)** (weighted estimate): **29.8%** with hybrid ML-KEM / **70.2%** without hybrid ML-KEM. Observed in sample: 8 with hybrid ML-KEM, 17 classical TLS 1.3 (62.8%), 2 legacy TLS ≤ 1.2 (7.5%) across 27 reachable organization-hosted endpoints linked to 18 sampled organizations.
 - **Dual-layer gap (online services minus homepages):** +19.2 percentage points higher share without hybrid ML-KEM on organization-hosted services than on public homepages.
@@ -35,13 +37,13 @@ Talva Research tested connections in Blekinge län on 13 December 2026. In the s
 
 ## Breakdown by Service Type (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points).*
+*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 407, portals n = 375, public sector n = 283, enterprise n = 121), see the Sweden national report (`se-sweden`, n = 4,068): https://talva.dev/pqc-index/se-sweden/2026-12-13/en.*
 
 No individual service category reached the anonymity threshold of at least 15 reachable endpoints in this region.
 
 ## Breakdown by Organization Type (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points).*
+*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 407, portals n = 375, public sector n = 283, enterprise n = 121), see the Sweden national report (`se-sweden`, n = 4,068): https://talva.dev/pqc-index/se-sweden/2026-12-13/en.*
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -52,7 +54,7 @@ No individual service category reached the anonymity threshold of at least 15 re
 
 ## Breakdown by Sector (unweighted sample)
 
-*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points).*
+*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 407, portals n = 375, public sector n = 283, enterprise n = 121), see the Sweden national report (`se-sweden`, n = 4,068): https://talva.dev/pqc-index/se-sweden/2026-12-13/en.*
 
 | Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |
 | :--- | ---: | ---: | ---: | ---: | ---: |

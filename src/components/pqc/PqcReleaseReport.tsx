@@ -426,6 +426,53 @@ export function PqcReleaseReport({
           release={release}
           locale={locale}
         />
+        {activeCharts?.png && (
+          <section
+            aria-labelledby="visible-press-graphic-heading"
+            className="mt-10 rounded-xl border border-border bg-card/60 p-5 sm:p-6"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <h2
+                  id="visible-press-graphic-heading"
+                  className="text-lg font-semibold text-foreground"
+                >
+                  {copy.pressChartsTitle}
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {copy.pressChartsDesc}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-4 text-sm font-medium text-primary">
+                <a href={activeCharts.png} download className="hover:underline">
+                  {copy.downloadPng}
+                </a>
+                {activeCharts.svg && (
+                  <a
+                    href={activeCharts.svg}
+                    download
+                    className="hover:underline"
+                  >
+                    {copy.downloadSvg}
+                  </a>
+                )}
+                <a
+                  href={release.csvPath}
+                  download
+                  className="hover:underline"
+                >
+                  CSV
+                </a>
+              </div>
+            </div>
+            <img
+              src={activeCharts.png}
+              alt={finding.chartCaption}
+              loading="lazy"
+              className="mt-4 w-full rounded-lg border border-border/70 bg-[#FAF9F6]"
+            />
+          </section>
+        )}
         <section key={path + "-details"} aria-labelledby="more-heading">
           <h2 id="more-heading" className="mb-2 text-2xl font-semibold">
             {ui.more}
@@ -638,10 +685,10 @@ export function PqcReleaseReport({
               </a>
             </div>
             <img
-              src={chartDownload.href}
+              src={activeCharts?.png ?? chartDownload.href}
               alt={finding.chartCaption}
               loading="lazy"
-              className="w-full rounded-lg"
+              className="w-full rounded-lg border border-border/70 bg-[#FAF9F6]"
             />
             <h3 className="font-semibold text-foreground">{ui.originals}</h3>
             <p className="text-sm">{ui.archiveNote}</p>

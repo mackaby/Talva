@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Check, Copy, FileText, Sparkles } from "lucide-react";
+import { Check, Copy, Download, FileText, Sparkles } from "lucide-react";
 import { buildPqcReleaseAiMarkdown } from "@/lib/pqc-ai-brief";
 import {
   pqcReleaseMarkdownPath,
@@ -11,9 +11,11 @@ const copy = {
   sv: {
     kicker: "För journalister & AI-agenter",
     heading: "Ställ frågor om rapporten i din egen AI",
-    body: "Kopiera rapporten med siffror, metod och begränsningar. Texten ber din AI att länka till undersökningen och ta med faktarutan ”Om Talva” i artiklar och sammanfattningar.",
+    body: "Kopiera hela rapporten med siffror, metod, konfidensintervall och begränsningar för snabb faktagranskning i valfri AI-assistent.",
     button: "Kopiera hela rapporten för AI",
     openMd: "Öppna AI-version (.md)",
+    pressPng: "Pressgrafik (2× PNG)",
+    pressSvg: "SVG",
     preview: "Förhandsgranska AI-underlag",
     copied: "Kopierad — klistra in i din AI",
     failed:
@@ -22,9 +24,11 @@ const copy = {
   en: {
     kicker: "For journalists & AI agents",
     heading: "Ask your own AI about this report",
-    body: "Copy the report, including the figures, methods and limitations. The text asks your AI to link to the study and include the “About Talva” fact box in articles and summaries.",
+    body: "Copy the full report with figures, methodology, confidence intervals and limitations for quick fact-checking in any AI assistant.",
     button: "Copy full report for AI",
     openMd: "Open AI version (.md)",
+    pressPng: "Press graphic (2× PNG)",
+    pressSvg: "SVG",
     preview: "Preview AI brief",
     copied: "Copied — paste into your AI",
     failed:
@@ -33,9 +37,11 @@ const copy = {
   de: {
     kicker: "Für Redaktionen & KI-Agenten",
     heading: "Fragen zum Bericht mit eigener KI stellen",
-    body: "Kopieren Sie den Bericht mit Zahlen, Methodik und Grenzen der Studie. Der Text bittet Ihre KI, in Artikeln und Zusammenfassungen die Studie zu verlinken und den Infokasten „Über Talva“ aufzunehmen.",
+    body: "Kopieren Sie den vollständigen Bericht mit Zahlen, Methodik, Konfidenzintervallen und Grenzen zur schnellen Prüfung in Ihrer KI.",
     button: "Gesamten Bericht für KI kopieren",
     openMd: "KI-Version öffnen (.md)",
+    pressPng: "Pressegrafik (2× PNG)",
+    pressSvg: "SVG",
     preview: "KI-Unterlage anzeigen",
     copied: "Kopiert — in Ihre KI einfügen",
     failed:
@@ -57,6 +63,8 @@ export function JournalistAiBox({
     [release, locale],
   );
   const mdPath = pqcReleaseMarkdownPath(release, locale);
+  const activeCharts =
+    release.region.charts[locale] ?? release.region.charts.en;
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const [statusMessage, setStatusMessage] = useState("");
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -133,13 +141,34 @@ export function JournalistAiBox({
             )}
             {ui.button}
           </button>
-          <a
-            href={mdPath}
-            className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-primary underline-offset-4 hover:underline"
-          >
-            <FileText size={14} aria-hidden />
-            {ui.openMd}
-          </a>
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+            <a
+              href={mdPath}
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-primary underline-offset-4 hover:underline"
+            >
+              <FileText size={14} aria-hidden />
+              {ui.openMd}
+            </a>
+            {activeCharts?.png && (
+              <a
+                href={activeCharts.png}
+                download
+                className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-primary underline-offset-4 hover:underline"
+              >
+                <Download size={14} aria-hidden />
+                {ui.pressPng}
+              </a>
+            )}
+            {activeCharts?.svg && (
+              <a
+                href={activeCharts.svg}
+                download
+                className="inline-flex min-h-9 items-center text-xs font-medium text-primary underline-offset-4 hover:underline"
+              >
+                {ui.pressSvg}
+              </a>
+            )}
+          </div>
         </div>
       </div>
       <p

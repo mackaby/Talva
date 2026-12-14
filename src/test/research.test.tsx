@@ -329,6 +329,21 @@ it("lets journalists copy the full AI Markdown report at the top and inspect bot
     "href",
     "/pqc-index/releases/se-sweden/2026-12-14/report_sv.md",
   );
+  const topPngLink = screen.getByRole("link", {
+    name: "Pressgrafik (2× PNG)",
+  });
+  expect(topPngLink).toHaveAttribute(
+    "href",
+    "/pqc-index/releases/se-sweden/2026-12-14/chart_sv.png",
+  );
+  const visiblePressCard = document.querySelector(
+    'section[aria-labelledby="visible-press-graphic-heading"]',
+  )!;
+  expect(
+    visiblePressCard.querySelector(
+      'img[src="/pqc-index/releases/se-sweden/2026-12-14/chart_sv.png"]',
+    ),
+  ).toBeTruthy();
 
   // Top primary chart leads with with-protection % (matching LocalSample & press charts) + shows without-protection complement
   const chart = document.querySelector("article figure")!;

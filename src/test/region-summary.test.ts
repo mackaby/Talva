@@ -12,7 +12,7 @@ it("summarises the whole region first, in every locale", () => {
       expect(lines.length).toBeGreaterThan(0);
       const hp = region.summary;
       expect(lines[0]).toContain(
-        new Intl.NumberFormat(locale).format(hp.reachable - hp.hybrid_pqc),
+        new Intl.NumberFormat(locale).format(hp.hybrid_pqc),
       );
     }
   }
@@ -34,9 +34,9 @@ it("compares two named sectors without claiming the range covers every row", () 
   ] as const) {
     const comparison = regionSummary(stockholm, locale).at(-1)!;
     expect(comparison).toContain(services);
-    expect(comparison).toMatch(/57[.,]1/);
-    expect(comparison).toMatch(/59[.,]6/);
-    expect(comparison).not.toMatch(/43[.,]5|ranged|varierade|zwischen/);
+    expect(comparison).toMatch(/40[.,]4/);
+    expect(comparison).toMatch(/42[.,]9/);
+    expect(comparison).not.toMatch(/56[.,]5|ranged|varierade|zwischen/);
     const hpOnly = regionSummary(
       { ...stockholm, operationalSummary: null },
       locale,

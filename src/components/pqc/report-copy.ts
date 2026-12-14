@@ -29,7 +29,7 @@ export const reportCopy = {
     exploratory: "Exploratory sample",
     probability: "Stratified sample",
     cite: "Cite Talva Research",
-    chart: "Share without post-quantum protection",
+    chart: "Share with post-quantum protection",
     download: "Download chart",
     services: "Online services",
     homepages: "Public homepages",
@@ -97,7 +97,7 @@ export const reportCopy = {
     exploratory: "Explorativ studie",
     probability: "Stratifierat urval",
     cite: "Citera Talva Research",
-    chart: "Andel utan postkvantskydd",
+    chart: "Andel med postkvantskydd",
     download: "Ladda ned diagram",
     services: "Digitala tjänster",
     homepages: "Hemsidor",
@@ -165,7 +165,7 @@ export const reportCopy = {
     exploratory: "Explorative Stichprobe",
     probability: "Geschichtete Stichprobe",
     cite: "Talva Research zitieren",
-    chart: "Anteil ohne Post-Quanten-Schutz",
+    chart: "Anteil mit Post-Quanten-Schutz",
     download: "Grafik herunterladen",
     services: "Onlinedienste",
     homepages: "Startseiten",
@@ -301,38 +301,38 @@ const summaryPhrases: Record<PqcLocale, SummaryPhrases> = {
   en: {
     total: (f) =>
       f.services
-        ? `In the sample for ${f.name}, ${f.services} online services and ${f.homepages} homepages did not use post-quantum protection.`
-        : `In the sample for ${f.name}, ${f.homepages} homepages did not use post-quantum protection.`,
+        ? `In the sample for ${f.name}, ${f.homepages} homepages and ${f.services} online services used post-quantum protection.`
+        : `In the sample for ${f.name}, ${f.homepages} homepages used post-quantum protection.`,
     gap: (f) =>
       f.gap === "similar"
         ? "The shares were similar for both groups."
         : `Post-quantum protection was more common on ${f.gap === "higher" ? "homepages than on online services" : "online services than on homepages"}.`,
     spread: (s) =>
-      `The share of tested ${s.operational ? "online services" : "homepages"} without post-quantum protection was ${s.lowPct} in “${s.low}” and ${s.highPct} in “${s.high}”.`,
+      `The share of tested ${s.operational ? "online services" : "homepages"} with post-quantum protection was ${s.lowPct} in “${s.low}” and ${s.highPct} in “${s.high}”.`,
   },
   sv: {
     total: (f) =>
       f.services
-        ? `I urvalet för ${f.name} saknade ${f.services} digitala tjänster och ${f.homepages} hemsidor postkvantskydd.`
-        : `I urvalet för ${f.name} saknade ${f.homepages} hemsidor postkvantskydd.`,
+        ? `I urvalet för ${f.name} hade ${f.homepages} hemsidor och ${f.services} digitala tjänster postkvantskydd.`
+        : `I urvalet för ${f.name} hade ${f.homepages} hemsidor postkvantskydd.`,
     gap: (f) =>
       f.gap === "similar"
         ? "Andelarna var ungefär lika stora i båda grupperna."
         : `Postkvantskydd var vanligare ${f.gap === "higher" ? "på hemsidor än i digitala tjänster" : "i digitala tjänster än på hemsidor"}.`,
     spread: (s) =>
-      `I kategorin ”${s.low}” saknade ${s.lowPct} av de testade ${s.operational ? "digitala tjänsterna" : "hemsidorna"} postkvantskydd. Motsvarande andel i ”${s.high}” var ${s.highPct}.`,
+      `I kategorin ”${s.low}” hade ${s.lowPct} av de testade ${s.operational ? "digitala tjänsterna" : "hemsidorna"} postkvantskydd. Motsvarande andel i ”${s.high}” var ${s.highPct}.`,
   },
   de: {
     total: (f) =>
       f.services
-        ? `In der Stichprobe für ${f.name} fehlte der Post-Quanten-Schutz bei ${f.services} Onlinediensten und ${f.homepages} Startseiten.`
-        : `In der Stichprobe für ${f.name} fehlte der Post-Quanten-Schutz bei ${f.homepages} Startseiten.`,
+        ? `In der Stichprobe für ${f.name} nutzten ${f.homepages} Startseiten und ${f.services} Onlinedienste Post-Quanten-Schutz.`
+        : `In der Stichprobe für ${f.name} nutzten ${f.homepages} Startseiten Post-Quanten-Schutz.`,
     gap: (f) =>
       f.gap === "similar"
         ? "Die Anteile waren in beiden Gruppen ähnlich."
         : `Bei ${f.gap === "higher" ? "Startseiten" : "Onlinediensten"} war der Schutz häufiger als bei ${f.gap === "higher" ? "Onlinediensten" : "Startseiten"}.`,
     spread: (s) =>
-      `Der Anteil der getesteten ${s.operational ? "Onlinedienste" : "Startseiten"} ohne Post-Quanten-Schutz lag in der Kategorie „${s.low}“ bei ${s.lowPct} und in der Kategorie „${s.high}“ bei ${s.highPct}.`,
+      `Der Anteil der getesteten ${s.operational ? "Onlinedienste" : "Startseiten"} mit Post-Quanten-Schutz lag in der Kategorie „${s.low}“ bei ${s.lowPct} und in der Kategorie „${s.high}“ bei ${s.highPct}.`,
   },
 };
 
@@ -347,11 +347,11 @@ export function regionSummaryFacts(
   const op = region.operationalSummary?.reachable
     ? region.operationalSummary
     : null;
-  const pct = (b: PqcBucket) => formatDecimalPct(observedWithoutPct(b), locale);
-  const rate = (b: PqcBucket) => (b.reachable - b.hybrid_pqc) / b.reachable;
+  const pct = (b: PqcBucket) => formatDecimalPct(observedWithPct(b), locale);
+  const readyRate = (b: PqcBucket) => b.hybrid_pqc / b.reachable;
   let gap: RegionSummaryFacts["gap"] = null;
   if (op) {
-    const d = 100 * (rate(op) - rate(hp));
+    const d = 100 * (readyRate(hp) - readyRate(op));
     gap = Math.abs(d) < SIMILAR_GAP_PP ? "similar" : d > 0 ? "higher" : "lower";
   }
   // Compare only reportable industries, and never the catch-all bucket.
@@ -368,11 +368,11 @@ export function regionSummaryFacts(
       name: sectorLabel(region, row.sector, locale),
       b: b!,
     }))
-    .sort((x, y) => rate(x.b) - rate(y.b));
+    .sort((x, y) => readyRate(x.b) - readyRate(y.b));
   const low = groups[0];
   const high = groups[groups.length - 1];
   const spread =
-    low && high && groups.length >= 2 && rate(high.b) - rate(low.b) > 0.0001
+    low && high && groups.length >= 2 && readyRate(high.b) - readyRate(low.b) > 0.0001
       ? {
           operational: !!op,
           low: low.name,
@@ -383,8 +383,8 @@ export function regionSummaryFacts(
       : null;
   return {
     name: getRegionDisplayName(region, locale),
-    services: op ? observedWithoutHybrid(op, locale) : null,
-    homepages: observedWithoutHybrid(hp, locale),
+    services: op ? observedWithHybrid(op, locale) : null,
+    homepages: observedWithHybrid(hp, locale),
     gap,
     spread,
   };
@@ -411,6 +411,19 @@ export function sampleBar(bucket: PqcBucket) {
     classicalPct: pct(bucket.classical_tls13),
     legacyPct: pct(bucket.legacy_tls),
   };
+}
+
+export function observedWithPct(bucket: PqcBucket) {
+  return bucket.reachable ? (100 * bucket.hybrid_pqc) / bucket.reachable : 0;
+}
+
+export function observedWithHybrid(
+  bucket: PqcBucket | null,
+  locale: PqcLocale,
+) {
+  if (!bucket?.reachable) return "—";
+  const count = new Intl.NumberFormat(locale);
+  return `${count.format(bucket.hybrid_pqc)} ${reportCopy[locale].of} ${count.format(bucket.reachable)}`;
 }
 
 export function observedWithoutPct(bucket: PqcBucket) {

@@ -10,7 +10,7 @@ import {
   type PqcReleaseRecord,
 } from "@/lib/pqc-release";
 import { formatDecimalPct, type PqcLocale } from "@/lib/pqc-stats";
-import { observedWithoutHybrid, reportCopy } from "./report-copy";
+import { observedWithHybrid, reportCopy } from "./report-copy";
 
 export function reportRows(region: PqcRegionRecord, locale: PqcLocale) {
   const ui = reportCopy[locale];
@@ -22,7 +22,7 @@ export function reportRows(region: PqcRegionRecord, locale: PqcLocale) {
     },
   ];
   if (region.operationalSummary)
-    rows.unshift({
+    rows.push({
       label: ui.services,
       bucket: region.operationalSummary,
       weighted: isWeightedResult(region, true),
@@ -52,12 +52,12 @@ export function reportChart(release: PqcReleaseRecord, locale: PqcLocale) {
       : ui.probability;
   const bars = rows
     .map(({ bucket, label, weighted }, i) => {
-      const pct = bucket.not_pqc_ready_pct;
+      const pct = bucket.hybrid_pqc_pct;
       return `<g transform="translate(48 ${196 + i * 126})">
-      <text font-size="26" font-weight="bold">${xml(label)}<tspan dx="18" font-size="22" font-weight="normal" fill="#45576d">${observedWithoutHybrid(bucket, locale)} ${ui.inSample}</tspan></text>
+      <text font-size="26" font-weight="bold">${xml(label)}<tspan dx="18" font-size="22" font-weight="normal" fill="#45576d">${observedWithHybrid(bucket, locale)} ${ui.inSample}</tspan></text>
       <text x="904" text-anchor="end" font-size="34" font-weight="bold">${weighted ? `<tspan font-size="18" font-weight="normal">${ui.estimate} </tspan>` : ""}${formatDecimalPct(pct, locale)}</text>
       <rect y="20" width="904" height="28" fill="#e5edf6"/>
-      <rect y="20" width="${((904 * pct) / 100).toFixed(2)}" height="28" fill="#2361b1"/>
+      <rect y="20" width="${((904 * pct) / 100).toFixed(2)}" height="28" fill="#16a34a"/>
     </g>`;
     })
     .join("");

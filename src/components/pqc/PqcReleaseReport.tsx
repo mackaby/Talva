@@ -4,7 +4,7 @@ import {
   regionSummary,
   comparisonText,
   reportCopy,
-  observedWithoutHybrid,
+  observedWithHybrid,
   observedWithoutPct,
   sampleBar,
 } from "./report-copy";
@@ -190,22 +190,22 @@ function RateBar({
   bucket: PqcBucket;
   locale: PqcLocale;
 }) {
-  const pct = bucket.not_pqc_ready_pct;
   const withPct = bucket.hybrid_pqc_pct;
-  const withLabel =
+  const withoutPct = bucket.not_pqc_ready_pct;
+  const withoutLabel =
     locale === "sv"
-      ? `${formatDecimalPct(withPct, locale)} med skydd`
+      ? `${formatDecimalPct(withoutPct, locale)} utan skydd`
       : locale === "de"
-        ? `${formatDecimalPct(withPct, locale)} mit Schutz`
-        : `${formatDecimalPct(withPct, locale)} with protection`;
+        ? `${formatDecimalPct(withoutPct, locale)} ohne Schutz`
+        : `${formatDecimalPct(withoutPct, locale)} without protection`;
   return (
     <div>
       <div className="mb-2 flex items-baseline justify-between gap-3 tabular-nums">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
           <span className="font-medium sm:text-lg">{label}</span>
           <span className="text-sm text-muted-foreground">
-            {observedWithoutHybrid(bucket, locale)}{" "}
-            {reportCopy[locale].inSample} · {withLabel}
+            {observedWithHybrid(bucket, locale)}{" "}
+            {reportCopy[locale].inSample} · {withoutLabel}
           </span>
         </div>
         <strong className="whitespace-nowrap font-display text-2xl font-semibold sm:text-3xl">
@@ -214,18 +214,17 @@ function RateBar({
               {reportCopy[locale].estimate}
             </span>
           )}
-          {formatDecimalPct(pct, locale)}
+          {formatDecimalPct(withPct, locale)}
         </strong>
       </div>
-      <div
-        aria-hidden
-        className="h-4 overflow-hidden rounded-sm bg-secondary sm:h-5"
-      >
-        <div
-          className="h-full rounded-sm bg-primary"
-          style={{ width: pct + "%" }}
-        />
-      </div>
+      <InlineStackedBar
+        label={label}
+        locale={locale}
+        hybridPct={bucket.hybrid_pqc_pct}
+        classicalPct={bucket.classical_tls13_pct}
+        legacyPct={bucket.legacy_tls_pct}
+        className="h-4 w-full sm:h-5"
+      />
     </div>
   );
 }
@@ -386,6 +385,9 @@ export function PqcReleaseReport({
                 {ui.download}
               </a>
             </figcaption>
+            <div className="mb-4">
+              <ReadinessLegend locale={locale} />
+            </div>
             <div className="space-y-4">
               {rows.map((row) => (
                 <RateBar key={row.label} {...row} locale={locale} />
@@ -395,8 +397,8 @@ export function PqcReleaseReport({
               <p className="mt-5 text-base leading-relaxed">
                 {op &&
                   comparisonText(
-                    op.not_pqc_ready_pct,
-                    hp.not_pqc_ready_pct,
+                    op.hybrid_pqc_pct,
+                    hp.hybrid_pqc_pct,
                     locale,
                   )}{" "}
                 {finding.weighted && ui.weighting}

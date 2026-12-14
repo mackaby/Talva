@@ -124,11 +124,11 @@ it("shows the two weighted estimates, cluster-robust CI and Overture frame for S
   const purpose = article.querySelector("#purpose")!;
   expect(purpose).toHaveTextContent("baseline for future measurements");
   const chart = article.querySelector("figure")!;
-  expect(chart).toHaveTextContent("144 of 252");
-  expect(chart).toHaveTextContent("198 of 489");
-  expect(chart).toHaveTextContent("57.1%");
-  expect(chart).toHaveTextContent("40.5%");
-  expect(chart).toHaveTextContent("16.6 percentage points");
+  expect(chart).toHaveTextContent("108 of 252");
+  expect(chart).toHaveTextContent("291 of 489");
+  expect(chart).toHaveTextContent("42.9%");
+  expect(chart).toHaveTextContent("59.5%");
+  expect(chart).toHaveTextContent("16.6 percentage points lower");
   const press = article.querySelector("#press-charts-heading")!;
   expect(press.querySelector("a[href$='chart_en.svg']")).toBeTruthy();
   expect(article.querySelector('a[href="#cite"]')).toHaveTextContent(
@@ -153,8 +153,8 @@ it("localizes Sweden national and Värmland county reports cleanly with small-ce
     "article",
   )!;
   expect(article.lang).toBe("sv");
-  expect(article.querySelector("figure")).toHaveTextContent("80,9 %");
-  expect(article.querySelector("figure")).toHaveTextContent("54,2 %");
+  expect(article.querySelector("figure")).toHaveTextContent("19,1 %");
+  expect(article.querySelector("figure")).toHaveTextContent("45,8 %");
   const section = await screen.findByRole("region", {
     name: "Det lokala urvalet",
   });
@@ -305,12 +305,12 @@ it("distinguishes weighted estimates and sample counts in Swedish reports and do
   );
   expect(title.closest("article")).not.toHaveTextContent(/startsid/i);
   const chart = title.closest("article")!.querySelector("figure")!;
-  expect(chart).toHaveTextContent("40 av 59 i urvalet");
+  expect(chart).toHaveTextContent("19 av 59 i urvalet");
   expect(chart).toHaveTextContent("Viktad uppskattning");
-  expect(chart).toHaveTextContent("67,9 %");
+  expect(chart).toHaveTextContent("32,1 %");
   const svg = decodeURIComponent(chart.querySelector("a")!.href);
   expect(svg).toContain("Viktad uppskattning");
-  expect(svg).toContain("40 av 59 i urvalet");
+  expect(svg).toContain("19 av 59 i urvalet");
   expect(svg).toContain("Hemsidor");
   expect(document.querySelector("#service-results")).toHaveTextContent(
     "67,8 %",
@@ -330,11 +330,12 @@ it("lets journalists copy the full AI Markdown report at the top and inspect bot
     "/pqc-index/releases/se-sweden/2026-12-14/report_sv.md",
   );
 
-  // Both with-protection and without-protection headline numbers are visible
+  // Top primary chart leads with with-protection % (matching LocalSample & press charts) + shows without-protection complement
   const chart = document.querySelector("article figure")!;
-  expect(chart).toHaveTextContent("63,2 % med skydd");
-  expect(chart).toHaveTextContent("46,1 % med skydd");
-  expect(chart).toHaveTextContent("53,9 %");
+  expect(chart).toHaveTextContent("63,2 %");
+  expect(chart).toHaveTextContent("46,1 %");
+  expect(chart).toHaveTextContent("36,8 % utan skydd");
+  expect(chart).toHaveTextContent("53,9 % utan skydd");
 
   // Service type breakdown shows with-protection %, classical TLS 1.3 %, and legacy TLS <=1.2 %
   const serviceTable = document.querySelector("#service-results")!;

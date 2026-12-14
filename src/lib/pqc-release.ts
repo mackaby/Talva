@@ -171,7 +171,8 @@ export interface PqcReleaseFinding {
   notReadyPct: number;
   exploratory: boolean;
   headline: string;
-  opening: string;
+  introduction: string;
+  weighted: boolean;
   chartCaption: string;
   sourceCredit: string;
   citation: string;
@@ -205,6 +206,22 @@ export function formatReleaseDate(date: string, locale: PqcLocale): string {
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
+/** Weighting is part of the study design, even if a rounded estimate matches the sample. */
+export function isWeightedResult(
+  region: PqcRegionRecord,
+  operational: boolean,
+) {
+  const sm = region.samplingMetadata;
+  if (sm.samplingMethod === "exploratory_snapshot") return false;
+  const estimate = operational
+    ? sm.operationalClusterEstimate
+    : sm.stratifiedHomepageEstimate;
+  const bucket = operational ? region.operationalSummary : region.summary;
+  return (
+    !!estimate && estimate.weighted_not_ready_pct === bucket?.not_pqc_ready_pct
+  );
+}
+
 export function getPqcReleaseFinding(
   release: PqcReleaseRecord,
   locale: PqcLocale = "en",
@@ -221,47 +238,47 @@ export function getPqcReleaseFinding(
     locale === "en" ? region.displayNameEn : region.displayName;
   const exactPct = formatDecimalPct(notReadyPct, locale);
 
-  let headline: string;
-  if (locale === "sv") {
-    headline = `${notReadyCount} av ${sampleSize} testade ${operational ? "tjänster" : "webbplatser"} i ${displayName} använde inte hybridnyckelutbyte med ML-KEM`;
-  } else if (locale === "de") {
-    headline = `${notReadyCount} von ${sampleSize} getesteten ${operational ? "Diensten" : "Websites"} in ${displayName} nutzten im Test kein hybrides ML-KEM`;
-  } else {
-    headline = `${notReadyCount} of ${sampleSize} ${operational ? "services" : "homepages"} tested in ${displayName} did not use hybrid ML-KEM`;
-  }
-
-  const studyType = exploratory
-    ? locale === "sv"
-      ? "Utforskande ögonblicksbild"
-      : locale === "de"
-        ? "Explorative Momentaufnahme"
-        : "Exploratory snapshot"
-    : locale === "sv"
-      ? "Stratifierat sannolikhetsurval"
-      : locale === "de"
-        ? "Stratifizierte Wahrscheinlichkeitsstichprobe"
-        : "Stratified probability study";
-
   const when = formatReleaseDate(release.releaseDate, locale);
-  const rawObservedPct =
-    sampleSize > 0 ? (100 * notReadyCount) / sampleSize : 0;
-  const isWeightedRollup =
-    !exploratory &&
-    sampleSize > 0 &&
-    Math.abs(notReadyPct - rawObservedPct) >= 0.3;
-
-  const opening =
-    locale === "sv"
-      ? isWeightedRollup
-        ? `Talva Research undersökte ${sampleSize} ${operational ? "tjänster" : "webbplatser"} i ${displayName} den ${when}. Viktat över regionala strata använder uppskattningsvis ${exactPct} (${notReadyCount} av ${sampleSize} observerade) ännu inte hybridkryptering med ML-KEM, som skyddar trafiken mot framtidens kvantdatorer. Undersökningen bygger på ett stratifierat slumpmässigt urval.`
-        : `Talva Research undersökte ${sampleSize} ${operational ? "tjänster" : "webbplatser"} i ${displayName} den ${when}. ${notReadyCount} av dem (${exactPct}) använder ännu inte hybridkryptering med ML-KEM, som skyddar trafiken mot framtidens kvantdatorer. ${exploratory ? "Mätningen är en utforskande stickprovsundersökning och går inte att räkna upp till hela regionen." : "Undersökningen bygger på ett stratifierat slumpmässigt urval."}`
-      : locale === "de"
-        ? isWeightedRollup
-          ? `Talva Research hat ${sampleSize} ${operational ? "Dienste" : "Websites"} in ${displayName} untersucht (Stand: ${when}). Gewichtet über regionale Schichten nutzen schätzungsweise ${exactPct} (${notReadyCount} von ${sampleSize} beobachtet) noch keinen hybriden Schlüsselaustausch mit ML-KEM, der den Datenverkehr vor künftigen Quantencomputern schützt. Grundlage ist eine geschichtete Zufallsstichprobe.`
-          : `Talva Research hat ${sampleSize} ${operational ? "Dienste" : "Websites"} in ${displayName} untersucht (Stand: ${when}). ${notReadyCount} davon (${exactPct}) nutzen noch keinen hybriden Schlüsselaustausch mit ML-KEM, der den Datenverkehr vor künftigen Quantencomputern schützt. ${exploratory ? "Es handelt sich um eine explorative Stichprobe; die Ergebnisse lassen sich nicht auf die gesamte Region hochrechnen." : "Grundlage ist eine geschichtete Zufallsstichprobe."}`
-        : isWeightedRollup
-          ? `In a Talva Research stratified probability study measured on ${when}, an estimated ${exactPct} of ${operational ? "operational endpoints" : "public homepages"} in ${displayName} (weighted across regional strata; ${notReadyCount} of ${sampleSize} observed) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`
-          : `In a Talva Research ${exploratory ? "exploratory snapshot" : "stratified probability study"} measured on ${when}, ${notReadyCount} of ${sampleSize} ${operational ? "operational endpoints" : "public homepages"} (${exactPct}) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`;
+  const weighted = isWeightedResult(region, operational);
+  const count = new Intl.NumberFormat(locale);
+  const hp = count.format(region.summary.reachable);
+  const op = count.format(sampleSize);
+  const observed = count.format(notReadyCount);
+  const { headline, introduction, pressText } = {
+    sv: {
+      headline: `Postkvantskydd i ${displayName}`,
+      introduction: `Talva Research har undersökt hur vanligt postkvantskydd är i ${displayName}. Studien omfattar ${hp} ${region.summary.reachable === 1 ? "startsida" : "startsidor"}${operational ? ` och ${op} ${sampleSize === 1 ? "digital tjänst" : "digitala tjänster"}` : ""}.`,
+      pressText:
+        `Den ${when} testade Talva Research anslutningar i ${displayName}. ${observed} av ${op} ${operational ? "digitala tjänster" : "startsidor"} i urvalet använde inte postkvantskydd med ML-KEM.` +
+        (weighted
+          ? ` Den viktade uppskattningen för regionen är ${exactPct}.`
+          : exploratory
+            ? " Resultatet gäller bara urvalet."
+            : ""),
+    },
+    de: {
+      headline: `Post-Quanten-Kryptografie in ${displayName}`,
+      introduction: `Talva Research hat untersucht, wie verbreitet Post-Quanten-Kryptografie in ${displayName} ist. Die Studie umfasst ${hp} ${region.summary.reachable === 1 ? "Startseite" : "Startseiten"}${operational ? ` und ${op} ${sampleSize === 1 ? "Onlinedienst" : "Onlinedienste"}` : ""}.`,
+      pressText:
+        `Talva Research hat am ${when} Verbindungen in ${displayName} geprüft. In der Stichprobe kam bei ${observed} von ${op} ${operational ? "Onlinediensten" : "Startseiten"} kein hybrider Schlüsselaustausch mit ML-KEM zum Einsatz.` +
+        (weighted
+          ? ` Der gewichtete Schätzwert für die Region liegt bei ${exactPct}.`
+          : exploratory
+            ? " Das Ergebnis gilt nur für die Stichprobe."
+            : ""),
+    },
+    en: {
+      headline: `Post-Quantum Readiness in ${displayName}`,
+      introduction: `Talva Research tested ${hp} ${region.summary.reachable === 1 ? "homepage" : "homepages"}${operational ? ` and ${op} online ${sampleSize === 1 ? "service" : "services"}` : ""} in ${displayName} to measure how often connections used post-quantum protection.`,
+      pressText:
+        `Talva Research tested connections in ${displayName} on ${when}. In the sample, ${observed} of ${op} ${operational ? "online services" : "homepages"} did not use hybrid ML-KEM for post-quantum protection.` +
+        (weighted
+          ? ` The weighted estimate for the region is ${exactPct}.`
+          : exploratory
+            ? " These results apply only to the sample."
+            : ""),
+    },
+  }[locale];
 
   const confidence = exploratory
     ? null
@@ -270,22 +287,6 @@ export function getPqcReleaseFinding(
         sampleSize,
         operational ? undefined : region.samplingMetadata.frameSizeN,
       );
-  // The aggregate export retains its original opening. Press copy names the
-  // region and describes the observed handshake (or weighted regional estimate).
-  const pressText =
-    locale === "sv"
-      ? isWeightedRollup
-        ? `I en studie den ${when} uppskattade Talva Research att ${exactPct} av ${operational ? "onlinetjänsterna" : "startsidorna"} i ${displayName} (viktat; ${notReadyCount} av ${sampleSize} observerade) inte använde hybridnyckelutbyte med ML-KEM, ett skydd mot framtida kvantdatorer.`
-        : `I en ${exploratory ? "utforskande " : ""}studie den ${when} fann Talva Research att ${notReadyCount} av ${sampleSize} testade ${operational ? "onlinetjänster" : "startsidor"} i ${displayName} (${exactPct}) inte använde hybridnyckelutbyte med ML-KEM, ett skydd mot framtida kvantdatorer.`
-      : locale === "de"
-        ? isWeightedRollup
-          ? `In einer Studie vom ${when} schätzte Talva Research, dass ${exactPct} der ${operational ? "Onlinedienste" : "Startseiten"} in ${displayName} (gewichtet; ${notReadyCount} von ${sampleSize} beobachtet) kein hybrides ML-KEM zum Schutz vor künftigen Quantencomputern nutzten.`
-          : `In einer ${exploratory ? "explorativen " : ""}Studie vom ${when} stellte Talva Research fest, dass ${notReadyCount} von ${sampleSize} getesteten ${operational ? "Onlinediensten" : "Startseiten"} in ${displayName} (${exactPct}) kein hybrides ML-KEM zum Schutz vor künftigen Quantencomputern nutzten.`
-        : isWeightedRollup
-          ? `In a study on ${when}, Talva Research estimated that ${exactPct} of ${operational ? "online services" : "public homepages"} in ${displayName} (weighted across regional strata; ${notReadyCount} of ${sampleSize} observed) did not use hybrid ML-KEM, a safeguard against future quantum computers.`
-          : `In ${exploratory ? "an exploratory snapshot" : "a study"} on ${when}, Talva Research found that ${notReadyCount} of ${sampleSize} ${operational ? "online services" : "public homepages"} tested in ${displayName} (${exactPct}) did not use hybrid ML-KEM, a safeguard against future quantum computers.`;
-  const source =
-    locale === "sv" ? "Källa" : locale === "de" ? "Quelle" : "Source";
   const chartCaption = pressText;
   const title =
     locale === "sv"
@@ -293,9 +294,10 @@ export function getPqcReleaseFinding(
       : locale === "de"
         ? `Post-Quanten-Index für ${displayName} — ${release.releaseDate}`
         : `${displayName} Post-Quantum Readiness Index — ${release.releaseDate}`;
+  const source = { sv: "Källa", de: "Quelle", en: "Source" }[locale];
   const sourceCredit = `${source}: Talva Research, ${title}.`;
   const citation = `${sourceCredit} ${PQC_PUBLISHER_CREDIT[locale]} ${pqcReleaseUrl(release, locale)}`;
-  const description = `${studyType}. ${pressText}`;
+  const description = introduction;
 
   return {
     layer: operational ? "operational" : "homepages",
@@ -305,7 +307,8 @@ export function getPqcReleaseFinding(
     notReadyPct,
     exploratory,
     headline,
-    opening,
+    introduction,
+    weighted,
     chartCaption,
     sourceCredit,
     citation,
@@ -326,6 +329,27 @@ interface CsvRow {
   segment: string;
   bucket: PqcBucket;
   confidence?: ConfidenceStats | null;
+}
+
+// Keep the original English preamble byte-for-byte for archived CSVs.
+// Its historical rounding rule is not used for report copy or metadata.
+function csvPreamble(release: PqcReleaseRecord, finding: PqcReleaseFinding) {
+  const { sampleSize, notReadyCount, notReadyPct, exploratory, layer } =
+    finding;
+  const operational = layer === "operational";
+  const displayName = release.region.displayNameEn;
+  const exactPct = formatDecimalPct(notReadyPct, "en");
+  const when = formatReleaseDate(release.releaseDate, "en");
+  const rawObservedPct =
+    sampleSize > 0 ? (100 * notReadyCount) / sampleSize : 0;
+  const isWeightedRollup =
+    !exploratory &&
+    sampleSize > 0 &&
+    Math.abs(notReadyPct - rawObservedPct) >= 0.3;
+
+  return isWeightedRollup
+    ? `In a Talva Research stratified probability study measured on ${when}, an estimated ${exactPct} of ${operational ? "operational endpoints" : "public homepages"} in ${displayName} (weighted across regional strata; ${notReadyCount} of ${sampleSize} observed) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`
+    : `In a Talva Research ${exploratory ? "exploratory snapshot" : "stratified probability study"} measured on ${when}, ${notReadyCount} of ${sampleSize} ${operational ? "operational endpoints" : "public homepages"} (${exactPct}) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`;
 }
 
 /** Builds the public aggregate CSV exclusively from the dated release snapshot. */
@@ -419,7 +443,10 @@ export function buildPqcReleaseCsv(release: PqcReleaseRecord): string {
     "Talva Research",
     pqcReleaseUrl(release, "en"),
   ]);
-  return `# Source: Talva Research. ${finding.opening}\n${[header, ...dataRows]
+  return `# Source: Talva Research. ${csvPreamble(release, finding)}\n${[
+    header,
+    ...dataRows,
+  ]
     .map((row) => row.map(csvCell).join(","))
     .join("\n")}\n`;
 }
@@ -478,7 +505,7 @@ export function pqcReleaseDatasetLd(
     name: finding.title,
     inLanguage: locale,
     isPartOf: { "@id": `${SITE_URL}/pqc-index#dataset` },
-    description: finding.description,
+    description: finding.pressText,
     url: pqcReleaseUrl(release, locale),
     datePublished: release.releaseDate,
     dateModified:

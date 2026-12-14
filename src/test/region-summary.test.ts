@@ -11,7 +11,9 @@ it("summarises the whole region first, in every locale", () => {
       const lines = regionSummary(region, locale);
       expect(lines.length).toBeGreaterThan(0);
       const hp = region.summary;
-      expect(lines[0]).toContain(`${hp.reachable - hp.hybrid_pqc}`);
+      expect(lines[0]).toContain(
+        new Intl.NumberFormat(locale).format(hp.reachable - hp.hybrid_pqc),
+      );
     }
   }
 });

@@ -1,3 +1,4 @@
+import { observedWithoutPct } from "./report-copy";
 import { ArrowRight, Building2, Globe, Server, Shuffle } from "lucide-react";
 import {
   getRegionDisplayName,
@@ -12,20 +13,20 @@ function fmtInt(n: number, locale: PqcLocale): string {
 
 const copy = {
   en: {
-    heading: "How the numbers connect",
+    heading: "How we selected the sample",
     subheading: (name: string) =>
-      `From verified organizations in ${name} down to the public websites and self-hosted online services tested.`,
+      `The figures below describe the sample in ${name}. An organization can have several online services.`,
     stepLabel: (n: number) => `Step ${n}`,
     step1Title: "Verified organizations",
     step1Desc:
-      "Regional headquarters (11+ staff) in Overture Maps + BigPicture",
-    step2Title: "Anonymous random sample",
-    step2TitleAgg: "Aggregated regional sample",
-    step2Badge: (pct: number) => `${pct}% of frame · ≥30% excluded`,
+      "Organizations with at least 11 employees and headquarters in the area, listed in Overture Maps and BigPicture.",
+    step2Title: "Random sample",
+    step2TitleAgg: "Combined sample",
+    step2Badge: (pct: number) => `${pct}% of eligible organizations`,
     step2Desc:
-      "Strict partial sample (capped at 500 & ≤70%) so no firm is named",
+      "The sample covers at most 500 organizations and no more than 70% of those eligible.",
     step2DescAgg:
-      "Combined from underlying counties (each capped at 500 & ≤70% for anonymity)",
+      "Each area contributes at most 500 organizations and no more than 70% of those eligible.",
     step3Title: "Public homepages tested",
     step3Badge: (reachPctStr: string, unreach: number) =>
       unreach > 0
@@ -33,59 +34,59 @@ const copy = {
         : "100% responded",
     step3Desc: (withHybrid: number, reachable: number) =>
       `${withHybrid} of ${reachable} used hybrid ML-KEM`,
-    step4Title: "Self-hosted online services",
+    step4Title: "Online services tested",
     step4Badge: (orgs: number, sampled: number, orgSharePct: number) =>
-      `across ${orgs} of ${sampled} sampled orgs (${orgSharePct}%)`,
+      `from ${orgs} of ${sampled} organizations (${orgSharePct}%)`,
     step4Desc:
-      "Login, portal, API, VPN & webmail on each org’s own domain. Others use SaaS (e.g. M365 / Google).",
+      "These can include login pages, portals and webmail on the organization’s own domain.",
     mlkem: "ML-KEM",
     without: "without",
   },
   sv: {
-    heading: "Så hänger siffrorna ihop",
+    heading: "Så gjorde vi urvalet",
     subheading: (name: string) =>
-      `Från verifierade organisationer i ${name} ned till de testade startsidorna och egenhostade onlinetjänsterna.`,
+      `Siffrorna nedan gäller urvalet i ${name}. En organisation kan ha flera digitala tjänster.`,
     stepLabel: (n: number) => `Steg ${n}`,
     step1Title: "Verifierade organisationer",
     step1Desc:
-      "Huvudkontor (≥11 anställda) verifierade i Overture Maps + BigPicture",
-    step2Title: "Anonymt slumpurval",
-    step2TitleAgg: "Sammanlagt länsurval",
-    step2Badge: (pct: number) => `${pct} % av ramen · ≥30 % utelämnas`,
+      "Organisationer med minst 11 anställda och huvudkontor i området enligt Overture Maps och BigPicture.",
+    step2Title: "Slumpmässigt urval",
+    step2TitleAgg: "Samlat urval",
+    step2Badge: (pct: number) => `${pct} % av organisationerna`,
     step2Desc:
-      "Partiellt urval (max 500 & ≤70 %) så ingen organisation kan pekas ut",
+      "Vi valde ut högst 500 organisationer och som mest 70 % av dem som uppfyllde kraven.",
     step2DescAgg:
-      "Aggregerat från underliggande län (varje län begränsat till max 500 & ≤70 %)",
+      "Från varje område ingår högst 500 organisationer och som mest 70 % av dem som uppfyllde kraven.",
     step3Title: "Testade startsidor",
     step3Badge: (reachPctStr: string, unreach: number) =>
       unreach > 0
-        ? `${reachPctStr} svarade · ${unreach} ej nåbara`
+        ? `${reachPctStr} svarade · ${unreach} gick inte att nå`
         : "100 % svarade",
     step3Desc: (withHybrid: number, reachable: number) =>
       `${withHybrid} av ${reachable} använde hybrid ML-KEM`,
-    step4Title: "Egna onlinetjänster",
+    step4Title: "Testade digitala tjänster",
     step4Badge: (orgs: number, sampled: number, orgSharePct: number) =>
       `hos ${orgs} av ${sampled} organisationer (${orgSharePct} %)`,
     step4Desc:
-      "Inloggning, portaler, API, VPN och webbmejl på egen domän. Övriga använder SaaS (t.ex. M365 / Google).",
+      "Det kan till exempel vara inloggningssidor, portaler och webbmejl på organisationens egen domän.",
     mlkem: "ML-KEM",
     without: "utan",
   },
   de: {
-    heading: "Wie die Zahlen zusammenhängen",
+    heading: "So wurde die Stichprobe ausgewählt",
     subheading: (name: string) =>
-      `Von verifizierten Organisationen in ${name} über die zufällige Stichprobe bis zu getesteten Websites und selbst betriebenen Onlinediensten.`,
+      `Die folgenden Zahlen beziehen sich auf die Stichprobe für ${name}. Eine Organisation kann mehrere Onlinedienste anbieten.`,
     stepLabel: (n: number) => `Schritt ${n}`,
     step1Title: "Verifizierte Organisationen",
     step1Desc:
-      "Regionale Hauptsitze (≥11 Mitarbeitende) in Overture Maps + BigPicture",
-    step2Title: "Anonyme Zufallsstichprobe",
-    step2TitleAgg: "Aggregierte Regionsstichprobe",
-    step2Badge: (pct: number) => `${pct} % des Rahmens · ≥30 % ausgeschlossen`,
+      "Organisationen mit mindestens 11 Beschäftigten und Hauptsitz in der Region laut Overture Maps und BigPicture.",
+    step2Title: "Zufallsstichprobe",
+    step2TitleAgg: "Gemeinsame Stichprobe",
+    step2Badge: (pct: number) => `${pct} % der Organisationen`,
     step2Desc:
-      "Strikte Teilstichprobe (max. 500 & ≤70 %) zur Wahrung der Anonymität",
+      "Die Stichprobe umfasst höchstens 500 Organisationen und maximal 70 % aller infrage kommenden Organisationen.",
     step2DescAgg:
-      "Zusammengeführt aus Teilregionen (jeweils max. 500 & ≤70 % für Anonymität)",
+      "Pro Teilregion wurden höchstens 500 Organisationen und maximal 70 % der infrage kommenden Organisationen ausgewählt.",
     step3Title: "Getestete Startseiten",
     step3Badge: (reachPctStr: string, unreach: number) =>
       unreach > 0
@@ -93,11 +94,11 @@ const copy = {
         : "100 % erreichbar",
     step3Desc: (withHybrid: number, reachable: number) =>
       `${withHybrid} von ${reachable} nutzten hybrides ML-KEM`,
-    step4Title: "Eigene Onlinedienste",
+    step4Title: "Getestete Onlinedienste",
     step4Badge: (orgs: number, sampled: number, orgSharePct: number) =>
       `bei ${orgs} von ${sampled} Organisationen (${orgSharePct} %)`,
     step4Desc:
-      "Login, Portale, API, VPN und Webmail auf eigener Domain. Übrige nutzen SaaS (z. B. M365 / Google).",
+      "Dazu können Anmeldeseiten, Portale und Webmail unter der eigenen Domain der Organisation gehören.",
     mlkem: "ML-KEM",
     without: "ohne",
   },
@@ -303,8 +304,8 @@ export function SampleFunnelInfographic({
           </div>
           <div>
             <MiniSplitBar
-              hybridPct={hp.hybrid_pqc_pct}
-              withoutPct={hp.not_pqc_ready_pct}
+              hybridPct={hp.reachable ? 100 - observedWithoutPct(hp) : 0}
+              withoutPct={observedWithoutPct(hp)}
               locale={locale}
             />
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
@@ -335,8 +336,8 @@ export function SampleFunnelInfographic({
             </div>
             <div>
               <MiniSplitBar
-                hybridPct={op.hybrid_pqc_pct}
-                withoutPct={op.not_pqc_ready_pct}
+                hybridPct={op.reachable ? 100 - observedWithoutPct(op) : 0}
+                withoutPct={observedWithoutPct(op)}
                 locale={locale}
               />
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">

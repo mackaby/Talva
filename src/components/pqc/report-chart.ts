@@ -4,18 +4,29 @@ import {
 } from "@/content/pqc-index";
 import {
   formatReleaseDate,
+  isWeightedResult,
   PQC_PUBLISHER_CREDIT,
   pqcReleaseUrl,
   type PqcReleaseRecord,
 } from "@/lib/pqc-release";
 import { formatDecimalPct, type PqcLocale } from "@/lib/pqc-stats";
-import { reportCopy } from "./report-copy";
+import { observedWithoutHybrid, reportCopy } from "./report-copy";
 
 export function reportRows(region: PqcRegionRecord, locale: PqcLocale) {
   const ui = reportCopy[locale];
-  const rows = [{ label: ui.homepages, bucket: region.summary }];
+  const rows = [
+    {
+      label: ui.homepages,
+      bucket: region.summary,
+      weighted: isWeightedResult(region, false),
+    },
+  ];
   if (region.operationalSummary)
-    rows.unshift({ label: ui.services, bucket: region.operationalSummary });
+    rows.unshift({
+      label: ui.services,
+      bucket: region.operationalSummary,
+      weighted: isWeightedResult(region, true),
+    });
   return rows;
 }
 
@@ -40,11 +51,11 @@ export function reportChart(release: PqcReleaseRecord, locale: PqcLocale) {
       ? ui.exploratory
       : ui.probability;
   const bars = rows
-    .map(({ bucket, label }, i) => {
+    .map(({ bucket, label, weighted }, i) => {
       const pct = bucket.not_pqc_ready_pct;
       return `<g transform="translate(48 ${196 + i * 126})">
-      <text font-size="26" font-weight="bold">${xml(label)}<tspan dx="18" font-size="22" font-weight="normal" fill="#45576d">${bucket.reachable - bucket.hybrid_pqc} ${ui.of} ${bucket.reachable}</tspan></text>
-      <text x="904" text-anchor="end" font-size="34" font-weight="bold">${formatDecimalPct(pct, locale)}</text>
+      <text font-size="26" font-weight="bold">${xml(label)}<tspan dx="18" font-size="22" font-weight="normal" fill="#45576d">${observedWithoutHybrid(bucket, locale)} ${ui.inSample}</tspan></text>
+      <text x="904" text-anchor="end" font-size="34" font-weight="bold">${weighted ? `<tspan font-size="18" font-weight="normal">${ui.estimate} </tspan>` : ""}${formatDecimalPct(pct, locale)}</text>
       <rect y="20" width="904" height="28" fill="#e5edf6"/>
       <rect y="20" width="${((904 * pct) / 100).toFixed(2)}" height="28" fill="#2361b1"/>
     </g>`;

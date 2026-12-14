@@ -31,7 +31,7 @@ export const Route = createFileRoute("/pqc-index/$region")({
     const finding = getPqcReleaseFinding(release, region.defaultLocale);
     return pageHead({
       title: `${finding.headline} | Talva Research`,
-      description: `${finding.description} This regional URL shows the latest measurement; cite the permanent dated release.`,
+      description: finding.description,
       path: `/pqc-index/${region.slug}`,
       image: `${SITE_URL}${release.shareImage}`,
       locale: region.defaultLocale,

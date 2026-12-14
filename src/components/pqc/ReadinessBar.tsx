@@ -1,4 +1,8 @@
-import { REGIONAL_UI_COPY, type PqcLocale } from "@/lib/pqc-stats";
+import {
+  formatDecimalPct,
+  REGIONAL_UI_COPY,
+  type PqcLocale,
+} from "@/lib/pqc-stats";
 
 export function ReadinessLegend({ locale = "en" }: { locale?: PqcLocale }) {
   const copy = REGIONAL_UI_COPY[locale];
@@ -27,6 +31,7 @@ export function ReadinessLegend({ locale = "en" }: { locale?: PqcLocale }) {
 }
 
 interface InlineStackedBarProps {
+  locale?: PqcLocale;
   hybridPct: number;
   classicalPct: number;
   legacyPct: number;
@@ -35,12 +40,14 @@ interface InlineStackedBarProps {
 }
 
 export function InlineStackedBar({
+  locale,
   hybridPct,
   classicalPct,
   legacyPct,
   label,
   className = "h-2 w-full",
 }: InlineStackedBarProps) {
+  const copy = locale && REGIONAL_UI_COPY[locale];
   const h = Math.max(0, Math.min(100, hybridPct));
   const c = Math.max(0, Math.min(100 - h, classicalPct));
   const l = Math.max(0, Math.min(100 - h - c, legacyPct));
@@ -49,7 +56,11 @@ export function InlineStackedBar({
     <div
       className={`flex overflow-hidden rounded-[2px] bg-secondary ${className}`}
       role="img"
-      aria-label={`${label}: ${h}% hybrid ML-KEM, ${c}% classical TLS 1.3, ${l}% legacy TLS`}
+      aria-label={
+        copy && locale
+          ? `${label}: ${formatDecimalPct(h, locale)} ${copy.legendHybrid}, ${formatDecimalPct(c, locale)} ${copy.legendClassical}, ${formatDecimalPct(l, locale)} ${copy.legendLegacy}`
+          : `${label}: ${h}% hybrid ML-KEM, ${c}% classical TLS 1.3, ${l}% legacy TLS`
+      }
     >
       {h > 0 && (
         <span

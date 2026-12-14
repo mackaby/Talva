@@ -212,9 +212,10 @@ async function main() {
       return `  <url><loc>https://talva.dev${path}</loc><lastmod>${release.corrections.at(-1)?.correctedAt ?? release.releaseDate}</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>`;
     }),
   );
-  const sitemapEntries = [...rollingSitemapEntries, ...datedSitemapEntries].join(
-    "\n",
-  );
+  const sitemapEntries = [
+    ...rollingSitemapEntries,
+    ...datedSitemapEntries,
+  ].join("\n");
   replaceBlock(
     SITEMAP_PATH,
     `<!-- ${START} -->`,
@@ -225,11 +226,11 @@ async function main() {
 
   const rollingLlmsEntries = rollingSlugs.map((slug) => {
     const rep = releases.find((r) => r.region.slug === slug)!;
-    return `- [${rep.region.displayNameEn} PQC Readiness Report](https://talva.dev/pqc-index/${slug})`;
+    return `- [${getPqcReleaseFinding(rep, "en").headline}](https://talva.dev/pqc-index/${slug})`;
   });
   const datedLlmsEntries = releases.map((release) => {
     const finding = getPqcReleaseFinding(release, "en");
-    return `- [${release.region.displayNameEn} — ${release.releaseDate}](https://talva.dev${pqcReleasePath(release, "en")}): ${finding.opening} Source: Talva Research. [Aggregate CSV](https://talva.dev${release.csvPath}).`;
+    return `- [${finding.headline} — ${release.releaseDate}](https://talva.dev${pqcReleasePath(release, "en")}): ${finding.pressText} [Aggregate CSV](https://talva.dev${release.csvPath}).`;
   });
   const llmsEntries = [...rollingLlmsEntries, ...datedLlmsEntries].join("\n");
   replaceBlock(LLMS_PATH, `<!-- ${START} -->`, `<!-- ${END} -->`, llmsEntries);

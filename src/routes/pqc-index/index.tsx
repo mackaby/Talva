@@ -181,9 +181,14 @@ function PqcIndexPage() {
                           {finding.headline}
                         </Link>
                         <span className="mt-1 block text-xs text-muted-foreground">
-                          Source: Talva Research · {finding.notReadyCount}/
-                          {finding.sampleSize} ·{" "}
-                          {formatDecimalPct(finding.notReadyPct, "en")}
+                          Talva Research · {finding.notReadyCount} of{" "}
+                          {finding.sampleSize}{" "}
+                          {finding.layer === "operational"
+                            ? "services"
+                            : "homepages"}{" "}
+                          without hybrid ML-KEM
+                          {finding.weighted &&
+                            ` · Weighted estimate ${formatDecimalPct(finding.notReadyPct, "en")}`}
                         </span>
                       </th>
                       <td className="whitespace-nowrap px-4 py-4 font-mono text-xs text-muted-foreground">

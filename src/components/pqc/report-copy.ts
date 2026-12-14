@@ -25,20 +25,24 @@ export const reportCopy = {
       "Education & research counts sampled sites. The source gives no separate university count.",
     archiveNote:
       "The original charts and CSV retain earlier labels. The education group covers education and research broadly. Its figures count sites or services. A university total is unavailable.",
-    dated: "Dated report",
+    dated: "Research report",
     exploratory: "Exploratory sample",
     probability: "Stratified sample",
     cite: "Cite Talva Research",
-    chart: "Share without hybrid ML-KEM",
+    chart: "Share without post-quantum protection",
     download: "Download chart",
     services: "Online services",
     homepages: "Public homepages",
     of: "of",
+    inSample: "in the sample",
+    estimate: "Weighted estimate",
+    weighting:
+      "The estimates account for each organization’s chance of being selected.",
     meaning: "What this means",
     explanation:
       "A homepage can run on different servers from a login page or webmail. A test of the homepage alone can miss differences in how those services protect connections.",
     scope:
-      "The test looked for hybrid ML-KEM, a way to protect connections against future quantum computers. Services that didn’t use it can still use conventional encryption.",
+      "We checked for a specific form of post-quantum protection that combines ML-KEM with a conventional key exchange. Connections without this protection can still be encrypted.",
     limit:
       "This exploratory sample describes the systems tested. It cannot establish a rate for the whole region.",
     more: "Explore the research",
@@ -76,7 +80,7 @@ export const reportCopy = {
     languages: "Report languages",
   },
   sv: {
-    why: "Varför denna studie?",
+    why: "Varför gör vi mätningen?",
     latest: "Senaste mätningen",
     otherSectors: "Övriga branscher",
     originals: "Originalfiler",
@@ -89,32 +93,36 @@ export const reportCopy = {
       "Utbildning och forskning avser webbplatser i urvalet. Antalet universitet redovisas inte separat.",
     archiveNote:
       "Originaldiagram och CSV-filer har kvar äldre etiketter. Siffrorna för utbildning och forskning gäller webbplatser eller tjänster i urvalet. Antalet universitet redovisas inte separat.",
-    dated: "Daterad rapport",
-    exploratory: "Utforskande urval",
+    dated: "Forskningsrapport",
+    exploratory: "Explorativ studie",
     probability: "Stratifierat urval",
     cite: "Citera Talva Research",
-    chart: "Andel utan hybrid ML-KEM",
+    chart: "Andel utan postkvantskydd",
     download: "Ladda ned diagram",
-    services: "Onlinetjänster",
-    homepages: "Publika startsidor",
+    services: "Digitala tjänster",
+    homepages: "Startsidor",
     of: "av",
+    inSample: "i urvalet",
+    estimate: "Viktad uppskattning",
+    weighting:
+      "Viktningen tar hänsyn till hur stor chans varje organisation hade att komma med i urvalet.",
     meaning: "Vad innebär resultatet?",
     explanation:
-      "En organisations startsida kan ligga på andra servrar än inloggningen eller webbmejlen. Den som bara testar startsidan kan därför missa skillnader i hur anslutningarna skyddas.",
+      "En webbplats kan använda olika servrar för startsidan och för inloggningen. Därför kan skyddet skilja sig åt även när du besöker samma webbplats.",
     scope:
-      "Vi testade om anslutningen använde hybridnyckelutbyte med ML-KEM, ett skydd mot framtida kvantdatorer. Tjänster utan det skyddet kan fortfarande använda traditionell kryptering.",
+      "Vi undersökte en form av postkvantskydd där en ny teknik, ML-KEM, kombineras med ett traditionellt sätt att utbyta krypteringsnycklar. Även en anslutning utan det här skyddet kan vara krypterad.",
     limit:
-      "Det utforskande urvalet beskriver bara de testade systemen. Resultatet kan inte generaliseras till hela regionen.",
+      "Resultatet gäller bara det vi testade. Urvalet räcker inte för att dra slutsatser om hela regionen.",
     more: "Fördjupning",
     methodology: "Urval och metod",
-    test: "Vi räknade en anslutning som hybrid när den använde TLS 1.3 med hybridnyckelutbyte med ML-KEM vid testet. Andelarna avser bara de system vi kunde nå.",
+    test: "Vi räknade en anslutning som postkvantskyddad om den använde TLS 1.3 och kombinerade ML-KEM med ett traditionellt nyckelutbyte. Bara anslutningar som svarade ingår i resultatet.",
     precision: "Statistisk osäkerhet",
     history: "Tidigare mätningar",
     source: "Urvalskälla",
     design: "Poster i urvalet",
     engine: "Testinställningar",
     methodLink: "Metod och begränsningar (engelska)",
-    weighted: "Viktad skattning för startsidor",
+    weighted: "Viktad uppskattning för startsidor",
     observed: "Uppmätt andel för startsidor",
     projected: "Beräknad felmarginal vid planerad urvalsstorlek",
     note: "Wilsonintervallet för tjänster i CSV-filen förutsätter oberoende observationer. Tjänster inom samma organisation kan ha samma inställningar, vilket kan göra att precisionen överskattas.",
@@ -153,20 +161,24 @@ export const reportCopy = {
       "Bildung und Forschung erfasst Websites der Stichprobe. Die Zahl der Universitäten wird nicht gesondert ausgewiesen.",
     archiveNote:
       "Die ursprünglichen Grafiken und CSV-Dateien behalten frühere Bezeichnungen bei. Die Angaben zu Bildung und Forschung zählen Websites oder Dienste. Die Zahl der Universitäten wird nicht separat ausgewiesen.",
-    dated: "Messbericht",
+    dated: "Forschungsbericht",
     exploratory: "Explorative Stichprobe",
     probability: "Geschichtete Stichprobe",
     cite: "Talva Research zitieren",
-    chart: "Anteil ohne hybrides ML-KEM",
+    chart: "Anteil ohne Post-Quanten-Schutz",
     download: "Grafik herunterladen",
     services: "Onlinedienste",
-    homepages: "Öffentliche Startseiten",
+    homepages: "Startseiten",
     of: "von",
+    inSample: "in der Stichprobe",
+    estimate: "Gewichtete Schätzung",
+    weighting:
+      "Die Gewichtung berücksichtigt, wie wahrscheinlich es war, dass eine Organisation ausgewählt wurde.",
     meaning: "Was bedeuten die Ergebnisse?",
     explanation:
       "Die Startseite einer Organisation kann auf anderen Servern laufen als ihr Anmeldeportal oder Webmail. Wer nur die Startseite prüft, kann Unterschiede beim Schutz der Verbindungen übersehen.",
     scope:
-      "Wir haben geprüft, ob die Verbindung hybrides ML-KEM nutzt, um sich gegen künftige Quantencomputer zu schützen. Auch ohne diesen Schutz können Verbindungen herkömmlich verschlüsselt sein.",
+      "Als Post-Quanten-Schutz gilt in dieser Studie die Kombination von ML-KEM mit einem herkömmlichen Schlüsselaustausch. Auch ohne diesen Schutz kann eine Verbindung verschlüsselt sein.",
     limit:
       "Diese explorative Stichprobe beschreibt nur die getesteten Systeme. Die Ergebnisse lassen sich nicht auf die gesamte Region übertragen.",
     more: "Details zur Studie",
@@ -206,38 +218,6 @@ export const reportCopy = {
   },
 };
 
-export function reportHeadline(region: PqcRegionRecord, locale: PqcLocale) {
-  const name = getRegionDisplayName(region, locale);
-  const op = region.operationalSummary;
-  const rate = (op ?? region.summary).not_pqc_ready_pct;
-  const percent = formatDecimalPct(rate, locale);
-  if (locale === "sv")
-    return `${percent} av de testade ${op ? "tjänsterna" : "startsidorna"} i ${name} använde inte hybridskydd mot kvantattacker`;
-  if (locale === "de")
-    return `${percent} der getesteten ${op ? "Dienste" : "Startseiten"} in ${name} nutzten kein hybrides Post-Quanten-Verfahren`;
-  // Use familiar ratios only near a tenth. The chart always shows the measured rate.
-  const tenth = Math.round(rate / 10);
-  const words = [
-    "",
-    "one",
-    "two",
-    "three",
-    "four",
-    "five",
-    "six",
-    "seven",
-    "eight",
-    "nine",
-  ];
-  const share =
-    tenth > 0 && tenth < 10 && Math.abs(rate - tenth * 10) <= 1
-      ? rate === 50
-        ? "Half of"
-        : `About ${words[tenth]} in ten`
-      : `${percent} of`;
-  return `${share} ${op ? "services" : "homepages"} tested in ${name} did not use hybrid post‑quantum protection`;
-}
-
 export function comparisonText(
   servicePct: number,
   homepagePct: number,
@@ -251,13 +231,13 @@ export function comparisonText(
   if (locale === "sv")
     return gap === 0
       ? "Andelen var lika stor i båda grupperna."
-      : `Andelen var ${points} procentenheter ${gap > 0 ? "högre" : "lägre"} för onlinetjänster än för startsidor.`;
+      : `Andelen var ${points} procentenheter ${gap > 0 ? "högre" : "lägre"} för digitala tjänster än för startsidor.`;
   if (locale === "de")
     return gap === 0
       ? "Der Anteil war in beiden Gruppen gleich."
       : `Bei Onlinediensten war der Anteil um ${points} Prozentpunkte ${gap > 0 ? "höher" : "niedriger"} als bei Startseiten.`;
   return gap === 0
-    ? "The two samples had the same rate."
+    ? "Both groups had the same rate."
     : `The rate was ${points} percentage points ${gap > 0 ? "higher" : "lower"} for online services than for homepages.`;
 }
 
@@ -301,8 +281,6 @@ export interface RegionSummaryFacts {
   name: string;
   services: string | null;
   homepages: string;
-  servicesPct: string | null;
-  homepagesPct: string;
   gap: "higher" | "lower" | "similar" | null;
   spread: { high: string; highPct: string; low: string; lowPct: string } | null;
 }
@@ -317,38 +295,38 @@ const summaryPhrases: Record<PqcLocale, SummaryPhrases> = {
   en: {
     total: (f) =>
       f.services
-        ? `Across ${f.name}, ${f.services} tested online services and ${f.homepages} public homepages did not use hybrid ML-KEM.`
-        : `Across ${f.name}, ${f.homepages} public homepages did not use hybrid ML-KEM.`,
+        ? `In the sample for ${f.name}, ${f.services} online services and ${f.homepages} homepages did not use post-quantum protection.`
+        : `In the sample for ${f.name}, ${f.homepages} homepages did not use post-quantum protection.`,
     gap: (f) =>
       f.gap === "similar"
-        ? `Online services and homepages were about equally often without it (${f.servicesPct} and ${f.homepagesPct}).`
-        : `Online services such as logins and webmail lacked it ${f.gap === "higher" ? "more" : "less"} often than homepages: ${f.servicesPct} compared with ${f.homepagesPct}.`,
+        ? "The shares were similar for both groups."
+        : `Post-quantum protection was more common on ${f.gap === "higher" ? "homepages than on online services" : "online services than on homepages"}.`,
     spread: (s) =>
-      `Among industries large enough to report, the share without it ranged from ${s.lowPct} in ${s.low} to ${s.highPct} in ${s.high}.`,
+      `Among the industries shown, the share without this protection ranged from ${s.lowPct} (${s.low}) to ${s.highPct} (${s.high}).`,
   },
   sv: {
     total: (f) =>
       f.services
-        ? `I ${f.name} saknade ${f.services} testade onlinetjänster och ${f.homepages} publika startsidor hybridnyckelutbyte med ML-KEM.`
-        : `I ${f.name} saknade ${f.homepages} publika startsidor hybridnyckelutbyte med ML-KEM.`,
+        ? `I urvalet för ${f.name} saknade ${f.services} digitala tjänster och ${f.homepages} startsidor postkvantskydd.`
+        : `I urvalet för ${f.name} saknade ${f.homepages} startsidor postkvantskydd.`,
     gap: (f) =>
       f.gap === "similar"
-        ? `Skyddet saknades ungefär lika ofta i onlinetjänsterna som på startsidorna (${f.servicesPct} respektive ${f.homepagesPct}).`
-        : `Onlinetjänster som inloggningar och webbmejl saknade skyddet ${f.gap === "higher" ? "oftare" : "mer sällan"} än startsidorna: ${f.servicesPct} jämfört med ${f.homepagesPct}.`,
+        ? "Andelarna var ungefär lika stora i båda grupperna."
+        : `Postkvantskydd var vanligare ${f.gap === "higher" ? "på startsidor än i digitala tjänster" : "i digitala tjänster än på startsidor"}.`,
     spread: (s) =>
-      `Bland de branscher som är stora nog att redovisas var andelen utan skydd lägst inom ${s.low} (${s.lowPct}) och högst inom ${s.high} (${s.highPct}).`,
+      `Bland de branscher som redovisas varierade andelen utan postkvantskydd från ${s.lowPct} (${s.low}) till ${s.highPct} (${s.high}).`,
   },
   de: {
     total: (f) =>
       f.services
-        ? `In ${f.name} nutzten ${f.services} getesteten Onlinediensten und ${f.homepages} öffentlichen Startseiten kein hybrides ML-KEM.`
-        : `In ${f.name} nutzten ${f.homepages} öffentlichen Startseiten kein hybrides ML-KEM.`,
+        ? `In der Stichprobe für ${f.name} fehlte der Post-Quanten-Schutz bei ${f.services} Onlinediensten und ${f.homepages} Startseiten.`
+        : `In der Stichprobe für ${f.name} fehlte der Post-Quanten-Schutz bei ${f.homepages} Startseiten.`,
     gap: (f) =>
       f.gap === "similar"
-        ? `Bei Onlinediensten und Startseiten fehlte der Schutz etwa gleich häufig (${f.servicesPct} bzw. ${f.homepagesPct}).`
-        : `Onlinedienste wie Logins und Webmail hatten den Schutz ${f.gap === "higher" ? "häufiger" : "seltener"} nicht als Startseiten: ${f.servicesPct} gegenüber ${f.homepagesPct}.`,
+        ? "Die Anteile waren in beiden Gruppen ähnlich."
+        : `Bei ${f.gap === "higher" ? "Startseiten" : "Onlinediensten"} war der Schutz häufiger als bei ${f.gap === "higher" ? "Onlinediensten" : "Startseiten"}.`,
     spread: (s) =>
-      `Unter den Branchen, die groß genug für eine Auswertung sind, reichte der Anteil ohne Schutz von ${s.lowPct} (${s.low}) bis ${s.highPct} (${s.high}).`,
+      `In den ausgewiesenen Branchen lag der Anteil ohne diesen Schutz zwischen ${s.lowPct} (${s.low}) und ${s.highPct} (${s.high}).`,
   },
 };
 
@@ -363,8 +341,7 @@ export function regionSummaryFacts(
   const op = region.operationalSummary?.reachable
     ? region.operationalSummary
     : null;
-  const pct = (b: PqcBucket) =>
-    formatDecimalPct((100 * (b.reachable - b.hybrid_pqc)) / b.reachable, locale);
+  const pct = (b: PqcBucket) => formatDecimalPct(observedWithoutPct(b), locale);
   const rate = (b: PqcBucket) => (b.reachable - b.hybrid_pqc) / b.reachable;
   let gap: RegionSummaryFacts["gap"] = null;
   if (op) {
@@ -381,20 +358,26 @@ export function regionSummaryFacts(
         b.reachable >= minN &&
         !(row.sector === "Tech & Industry" && usesBigPicture(region)),
     )
-    .map(({ row, b }) => ({ name: sectorLabel(region, row.sector, locale), b: b! }))
+    .map(({ row, b }) => ({
+      name: sectorLabel(region, row.sector, locale),
+      b: b!,
+    }))
     .sort((x, y) => rate(x.b) - rate(y.b));
   const low = groups[0];
   const high = groups[groups.length - 1];
   const spread =
     low && high && groups.length >= 2 && rate(high.b) - rate(low.b) > 0.0001
-      ? { low: low.name, lowPct: pct(low.b), high: high.name, highPct: pct(high.b) }
+      ? {
+          low: low.name,
+          lowPct: pct(low.b),
+          high: high.name,
+          highPct: pct(high.b),
+        }
       : null;
   return {
     name: getRegionDisplayName(region, locale),
     services: op ? observedWithoutHybrid(op, locale) : null,
     homepages: observedWithoutHybrid(hp, locale),
-    servicesPct: op ? pct(op) : null,
-    homepagesPct: pct(hp),
     gap,
     spread,
   };
@@ -411,10 +394,29 @@ export function regionSummary(region: PqcRegionRecord, locale: PqcLocale) {
   ].filter((x): x is string => Boolean(x));
 }
 
+// Sample tables and diagrams show the actual observations. Published top-line
+// rates can instead be weighted regional estimates.
+export function sampleBar(bucket: PqcBucket) {
+  const pct = (n: number) =>
+    bucket.reachable ? (100 * n) / bucket.reachable : 0;
+  return {
+    hybridPct: pct(bucket.hybrid_pqc),
+    classicalPct: pct(bucket.classical_tls13),
+    legacyPct: pct(bucket.legacy_tls),
+  };
+}
+
+export function observedWithoutPct(bucket: PqcBucket) {
+  return bucket.reachable
+    ? (100 * (bucket.reachable - bucket.hybrid_pqc)) / bucket.reachable
+    : 0;
+}
+
 export function observedWithoutHybrid(
   bucket: PqcBucket | null,
   locale: PqcLocale,
 ) {
   if (!bucket?.reachable) return "—";
-  return `${bucket.reachable - bucket.hybrid_pqc} ${reportCopy[locale].of} ${bucket.reachable}`;
+  const count = new Intl.NumberFormat(locale);
+  return `${count.format(bucket.reachable - bucket.hybrid_pqc)} ${reportCopy[locale].of} ${count.format(bucket.reachable)}`;
 }

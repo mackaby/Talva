@@ -42,11 +42,9 @@ describe("permanent PQC research releases", () => {
     expect(finding.sampleSize).toBe(246);
     expect(finding.notReadyPct).toBe(62.2);
     expect(finding.confidence).not.toBeNull();
-    expect(finding.headline).toBe(
-      "153 of 246 services tested in Skåne län did not use hybrid ML-KEM",
-    );
-    expect(finding.opening).toContain(
-      "In a Talva Research stratified probability study measured on 13 December 2026, 153 of 246 operational endpoints (62.2%)",
+    expect(finding.headline).toBe("Post-Quantum Readiness in Skåne län");
+    expect(finding.introduction).toContain(
+      "479 homepages and 246 online services",
     );
     expect(finding.pressText).toContain("153 of 246");
     expect(finding.pressText).toContain("62.2%");
@@ -65,10 +63,56 @@ describe("permanent PQC research releases", () => {
     const en = getPqcReleaseFinding(release, "en");
     const sv = getPqcReleaseFinding(release, "sv");
     expect(en.notReadyPct).toBe(58.8);
-    expect(en.opening).toContain("weighted across regional strata");
+    expect(en.pressText).toContain("weighted estimate");
     expect(en.pressText).toContain("58.8%");
-    expect(sv.opening).toContain("Viktat över regionala strata");
+    expect(sv.pressText).toContain("viktade uppskattningen");
     expect(sv.pressText).toContain("58,8 %");
+  });
+
+  it("uses local report titles and separates the weighted estimate from observed counts", () => {
+    const release = requiredRelease("se122-sodermanlands-lan");
+    const sv = getPqcReleaseFinding(release, "sv");
+    expect(sv.headline).toBe("Postkvantskydd i Södermanlands län");
+    expect(sv.introduction).toContain(
+      "108 startsidor och 58 digitala tjänster",
+    );
+    expect(sv.description).toContain("Talva Research");
+    expect(sv.pressText).toContain("41 av 58");
+    expect(sv.pressText).toContain(
+      "viktade uppskattningen för regionen är 70,8 %",
+    );
+    expect(sv.pressText).not.toContain("58 (70,8 %)");
+    const de = getPqcReleaseFinding(
+      { ...release, region: { ...release.region, displayName: "Bayern" } },
+      "de",
+    );
+    expect(de.headline).toBe("Post-Quanten-Kryptografie in Bayern");
+    expect(de.introduction).toContain("108 Startseiten und 58 Onlinedienste");
+    expect(de.pressText).toContain("41 von 58");
+    expect(de.pressText).toContain("gewichtete Schätzwert");
+  });
+
+  it("keeps exploratory homepage-only copy scoped to the sample", () => {
+    const r = requiredRelease("se122-sodermanlands-lan");
+    const release: PqcReleaseRecord = {
+      ...r,
+      region: {
+        ...r.region,
+        operationalSummary: null,
+        samplingMetadata: {
+          ...r.region.samplingMetadata,
+          samplingMethod: "exploratory_snapshot",
+        },
+      },
+    };
+    for (const locale of ["en", "sv", "de"] as const) {
+      const f = getPqcReleaseFinding(release, locale);
+      expect(f.introduction).toContain("108");
+      expect(f.introduction + f.pressText).not.toMatch(
+        /tjänst|dienst|services|weighted|viktad|gewichtet/i,
+      );
+      expect(f.pressText).toMatch(/sample|urval|Stichprobe/);
+    }
   });
 
   it("credits each localized release and identifies the publisher separately from the measurement", () => {
@@ -94,6 +138,13 @@ describe("permanent PQC research releases", () => {
         );
         expect(f.pressText).toContain("ML-KEM");
         expect(f.pressText).toContain("Talva Research");
+        expect(f.headline).toContain(
+          locale === "en"
+            ? release.region.displayNameEn
+            : release.region.displayName,
+        );
+        expect(f.headline).not.toMatch(/%|ML-KEM/);
+        if (locale === "en") expect(llms).toContain(f.pressText);
         expect(pqcReleaseDatasetLd(release, locale).citation).toEqual(
           f.citation,
         );
@@ -234,13 +285,17 @@ describe("permanent PQC research releases", () => {
   it("connects Dataset metadata to the dated URL, geography, measurement date and direct CSV", () => {
     const release = requiredRelease("se224-skane-lan");
     const ld = pqcReleaseDatasetLd(release, "en");
-    expect(ld.url).toBe("https://talva.dev/pqc-index/se224-skane-lan/2026-12-13/en");
+    expect(ld.url).toBe(
+      "https://talva.dev/pqc-index/se224-skane-lan/2026-12-13/en",
+    );
     expect(ld.temporalCoverage).toBe("2026-12-13");
     expect(ld.publisher).toEqual({ "@id": "https://talva.dev/#organization" });
     expect(ld.distribution.contentUrl).toBe(
       "https://talva.dev/pqc-index/releases/se224-skane-lan/2026-12-13/aggregate.csv",
     );
-    expect(ld.description).toContain("Stratified probability study");
+    expect(ld.description).toEqual(
+      getPqcReleaseFinding(release, "en").pressText,
+    );
 
     const corrected = {
       ...release,
@@ -304,7 +359,10 @@ it("enforces n>=15 small-cell suppression and reconciles every published breakdo
       }
       for (const row of rows) {
         if (!row) continue;
-        expect(row.reachable, `${releaseId} ${label} min_cell`).toBeGreaterThanOrEqual(minCell);
+        expect(
+          row.reachable,
+          `${releaseId} ${label} min_cell`,
+        ).toBeGreaterThanOrEqual(minCell);
       }
       for (const row of [...rows, total]) {
         if (!row) continue;
@@ -318,8 +376,18 @@ it("enforces n>=15 small-cell suppression and reconciles every published breakdo
     expect(region.summary.sampled, releaseId).toBe(
       region.samplingMetadata.sampledN,
     );
-    reconcile(region.sectors, region.summary, (sup?.sectors ?? 0) > 0, "sector homepages");
-    reconcile(region.tiers, region.summary, (sup?.tiers ?? 0) > 0, "tier homepages");
+    reconcile(
+      region.sectors,
+      region.summary,
+      (sup?.sectors ?? 0) > 0,
+      "sector homepages",
+    );
+    reconcile(
+      region.tiers,
+      region.summary,
+      (sup?.tiers ?? 0) > 0,
+      "tier homepages",
+    );
     if (op) {
       reconcile(
         region.sectors.map((row) => row.operational),

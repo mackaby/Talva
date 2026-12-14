@@ -14,7 +14,7 @@ const purpose = {
   },
   sv: {
     title: "Varför vi mäter detta",
-    aim: "Talva Research undersöker vilka webbplatser och onlinetjänster som redan använder postkvantskydd. Genom att testa anslutningarna får vi ett utgångsläge för kommande mätningar i varje region.",
+    aim: "Vi mäter hur vanligt postkvantskydd är på webben för att kunna följa utvecklingen i varje region över tid. Skyddet ska göra det svårare att med framtida kvantdatorer läsa information som skickas i dag.",
     source: "Den 2 december 2026 uppmanade amerikanska NSA",
     context:
       "de ansvariga för USA:s nationella säkerhetssystem att påskynda övergången till postkvantkryptografi. NSA varnade för att angripare redan samlar in krypterade uppgifter för att försöka läsa dem senare.",

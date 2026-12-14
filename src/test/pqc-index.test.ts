@@ -45,10 +45,17 @@ describe("PQC Readiness Index dataset & privacy", () => {
   it("loads all 33 verified Sweden v4 regional editions with strict partial sampling & aggregate-only verification", () => {
     expect(pqcDatasetMeta.aggregateOnlyVerified).toBe(true);
     expect(pqcRegions).toHaveLength(33);
-    expect(pqcGlobalStats.totalHomepages).toBeGreaterThan(10_000);
+    expect(pqcGlobalStats).toMatchObject({
+      totalRegions: 33,
+      totalHomepages: 9048,
+      totalOperational: 3826,
+      totalEndpoints: 12874,
+    });
     for (const r of pqcRegions) {
       expect(r.samplingMetadata.samplingMethod).toBe("stratified_probability");
-      expect(r.samplingMetadata.sampledN / r.samplingMetadata.frameSizeN).toBeLessThanOrEqual(0.7001);
+      expect(
+        r.samplingMetadata.sampledN / r.samplingMetadata.frameSizeN,
+      ).toBeLessThanOrEqual(0.7001);
       expect(r.samplingMetadata.sampledN).toBeGreaterThanOrEqual(50);
     }
   });
@@ -159,11 +166,21 @@ describe("PQC canonical geo catalog", () => {
   });
 
   it("keeps the requester name and selected map location in the Talva request", () => {
-    const parsed = regionRequestSchema.parse({ geoCode: "US", requesterName: "  Alex Smith  ", requesterEmail: "alex@example.com", requestedLocation: "San Francisco (US-M-41860)" });
-    const payload = buildTalvaRegionRequestPayload(findGeoUnitByCode("US")!, parsed);
+    const parsed = regionRequestSchema.parse({
+      geoCode: "US",
+      requesterName: "  Alex Smith  ",
+      requesterEmail: "alex@example.com",
+      requestedLocation: "San Francisco (US-M-41860)",
+    });
+    const payload = buildTalvaRegionRequestPayload(
+      findGeoUnitByCode("US")!,
+      parsed,
+    );
     expect(payload.requester_email).toBe("alex@example.com");
     expect(payload.notes).toContain("Requester name=Alex Smith");
-    expect(payload.notes).toContain("Requested location=San Francisco (US-M-41860)");
+    expect(payload.notes).toContain(
+      "Requested location=San Francisco (US-M-41860)",
+    );
     expect(payload.geo_code).toBe("US");
   });
 
@@ -221,7 +238,12 @@ describe("PQC catalog map codes", () => {
         const found = findGeoUnitByMapCode(code)!;
         expect(found).toBeDefined();
         expect(findGeoUnitByCode(found.geoCode)).toBe(found);
-        expect(() => regionRequestSchema.parse({ geoCode: found.geoCode, requesterEmail: "a@example.com" })).not.toThrow();
+        expect(() =>
+          regionRequestSchema.parse({
+            geoCode: found.geoCode,
+            requesterEmail: "a@example.com",
+          }),
+        ).not.toThrow();
       }
     }
   });
@@ -237,34 +259,52 @@ describe("PQC catalog map codes", () => {
   });
 
   it("sends unsupported polygons to their nearest supported parent without claiming exact support", async () => {
-    const { findGeoUnitByMapCode, findNearestSupportedUnit } = await import("@/content/pqc-geo-catalog");
+    const { findGeoUnitByMapCode, findNearestSupportedUnit } =
+      await import("@/content/pqc-geo-catalog");
     expect(findGeoUnitByMapCode("DE212")).toBeUndefined();
     expect(findNearestSupportedUnit("DE212", "DE")?.geoCode).toBe("DE21");
     // One of the two metros below the 50-organisation threshold falls back to its state.
     expect(findGeoUnitByMapCode("US-M-25980")).toBeUndefined();
-    expect(findNearestSupportedUnit("US-M-25980", "US")?.geoLevel).toBe("admin1");
+    expect(findNearestSupportedUnit("US-M-25980", "US")?.geoLevel).toBe(
+      "admin1",
+    );
   });
 
   it("gives every unit a parent that resolves up to its country", async () => {
     const { getAncestorChain } = await import("@/content/pqc-geo-catalog");
     for (const unit of pqcSubnationalRegions) {
       expect(unit.parentGeoCode, unit.geoCode).not.toBeNull();
-      expect(findGeoUnitByCode(unit.parentGeoCode!), unit.geoCode).toBeDefined();
+      expect(
+        findGeoUnitByCode(unit.parentGeoCode!),
+        unit.geoCode,
+      ).toBeDefined();
       const chain = getAncestorChain(unit.geoCode);
       expect(chain.at(-1)?.geoLevel, unit.geoCode).toBe("country");
     }
-    expect(getAncestorChain("US-M-12420").map((u) => u.geoCode)).toEqual(["US-M-12420", "US-TX", "US-DIV-WSC", "US-REG-S", "US"]);
+    expect(getAncestorChain("US-M-12420").map((u) => u.geoCode)).toEqual([
+      "US-M-12420",
+      "US-TX",
+      "US-DIV-WSC",
+      "US-REG-S",
+      "US",
+    ]);
   });
 
   it("accepts metro and NUTS 3 request codes such as Austin, Skåne and Dublin", () => {
     for (const geoCode of ["US-M-12420", "SE224", "IE061"]) {
-      const parsed = regionRequestSchema.parse({ geoCode, requesterEmail: "a@example.com" });
+      const parsed = regionRequestSchema.parse({
+        geoCode,
+        requesterEmail: "a@example.com",
+      });
       expect(findGeoUnitByCode(parsed.geoCode)?.geoCode).toBe(geoCode);
     }
   });
 
   it("serves the browser an identical copy of the catalogue", () => {
-    const publicCopy = readFileSync(resolve(__dirname, "../../public/pqc-index/geo-catalog.json"), "utf8");
+    const publicCopy = readFileSync(
+      resolve(__dirname, "../../public/pqc-index/geo-catalog.json"),
+      "utf8",
+    );
     expect(JSON.parse(publicCopy)).toEqual(JSON.parse(rawGeoCatalog));
   });
 });

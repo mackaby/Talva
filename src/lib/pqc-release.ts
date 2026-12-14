@@ -3,6 +3,7 @@ import type { PqcBucket, PqcRegionRecord } from "@/content/pqc-index";
 import { SITE_URL } from "@/content/site";
 import {
   computeConfidence95,
+  publishedEstimate,
   observedShares,
   formatDecimalPct,
   type ConfidenceStats,
@@ -235,15 +236,7 @@ export function isWeightedResult(
   region: PqcRegionRecord,
   operational: boolean,
 ) {
-  const sm = region.samplingMetadata;
-  if (sm.samplingMethod === "exploratory_snapshot") return false;
-  const estimate = operational
-    ? sm.operationalClusterEstimate
-    : sm.stratifiedHomepageEstimate;
-  const bucket = operational ? region.operationalSummary : region.summary;
-  return (
-    !!estimate && estimate.weighted_not_ready_pct === bucket?.not_pqc_ready_pct
-  );
+  return publishedEstimate(region, operational) !== null;
 }
 
 export function getPqcReleaseFinding(
@@ -509,13 +502,8 @@ function exploratoryConfidence(
 ): ConfidenceStats | null {
   const sm = release.region.samplingMetadata;
   if (sm.samplingMethod === "exploratory_snapshot") return null;
-  const weighted = operational
-    ? sm.operationalClusterEstimate
-    : sm.stratifiedHomepageEstimate;
-  if (
-    weighted &&
-    weighted.weighted_not_ready_pct === bucket.not_pqc_ready_pct
-  ) {
+  const weighted = publishedEstimate(release.region, operational);
+  if (weighted) {
     const moePct =
       Math.round(
         ((weighted.ci95_upper_pct - weighted.ci95_lower_pct) / 2) * 10,

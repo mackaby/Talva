@@ -1,9 +1,17 @@
-import type { PqcBucket, PqcRegionRecord } from "@/content/pqc-index";
+import type { PqcRegionRecord } from "@/content/pqc-index";
+import {
+  getPqcLayerBucket,
+  summarizePqcRegions,
+  type PqcLayer,
+} from "./pqc-coverage";
+import { observedShares, publishedEstimate } from "./pqc-stats";
 
-export type PqcLayer = "homepages" | "operational";
+export { getPqcLayerBucket, summarizePqcRegions, type PqcLayer };
 export type PqcContinentFilter = "all" | PqcRegionRecord["continent"];
-export type PqcSampleFilter = "all" | "stratified_probability" | "exploratory_snapshot";
-export type PqcSort = "readiness-desc" | "readiness-asc" | "sample-desc" | "name-asc";
+export type PqcSampleFilter =
+  "all" | "stratified_probability" | "exploratory_snapshot";
+export type PqcSort =
+  "readiness-desc" | "readiness-asc" | "sample-desc" | "name-asc";
 
 export interface PqcExplorerFilters {
   query: string;
@@ -14,13 +22,6 @@ export interface PqcExplorerFilters {
   sort: PqcSort;
 }
 
-export function getPqcLayerBucket(
-  region: PqcRegionRecord,
-  layer: PqcLayer,
-): PqcBucket | null {
-  return layer === "homepages" ? region.summary : region.operationalSummary;
-}
-
 /** Filtering happens before pagination, so a large catalog never renders all its rows. */
 export function filterAndSortPqcRegions(
   regions: PqcRegionRecord[],
@@ -29,11 +30,18 @@ export function filterAndSortPqcRegions(
   const query = filters.query.trim().toLocaleLowerCase("en");
 
   return regions
-    .filter((region) => filters.continent === "all" || region.continent === filters.continent)
-    .filter((region) => filters.country === "all" || region.country === filters.country)
     .filter(
       (region) =>
-        filters.sample === "all" || region.samplingMetadata.samplingMethod === filters.sample,
+        filters.continent === "all" || region.continent === filters.continent,
+    )
+    .filter(
+      (region) =>
+        filters.country === "all" || region.country === filters.country,
+    )
+    .filter(
+      (region) =>
+        filters.sample === "all" ||
+        region.samplingMetadata.samplingMethod === filters.sample,
     )
     .filter((region) => getPqcLayerBucket(region, filters.layer) !== null)
     .filter((region) => {
@@ -73,27 +81,17 @@ export function paginatePqcRegions(
   return { items: regions.slice(start, start + pageSize), page, pageCount };
 }
 
-export function summarizePqcRegions(regions: PqcRegionRecord[], layer: PqcLayer) {
-  return regions.reduce(
-    (summary, region) => {
-      const bucket = getPqcLayerBucket(region, layer);
-      if (!bucket) return summary;
-      return {
-        systems: summary.systems + bucket.reachable,
-        ready: summary.ready + bucket.hybrid_pqc,
-      };
-    },
-    { systems: 0, ready: 0 },
-  );
-}
-
 function csvCell(value: string | number): string {
   const text = String(value);
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
 /** Exports the complete filtered result, not only the visible page. */
-export function buildPqcExplorerCsv(regions: PqcRegionRecord[], layer: PqcLayer): string {
+export function buildPqcExplorerCsv(
+  regions: PqcRegionRecord[],
+  layer: PqcLayer,
+): string {
+  const summary = summarizePqcRegions(regions, layer);
   const rows: Array<Array<string | number>> = [
     [
       "Region",
@@ -108,12 +106,22 @@ export function buildPqcExplorerCsv(regions: PqcRegionRecord[], layer: PqcLayer)
       "Not PQC-ready %",
       "Scanned at UTC",
       "Report path",
+      "Included in sample totals",
+      "Percentage basis",
+      "Observed hybrid PQC %",
+      "Observed classical TLS 1.3 %",
+      "Observed legacy TLS %",
+      "Observed not PQC-ready %",
+      "Not PQC-ready 95% CI lower %",
+      "Not PQC-ready 95% CI upper %",
     ],
   ];
 
   for (const region of regions) {
     const bucket = getPqcLayerBucket(region, layer);
     if (!bucket) continue;
+    const estimate = publishedEstimate(region, layer === "operational");
+    const observed = bucket.reachable ? observedShares(bucket) : null;
     rows.push([
       region.displayNameEn,
       region.country,
@@ -127,6 +135,14 @@ export function buildPqcExplorerCsv(regions: PqcRegionRecord[], layer: PqcLayer)
       bucket.not_pqc_ready_pct,
       region.scannedAtUtc,
       `/pqc-index/${region.slug}`,
+      summary ? (summary.counted.has(region) ? "yes" : "no") : "unavailable",
+      estimate ? "weighted" : "observed",
+      observed?.hybridPct ?? "",
+      observed?.classicalPct ?? "",
+      observed?.legacyPct ?? "",
+      observed?.withoutPct ?? "",
+      estimate?.ci95_lower_pct ?? "",
+      estimate?.ci95_upper_pct ?? "",
     ]);
   }
 

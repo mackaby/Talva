@@ -27,7 +27,11 @@ import {
   type PqcSampleFilter,
   type PqcSort,
 } from "@/lib/pqc-explorer";
-import { computeConfidence95 } from "@/lib/pqc-stats";
+import {
+  observedPct,
+  observedShares,
+  publishedEstimate,
+} from "@/lib/pqc-stats";
 
 const number = new Intl.NumberFormat("en-US");
 const MAX_COMPARISONS = 3;
@@ -77,10 +81,19 @@ export function PqcIndexExplorer({
     [regions, query, continent, country, sample, layer, sort],
   );
   const pagination = paginatePqcRegions(filteredRegions, page, pageSize);
-  const summary = summarizePqcRegions(filteredRegions, layer);
-  const readyPct = summary.systems
-    ? (summary.ready / summary.systems) * 100
-    : 0;
+  const summary = useMemo(
+    () => summarizePqcRegions(filteredRegions, layer),
+    [filteredRegions, layer],
+  );
+  const covering =
+    summary?.counted.size === 1
+      ? summary.counted.values().next().value
+      : undefined;
+  const estimate =
+    covering && publishedEstimate(covering, layer === "operational");
+  const samplePct = summary?.systems
+    ? observedPct(summary.ready, summary.systems).toFixed(1) + "%"
+    : "—";
   const comparedRegions = compared
     .map((slug) => regions.find((region) => region.slug === slug))
     .filter((region): region is PqcRegionRecord => Boolean(region));
@@ -162,19 +175,46 @@ export function PqcIndexExplorer({
               ? "Reachable homepages"
               : "Operational systems"
           }
-          value={number.format(summary.systems)}
+          value={summary ? number.format(summary.systems) : "—"}
         />
         <SummaryCell
-          label="Hybrid PQC systems"
-          value={number.format(summary.ready)}
+          label={
+            estimate
+              ? "PQC-ready in sample (" + samplePct + ")"
+              : "PQC-ready in sample"
+          }
+          value={summary ? number.format(summary.ready) : "—"}
         />
         <SummaryCell
-          label="PQC-ready share"
-          value={`${readyPct.toFixed(1)}%`}
+          label={
+            estimate ? "Weighted PQC-ready share" : "Sample PQC-ready share"
+          }
+          value={
+            estimate
+              ? estimate.weighted_hybrid_pqc_pct.toFixed(1) + "%"
+              : samplePct
+          }
           accent
         />
       </div>
 
+      {!summary || filteredRegions.length > summary.counted.size ? (
+        <p
+          className="mt-2 text-xs leading-relaxed text-muted-foreground"
+          role="status"
+        >
+          {!summary ? (
+            "Some regions overlap. A combined sample total is unavailable for this selection."
+          ) : covering ? (
+            <>
+              Totals use the {covering.displayNameEn} report. It already
+              includes the smaller regions shown below.
+            </>
+          ) : (
+            "Each area counts once. Totals exclude smaller regions already covered by a larger report in this selection."
+          )}
+        </p>
+      ) : null}
       <div className="mt-6 rounded-xl border border-border/70 bg-card/20">
         <div className="flex flex-col gap-4 border-b border-border/60 p-4 lg:flex-row lg:items-center lg:justify-between">
           <div
@@ -207,7 +247,7 @@ export function PqcIndexExplorer({
             ))}
           </div>
           <p className="font-mono text-[11px] text-muted-foreground">
-            Percentages use reachable systems as the denominator
+            Sample counts include only systems that responded.
           </p>
         </div>
 
@@ -333,9 +373,9 @@ export function PqcIndexExplorer({
               How to read it
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              Bars follow your chosen sort order. They show the share of tested
-              systems using hybrid ML-KEM. Exploratory samples cannot establish
-              regional rankings.
+              Bars show the share using hybrid ML-KEM. Weighted estimates
+              account for how organizations were sampled. The 95% confidence
+              intervals refer to the share without hybrid ML-KEM.
             </p>
             <div className="mt-4 [&>div]:gap-x-3 [&>div]:text-[10px]">
               <ReadinessLegend />
@@ -376,6 +416,10 @@ export function PqcIndexExplorer({
             {comparedRegions.map((region) => {
               const bucket = getPqcLayerBucket(region, layer);
               if (!bucket) return null;
+              const published = publishedEstimate(
+                region,
+                layer === "operational",
+              );
               return (
                 <div
                   key={region.slug}
@@ -399,20 +443,31 @@ export function PqcIndexExplorer({
                       <X className="h-3.5 w-3.5" aria-hidden />
                     </button>
                   </div>
-                  <p className="mt-4 font-mono text-2xl font-medium text-chart-2">
+                  <p className="mt-4 text-xs text-muted-foreground">
+                    {published
+                      ? "Weighted PQC-ready share"
+                      : "PQC-ready in sample"}
+                  </p>
+                  <p className="mt-1 font-mono text-2xl font-medium text-chart-2">
                     {bucket.hybrid_pqc_pct.toFixed(1)}%
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     {number.format(bucket.hybrid_pqc)} of{" "}
-                    {number.format(bucket.reachable)} systems PQC-ready
+                    {number.format(bucket.reachable)} ready in the sample (
+                    {observedShares(bucket).hybridPct.toFixed(1)}%)
                   </p>
                   <InlineStackedBar
+                    locale="en"
                     className="mt-4 h-2 w-full"
                     label={`${region.displayNameEn} comparison`}
                     hybridPct={bucket.hybrid_pqc_pct}
                     classicalPct={bucket.classical_tls13_pct}
                     legacyPct={bucket.legacy_tls_pct}
                   />
+                  <p className="mt-3 text-xs">
+                    {bucket.not_pqc_ready_pct.toFixed(1)}% not ready
+                  </p>
+                  <PublishedInterval estimate={published} />
                 </div>
               );
             })}
@@ -448,7 +503,7 @@ export function PqcIndexExplorer({
               <tr className="border-b border-border/60 bg-card/20 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                 <th className="w-12 px-4 py-3 font-medium">Compare</th>
                 <th className="px-3 py-3 font-medium">Region</th>
-                <th className="px-3 py-3 text-right font-medium">Reachable</th>
+                <th className="px-3 py-3 text-right font-medium">Sample</th>
                 <th className="px-3 py-3 text-right font-medium">PQC-ready</th>
                 <th className="w-56 px-4 py-3 font-medium">TLS composition</th>
                 <th className="px-3 py-3 text-right font-medium">Not ready</th>
@@ -460,19 +515,11 @@ export function PqcIndexExplorer({
             <tbody className="divide-y divide-border/50">
               {pagination.items.map((region) => {
                 const bucket = getPqcLayerBucket(region, layer)!;
-                const isProbability =
-                  region.samplingMetadata.samplingMethod ===
-                  "stratified_probability";
-                const confidence = isProbability
-                  ? computeConfidence95(
-                      bucket.hybrid_pqc,
-                      bucket.reachable,
-                      layer === "homepages"
-                        ? region.samplingMetadata.frameSizeN ||
-                            region.samplingFrame.estimatedFirmsInScope
-                        : undefined,
-                    )
-                  : null;
+                const published = publishedEstimate(
+                  region,
+                  layer === "operational",
+                );
+                const observed = observedShares(bucket);
                 const isCompared = compared.includes(region.slug);
                 const compareDisabled =
                   !isCompared && compared.length >= MAX_COMPARISONS;
@@ -519,9 +566,10 @@ export function PqcIndexExplorer({
                       </p>
                     </td>
                     <td className="px-3 py-4 text-right font-mono text-xs tabular-nums text-foreground">
+                      {number.format(bucket.hybrid_pqc)} of{" "}
                       {number.format(bucket.reachable)}
-                      <p className="mt-1 font-sans text-[10px] text-muted-foreground">
-                        {isProbability ? "Stratified" : "Exploratory"}
+                      <p className="mt-1 font-sans text-[11px] text-muted-foreground">
+                        {observed.hybridPct.toFixed(1)}% ready
                       </p>
                     </td>
                     <td className="px-3 py-4 text-right">
@@ -529,30 +577,27 @@ export function PqcIndexExplorer({
                         {bucket.hybrid_pqc_pct.toFixed(1)}%
                       </span>
                       <p className="mt-1 font-mono text-[10px] tabular-nums text-muted-foreground">
-                        {number.format(bucket.hybrid_pqc)} systems
+                        {published ? "Weighted" : "Observed"}
                       </p>
                     </td>
                     <td className="px-4 py-4">
                       <InlineStackedBar
+                        locale="en"
                         label={`${region.displayNameEn} ${layer}`}
                         hybridPct={bucket.hybrid_pqc_pct}
                         classicalPct={bucket.classical_tls13_pct}
                         legacyPct={bucket.legacy_tls_pct}
                       />
-                      <p className="mt-1.5 font-mono text-[9px] text-muted-foreground">
-                        {bucket.classical_tls13_pct.toFixed(0)}% TLS 1.3 ·{" "}
-                        {bucket.legacy_tls_pct.toFixed(0)}% legacy
+                      <p className="mt-1.5 font-mono text-[10px] text-muted-foreground">
+                        {bucket.classical_tls13_pct.toFixed(1)}% TLS 1.3 ·{" "}
+                        {bucket.legacy_tls_pct.toFixed(1)}% legacy
                       </p>
                     </td>
                     <td className="px-3 py-4 text-right">
                       <span className="font-mono text-xs tabular-nums text-foreground">
                         {bucket.not_pqc_ready_pct.toFixed(1)}%
                       </span>
-                      {confidence && (
-                        <p className="mt-1 font-mono text-[10px] text-muted-foreground">
-                          ±{confidence.moePct.toFixed(1)} pp
-                        </p>
-                      )}
+                      <PublishedInterval estimate={published} />
                     </td>
                     <td className="px-4 py-4 text-right">
                       <Link
@@ -645,6 +690,21 @@ export function PqcIndexExplorer({
         )}
       </div>
     </section>
+  );
+}
+
+function PublishedInterval({
+  estimate,
+}: {
+  estimate: ReturnType<typeof publishedEstimate>;
+}) {
+  if (!estimate) return null;
+  return (
+    <p className="mt-1 whitespace-nowrap text-[11px] tabular-nums text-muted-foreground">
+      95% CI {estimate.ci95_lower_pct.toFixed(1)}%–
+      {estimate.ci95_upper_pct.toFixed(1)}%
+      <span className="block">±{estimate.moe95_pct.toFixed(1)} pp</span>
+    </p>
   );
 }
 

@@ -34,7 +34,10 @@ const MINIMUM_FILL_MS = 3000;
 
 // Talva says whether beta access is open: this status address answers 200 while the beta form
 // accepts submissions. Every entry point that opens the dialog stays hidden until it does.
-const BETA_STATUS_URL = "https://sites.talva.dev/f/beta_access";
+// Talva addresses a form by its record id: the Beta access form in Prod.
+export const BETA_FORM_ID =
+  "rid_eyJ2IjoxLCJtb2RlbCI6Im1hcmtldGluZ19mb3JtIiwia2luZCI6ImVudGl0eV91dWlkX3Y3IiwidmFsdWUiOiIwMWEyNjE4YS00ZjlhLTczMDAtYjUwMC00MDA0MzgyNTQzMTUifQ";
+const BETA_STATUS_URL = `https://sites.talva.dev/f/${BETA_FORM_ID}`;
 const BETA_STATUS_TIMEOUT_MS = 3000;
 
 type SignupOptions = { webinar?: boolean };
@@ -138,7 +141,7 @@ export function BetaHostedForm() {
     if (!container) return;
     const script = document.createElement("script");
     script.src = "https://sites.talva.dev/_talva/forms/embed.js";
-    script.setAttribute("data-talva-form", "beta_access");
+    script.setAttribute("data-talva-form", BETA_FORM_ID);
     script.async = true;
     let active = true;
     // Avoid starting a discarded embed during React's development effect replay.

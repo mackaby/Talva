@@ -14,7 +14,7 @@ describe("Hosted beta form lifecycle", () => {
   it("mounts once under Strict Mode, clears injected nodes, and mounts fresh on reopen", async () => {
     const first = render(<StrictMode><BetaHostedForm /></StrictMode>);
     await act(async () => { await Promise.resolve(); });
-    const scripts = document.querySelectorAll<HTMLScriptElement>('script[data-talva-form="beta_access"]');
+    const scripts = document.querySelectorAll<HTMLScriptElement>('script[data-talva-form="rid_eyJ2IjoxLCJtb2RlbCI6Im1hcmtldGluZ19mb3JtIiwia2luZCI6ImVudGl0eV91dWlkX3Y3IiwidmFsdWUiOiIwMWEyNjE4YS00ZjlhLTczMDAtYjUwMC00MDA0MzgyNTQzMTUifQ"]');
     expect(scripts).toHaveLength(1);
     const script = scripts[0];
     if (!script?.parentElement) throw new Error("Embed script missing");
@@ -27,7 +27,7 @@ describe("Hosted beta form lifecycle", () => {
 
     const second = render(<BetaHostedForm />);
     await act(async () => { await Promise.resolve(); });
-    const fresh = document.querySelector('script[data-talva-form="beta_access"]');
+    const fresh = document.querySelector('script[data-talva-form="rid_eyJ2IjoxLCJtb2RlbCI6Im1hcmtldGluZ19mb3JtIiwia2luZCI6ImVudGl0eV91dWlkX3Y3IiwidmFsdWUiOiIwMWEyNjE4YS00ZjlhLTczMDAtYjUwMC00MDA0MzgyNTQzMTUifQ"]');
     expect(fresh).not.toBeNull();
     expect(fresh).not.toBe(script);
     second.unmount();

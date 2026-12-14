@@ -110,8 +110,13 @@ function PqcIndexPage() {
               {pqcGlobalStats.totalRegions} regions
             </p>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              {pqcGlobalStats.totalEndpoints.toLocaleString("en-US")} reachable
-              systems · Aggregate data only
+              {pqcGlobalStats.totalEndpoints !== null && (
+                <>
+                  {pqcGlobalStats.totalEndpoints.toLocaleString("en-US")}{" "}
+                  reachable homepages and services ·{" "}
+                </>
+              )}
+              Aggregate data only
             </p>
             <p className="mt-3 font-mono text-[11px] text-muted-foreground">
               Updated{" "}

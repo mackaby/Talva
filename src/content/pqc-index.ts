@@ -1,3 +1,5 @@
+import { summarizePqcRegions } from "@/lib/pqc-coverage";
+import { observedPct } from "@/lib/pqc-stats";
 import rawData from "./pqc-index-data.json";
 import type { PqcLocale } from "@/lib/pqc-stats";
 
@@ -167,39 +169,19 @@ export function getRegionDisplayName(
 
 export const pqcGlobalStats = (() => {
   const totalRegions = pqcRegions.length;
-  const totalHomepages = pqcRegions.reduce(
-    (acc, r) => acc + r.summary.reachable,
-    0,
-  );
-  const totalHomepagesHybrid = pqcRegions.reduce(
-    (acc, r) => acc + r.summary.hybrid_pqc,
-    0,
-  );
-  const totalOperational = pqcRegions.reduce(
-    (acc, r) => acc + (r.operationalSummary?.reachable ?? 0),
-    0,
-  );
-  const totalOperationalHybrid = pqcRegions.reduce(
-    (acc, r) => acc + (r.operationalSummary?.hybrid_pqc ?? 0),
-    0,
-  );
-
+  const hp = summarizePqcRegions(pqcRegions, "homepages");
+  const op = summarizePqcRegions(pqcRegions, "operational");
   return {
     totalRegions,
-    totalHomepages,
-    totalOperational,
-    totalEndpoints: totalHomepages + totalOperational,
-    homepageNotReadyPct: totalHomepages
-      ? Math.round(
-          (1000 * (totalHomepages - totalHomepagesHybrid)) / totalHomepages,
-        ) / 10
-      : 0,
-    operationalNotReadyPct: totalOperational
-      ? Math.round(
-          (1000 * (totalOperational - totalOperationalHybrid)) /
-            totalOperational,
-        ) / 10
-      : 0,
+    totalHomepages: hp?.systems ?? null,
+    totalOperational: op?.systems ?? null,
+    totalEndpoints: hp && op ? hp.systems + op.systems : null,
+    homepageNotReadyPct: hp?.systems
+      ? observedPct(hp.systems - hp.ready, hp.systems)
+      : null,
+    operationalNotReadyPct: op?.systems
+      ? observedPct(op.systems - op.ready, op.systems)
+      : null,
     latestScanIso:
       pqcRegions
         .map((r) => r.scannedAtUtc)

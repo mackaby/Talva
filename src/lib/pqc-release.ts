@@ -3,6 +3,8 @@ import type { PqcBucket, PqcRegionRecord } from "@/content/pqc-index";
 import { SITE_URL } from "@/content/site";
 import {
   computeConfidence95,
+  publishedEstimate,
+  isWeightedResult,
   observedShares,
   formatDecimalPct,
   type ConfidenceStats,
@@ -231,20 +233,7 @@ export function formatReleaseDate(date: string, locale: PqcLocale): string {
 }
 
 /** Weighting is part of the study design, even if a rounded estimate matches the sample. */
-export function isWeightedResult(
-  region: PqcRegionRecord,
-  operational: boolean,
-) {
-  const sm = region.samplingMetadata;
-  if (sm.samplingMethod === "exploratory_snapshot") return false;
-  const estimate = operational
-    ? sm.operationalClusterEstimate
-    : sm.stratifiedHomepageEstimate;
-  const bucket = operational ? region.operationalSummary : region.summary;
-  return (
-    !!estimate && estimate.weighted_not_ready_pct === bucket?.not_pqc_ready_pct
-  );
-}
+export { isWeightedResult };
 
 export function getPqcReleaseFinding(
   release: PqcReleaseRecord,
@@ -509,13 +498,8 @@ function exploratoryConfidence(
 ): ConfidenceStats | null {
   const sm = release.region.samplingMetadata;
   if (sm.samplingMethod === "exploratory_snapshot") return null;
-  const weighted = operational
-    ? sm.operationalClusterEstimate
-    : sm.stratifiedHomepageEstimate;
-  if (
-    weighted &&
-    weighted.weighted_not_ready_pct === bucket.not_pqc_ready_pct
-  ) {
+  const weighted = publishedEstimate(release.region, operational);
+  if (weighted) {
     const moePct =
       Math.round(
         ((weighted.ci95_upper_pct - weighted.ci95_lower_pct) / 2) * 10,
@@ -527,6 +511,7 @@ function exploratoryConfidence(
       fpc: 1,
     };
   }
+  if (isWeightedResult(release.region, operational)) return null;
   return computeConfidence95(
     bucket.reachable - bucket.hybrid_pqc,
     bucket.reachable,

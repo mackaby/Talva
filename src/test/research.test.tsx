@@ -12,6 +12,9 @@ import { comparisonText } from "@/components/pqc/report-copy";
 import { pqcReleases, pqcReleaseUrl, TALVA_ABOUT } from "@/lib/pqc-release";
 import { routeTree } from "@/routeTree.gen";
 
+// The D3 map requires SVG layout APIs unavailable in jsdom.
+vi.mock("@/components/pqc/PqcAreaMap", () => ({ PqcAreaMap: () => null }));
+
 async function openPage(path: string) {
   const fetchMock = vi.fn(async () => ({ status: 200 }));
   vi.stubGlobal("fetch", fetchMock);
@@ -25,6 +28,36 @@ async function openPage(path: string) {
   return fetchMock;
 }
 afterEach(() => vi.unstubAllGlobals());
+
+it("reconciles the explorer header, sample and weighted confidence bounds with Skåne", async () => {
+  await openPage("/pqc-index");
+  const explorer = await screen.findByRole("region", {
+    name: "Compare regional deployment",
+  });
+  const ui = within(explorer);
+  expect(document.body).toHaveTextContent("12,874 reachable");
+  expect(explorer).toHaveTextContent("9,048");
+  expect(explorer).toHaveTextContent("5,075");
+  fireEvent.click(ui.getByRole("button", { name: "Operational systems" }));
+  expect(explorer).toHaveTextContent("3,826");
+  expect(explorer).toHaveTextContent("1,481");
+  fireEvent.change(ui.getByRole("searchbox"), { target: { value: "SE224" } });
+  const table = ui.getByRole("table");
+  expect(table).toHaveTextContent("44.1%");
+  expect(table).toHaveTextContent("46.5%");
+  expect(table).toHaveTextContent("55.9%");
+  expect(table).toHaveTextContent("45.4%–66.4%");
+  expect(table).not.toHaveTextContent("±6.6");
+  fireEvent.click(
+    ui.getByRole("button", { name: "Add Skåne län to comparison" }),
+  );
+  const comparison = explorer.querySelector(
+    '[aria-labelledby="comparison-heading"]',
+  )!;
+  expect(comparison).toHaveTextContent("99 of 213");
+  expect(comparison).toHaveTextContent("44.1%");
+  expect(comparison).toHaveTextContent("46.5%");
+});
 
 it("keeps service type first and selected for Blekinge with its published categories and total", async () => {
   await openPage("/pqc-index/se221-blekinge-lan");

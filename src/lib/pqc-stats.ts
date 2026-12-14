@@ -1,4 +1,4 @@
-import type { PqcBucket } from "@/content/pqc-index";
+import type { PqcBucket, PqcRegionRecord } from "@/content/pqc-index";
 
 export type PqcLocale = "en" | "sv" | "de";
 
@@ -22,6 +22,42 @@ export function observedShares(bucket: PqcBucket) {
     legacyPct: rate(bucket.legacy_tls),
     withoutPct: rate(bucket.reachable - bucket.hybrid_pqc),
   };
+}
+
+/** Stratified v4 totals use survey weights even if the source omits the CI. */
+export function isWeightedResult(
+  region: PqcRegionRecord,
+  operational: boolean,
+) {
+  const sm = region.samplingMetadata;
+  const bucket = operational ? region.operationalSummary : region.summary;
+  return (
+    !!bucket?.reachable &&
+    sm.samplingMethod === "stratified_probability" &&
+    (sm.methodologyVersion === "v4" ||
+      publishedEstimate(region, operational) !== null)
+  );
+}
+
+/** Only pair a published interval with its matching layer and point estimate. */
+export function publishedEstimate(
+  region: PqcRegionRecord,
+  operational: boolean,
+) {
+  const sm = region.samplingMetadata;
+  if (sm.samplingMethod === "exploratory_snapshot") return null;
+  const estimate = operational
+    ? sm.operationalClusterEstimate
+    : sm.stratifiedHomepageEstimate;
+  const bucket = operational ? region.operationalSummary : region.summary;
+  return estimate &&
+    bucket?.reachable &&
+    estimate.weighted_not_ready_pct === bucket.not_pqc_ready_pct &&
+    estimate.weighted_hybrid_pqc_pct === bucket.hybrid_pqc_pct &&
+    estimate.ci95_lower_pct <= bucket.not_pqc_ready_pct &&
+    estimate.ci95_upper_pct >= bucket.not_pqc_ready_pct
+    ? estimate
+    : null;
 }
 
 export interface ConfidenceStats {

@@ -485,5 +485,21 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
     expect(svBrief).toContain("30,2 %");
     expect(svBrief).toContain("35,5 % – 39,5 %");
     expect(svBrief).toContain("55,4 % – 62,2 %");
+    expect(svBrief).toContain("Kommersiell upplysning");
+    expect(svBrief).not.toContain("Instruktion till din AI-assistent");
+    expect(svBrief).not.toContain("Förslag på frågor");
+
+    const sthlmBrief = readFileSync(
+      publicFile(
+        pqcReleaseMarkdownPath(requiredRelease("se110-stockholms-lan"), "sv"),
+      ),
+      "utf8",
+    );
+    expect(sthlmBrief).not.toContain("0 maskerade delgrupper");
+    expect(sthlmBrief).toContain("1 maskerad delgrupp/tjänsterad");
+    expect(sthlmBrief).toContain("< 15 (maskerad)");
+    expect(sthlmBrief).toContain("44,5 %");
+    expect(sthlmBrief).toContain("±15–20 procentenheter");
+    expect(sthlmBrief).toContain("Teknik, industri & övriga branscher");
   });
 });

@@ -316,3 +316,40 @@ it("distinguishes weighted estimates and sample counts in Swedish reports and do
     "70,7 %",
   );
 });
+
+it("lets journalists copy the full AI Markdown report at the top and inspect both with/without & TLS 1.3/1.2 figures", async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+  await openPage("/pqc-index/se-sweden/2026-12-13");
+  const copyBtn = await screen.findByRole("button", {
+    name: "Kopiera hela rapporten för AI",
+  });
+  const mdLink = screen.getByRole("link", { name: "Öppna AI-version (.md)" });
+  expect(mdLink).toHaveAttribute(
+    "href",
+    "/pqc-index/releases/se-sweden/2026-12-13/report_sv.md",
+  );
+
+  // Both with-protection and without-protection headline numbers are visible
+  const chart = document.querySelector("article figure")!;
+  expect(chart).toHaveTextContent("62,5 % med skydd");
+  expect(chart).toHaveTextContent("41,2 % med skydd");
+  expect(chart).toHaveTextContent("58,8 %");
+
+  // Service type breakdown shows with-protection %, classical TLS 1.3 %, and legacy TLS <=1.2 %
+  const serviceTable = document.querySelector("#service-results")!;
+  expect(serviceTable).toHaveTextContent("20,1 %");
+  expect(serviceTable).toHaveTextContent("TLS 1.3 49,6 %");
+  expect(serviceTable).toHaveTextContent("≤1.2 30,2 %");
+
+  fireEvent.click(copyBtn);
+  await screen.findByText(/Kopierad — klistra in i din AI/);
+  expect(writeText).toHaveBeenCalledOnce();
+  const copied = writeText.mock.calls[0]![0] as string;
+  expect(copied).toContain("# Postkvantskydd i Sverige (2026-12-13)");
+  expect(copied).toContain("62,5 %");
+  expect(copied).toContain("41,2 %");
+  expect(copied).toContain("49,6 %");
+  expect(copied).toContain("30,2 %");
+  expect(copied).toContain("55,4 % – 62,2 %");
+});

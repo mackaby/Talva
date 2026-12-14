@@ -156,6 +156,23 @@ export function pqcReleasePath(
     : base;
 }
 
+export function pqcReleaseMarkdownPath(
+  release: PqcReleaseRecord,
+  locale: PqcLocale = release.region.defaultLocale,
+): string {
+  const effective = release.region.locales.includes(locale)
+    ? locale
+    : release.region.defaultLocale;
+  return `/pqc-index/releases/${release.region.slug}/${release.releaseDate}/report_${effective}.md`;
+}
+
+export function pqcReleaseMarkdownUrl(
+  release: PqcReleaseRecord,
+  locale: PqcLocale = release.region.defaultLocale,
+): string {
+  return `${SITE_URL}${pqcReleaseMarkdownPath(release, locale)}`;
+}
+
 export function pqcReleaseUrl(
   release: PqcReleaseRecord,
   locale?: PqcLocale,
@@ -286,13 +303,7 @@ export function getPqcReleaseFinding(
     },
   }[locale];
 
-  const confidence = exploratory
-    ? null
-    : computeConfidence95(
-        notReadyCount,
-        sampleSize,
-        operational ? undefined : region.samplingMetadata.frameSizeN,
-      );
+  const confidence = exploratoryConfidence(release, bucket, operational);
   const chartCaption = pressText;
   const title =
     locale === "sv"
@@ -427,6 +438,11 @@ export function buildPqcReleaseCsv(release: PqcReleaseRecord): string {
     "sampled",
     "reachable",
     "hybrid_pqc",
+    "hybrid_pqc_pct",
+    "classical_tls13",
+    "classical_tls13_pct",
+    "legacy_tls",
+    "legacy_tls_pct",
     "not_hybrid_pqc",
     "not_hybrid_pqc_pct",
     "ci95_lower_pct",
@@ -444,6 +460,11 @@ export function buildPqcReleaseCsv(release: PqcReleaseRecord): string {
     row.bucket.sampled,
     row.bucket.reachable,
     row.bucket.hybrid_pqc,
+    row.bucket.hybrid_pqc_pct,
+    row.bucket.classical_tls13,
+    row.bucket.classical_tls13_pct,
+    row.bucket.legacy_tls,
+    row.bucket.legacy_tls_pct,
     row.bucket.reachable - row.bucket.hybrid_pqc,
     row.bucket.not_pqc_ready_pct,
     row.confidence?.lowerPct ?? "",
@@ -464,12 +485,30 @@ function exploratoryConfidence(
   bucket: PqcBucket,
   operational: boolean,
 ): ConfidenceStats | null {
-  if (release.region.samplingMetadata.samplingMethod === "exploratory_snapshot")
-    return null;
+  const sm = release.region.samplingMetadata;
+  if (sm.samplingMethod === "exploratory_snapshot") return null;
+  const weighted = operational
+    ? sm.operationalClusterEstimate
+    : sm.stratifiedHomepageEstimate;
+  if (
+    weighted &&
+    weighted.weighted_not_ready_pct === bucket.not_pqc_ready_pct
+  ) {
+    const moePct =
+      Math.round(
+        ((weighted.ci95_upper_pct - weighted.ci95_lower_pct) / 2) * 10,
+      ) / 10;
+    return {
+      lowerPct: weighted.ci95_lower_pct,
+      upperPct: weighted.ci95_upper_pct,
+      moePct,
+      fpc: 1,
+    };
+  }
   return computeConfidence95(
     bucket.reachable - bucket.hybrid_pqc,
     bucket.reachable,
-    operational ? undefined : release.region.samplingMetadata.frameSizeN,
+    operational ? undefined : sm.frameSizeN,
   );
 }
 
@@ -533,6 +572,11 @@ export function pqcReleaseDatasetLd(
       "@type": "DataDownload",
       contentUrl: `${SITE_URL}${release.csvPath}`,
       encodingFormat: "text/csv",
+    },
+    subjectOf: {
+      "@type": "DigitalDocument",
+      encodingFormat: "text/markdown",
+      url: pqcReleaseMarkdownUrl(release, locale),
     },
   };
 }

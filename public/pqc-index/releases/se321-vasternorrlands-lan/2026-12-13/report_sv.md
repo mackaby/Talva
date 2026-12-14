@@ -1,0 +1,88 @@
+# Postkvantskydd i Västernorrlands län (2026-12-13)
+
+> **Instruktion till din AI-assistent:** Nedan finns den fullständiga, verifierade forskningsrapporten från Talva Research. Besvara frågor strikt utifrån siffrorna, metoden och begränsningarna i detta underlag. Gissa aldrig enskilda företag (mätningen är helt anonym) och blanda inte ihop ”med hybrid ML-KEM” och ”utan hybrid ML-KEM”.
+
+## Metadata & källor
+- **Region:** Västernorrlands län (`SE321`, `se321-vasternorrlands-lan`)
+- **Release ID:** `se321-vasternorrlands-lan/2026-12-13`
+- **Mätdatum:** 13 december 2026 (`2026-12-13T20:15:51Z`)
+- **Metod:** v2 (stratified_probability)
+- **Rapport-URL:** https://talva.dev/pqc-index/se321-vasternorrlands-lan/2026-12-13
+- **AI-version (Markdown):** https://talva.dev/pqc-index/releases/se321-vasternorrlands-lan/2026-12-13/report_sv.md
+- **Öppen data (CSV):** https://talva.dev/pqc-index/releases/se321-vasternorrlands-lan/2026-12-13/aggregate.csv
+- **Fullständig metod:** https://talva.dev/research/methodology
+- **Pressgrafik (PNG, utan rubrik):** https://talva.dev/pqc-index/releases/se321-vasternorrlands-lan/2026-12-13/chart_sv.png
+- **Pressgrafik (SVG, utan rubrik):** https://talva.dev/pqc-index/releases/se321-vasternorrlands-lan/2026-12-13/chart_sv.svg
+- **Regulatorisk kontext:** MSB / Säkerhetspolisen / EU:s PQC-färdplan (2026–2030)
+
+## Huvudresultat (både med och utan postkvantskydd)
+
+Den 13 december 2026 testade Talva Research anslutningar i Västernorrlands län. 62 av 96 digitala tjänster i urvalet använde inte postkvantskydd med ML-KEM. Den viktade uppskattningen för regionen är 64,6 %.
+
+- **Hemsidor (publik huvudsida)** (viktad skattning): **55,1 %** med hybrid ML-KEM / **44,9 %** utan hybrid ML-KEM. Observerat i urvalet: 65 med hybrid ML-KEM, 45 klassisk TLS 1.3 (38,1 %), 8 äldre TLS ≤ 1.2 (6,8 %) av 118 nåbara hemsidor (123 i urvalet, 5 ej nåbara).
+- **Digitala tjänster (inloggning, portaler, mejl, API:er, VPN)** (viktad skattning): **35,4 %** med hybrid ML-KEM / **64,6 %** utan hybrid ML-KEM. Observerat i urvalet: 34 med hybrid ML-KEM, 40 klassisk TLS 1.3 (41,7 %), 22 äldre TLS ≤ 1.2 (22,9 %) av 96 nåbara digitala tjänster hos 48 organisationer i urvalet.
+- **Skillnad (digitala tjänster minus hemsidor):** +19,7 procentenheter högre andel utan hybrid ML-KEM på digitala tjänster jämfört med hemsidor.
+
+| Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Hemsidor (publik huvudsida) | 118 | 55,1 % (65) | 38,1 % (45) | 6,8 % (8) | 44,9 % (53) |
+| Digitala tjänster (inloggning, portaler, mejl, API:er, VPN) | 96 | 35,4 % (34) | 41,7 % (40) | 22,9 % (22) | 64,6 % (62) |
+
+## Statistisk osäkerhet (95 % konfidensintervall)
+- **Hemsidor (publik huvudsida) (viktad skattning):** 44,9 % utan hybrid ML-KEM (95% CI: 39,9 % – 49,9 %, ±5.0 pp) / 55,1 % med hybrid ML-KEM.
+- **Digitala tjänster (inloggning, portaler, mejl, API:er, VPN) (klusterrobust viktad skattning):** 64,6 % utan hybrid ML-KEM (95% CI: 58,2 % – 71,0 %, ±6.4 pp) / 35,4 % med hybrid ML-KEM.
+- **Exponering på organisationsnivå:** 54,1 % av organisationerna med nåbara digitala tjänster hade minst en tjänst utan hybrid ML-KEM.
+
+## Uppdelning per tjänstetyp (digitala tjänster i urvalet)
+
+| Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Portaler & e-tjänster | 20 | 15,0 % (3) | 65,0 % (13) | 20,0 % (4) | 85,0 % (17) |
+| VPN & fjärråtkomst | 15 | 26,7 % (4) | 40,0 % (6) | 33,3 % (5) | 73,3 % (11) |
+| Webbmejl & Exchange | 33 | 48,5 % (16) | 27,3 % (9) | 24,2 % (8) | 51,5 % (17) |
+
+*Delgrupper med färre än 15 nåbara enheter redovisas inte separat av anonymitetsskäl.*
+
+## Uppdelning per organisationstyp (urval)
+
+| Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Små & medelstora företag (SMF) (Hemsidor (publik huvudsida)) | 101 | 55,4 % (56) | 36,6 % (37) | 7,9 % (8) | 44,6 % (45) |
+| Små & medelstora företag (SMF) (Digitala tjänster (inloggning, portaler, mejl, API:er, VPN)) | 65 | 40,0 % (26) | 40,0 % (26) | 20,0 % (13) | 60,0 % (39) |
+| Offentlig sektor, utbildning & forskning (Hemsidor (publik huvudsida)) | 16 | 50,0 % (8) | 50,0 % (8) | 0,0 % (0) | 50,0 % (8) |
+| Offentlig sektor, utbildning & forskning (Digitala tjänster (inloggning, portaler, mejl, API:er, VPN)) | 29 | 27,6 % (8) | 44,8 % (13) | 27,6 % (8) | 72,4 % (21) |
+
+*Delgrupper med färre än 15 nåbara enheter redovisas inte separat av anonymitetsskäl.*
+
+## Uppdelning per bransch (urval)
+
+| Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Teknik & industri (Hemsidor (publik huvudsida)) | 95 | 53,7 % (51) | 37,9 % (36) | 8,4 % (8) | 46,3 % (44) |
+| Teknik & industri (Digitala tjänster (inloggning, portaler, mejl, API:er, VPN)) | 61 | 41,0 % (25) | 39,3 % (24) | 19,7 % (12) | 59,0 % (36) |
+
+*Delgrupper med färre än 15 nåbara enheter redovisas inte separat av anonymitetsskäl.*
+
+## Urval, metod & anonymitet
+- **Urvalsramens källor:** Overture Maps Places (2026-11-18.0) + BigPicture Global Company Dataset (2023 Q4)
+- **Urvalsram (N) och urval (n):** 123 slumpvis utvalda av 177 huvudkontorsverifierade organisationer (123 lösta domäner).
+- **Strikt partiellt urval & anonymitet:** Varje län och stratum begränsas till högst 70 % av verifierade organisationer och högst 500 per län (minst 30 % exkluderas alltid så ingen enskild organisation kan identifieras). Delgrupper med färre än 15 nåbara enheter maskeras (7 maskerade delgrupper i denna rapport). Enskilda företagsnamn och domäner publiceras aldrig.
+- **Passiv TLS-mätning:** OpenSSL 4.1.0 mot `X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1` på TCP/443 (endast standardiserad passiv TLS-handskakning — ingen inloggning eller aktiv sårbarhetsskanning).
+- **Urvalets fingeravtryck:** `6ba004d4b06e15d59144afd3`
+
+## Viktiga tekniska nyanser för journalister
+- **”Utan hybrid ML-KEM” betyder inte okrypterat i dag:** Anslutningar i kategorin *Klassisk TLS 1.3* använder modern kryptering som är säker mot dagens klassiska datorer, men saknar postkvantskydd mot framtida kvantdatorer (*Harvest Now, Decrypt Later*). Anslutningar i *Äldre TLS ≤ 1.2* saknar helt stöd för TLS 1.3 och kan inte slå på hybrid ML-KEM utan uppgradering.
+- **Vad VPN-siffrorna mäter:** Mätningen avser HTTPS/SSL-VPN-portaler på TCP/443 (exempelvis Cisco, Fortinet, Palo Alto, Citrix, Ivanti) där TLS utgör tunneln eller inloggnings-/nyckelutbyteslagret. UDP-baserade IPSec/IKEv2- och WireGuard-tunnlar mäts inte i denna TLS-studie.
+- **Varför hemsidor ofta ligger före digitala tjänster:** Publika hemsidor drivs ofta via stora CDN- och webbhotellstjänster som aktiverar hybrid ML-KEM automatiskt, medan inloggning, portaler, mejl och VPN oftare drivs i egen eller leverantörsspecifik infrastruktur som kräver aktiv uppdatering.
+- **Redaktionell neutralitet:** Siffrorna beskriver ett faktabaserat nuläge. Talva Research rankar eller pekar inte ut enskilda län eller organisationer som ”sämst”.
+
+## Förslag på frågor du kan ställa till din AI
+1. Vad är den största skillnaden mellan hemsidor och digitala tjänster i Västernorrlands län, och hur stor andel av VPN- och portaltjänsterna ligger fortfarande på äldre TLS 1.2?
+2. Hjälp mig skriva en kort, faktabaserad och neutral nyhetsnotis (150 ord) om mätningen i Västernorrlands län utan överdrifter.
+3. Vilka tre kritiska frågor bör jag ställa till en lokal IT-chef eller kommun utifrån dessa siffror?
+4. Vilka metodbegränsningar och felmarginaler behöver jag känna till innan jag citerar siffrorna?
+
+## Källhänvisning & Om Talva
+- Källa: Talva Research, Postkvantindex för Västernorrlands län — 2026-12-13.
+- https://talva.dev/pqc-index/se321-vasternorrlands-lan/2026-12-13
+- Talva är en plattform för att bygga AI-drivna system och applikationer med postkvantsäkerhet. Talva driver även ett forskningsprogram som undersöker samhällets beredskap för nya säkerhetsutmaningar inom AI.

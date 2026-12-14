@@ -12,11 +12,13 @@ import {
   getPqcReleaseHistory,
   mergePqcReleaseArchive,
   pqcReleaseDatasetLd,
+  pqcReleaseMarkdownPath,
   pqcReleasePath,
   pqcReleases,
   pqcReleaseUrl,
   type PqcReleaseRecord,
 } from "@/lib/pqc-release";
+import { buildPqcReleaseAiMarkdown } from "@/lib/pqc-ai-brief";
 import { type PqcBucket, getPqcRegion } from "@/content/pqc-index";
 
 const publicFile = (path: string) =>
@@ -420,4 +422,68 @@ it("enforces n>=15 small-cell suppression and reconciles every published breakdo
       );
     }
   }
+});
+
+describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
+  it("keeps weighted point estimates inside their CSV 95% CI and exports 3-way TLS columns", () => {
+    for (const release of pqcReleases) {
+      const csv = readFileSync(publicFile(release.csvPath), "utf8");
+      const lines = csv
+        .trim()
+        .split("\n")
+        .filter((line) => !line.startsWith("#"));
+      const header = lines[0]!.split(",");
+      expect(header).toContain("hybrid_pqc_pct");
+      expect(header).toContain("classical_tls13");
+      expect(header).toContain("classical_tls13_pct");
+      expect(header).toContain("legacy_tls");
+      expect(header).toContain("legacy_tls_pct");
+      const idxPct = header.indexOf("not_hybrid_pqc_pct");
+      const idxLow = header.indexOf("ci95_lower_pct");
+      const idxHigh = header.indexOf("ci95_upper_pct");
+      for (const rowLine of lines.slice(1)) {
+        const cols = rowLine.split(",");
+        if (cols[idxLow] && cols[idxHigh]) {
+          const point = Number(cols[idxPct]);
+          const low = Number(cols[idxLow]);
+          const high = Number(cols[idxHigh]);
+          expect(point, `${release.releaseId} ${cols[4]}`).toBeGreaterThanOrEqual(low);
+          expect(point, `${release.releaseId} ${cols[4]}`).toBeLessThanOrEqual(high);
+        }
+      }
+    }
+    const swedenCsv = readFileSync(
+      publicFile(requiredRelease("se-sweden").csvPath),
+      "utf8",
+    );
+    expect(swedenCsv).toContain(",62.5,1391,32,223,5.5,1614,37.5,35.5,39.5,");
+    expect(swedenCsv).toContain(",41.2,996,40.5,446,18.4,1442,58.8,55.4,62.2,");
+    expect(swedenCsv).toContain("System: VPN & Remote Access,407,407,82,20.1,202,49.6,123,30.2,325,79.9");
+  });
+
+  it("generates localized AI Markdown dossiers byte-for-byte for every release and links them in llms.txt", () => {
+    for (const release of pqcReleases) {
+      for (const locale of release.region.locales) {
+        const mdPath = pqcReleaseMarkdownPath(release, locale);
+        expect(existsSync(publicFile(mdPath)), mdPath).toBe(true);
+        const onDisk = readFileSync(publicFile(mdPath), "utf8");
+        expect(onDisk).toBe(buildPqcReleaseAiMarkdown(release, locale));
+        expect(onDisk).not.toContain("undefined");
+      }
+      expect(llms).toContain(
+        `https://talva.dev${pqcReleaseMarkdownPath(release, "en")}`,
+      );
+    }
+    const svBrief = readFileSync(
+      publicFile(pqcReleaseMarkdownPath(requiredRelease("se-sweden"), "sv")),
+      "utf8",
+    );
+    expect(svBrief).toContain("62,5 %");
+    expect(svBrief).toContain("41,2 %");
+    expect(svBrief).toContain("20,1 %");
+    expect(svBrief).toContain("49,6 %");
+    expect(svBrief).toContain("30,2 %");
+    expect(svBrief).toContain("35,5 % – 39,5 %");
+    expect(svBrief).toContain("55,4 % – 62,2 %");
+  });
 });

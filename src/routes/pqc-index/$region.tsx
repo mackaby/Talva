@@ -6,6 +6,7 @@ import {
   getLatestPqcRelease,
   getPqcReleaseFinding,
   pqcReleaseDatasetLd,
+  pqcReleaseMarkdownPath,
 } from "@/lib/pqc-release";
 import type { PqcLocale } from "@/lib/pqc-stats";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
@@ -35,6 +36,7 @@ export const Route = createFileRoute("/pqc-index/$region")({
       path: `/pqc-index/${region.slug}`,
       image: `${SITE_URL}${release.shareImage}`,
       locale: region.defaultLocale,
+      markdownAlternate: pqcReleaseMarkdownPath(release, region.defaultLocale),
       jsonLd: [
         pqcReleaseDatasetLd(release, region.defaultLocale),
         breadcrumbLd([

@@ -11,6 +11,7 @@ interface PageHeadInput {
   image?: string;
   locale?: "en" | "sv" | "de";
   languageAlternates?: { locale: "en" | "sv" | "de"; path: string }[];
+  markdownAlternate?: string;
 }
 
 /** Builds the per-route head (title, description, canonical, social tags, JSON-LD). */
@@ -23,6 +24,7 @@ export function pageHead({
   image,
   locale,
   languageAlternates = [],
+  markdownAlternate,
 }: PageHeadInput) {
   const url = `${SITE_URL}${path}`;
   const openGraphLocale =
@@ -45,6 +47,15 @@ export function pageHead({
             { name: "twitter:image", content: image },
           ]
         : []),
+      ...(markdownAlternate
+        ? [
+            {
+              rel: "alternate",
+              type: "text/markdown",
+              href: `${SITE_URL}${markdownAlternate}`,
+            },
+          ]
+        : []),
     ],
     links: [
       { rel: "canonical", href: url },
@@ -59,6 +70,15 @@ export function pageHead({
               rel: "alternate",
               hrefLang: "x-default",
               href: `${SITE_URL}${languageAlternates[0]!.path}`,
+            },
+          ]
+        : []),
+      ...(markdownAlternate
+        ? [
+            {
+              rel: "alternate",
+              type: "text/markdown",
+              href: `${SITE_URL}${markdownAlternate}`,
             },
           ]
         : []),

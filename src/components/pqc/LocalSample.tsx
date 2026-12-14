@@ -189,15 +189,25 @@ function SampleTable({
               </span>
               {serviceView ? bucket.reachable : bucket.sampled}
             </td>
-            <td className="text-right md:w-32 md:pl-4 max-md:col-span-full">
-              <div className="mb-1.5 flex justify-between md:justify-end">
+            <td className="text-right md:w-44 md:pl-4 max-md:col-span-full">
+              <div className="mb-1.5 flex justify-between gap-2 md:justify-end">
                 <span className="text-muted-foreground md:hidden">
                   {columns[1]}
                 </span>
                 <span>
-                  {bucket.reachable
-                    ? `${bucket.hybrid_pqc} ${reportCopy[locale].of} ${bucket.reachable}`
-                    : "—"}
+                  {bucket.reachable ? (
+                    <>
+                      <span className="font-semibold">
+                        {formatDecimalPct(sampleBar(bucket).hybridPct, locale)}
+                      </span>{" "}
+                      <span className="text-xs text-muted-foreground">
+                        ({bucket.hybrid_pqc} {reportCopy[locale].of}{" "}
+                        {bucket.reachable})
+                      </span>
+                    </>
+                  ) : (
+                    "—"
+                  )}
                 </span>
               </div>
               <InlineStackedBar
@@ -205,6 +215,18 @@ function SampleTable({
                 locale={locale}
                 {...sampleBar(bucket)}
               />
+              {bucket.reachable > 0 && (
+                <div className="mt-1 flex justify-end gap-2 font-mono text-[10px] text-muted-foreground">
+                  <span>
+                    TLS 1.3{" "}
+                    {formatDecimalPct(sampleBar(bucket).classicalPct, locale)}
+                  </span>
+                  <span>·</span>
+                  <span>
+                    ≤1.2 {formatDecimalPct(sampleBar(bucket).legacyPct, locale)}
+                  </span>
+                </div>
+              )}
             </td>
             <td
               className={

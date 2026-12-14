@@ -20,9 +20,11 @@ import {
   createReleaseRecord,
   getPqcReleaseFinding,
   mergePqcReleaseArchive,
+  pqcReleaseMarkdownPath,
   pqcReleasePath,
   type PqcReleaseRecord,
 } from "../src/lib/pqc-release";
+import { buildPqcReleaseAiMarkdown } from "../src/lib/pqc-ai-brief";
 import type { PqcLocale } from "../src/lib/pqc-stats";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -181,6 +183,12 @@ async function main() {
       resolve(releaseDir, "aggregate.csv"),
       buildPqcReleaseCsv(release),
     );
+    for (const locale of release.region.locales) {
+      writeFileSync(
+        resolve(releaseDir, `report_${locale}.md`),
+        buildPqcReleaseAiMarkdown(release, locale),
+      );
+    }
     await sharp(Buffer.from(shareSvg(release)))
       .png({ compressionLevel: 9 })
       .toFile(resolve(releaseDir, "share.png"));
@@ -230,7 +238,7 @@ async function main() {
   });
   const datedLlmsEntries = releases.map((release) => {
     const finding = getPqcReleaseFinding(release, "en");
-    return `- [${finding.headline} — ${release.releaseDate}](https://talva.dev${pqcReleasePath(release, "en")}): ${finding.pressText} [Aggregate CSV](https://talva.dev${release.csvPath}).`;
+    return `- [${finding.headline} — ${release.releaseDate}](https://talva.dev${pqcReleasePath(release, "en")}): ${finding.pressText} [AI Markdown](https://talva.dev${pqcReleaseMarkdownPath(release, "en")}) · [Aggregate CSV](https://talva.dev${release.csvPath}).`;
   });
   const llmsEntries = [...rollingLlmsEntries, ...datedLlmsEntries].join("\n");
   replaceBlock(LLMS_PATH, `<!-- ${START} -->`, `<!-- ${END} -->`, llmsEntries);

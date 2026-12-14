@@ -5,6 +5,7 @@ import {
   getPqcRelease,
   getPqcReleaseFinding,
   pqcReleaseDatasetLd,
+  pqcReleaseMarkdownPath,
   pqcReleasePath,
 } from "@/lib/pqc-release";
 import type { PqcLocale } from "@/lib/pqc-stats";
@@ -48,6 +49,7 @@ export const Route = createFileRoute("/pqc-index/$region_/$date/{-$locale}")({
       type: "article",
       image: `${SITE_URL}${release.shareImage}`,
       locale,
+      markdownAlternate: pqcReleaseMarkdownPath(release, locale),
       languageAlternates: release.region.locales.map((item) => ({
         locale: item,
         path: pqcReleasePath(release, item),

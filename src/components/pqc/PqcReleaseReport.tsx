@@ -12,6 +12,7 @@ import { ArrowLeft, ChevronDown, Quote, Download } from "lucide-react";
 import { reportChart, reportRows } from "./report-chart";
 import { ResearchPurpose } from "./ResearchPurpose";
 import { ResearchLayout } from "./ResearchLayout";
+import { JournalistAiBox } from "./JournalistAiBox";
 import { LocalSample } from "./LocalSample";
 import { SampleFunnelInfographic } from "./SampleFunnelInfographic";
 import { ResearchCitation } from "./ResearchCitation";
@@ -190,14 +191,21 @@ function RateBar({
   locale: PqcLocale;
 }) {
   const pct = bucket.not_pqc_ready_pct;
+  const withPct = bucket.hybrid_pqc_pct;
+  const withLabel =
+    locale === "sv"
+      ? `${formatDecimalPct(withPct, locale)} med skydd`
+      : locale === "de"
+        ? `${formatDecimalPct(withPct, locale)} mit Schutz`
+        : `${formatDecimalPct(withPct, locale)} with protection`;
   return (
     <div>
       <div className="mb-2 flex items-baseline justify-between gap-3 tabular-nums">
-        <div className="flex flex-wrap items-baseline gap-x-3">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
           <span className="font-medium sm:text-lg">{label}</span>
           <span className="text-sm text-muted-foreground">
             {observedWithoutHybrid(bucket, locale)}{" "}
-            {reportCopy[locale].inSample}
+            {reportCopy[locale].inSample} · {withLabel}
           </span>
         </div>
         <strong className="whitespace-nowrap font-display text-2xl font-semibold sm:text-3xl">
@@ -360,6 +368,7 @@ export function PqcReleaseReport({
             </aside>
           )}
         </header>
+        <JournalistAiBox key={path + "-ai"} release={release} locale={locale} />
         <div
           id="primary-results"
           className="my-7 rounded-xl bg-card px-4 py-6 sm:my-10 sm:px-7 sm:py-7"

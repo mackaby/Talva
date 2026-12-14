@@ -1,10 +1,14 @@
-import { observedWithoutPct } from "./report-copy";
 import { ArrowRight, Building2, Globe, Server, Shuffle } from "lucide-react";
 import {
   getRegionDisplayName,
   type PqcRegionRecord,
 } from "@/content/pqc-index";
-import { formatDecimalPct, type PqcLocale } from "@/lib/pqc-stats";
+import {
+  observedPct,
+  observedShares,
+  formatDecimalPct,
+  type PqcLocale,
+} from "@/lib/pqc-stats";
 
 function fmtInt(n: number, locale: PqcLocale): string {
   const tag = locale === "sv" ? "sv-SE" : locale === "de" ? "de-DE" : "en-US";
@@ -167,8 +171,7 @@ export function SampleFunnelInfographic({
     1,
     Math.min(70, Math.round((100 * sampledN) / Math.max(1, frameN))),
   );
-  const reachPct =
-    Math.round((1000 * hp.reachable) / Math.max(1, hp.sampled)) / 10;
+  const reachPct = observedPct(hp.reachable, hp.sampled);
   const reachPctStr = formatDecimalPct(reachPct, locale);
   const orgOpsCount = op?.orgs_with_operational ?? 0;
   const orgOpsSharePct = Math.round(
@@ -304,8 +307,8 @@ export function SampleFunnelInfographic({
           </div>
           <div>
             <MiniSplitBar
-              hybridPct={hp.reachable ? 100 - observedWithoutPct(hp) : 0}
-              withoutPct={observedWithoutPct(hp)}
+              hybridPct={observedShares(hp).hybridPct}
+              withoutPct={observedShares(hp).withoutPct}
               locale={locale}
             />
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
@@ -336,8 +339,8 @@ export function SampleFunnelInfographic({
             </div>
             <div>
               <MiniSplitBar
-                hybridPct={op.reachable ? 100 - observedWithoutPct(op) : 0}
-                withoutPct={observedWithoutPct(op)}
+                hybridPct={observedShares(op).hybridPct}
+                withoutPct={observedShares(op).withoutPct}
                 locale={locale}
               />
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">

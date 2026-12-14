@@ -49,8 +49,8 @@ export function InlineStackedBar({
 }: InlineStackedBarProps) {
   const copy = locale && REGIONAL_UI_COPY[locale];
   const h = Math.max(0, Math.min(100, hybridPct));
-  const c = Math.max(0, Math.min(100 - h, classicalPct));
-  const l = Math.max(0, Math.min(100 - h - c, legacyPct));
+  const c = Math.max(0, Math.min(100, classicalPct));
+  const l = Math.max(0, Math.min(100, legacyPct));
 
   return (
     <div

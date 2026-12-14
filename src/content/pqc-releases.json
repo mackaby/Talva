@@ -438,7 +438,15 @@
       },
       "csvPath": "/pqc-index/releases/se-sweden/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se-sweden/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se1-ostra-sverige/2026-12-14",
@@ -877,7 +885,15 @@
       },
       "csvPath": "/pqc-index/releases/se1-ostra-sverige/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se1-ostra-sverige/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se11-stockholm/2026-12-14",
@@ -1294,7 +1310,15 @@
       },
       "csvPath": "/pqc-index/releases/se11-stockholm/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se11-stockholm/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se110-stockholms-lan/2026-12-14",
@@ -1713,7 +1737,15 @@
       },
       "csvPath": "/pqc-index/releases/se110-stockholms-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se110-stockholms-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se12-ostra-mellansverige/2026-12-14",
@@ -2152,7 +2184,15 @@
       },
       "csvPath": "/pqc-index/releases/se12-ostra-mellansverige/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se12-ostra-mellansverige/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se121-uppsala-lan/2026-12-14",
@@ -2546,7 +2586,15 @@
       },
       "csvPath": "/pqc-index/releases/se121-uppsala-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se121-uppsala-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se122-sodermanlands-lan/2026-12-14",
@@ -2899,7 +2947,15 @@
       },
       "csvPath": "/pqc-index/releases/se122-sodermanlands-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se122-sodermanlands-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se123-ostergotlands-lan/2026-12-14",
@@ -3279,7 +3335,15 @@
       },
       "csvPath": "/pqc-index/releases/se123-ostergotlands-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se123-ostergotlands-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se124-orebro-lan/2026-12-14",
@@ -3635,7 +3699,15 @@
       },
       "csvPath": "/pqc-index/releases/se124-orebro-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se124-orebro-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se125-vastmanlands-lan/2026-12-14",
@@ -3977,7 +4049,15 @@
       },
       "csvPath": "/pqc-index/releases/se125-vastmanlands-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se125-vastmanlands-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se2-sodra-sverige/2026-12-14",
@@ -4416,7 +4496,15 @@
       },
       "csvPath": "/pqc-index/releases/se2-sodra-sverige/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se2-sodra-sverige/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se21-smaland-med-oarna/2026-12-14",
@@ -4822,7 +4910,15 @@
       },
       "csvPath": "/pqc-index/releases/se21-smaland-med-oarna/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se21-smaland-med-oarna/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se211-jonkopings-lan/2026-12-14",
@@ -5177,7 +5273,15 @@
       },
       "csvPath": "/pqc-index/releases/se211-jonkopings-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se211-jonkopings-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se212-kronobergs-lan/2026-12-14",
@@ -5519,7 +5623,15 @@
       },
       "csvPath": "/pqc-index/releases/se212-kronobergs-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se212-kronobergs-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se213-kalmar-lan/2026-12-14",
@@ -5862,7 +5974,15 @@
       },
       "csvPath": "/pqc-index/releases/se213-kalmar-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se213-kalmar-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se214-gotlands-lan/2026-12-14",
@@ -6113,7 +6233,15 @@
       },
       "csvPath": "/pqc-index/releases/se214-gotlands-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se214-gotlands-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se22-sydsverige/2026-12-14",
@@ -6530,7 +6658,15 @@
       },
       "csvPath": "/pqc-index/releases/se22-sydsverige/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se22-sydsverige/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se221-blekinge-lan/2026-12-14",
@@ -6859,7 +6995,15 @@
       },
       "csvPath": "/pqc-index/releases/se221-blekinge-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se221-blekinge-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se224-skane-lan/2026-12-14",
@@ -7239,7 +7383,15 @@
       },
       "csvPath": "/pqc-index/releases/se224-skane-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se224-skane-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se23-vastsverige/2026-12-14",
@@ -7667,7 +7819,15 @@
       },
       "csvPath": "/pqc-index/releases/se23-vastsverige/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se23-vastsverige/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se231-hallands-lan/2026-12-14",
@@ -8009,7 +8169,15 @@
       },
       "csvPath": "/pqc-index/releases/se231-hallands-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se231-hallands-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se232-vastra-gotalands-lan/2026-12-14",
@@ -8392,7 +8560,15 @@
       },
       "csvPath": "/pqc-index/releases/se232-vastra-gotalands-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se232-vastra-gotalands-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se3-norra-sverige/2026-12-14",
@@ -8831,7 +9007,15 @@
       },
       "csvPath": "/pqc-index/releases/se3-norra-sverige/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se3-norra-sverige/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se31-norra-mellansverige/2026-12-14",
@@ -9234,7 +9418,15 @@
       },
       "csvPath": "/pqc-index/releases/se31-norra-mellansverige/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se31-norra-mellansverige/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se311-varmlands-lan/2026-12-14",
@@ -9603,7 +9795,15 @@
       },
       "csvPath": "/pqc-index/releases/se311-varmlands-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se311-varmlands-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se312-dalarnas-lan/2026-12-14",
@@ -9983,7 +10183,15 @@
       },
       "csvPath": "/pqc-index/releases/se312-dalarnas-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se312-dalarnas-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se313-gavleborgs-lan/2026-12-14",
@@ -10325,7 +10533,15 @@
       },
       "csvPath": "/pqc-index/releases/se313-gavleborgs-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se313-gavleborgs-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se32-mellersta-norrland/2026-12-14",
@@ -10717,7 +10933,15 @@
       },
       "csvPath": "/pqc-index/releases/se32-mellersta-norrland/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se32-mellersta-norrland/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se321-vasternorrlands-lan/2026-12-14",
@@ -11083,7 +11307,15 @@
       },
       "csvPath": "/pqc-index/releases/se321-vasternorrlands-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se321-vasternorrlands-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se322-jamtlands-lan/2026-12-14",
@@ -11412,7 +11644,15 @@
       },
       "csvPath": "/pqc-index/releases/se322-jamtlands-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se322-jamtlands-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se33-ovre-norrland/2026-12-14",
@@ -11793,7 +12033,15 @@
       },
       "csvPath": "/pqc-index/releases/se33-ovre-norrland/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se33-ovre-norrland/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se331-vasterbottens-lan/2026-12-14",
@@ -12149,7 +12397,15 @@
       },
       "csvPath": "/pqc-index/releases/se331-vasterbottens-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se331-vasterbottens-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     },
     {
       "releaseId": "se332-norrbottens-lan/2026-12-14",
@@ -12502,7 +12758,15 @@
       },
       "csvPath": "/pqc-index/releases/se332-norrbottens-lan/2026-12-14/aggregate.csv",
       "shareImage": "/pqc-index/releases/se332-norrbottens-lan/2026-12-14/share.png",
-      "corrections": []
+      "corrections": [
+        {
+          "correctedAt": "2026-12-14",
+          "note": {
+            "sv": "Vi har rättat AI-underlaget. Tjänsterna räknas bland alla utvalda organisationer. Andelen på organisationsnivå avser organisationer där ingen av de testade tjänsterna använde hybrid ML-KEM. Mätvärdena är oförändrade.",
+            "en": "We corrected the AI brief. Service discovery covers all sampled organizations. The organization-level estimate refers to organizations where none of the tested services used hybrid ML-KEM. The measurements are unchanged."
+          }
+        }
+      ]
     }
   ]
 }

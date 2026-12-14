@@ -12,6 +12,8 @@ import {
 } from "@/lib/pqc-release";
 import {
   formatDecimalPct,
+  observedPct,
+  observedShares,
   OP_CATEGORY_LABELS,
   SECTOR_LABELS,
   TIER_LABELS,
@@ -26,20 +28,6 @@ function intFmt(value: number, locale: PqcLocale): string {
   return new Intl.NumberFormat(
     locale === "sv" ? "sv-SE" : locale === "de" ? "de-DE" : "en-US",
   ).format(value);
-}
-
-function observedWithPct(bucket: PqcBucket): number {
-  return bucket.reachable > 0
-    ? Math.round((1000 * bucket.hybrid_pqc) / bucket.reachable) / 10
-    : 0;
-}
-
-function observedWithoutPct(bucket: PqcBucket): number {
-  return bucket.reachable > 0
-    ? Math.round(
-        (1000 * (bucket.reachable - bucket.hybrid_pqc)) / bucket.reachable,
-      ) / 10
-    : 0;
 }
 
 function sectorDisplay(sector: string, locale: PqcLocale): string {
@@ -57,22 +45,13 @@ function bucketRow(
   label: string,
   bucket: PqcBucket,
   locale: PqcLocale,
-  useWeighted = false,
 ): string {
-  const withP = useWeighted ? bucket.hybrid_pqc_pct : observedWithPct(bucket);
-  const withoutP = useWeighted
-    ? bucket.not_pqc_ready_pct
-    : observedWithoutPct(bucket);
-  const classicalP = useWeighted
-    ? bucket.classical_tls13_pct
-    : bucket.reachable > 0
-      ? Math.round((1000 * bucket.classical_tls13) / bucket.reachable) / 10
-      : 0;
-  const legacyP = useWeighted
-    ? bucket.legacy_tls_pct
-    : bucket.reachable > 0
-      ? Math.round((1000 * bucket.legacy_tls) / bucket.reachable) / 10
-      : 0;
+  const {
+    hybridPct: withP,
+    withoutPct: withoutP,
+    classicalPct: classicalP,
+    legacyPct: legacyP,
+  } = observedShares(bucket);
   return `| ${label} | ${intFmt(bucket.reachable, locale)} | ${pct(withP, locale)} (${intFmt(bucket.hybrid_pqc, locale)}) | ${pct(classicalP, locale)} (${intFmt(bucket.classical_tls13, locale)}) | ${pct(legacyP, locale)} (${intFmt(bucket.legacy_tls, locale)}) | ${pct(withoutP, locale)} (${intFmt(bucket.reachable - bucket.hybrid_pqc, locale)}) |`;
 }
 
@@ -131,7 +110,7 @@ export function buildPqcReleaseAiMarkdown(
     : undefined;
   const topCategoryShare =
     topCategory && op && op.reachable > 0
-      ? Math.round((1000 * topCategory.reachable) / op.reachable) / 10
+      ? observedPct(topCategory.reachable, op.reachable)
       : null;
 
   const webmailCat = op
@@ -153,8 +132,8 @@ export function buildPqcReleaseAiMarkdown(
     (sm.suppressedBreakdowns?.operationalCategories ?? 0) === 0
       ? {
           n: nonMailN,
-          hybridPct: Math.round((1000 * nonMailHybrid) / nonMailN) / 10,
-          legacyPct: Math.round((1000 * nonMailLegacy) / nonMailN) / 10,
+          hybridPct: observedPct(nonMailHybrid, nonMailN),
+          legacyPct: observedPct(nonMailLegacy, nonMailN),
         }
       : null;
   const isSwedishSubnational =
@@ -182,13 +161,12 @@ export function buildPqcReleaseAiMarkdown(
         citeTitle: "## Källa och utgivare",
         attribution: "Föreslagen källhänvisning vid citering:",
         cols: "| Segment | Testade (n) | Med hybrid ML-KEM | Klassisk TLS 1.3 | Äldre TLS ≤ 1.2 | Utan hybrid ML-KEM |",
-        subgroupWarning: isSwedishSubnational
-          ? `*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 660, portaler n = 1 048, API:er n = 578, inloggning n = 333), se riksrapporten för Sverige (\`se-sweden\`, n = 9 882): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}.*`
-          : "*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter).*",
+        subgroupWarning:
+          "*Delgrupperna visar oviktade resultat i urvalet. I små grupper kan enstaka observationer påverka andelen mycket. Flera tjänster kan tillhöra samma organisation.*",
         scopeLead: op
-          ? `**Avgränsning:** Siffran för digitala tjänster avser specifikt **domänbundna tjänster på organisationens egen domän (egen drift och webbhotell)** — upptäckta hos ${intFmt(op.orgs_with_operational, locale)} av ${intFmt(hp.reachable, locale)} organisationer med nåbar hemsida — inte externa molntjänster på tredjepartsdomäner (som Microsoft 365 eller Google Workspace).`
+          ? `**Avgränsning:** Siffran för digitala tjänster avser specifikt **domänbundna tjänster på organisationens egen domän (egen drift och webbhotell)** — upptäckta hos ${intFmt(op.orgs_with_operational, locale)} av ${intFmt(sm.sampledN, locale)} organisationer i urvalet — inte externa molntjänster på tredjepartsdomäner (som Microsoft 365 eller Google Workspace).`
           : "",
-        suppressedNote: `Delgrupper med färre än ${minCell} nåbara enheter redovisas inte separat av anonymitetsskäl (inklusive rader för digitala tjänster inom enskilda branscher/storlekar som understiger ${minCell}).`,
+        suppressedNote: `Delgrupper med färre än ${minCell} nåbara enheter redovisas inte separat av anonymitetsskäl (inklusive rader för digitala tjänster inom enskilda branscher/storlekar som understiger ${minCell}). De ingår i totalsiffrorna, så de synliga raderna kan summera till ett lägre antal.`,
         suppressedRow: (label: string) =>
           `| ${label} | < ${minCell} (maskerad) | — | — | — | — |`,
         noServiceRows: `Inga enskilda tjänstekategorier nådde anonymitetströskeln på minst ${minCell} nåbara tjänster i denna region.`,
@@ -205,17 +183,10 @@ export function buildPqcReleaseAiMarkdown(
         metaReg: "Regulatorisk kontext",
         withPhrase: "med hybrid ML-KEM",
         withoutPhrase: "utan hybrid ML-KEM",
-        observedPrefix: "Observerat i urvalet",
-        classicalLabel: "klassisk TLS 1.3",
-        legacyLabel: "äldre TLS ≤ 1.2",
-        ofReachableHp: (r: string, s: string, u: string) =>
-          `av ${r} nåbara hemsidor (${s} i urvalet, ${u} ej nåbara)`,
-        ofReachableOp: (r: string, o: string) =>
-          `av ${r} nåbara domänbundna digitala tjänster hos ${o} organisationer i urvalet`,
         weightedCi: "viktad skattning",
         clusterCi: "klusterrobust viktad skattning",
         orgExposure: (p: string) =>
-          `- **Exponering på organisationsnivå:** ${p} av organisationerna med nåbara digitala tjänster hade minst en tjänst utan hybrid ML-KEM.`,
+          `- **Viktad uppskattning på organisationsnivå:** Hos ${p} av organisationerna med minst en testad digital tjänst använde ingen av de testade tjänsterna hybrid ML-KEM.`,
         frameSources: "Urvalsramens källor",
         frameVsSample: (s: string, f: string, d: string) =>
           sm.methodologyVersion === "v4"
@@ -249,13 +220,12 @@ export function buildPqcReleaseAiMarkdown(
           citeTitle: "## Quelle und Herausgeber",
           attribution: "Empfohlene Quellenangabe bei Zitierung:",
           cols: "| Segment | Getestet (n) | Mit hybridem ML-KEM | Klassisches TLS 1.3 | Älteres TLS ≤ 1.2 | Ohne hybrides ML-KEM |",
-          subgroupWarning: isSwedishSubnational
-            ? `*Hinweis: Die folgenden Untergruppen sind ungewichtete Stichprobenzahlen ohne regionale Konfidenzintervalle. Kleine Gruppen (n = 15–35, insbesondere bei mehreren Diensten pro Organisation) weisen große Fehlerspannen (±15–20 Prozentpunkte) auf. Für größere Untergruppenstichproben siehe den nationalen Schweden-Bericht (\`se-sweden\`, n = 9.882): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}/en.*`
-            : "*Hinweis: Die folgenden Untergruppen sind ungewichtete Stichprobenzahlen ohne regionale Konfidenzintervalle. Kleine Gruppen (n = 15–35, insbesondere bei mehreren Diensten pro Organisation) weisen große Fehlerspannen (±15–20 Prozentpunkte) auf.*",
+          subgroupWarning:
+            "*Die Ergebnisse der Teilgruppen sind ungewichtet. In kleinen Gruppen können einzelne Beobachtungen den Anteil stark beeinflussen. Mehrere Dienste können zu derselben Organisation gehören.*",
           scopeLead: op
-            ? `**Abgrenzung:** Die Kennzahl für Onlinedienste bezieht sich ausdrücklich auf **domain-gebundene Dienste unter der eigenen Domain (Eigenbetrieb und Webhosting)** (gefunden bei ${intFmt(op.orgs_with_operational, locale)} von ${intFmt(hp.reachable, locale)} Organisationen mit erreichbarer Startseite), nicht auf reine Drittanbieter-SaaS-Domains (wie Microsoft 365 oder Google Workspace).`
+            ? `**Abgrenzung:** Die Kennzahl für Onlinedienste bezieht sich ausdrücklich auf **domain-gebundene Dienste unter der eigenen Domain (Eigenbetrieb und Webhosting)** (gefunden bei ${intFmt(op.orgs_with_operational, locale)} von ${intFmt(sm.sampledN, locale)} ausgewählten Organisationen), nicht auf reine Drittanbieter-SaaS-Domains (wie Microsoft 365 oder Google Workspace).`
             : "",
-          suppressedNote: `Untergruppen mit weniger als ${minCell} erreichbaren Endpunkten werden aus Anonymitätsgründen nicht separat ausgewiesen (einschließlich einzelner Dienstzeilen in Branchen-/Größentabellen unter ${minCell}).`,
+          suppressedNote: `Untergruppen mit weniger als ${minCell} erreichbaren Endpunkten werden aus Anonymitätsgründen nicht separat ausgewiesen (einschließlich einzelner Dienstzeilen in Branchen-/Größentabellen unter ${minCell}). Sie sind in der Gesamtsumme enthalten. Die sichtbaren Zeilen können daher eine kleinere Summe ergeben.`,
           suppressedRow: (label: string) =>
             `| ${label} | < ${minCell} (unterdrückt) | — | — | — | — |`,
           noServiceRows: `Keine einzelne Dienstkategorie erreichte in dieser Region die Anonymitätsschwelle von mindestens ${minCell} erreichbaren Diensten.`,
@@ -272,17 +242,10 @@ export function buildPqcReleaseAiMarkdown(
           metaReg: "Regulatorischer Kontext",
           withPhrase: "mit hybridem ML-KEM",
           withoutPhrase: "ohne hybrides ML-KEM",
-          observedPrefix: "In der Stichprobe beobachtet",
-          classicalLabel: "klassisches TLS 1.3",
-          legacyLabel: "älteres TLS ≤ 1.2",
-          ofReachableHp: (r: string, s: string, u: string) =>
-            `von ${r} erreichbaren Startseiten (${s} in der Stichprobe, ${u} nicht erreichbar)`,
-          ofReachableOp: (r: string, o: string) =>
-            `von ${r} erreichbaren domain-gebundenen Onlinediensten bei ${o} Organisationen in der Stichprobe`,
           weightedCi: "gewichtete Schätzung",
           clusterCi: "clusterrobuste gewichtete Schätzung",
           orgExposure: (p: string) =>
-            `- **Betroffenheit auf Organisationsebene:** ${p} der Organisationen mit erreichbaren Onlinediensten hatten mindestens einen Dienst ohne hybrides ML-KEM.`,
+            `- **Gewichtete Schätzung für Organisationen:** Bei ${p} der Organisationen mit mindestens einem getesteten Onlinedienst nutzte keiner der getesteten Dienste hybrides ML-KEM.`,
           frameSources: "Quellen der Grundgesamtheit",
           frameVsSample: (s: string, f: string, d: string) =>
             sm.methodologyVersion === "v4"
@@ -313,13 +276,12 @@ export function buildPqcReleaseAiMarkdown(
           citeTitle: "## Source and publisher",
           attribution: "Suggested source citation:",
           cols: "| Segment | Tested (n) | With hybrid ML-KEM | Classical TLS 1.3 | Legacy TLS ≤ 1.2 | Without hybrid ML-KEM |",
-          subgroupWarning: isSwedishSubnational
-            ? `*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points). For larger subgroup sample sizes (e.g., VPN n = 660, portals n = 1,048, APIs n = 578, auth n = 333), see the Sweden national report (\`se-sweden\`, n = 9,882): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}/en.*`
-            : "*Note: Subgroups below are unweighted sample counts without regional confidence intervals. Small subgroups (especially n = 15–35, where multiple endpoints can belong to the same organization) carry wide margins of error (easily ±15–20 percentage points).*",
+          subgroupWarning:
+            "*Subgroup rates describe the unweighted sample. Individual observations can materially change small-group rates. Several services may belong to the same organization.*",
           scopeLead: op
-            ? `**Scope note:** The online-services metric specifically measures **organization-hosted services on the organization's own domain** (discovered across ${intFmt(op.orgs_with_operational, locale)} of ${intFmt(hp.reachable, locale)} organizations with reachable homepages), not third-party SaaS domains (such as Microsoft 365 or Google Workspace).`
+            ? `**Scope note:** The online-services metric specifically measures **organization-hosted services on the organization's own domain** (discovered across ${intFmt(op.orgs_with_operational, locale)} of ${intFmt(sm.sampledN, locale)} sampled organizations), not third-party SaaS domains (such as Microsoft 365 or Google Workspace).`
             : "",
-          suppressedNote: `Subgroups with fewer than ${minCell} reachable items are withheld for anonymity (including operational sub-rows in sector or tier tables below ${minCell}).`,
+          suppressedNote: `Subgroups with fewer than ${minCell} reachable items are withheld for anonymity (including operational sub-rows in sector or tier tables below ${minCell}). They are included in totals, so visible rows may add up to less than the total.`,
           suppressedRow: (label: string) =>
             `| ${label} | < ${minCell} (withheld) | — | — | — | — |`,
           noServiceRows: `No individual service category reached the anonymity threshold of at least ${minCell} reachable endpoints in this region.`,
@@ -336,17 +298,10 @@ export function buildPqcReleaseAiMarkdown(
           metaReg: "Regulatory context",
           withPhrase: "with hybrid ML-KEM",
           withoutPhrase: "without hybrid ML-KEM",
-          observedPrefix: "Observed in sample",
-          classicalLabel: "classical TLS 1.3",
-          legacyLabel: "legacy TLS ≤ 1.2",
-          ofReachableHp: (r: string, s: string, u: string) =>
-            `out of ${r} reachable homepages (${s} sampled; ${u} unreachable)`,
-          ofReachableOp: (r: string, o: string) =>
-            `across ${r} reachable organization-hosted endpoints linked to ${o} sampled organizations`,
           weightedCi: "weighted estimate",
           clusterCi: "cluster-robust weighted estimate",
           orgExposure: (p: string) =>
-            `- **Organization-level operational exposure:** ${p} of organizations with reachable operational services had at least one service without hybrid ML-KEM.`,
+            `- **Weighted organization estimate:** At ${p} of organizations with at least one tested online service, none of the tested services used hybrid ML-KEM.`,
           frameSources: "Sampling frame sources",
           frameVsSample: (s: string, f: string, d: string) =>
             sm.methodologyVersion === "v4"
@@ -364,6 +319,14 @@ export function buildPqcReleaseAiMarkdown(
   lines.push("");
   lines.push(t.headerNote);
   lines.push("");
+  for (const { correctedAt, note } of release.corrections) {
+    const text = note[locale] ?? note.en;
+    if (text)
+      lines.push(
+        `**${isSv ? "Rättelse" : isDe ? "Korrektur" : "Correction"} (${correctedAt})** · ${text}`,
+        "",
+      );
+  }
   lines.push(t.metaTitle);
   lines.push(`- **Region:** ${name} (\`${sm.geoCode}\`, \`${region.slug}\`)`);
   lines.push(`- **Release ID:** \`${release.releaseId}\``);
@@ -394,34 +357,51 @@ export function buildPqcReleaseAiMarkdown(
   }
   lines.push("");
   lines.push(
-    `- **${t.hpLongLabel}** (${hpWeighted ? t.weightedTag : t.observedTag}): **${pct(hp.hybrid_pqc_pct, locale)}** ${t.withPhrase} / **${pct(hp.not_pqc_ready_pct, locale)}** ${t.withoutPhrase}. ${t.observedPrefix}: ${intFmt(hp.hybrid_pqc, locale)} ${t.withPhrase}, ${intFmt(hp.classical_tls13, locale)} ${t.classicalLabel} (${pct(hp.classical_tls13_pct, locale)}), ${intFmt(hp.legacy_tls, locale)} ${t.legacyLabel} (${pct(hp.legacy_tls_pct, locale)}) ${t.ofReachableHp(intFmt(hp.reachable, locale), intFmt(hp.sampled, locale), intFmt(hp.unreachable, locale))}.`,
+    `- **${t.hpLongLabel}** (${hpWeighted ? t.weightedTag : t.observedTag}): **${pct(hp.hybrid_pqc_pct, locale)}** ${t.withPhrase} / **${pct(hp.not_pqc_ready_pct, locale)}** ${t.withoutPhrase}.`,
   );
   if (op) {
     lines.push(
-      `- **${t.opLongLabel}** (${opWeighted ? t.weightedTag : t.observedTag}): **${pct(op.hybrid_pqc_pct, locale)}** ${t.withPhrase} / **${pct(op.not_pqc_ready_pct, locale)}** ${t.withoutPhrase}. ${t.observedPrefix}: ${intFmt(op.hybrid_pqc, locale)} ${t.withPhrase}, ${intFmt(op.classical_tls13, locale)} ${t.classicalLabel} (${pct(op.classical_tls13_pct, locale)}), ${intFmt(op.legacy_tls, locale)} ${t.legacyLabel} (${pct(op.legacy_tls_pct, locale)}) ${t.ofReachableOp(intFmt(op.reachable, locale), intFmt(op.orgs_with_operational, locale))}.`,
+      `- **${t.opLongLabel}** (${opWeighted ? t.weightedTag : t.observedTag}): **${pct(op.hybrid_pqc_pct, locale)}** ${t.withPhrase} / **${pct(op.not_pqc_ready_pct, locale)}** ${t.withoutPhrase}.`,
     );
     const gap =
-      Math.round((op.not_pqc_ready_pct - hp.not_pqc_ready_pct) * 10) / 10;
-    if (isSv) {
-      lines.push(
-        `- **Skillnad (digitala tjänster minus hemsidor):** ${gap >= 0 ? "+" : ""}${pct(gap, locale).replace(" %", "")} procentenheter högre andel utan hybrid ML-KEM på domänbundna digitala tjänster jämfört med hemsidor.`,
-      );
-    } else if (isDe) {
-      lines.push(
-        `- **Abstand (Onlinedienste minus Startseiten):** ${gap >= 0 ? "+" : ""}${pct(gap, locale).replace(" %", "")} Prozentpunkte höherer Anteil ohne hybrides ML-KEM bei domain-gebundenen Onlinediensten im Vergleich zu Startseiten.`,
-      );
-    } else {
-      lines.push(
-        `- **Dual-layer gap (online services minus homepages):** ${gap >= 0 ? "+" : ""}${gap.toFixed(1)} percentage points higher share without hybrid ML-KEM on organization-hosted services than on public homepages.`,
-      );
-    }
+      (Math.round(op.not_pqc_ready_pct * 10) -
+        Math.round(hp.not_pqc_ready_pct * 10)) /
+      10;
+    const points = gap.toLocaleString(locale, {
+      minimumFractionDigits: 1,
+      signDisplay: "exceptZero",
+    });
+    lines.push(
+      isSv
+        ? `- **Skillnad i andel utan hybrid ML-KEM** (digitala tjänster minus hemsidor): ${points} procentenheter. Skillnaden kan bero på urvalet.`
+        : isDe
+          ? `- **Differenz der Anteile ohne hybrides ML-KEM** (Onlinedienste minus Startseiten): ${points} Prozentpunkte. Der Unterschied kann durch die Stichprobenauswahl bedingt sein.`
+          : `- **Difference in shares without hybrid ML-KEM** (online services minus homepages): ${points} percentage points. The difference could reflect sampling variation.`,
+    );
   }
   lines.push("");
+  lines.push(
+    isSv
+      ? "### Observerade antal och andelar i urvalet (oviktade)"
+      : isDe
+        ? "### Beobachtete Anzahlen und Anteile in der Stichprobe (ungewichtet)"
+        : "### Observed sample counts and percentages (unweighted)",
+  );
+  lines.push("");
+  const unavailable = intFmt(hp.unreachable, locale);
+  lines.push(
+    isSv
+      ? `Hemsidor som inte gick att nå (${unavailable}) ingår inte i andelarna.`
+      : isDe
+        ? `Nicht erreichbare Startseiten (${unavailable}) fließen nicht in die Anteilsberechnung ein.`
+        : `Unreachable homepages (${unavailable}) are excluded from these percentages.`,
+    "",
+  );
   lines.push(t.cols);
   lines.push("| :--- | ---: | ---: | ---: | ---: | ---: |");
-  lines.push(bucketRow(t.hpLongLabel, hp, locale, hpWeighted));
+  lines.push(bucketRow(t.hpLongLabel, hp, locale));
   if (op) {
-    lines.push(bucketRow(t.opLongLabel, op, locale, opWeighted));
+    lines.push(bucketRow(t.opLongLabel, op, locale));
   }
   lines.push("");
 
@@ -430,22 +410,22 @@ export function buildPqcReleaseAiMarkdown(
   if (sm.stratifiedHomepageEstimate) {
     const e = sm.stratifiedHomepageEstimate;
     lines.push(
-      `- **${t.hpLabel} (${t.weightedCi}):** ${pct(e.weighted_not_ready_pct, locale)} ${t.withoutPhrase} (95% CI: ${pct(e.ci95_lower_pct, locale)} – ${pct(e.ci95_upper_pct, locale)}, ±${e.moe95_pct.toFixed(1)} pp) / ${pct(e.weighted_hybrid_pqc_pct, locale)} ${t.withPhrase}.`,
+      `- **${t.hpLabel} (${t.weightedCi}):** ${pct(e.weighted_not_ready_pct, locale)} ${t.withoutPhrase} (95% CI: ${pct(e.ci95_lower_pct, locale)} – ${pct(e.ci95_upper_pct, locale)}, ±${e.moe95_pct.toLocaleString(locale, { minimumFractionDigits: 1 })} pp) / ${pct(e.weighted_hybrid_pqc_pct, locale)} ${t.withPhrase}.`,
     );
   }
   if (sm.operationalClusterEstimate) {
     const e = sm.operationalClusterEstimate;
     lines.push(
-      `- **${t.opLabel} (${t.clusterCi}):** ${pct(e.weighted_not_ready_pct, locale)} ${t.withoutPhrase} (95% CI: ${pct(e.ci95_lower_pct, locale)} – ${pct(e.ci95_upper_pct, locale)}, ±${e.moe95_pct.toFixed(1)} pp) / ${pct(e.weighted_hybrid_pqc_pct, locale)} ${t.withPhrase}.`,
+      `- **${t.opLabel} (${t.clusterCi}):** ${pct(e.weighted_not_ready_pct, locale)} ${t.withoutPhrase} (95% CI: ${pct(e.ci95_lower_pct, locale)} – ${pct(e.ci95_upper_pct, locale)}, ±${e.moe95_pct.toLocaleString(locale, { minimumFractionDigits: 1 })} pp) / ${pct(e.weighted_hybrid_pqc_pct, locale)} ${t.withPhrase}.`,
     );
   }
-  if (sm.orgLevelOperationalNotReadyPct !== null) {
+  if (op?.orgs_with_operational && sm.orgLevelOperationalNotReadyPct != null) {
     lines.push(t.orgExposure(pct(sm.orgLevelOperationalNotReadyPct, locale)));
   }
   if (isSv) {
     lines.push(
       sm.methodologyVersion === "v4"
-        ? "- **Om viktning (disproportionerligt stratifierat slumpurval):** Etablerade organisationer (≥11 anställda och offentlig sektor) översamplas inom varje län (upp till 65 % av urvalet, max 70 % per stratum) för hög precision på domänbundna driftstjänster, varefter Horvitz-Thompson- och klusterkvotsviktningen viktar tillbaka varje stratum med dess exakta urvalssannolikhet (N_h / n_h). Därför kan den viktade skattningen skilja sig från det oviktade urvalet även inom ett enskilt län."
+        ? "- **Om viktning (disproportionerligt stratifierat slumpurval):** Etablerade organisationer (≥11 anställda och offentlig sektor) översamplas inom varje län (upp till 65 % av urvalet, max 70 % per stratum) för hög precision på domänbundna driftstjänster, varefter Horvitz-Thompson- och klusterkvotsviktningen viktar tillbaka varje stratum med dess urvalsvikt (N_h / n_h). Därför kan den viktade skattningen skilja sig från det oviktade urvalet även inom ett enskilt län."
         : "- **Om viktning i enskilda län vs. flerlänssammanslagningar:** Inom ett enskilt län är urvalet proportionellt mellan storleksgrupper (självviktande), vilket gör att den viktade punktskattningen sammanfaller med urvalssiffran medan estimatorn ger korrekta klusterrobusta konfidensintervall. I sammanslagningar över flera län (t.ex. NUTS 2/1 och hela Sverige) justerar viktningen även själva punktskattningen för länens olika urvalsgrader.",
     );
   } else if (isDe) {
@@ -463,6 +443,22 @@ export function buildPqcReleaseAiMarkdown(
   }
   lines.push("");
 
+  if (isSwedishSubnational) {
+    const link =
+      SITE_URL +
+      "/pqc-index/se-sweden/" +
+      release.releaseDate +
+      (isSv ? "" : "/en");
+    lines.push(
+      isSv
+        ? "Se även [riksrapporten för Sverige](" + link + ")."
+        : isDe
+          ? "Siehe auch den [Bericht für Schweden](" + link + ")."
+          : "See the [national report for Sweden](" + link + ").",
+      "",
+    );
+  }
+
   // Service types
   if (op) {
     lines.push(t.serviceTitle);
@@ -474,7 +470,7 @@ export function buildPqcReleaseAiMarkdown(
       lines.push("| :--- | ---: | ---: | ---: | ---: | ---: |");
       for (const cat of region.operationalCategories) {
         const lbl = OP_CATEGORY_LABELS[locale]?.[cat.category] ?? cat.category;
-        lines.push(bucketRow(lbl, cat, locale, false));
+        lines.push(bucketRow(lbl, cat, locale));
       }
       if ((sm.suppressedBreakdowns?.operationalCategories ?? 0) > 0) {
         lines.push("");
@@ -497,16 +493,11 @@ export function buildPqcReleaseAiMarkdown(
     lines.push("| :--- | ---: | ---: | ---: | ---: | ---: |");
     for (const tier of region.tiers) {
       const base = TIER_LABELS[locale]?.[tier.tier] ?? tier.tier;
-      lines.push(bucketRow(`${base} (${t.hpLabel})`, tier, locale, false));
+      lines.push(bucketRow(`${base} (${t.hpLabel})`, tier, locale));
       if (op) {
         if (tier.operational && tier.operational.reachable > 0) {
           lines.push(
-            bucketRow(
-              `${base} (${t.opLabel})`,
-              tier.operational,
-              locale,
-              false,
-            ),
+            bucketRow(`${base} (${t.opLabel})`, tier.operational, locale),
           );
         } else if (tier.operational === null) {
           lines.push(t.suppressedRow(`${base} (${t.opLabel})`));
@@ -530,16 +521,11 @@ export function buildPqcReleaseAiMarkdown(
     lines.push("| :--- | ---: | ---: | ---: | ---: | ---: |");
     for (const sector of region.sectors) {
       const base = sectorDisplay(sector.sector, locale);
-      lines.push(bucketRow(`${base} (${t.hpLabel})`, sector, locale, false));
+      lines.push(bucketRow(`${base} (${t.hpLabel})`, sector, locale));
       if (op) {
         if (sector.operational && sector.operational.reachable > 0) {
           lines.push(
-            bucketRow(
-              `${base} (${t.opLabel})`,
-              sector.operational,
-              locale,
-              false,
-            ),
+            bucketRow(`${base} (${t.opLabel})`, sector.operational, locale),
           );
         } else if (sector.operational === null) {
           lines.push(t.suppressedRow(`${base} (${t.opLabel})`));
@@ -634,7 +620,7 @@ export function buildPqcReleaseAiMarkdown(
   lines.push(t.caveatsTitle);
   if (isSv) {
     lines.push(
-      `- **Hur digitala tjänster hittas (urvalseffekt mot domänbundna tjänster):** Digitala tjänster identifieras passivt via vanliga tjänstesubdomäner under organisationens egen domän (\`vpn.*\`, \`mail.*\`, \`portal.*\`, \`login.*\`, \`api.*\` m.fl.). Organisationer som enbart använder molntjänster på tredjepartsdomäner (t.ex. Microsoft 365 eller Google Workspace utan egna subdomäner) fångas inte upp i denna kategori. Det är huvudskälet till att digitala tjänster hittas hos en delmängd av organisationerna (${op ? `${intFmt(op.orgs_with_operational, locale)} av ${intFmt(hp.reachable, locale)} med nåbar hemsida` : "en delmängd"}) — lagret mäter specifikt **domänbundna tjänster (egen drift och webbhotell på egen domän)**.`,
+      `- **Hur digitala tjänster hittas (urvalseffekt mot domänbundna tjänster):** Digitala tjänster identifieras passivt via vanliga tjänstesubdomäner under organisationens egen domän (\`vpn.*\`, \`mail.*\`, \`portal.*\`, \`login.*\`, \`api.*\` m.fl.). Organisationer som enbart använder molntjänster på tredjepartsdomäner (t.ex. Microsoft 365 eller Google Workspace utan egna subdomäner) fångas inte upp i denna kategori. Det är huvudskälet till att digitala tjänster hittas hos en delmängd av organisationerna (${op ? `${intFmt(op.orgs_with_operational, locale)} av ${intFmt(sm.sampledN, locale)} i urvalet` : "en delmängd"}) — lagret mäter specifikt **domänbundna tjänster (egen drift och webbhotell på egen domän)**.`,
     );
     if (topCategory && topCategoryShare !== null) {
       const topLbl =
@@ -663,7 +649,7 @@ export function buildPqcReleaseAiMarkdown(
     );
   } else if (isDe) {
     lines.push(
-      `- **Erkennung von Onlinediensten (Auswahlrichtung auf eigene Subdomains):** Onlinedienste werden passiv über gängige Subdomains unter der eigenen Domain der Organisation ermittelt (\`vpn.*\`, \`mail.*\`, \`portal.*\`, \`login.*\`, \`api.*\`). Organisationen, die ausschließlich SaaS-Dienste auf Drittanbieter-Domains nutzen (z. B. Microsoft 365 oder Google Workspace), erscheinen nicht in dieser Schicht (${op ? `${intFmt(op.orgs_with_operational, locale)} von ${intFmt(hp.reachable, locale)} mit erreichbarer Startseite` : "eine Teilmenge"}).`,
+      `- **Erkennung von Onlinediensten (Auswahlrichtung auf eigene Subdomains):** Onlinedienste werden passiv über gängige Subdomains unter der eigenen Domain der Organisation ermittelt (\`vpn.*\`, \`mail.*\`, \`portal.*\`, \`login.*\`, \`api.*\`). Organisationen, die ausschließlich SaaS-Dienste auf Drittanbieter-Domains nutzen (z. B. Microsoft 365 oder Google Workspace), erscheinen nicht in dieser Schicht (${op ? `${intFmt(op.orgs_with_operational, locale)} von ${intFmt(sm.sampledN, locale)} in der Stichprobe` : "eine Teilmenge"}).`,
     );
     if (topCategory && topCategoryShare !== null) {
       const topLbl =
@@ -689,7 +675,7 @@ export function buildPqcReleaseAiMarkdown(
     );
   } else {
     lines.push(
-      `- **How online services are discovered (selection toward domain-bound subdomains):** Online services are discovered passively via common service subdomains under each organization's own domain (\`vpn.*\`, \`mail.*\`, \`portal.*\`, \`login.*\`, \`api.*\`, etc.). Organizations relying purely on third-party SaaS domains (e.g., Microsoft 365 or Google Workspace without custom subdomains) are not captured in this layer. That explains why operational endpoints are observed for a subset of organizations (${op ? `${intFmt(op.orgs_with_operational, locale)} of ${intFmt(hp.reachable, locale)} with reachable homepages` : "a subset"}) — the layer specifically measures **domain-bound services (self-hosted and managed-host subdomains under the organization's own domain)**.`,
+      `- **How online services are discovered (selection toward domain-bound subdomains):** Online services are discovered passively via common service subdomains under each organization's own domain (\`vpn.*\`, \`mail.*\`, \`portal.*\`, \`login.*\`, \`api.*\`, etc.). Organizations relying purely on third-party SaaS domains (e.g., Microsoft 365 or Google Workspace without custom subdomains) are not captured in this layer. That explains why operational endpoints are observed for a subset of organizations (${op ? `${intFmt(op.orgs_with_operational, locale)} of ${intFmt(sm.sampledN, locale)} sampled` : "a subset"}) — the layer specifically measures **domain-bound services (self-hosted and managed-host subdomains under the organization's own domain)**.`,
     );
     if (topCategory && topCategoryShare !== null) {
       const topLbl =

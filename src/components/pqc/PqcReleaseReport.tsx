@@ -5,8 +5,6 @@ import {
   comparisonText,
   reportCopy,
   observedWithHybrid,
-  observedWithoutPct,
-  sampleBar,
 } from "./report-copy";
 import { ArrowLeft, ChevronDown, Quote, Download } from "lucide-react";
 import { reportChart, reportRows } from "./report-chart";
@@ -32,6 +30,7 @@ import { type PqcBucket } from "@/content/pqc-index";
 import {
   computeConfidence95,
   computeProjectedTargetMoe95,
+  observedShares,
   formatDecimalPct,
   LOCALE_NAMES,
   REGIONAL_UI_COPY,
@@ -114,7 +113,7 @@ function EditorialBreakdownTable({
                   <InlineStackedBar
                     label={row.label}
                     locale={locale}
-                    {...sampleBar(row.bucket)}
+                    {...observedShares(row.bucket)}
                   />
                 </td>
                 <td
@@ -134,7 +133,10 @@ function EditorialBreakdownTable({
                   data-label={copy.colNotReady}
                   className="whitespace-nowrap px-2 py-3 text-right font-mono text-xs font-semibold tabular-nums text-foreground"
                 >
-                  {formatDecimalPct(observedWithoutPct(row.bucket), locale)}
+                  {formatDecimalPct(
+                    observedShares(row.bucket).withoutPct,
+                    locale,
+                  )}
                   {typeof row.moePct === "number" && row.moePct > 0 && (
                     <span className="ml-1 block font-normal text-[10px] text-muted-foreground">
                       95% CI ±{row.moePct.toFixed(1)} pp
@@ -191,31 +193,38 @@ function RateBar({
   locale: PqcLocale;
 }) {
   const withPct = bucket.hybrid_pqc_pct;
-  const withoutPct = bucket.not_pqc_ready_pct;
-  const withoutLabel =
-    locale === "sv"
-      ? `${formatDecimalPct(withoutPct, locale)} utan skydd`
-      : locale === "de"
-        ? `${formatDecimalPct(withoutPct, locale)} ohne Schutz`
-        : `${formatDecimalPct(withoutPct, locale)} without protection`;
+  const ui = reportCopy[locale];
+  const sample = observedShares(bucket);
+  const without = (pct: number) =>
+    formatDecimalPct(pct, locale) + " " + ui.withoutProtection;
   return (
     <div>
-      <div className="mb-2 flex items-baseline justify-between gap-3 tabular-nums">
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+      <div className="mb-2 flex flex-wrap items-end justify-between gap-2 tabular-nums">
+        <div className="flex flex-col gap-0.5">
           <span className="font-medium sm:text-lg">{label}</span>
           <span className="text-sm text-muted-foreground">
-            {observedWithHybrid(bucket, locale)}{" "}
-            {reportCopy[locale].inSample} · {withoutLabel}
+            {observedWithHybrid(bucket, locale)} {ui.inSample} (
+            {formatDecimalPct(sample.hybridPct, locale)}) ·{" "}
+            {without(sample.withoutPct)}
           </span>
         </div>
-        <strong className="whitespace-nowrap font-display text-2xl font-semibold sm:text-3xl">
+        <div className="flex flex-col sm:items-end">
           {weighted && (
-            <span className="block text-right font-sans text-xs font-normal text-muted-foreground">
-              {reportCopy[locale].estimate}
+            <span className="block sm:text-right font-sans text-xs font-normal text-muted-foreground">
+              {ui.estimate}
             </span>
           )}
-          {formatDecimalPct(withPct, locale)}
-        </strong>
+          <div className="flex items-baseline gap-2">
+            <strong className="font-display text-2xl font-semibold sm:text-3xl">
+              {formatDecimalPct(withPct, locale)}
+            </strong>
+            {weighted && (
+              <span className="text-sm text-muted-foreground">
+                · {without(bucket.not_pqc_ready_pct)}
+              </span>
+            )}
+          </div>
+        </div>
       </div>
       <InlineStackedBar
         label={label}
@@ -401,7 +410,7 @@ export function PqcReleaseReport({
                     hp.hybrid_pqc_pct,
                     locale,
                   )}{" "}
-                {finding.weighted && ui.weighting}
+                {finding.weighted && ui.weighting} {op && ui.gapCaution}
               </p>
             )}
           </figure>
@@ -456,11 +465,7 @@ export function PqcReleaseReport({
                     {copy.downloadSvg}
                   </a>
                 )}
-                <a
-                  href={release.csvPath}
-                  download
-                  className="hover:underline"
-                >
+                <a href={release.csvPath} download className="hover:underline">
                   CSV
                 </a>
               </div>
@@ -550,10 +555,11 @@ export function PqcReleaseReport({
           <ReportDetails id="confidence-heading" title={ui.precision}>
             {hpCi ? (
               <div className="space-y-3">
+                <p>{ui.intervalScope}</p>
                 <p>
                   {ui.observed} ·{" "}
-                  {formatDecimalPct(observedWithoutPct(hp), locale)} · 95%
-                  Wilson [{formatDecimalPct(hpCi.lowerPct, locale)} –{" "}
+                  {formatDecimalPct(observedShares(hp).withoutPct, locale)} ·
+                  95% Wilson [{formatDecimalPct(hpCi.lowerPct, locale)} –{" "}
                   {formatDecimalPct(hpCi.upperPct, locale)}]
                 </p>
                 {weighted && (
@@ -567,7 +573,7 @@ export function PqcReleaseReport({
                 {sm.operationalClusterEstimate ? (
                   <p>
                     {locale === "sv"
-                      ? "Klusterrobust skattning för onlinetjänster"
+                      ? "Klusterrobust skattning för digitala tjänster"
                       : locale === "de"
                         ? "Clusterrobuste Schätzung für Onlinedienste"
                         : "Cluster-robust operational estimate"}{" "}

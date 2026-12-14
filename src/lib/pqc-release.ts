@@ -3,6 +3,7 @@ import type { PqcBucket, PqcRegionRecord } from "@/content/pqc-index";
 import { SITE_URL } from "@/content/site";
 import {
   computeConfidence95,
+  observedShares,
   formatDecimalPct,
   type ConfidenceStats,
   type PqcLocale,
@@ -267,6 +268,18 @@ export function getPqcReleaseFinding(
   const hp = count.format(region.summary.reachable);
   const op = count.format(sampleSize);
   const observed = count.format(notReadyCount);
+  const samplePct = formatDecimalPct(observedShares(bucket).withoutPct, locale);
+  const confidence = exploratoryConfidence(release, bucket, operational);
+  const interval =
+    weighted && confidence
+      ? " (" +
+        (locale === "en" ? "95% CI" : "95 % KI") +
+        " " +
+        formatDecimalPct(confidence.lowerPct, locale) +
+        "–" +
+        formatDecimalPct(confidence.upperPct, locale) +
+        ")"
+      : "";
   const { headline, description, distinction, pressText } = {
     sv: {
       headline: `Postkvantskydd i ${displayName}`,
@@ -276,7 +289,7 @@ export function getPqcReleaseFinding(
       pressText:
         `Den ${when} testade Talva Research anslutningar i ${displayName}. ${observed} av ${op} ${operational ? "digitala tjänster" : "hemsidor"} i urvalet använde inte postkvantskydd med ML-KEM.` +
         (weighted
-          ? ` Den viktade uppskattningen för regionen är ${exactPct}.`
+          ? ` Det motsvarar ${samplePct} i urvalet. Den viktade uppskattningen för regionen är ${exactPct}${interval}.`
           : exploratory
             ? " Resultatet gäller bara urvalet."
             : ""),
@@ -289,7 +302,7 @@ export function getPqcReleaseFinding(
       pressText:
         `Talva Research hat am ${when} Verbindungen in ${displayName} geprüft. In der Stichprobe kam bei ${observed} von ${op} ${operational ? "Onlinediensten" : "Startseiten"} kein hybrider Schlüsselaustausch mit ML-KEM zum Einsatz.` +
         (weighted
-          ? ` Der gewichtete Schätzwert für die Region liegt bei ${exactPct}.`
+          ? ` Das entspricht ${samplePct} der Stichprobe. Der gewichtete Schätzwert für die Region liegt bei ${exactPct}${interval}.`
           : exploratory
             ? " Das Ergebnis gilt nur für die Stichprobe."
             : ""),
@@ -302,14 +315,13 @@ export function getPqcReleaseFinding(
       pressText:
         `Talva Research tested connections in ${displayName} on ${when}. In the sample, ${observed} of ${op} ${operational ? "online services" : "homepages"} did not use hybrid ML-KEM for post-quantum protection.` +
         (weighted
-          ? ` The weighted estimate for the region is ${exactPct}.`
+          ? ` That is ${samplePct} of the sample. The weighted estimate for the region is ${exactPct}${interval}.`
           : exploratory
             ? " These results apply only to the sample."
             : ""),
     },
   }[locale];
 
-  const confidence = exploratoryConfidence(release, bucket, operational);
   const chartCaption = pressText;
   const title =
     locale === "sv"
@@ -353,28 +365,8 @@ interface CsvRow {
   layer: string;
   segment: string;
   bucket: PqcBucket;
+  weighted: boolean;
   confidence?: ConfidenceStats | null;
-}
-
-// Keep the original English preamble byte-for-byte for archived CSVs.
-// Its historical rounding rule is not used for report copy or metadata.
-function csvPreamble(release: PqcReleaseRecord, finding: PqcReleaseFinding) {
-  const { sampleSize, notReadyCount, notReadyPct, exploratory, layer } =
-    finding;
-  const operational = layer === "operational";
-  const displayName = release.region.displayNameEn;
-  const exactPct = formatDecimalPct(notReadyPct, "en");
-  const when = formatReleaseDate(release.releaseDate, "en");
-  const rawObservedPct =
-    sampleSize > 0 ? (100 * notReadyCount) / sampleSize : 0;
-  const isWeightedRollup =
-    !exploratory &&
-    sampleSize > 0 &&
-    Math.abs(notReadyPct - rawObservedPct) >= 0.3;
-
-  return isWeightedRollup
-    ? `In a Talva Research stratified probability study measured on ${when}, an estimated ${exactPct} of ${operational ? "operational endpoints" : "public homepages"} in ${displayName} (weighted across regional strata; ${notReadyCount} of ${sampleSize} observed) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`
-    : `In a Talva Research ${exploratory ? "exploratory snapshot" : "stratified probability study"} measured on ${when}, ${notReadyCount} of ${sampleSize} ${operational ? "operational endpoints" : "public homepages"} (${exactPct}) did not negotiate TLS 1.3 with hybrid ML-KEM key exchange, the post-quantum protection against future quantum-computer attacks.`;
 }
 
 /** Builds the public aggregate CSV exclusively from the dated release snapshot. */
@@ -386,6 +378,7 @@ export function buildPqcReleaseCsv(release: PqcReleaseRecord): string {
       layer: "public_homepages",
       segment: "All sampled organizations' reachable homepages",
       bucket: region.summary,
+      weighted: isWeightedResult(region, false),
       confidence: exploratoryConfidence(release, region.summary, false),
     },
   ];
@@ -394,6 +387,7 @@ export function buildPqcReleaseCsv(release: PqcReleaseRecord): string {
       layer: "operational_endpoints",
       segment: "All sampled reachable operational endpoints",
       bucket: region.operationalSummary,
+      weighted: isWeightedResult(region, true),
       confidence: exploratoryConfidence(
         release,
         region.operationalSummary,
@@ -401,17 +395,23 @@ export function buildPqcReleaseCsv(release: PqcReleaseRecord): string {
       ),
     });
   }
+  // The v4 export estimates each size tier by stratum. Sector and
+  // service-type percentages are direct observations, even in v4.
+  const weightedTiers =
+    region.samplingMetadata.methodologyVersion === "v4" && !finding.exploratory;
   for (const tier of region.tiers) {
     rows.push({
       layer: "public_homepages",
       segment: `Size: ${tier.tier}`,
       bucket: tier,
+      weighted: weightedTiers,
     });
     if (tier.operational)
       rows.push({
         layer: "operational_endpoints",
         segment: `Size: ${tier.tier}`,
         bucket: tier.operational,
+        weighted: weightedTiers,
       });
   }
   for (const category of region.operationalCategories)
@@ -419,18 +419,21 @@ export function buildPqcReleaseCsv(release: PqcReleaseRecord): string {
       layer: "operational_endpoints",
       segment: `System: ${category.category}`,
       bucket: category,
+      weighted: false,
     });
   for (const sector of region.sectors) {
     rows.push({
       layer: "public_homepages",
       segment: `Sector: ${sector.sector}`,
       bucket: sector,
+      weighted: false,
     });
     if (sector.operational)
       rows.push({
         layer: "operational_endpoints",
         segment: `Sector: ${sector.sector}`,
         bucket: sector.operational,
+        weighted: false,
       });
   }
 
@@ -455,30 +458,43 @@ export function buildPqcReleaseCsv(release: PqcReleaseRecord): string {
     "ci95_upper_pct",
     "source",
     "permanent_url",
+    "percentage_basis",
+    "observed_hybrid_pqc_pct",
+    "observed_classical_tls13_pct",
+    "observed_legacy_tls_pct",
+    "observed_not_hybrid_pqc_pct",
   ];
-  const dataRows = rows.map((row) => [
-    release.releaseId,
-    region.displayNameEn,
-    release.releaseDate,
-    region.samplingMetadata.samplingMethod,
-    row.layer,
-    row.segment,
-    row.bucket.sampled,
-    row.bucket.reachable,
-    row.bucket.hybrid_pqc,
-    row.bucket.hybrid_pqc_pct,
-    row.bucket.classical_tls13,
-    row.bucket.classical_tls13_pct,
-    row.bucket.legacy_tls,
-    row.bucket.legacy_tls_pct,
-    row.bucket.reachable - row.bucket.hybrid_pqc,
-    row.bucket.not_pqc_ready_pct,
-    row.confidence?.lowerPct ?? "",
-    row.confidence?.upperPct ?? "",
-    "Talva Research",
-    pqcReleaseUrl(release, "en"),
-  ]);
-  return `# Source: Talva Research. ${csvPreamble(release, finding)}\n${[
+  const dataRows = rows.map((row) => {
+    const sample = row.bucket.reachable ? observedShares(row.bucket) : null;
+    return [
+      release.releaseId,
+      region.displayNameEn,
+      release.releaseDate,
+      region.samplingMetadata.samplingMethod,
+      row.layer,
+      row.segment,
+      row.bucket.sampled,
+      row.bucket.reachable,
+      row.bucket.hybrid_pqc,
+      row.bucket.hybrid_pqc_pct,
+      row.bucket.classical_tls13,
+      row.bucket.classical_tls13_pct,
+      row.bucket.legacy_tls,
+      row.bucket.legacy_tls_pct,
+      row.bucket.reachable - row.bucket.hybrid_pqc,
+      row.bucket.not_pqc_ready_pct,
+      row.confidence?.lowerPct ?? "",
+      row.confidence?.upperPct ?? "",
+      "Talva Research",
+      pqcReleaseUrl(release, "en"),
+      row.weighted ? "weighted" : "observed",
+      sample?.hybridPct ?? "",
+      sample?.classicalPct ?? "",
+      sample?.legacyPct ?? "",
+      sample?.withoutPct ?? "",
+    ];
+  });
+  return `# Source: Talva Research. ${finding.pressText} percentage_basis applies to the original rates. observed_* uses reachable counts. CI bounds refer to not_hybrid_pqc_pct.\n${[
     header,
     ...dataRows,
   ]

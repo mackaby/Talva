@@ -172,7 +172,7 @@ export function buildPqcReleaseAiMarkdown(
         hpLabel: "Hemsidor",
         opLabel: "Digitala tjänster",
         hpLongLabel: "Hemsidor (publik huvudsida)",
-        opLongLabel: "Digitala tjänster (egenhostade subdomäner)",
+        opLongLabel: "Digitala tjänster (domänbundna subdomäner)",
         ciTitle: "## Statistisk osäkerhet (95 % konfidensintervall)",
         serviceTitle: "## Uppdelning per tjänstetyp (oviktat urval)",
         tierTitle: "## Uppdelning per organisationstyp (oviktat urval)",
@@ -186,7 +186,7 @@ export function buildPqcReleaseAiMarkdown(
           ? `*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter). För säkrare delgruppsanalys (t.ex. VPN n = 660, portaler n = 1 048, API:er n = 578, inloggning n = 333), se riksrapporten för Sverige (\`se-sweden\`, n = 9 882): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}.*`
           : "*Obs: Delgrupperna nedan är oviktade urvalssiffror utan regionala konfidensintervall. I små delgrupper (särskilt n = 15–35, där flera tjänster kan tillhöra samma organisation) är den statistiska osäkerheten stor (lätt ±15–20 procentenheter).*",
         scopeLead: op
-          ? `**Avgränsning:** Siffran för digitala tjänster avser specifikt **egenhostade tjänster på organisationens egen domän** (upptäckta hos ${intFmt(op.orgs_with_operational, locale)} av ${intFmt(hp.reachable, locale)} organisationer med nåbar hemsida), inte externa molntjänster på tredjepartsdomäner (som Microsoft 365 eller Google Workspace).`
+          ? `**Avgränsning:** Siffran för digitala tjänster avser specifikt **domänbundna tjänster på organisationens egen domän (egen drift och webbhotell)** — upptäckta hos ${intFmt(op.orgs_with_operational, locale)} av ${intFmt(hp.reachable, locale)} organisationer med nåbar hemsida — inte externa molntjänster på tredjepartsdomäner (som Microsoft 365 eller Google Workspace).`
           : "",
         suppressedNote: `Delgrupper med färre än ${minCell} nåbara enheter redovisas inte separat av anonymitetsskäl (inklusive rader för digitala tjänster inom enskilda branscher/storlekar som understiger ${minCell}).`,
         suppressedRow: (label: string) =>
@@ -211,7 +211,7 @@ export function buildPqcReleaseAiMarkdown(
         ofReachableHp: (r: string, s: string, u: string) =>
           `av ${r} nåbara hemsidor (${s} i urvalet, ${u} ej nåbara)`,
         ofReachableOp: (r: string, o: string) =>
-          `av ${r} nåbara egenhostade digitala tjänster hos ${o} organisationer i urvalet`,
+          `av ${r} nåbara domänbundna digitala tjänster hos ${o} organisationer i urvalet`,
         weightedCi: "viktad skattning",
         clusterCi: "klusterrobust viktad skattning",
         orgExposure: (p: string) =>
@@ -219,7 +219,7 @@ export function buildPqcReleaseAiMarkdown(
         frameSources: "Urvalsramens källor",
         frameVsSample: (s: string, f: string, d: string) =>
           sm.methodologyVersion === "v4"
-            ? `- **Urvalsram (N) och urval (n):** ${s} stratifierat slumpvis utvalda av ${f} huvudkontorsverifierade organisationer i **Overture Maps Places (2026-11-18.0)** och BigPicture (${d} lösta domäner). Urvalsramen omfattar lokala B2B-företag, vård, skola/utbildning och offentlig sektor (utan rikskedjor, konsumenthandel, restauranger, klubbar/BRF:er), med SCB-inspirerad stratifiering där etablerade organisationer (≥11 anställda och offentlig sektor) översamplas upp till 65 % av länets urval (max 70 % per stratum) och därefter viktas tillbaka med exakta Horvitz-Thompson-vikter.`
+            ? `- **Urvalsram (N) och urval (n):** ${s} utvalda via disproportionerligt stratifierat slumpurval ur ${f} huvudkontorsverifierade organisationer i **Overture Maps Places (2026-11-18.0)** och BigPicture (${d} lösta domäner). Urvalsramen omfattar lokala B2B-företag, vård, skola/utbildning och offentlig sektor (utan rikskedjor, konsumenthandel, restauranger, klubbar/BRF:er), där etablerade organisationer (≥11 anställda och offentlig sektor) översamplas upp till 65 % av länets urval (max 70 % per stratum) och viktas tillbaka med exakta Horvitz-Thompson-vikter.`
             : `- **Urvalsram (N) och urval (n):** ${s} slumpvis utvalda av ${f} huvudkontorsverifierade organisationer med minst 11 anställda (${d} lösta domäner). Enmans- och mikroföretag (0–10 anställda) samt tvetydiga flerfilialkedjor ingår inte i urvalsramen.`,
         anonymityLine: (maxF: number, minC: number, sup: number) =>
           `- **Strikt partiellt urval & anonymitet:** Varje län och stratum begränsas till högst ${maxF} % av verifierade organisationer och högst 500 per län (minst ${100 - maxF} % exkluderas alltid). Delgrupper med färre än ${minC} nåbara enheter maskeras (${sup} ${sup === 1 ? "maskerad delgrupp/tjänsterad" : "maskerade delgrupper/tjänsterader"} i denna rapport). Enskilda företagsnamn och domäner publiceras aldrig.`,
@@ -236,7 +236,7 @@ export function buildPqcReleaseAiMarkdown(
           hpLabel: "Startseiten",
           opLabel: "Onlinedienste",
           hpLongLabel: "Öffentliche Startseiten",
-          opLongLabel: "Onlinedienste (selbst gehostete Subdomains)",
+          opLongLabel: "Onlinedienste (domain-gebundene Subdomains)",
           ciTitle: "## Statistische Unsicherheit (95-%-Konfidenzintervall)",
           serviceTitle:
             "## Aufschlüsselung nach Dienstart (ungewichtete Stichprobe)",
@@ -253,7 +253,7 @@ export function buildPqcReleaseAiMarkdown(
             ? `*Hinweis: Die folgenden Untergruppen sind ungewichtete Stichprobenzahlen ohne regionale Konfidenzintervalle. Kleine Gruppen (n = 15–35, insbesondere bei mehreren Diensten pro Organisation) weisen große Fehlerspannen (±15–20 Prozentpunkte) auf. Für größere Untergruppenstichproben siehe den nationalen Schweden-Bericht (\`se-sweden\`, n = 9.882): https://talva.dev/pqc-index/se-sweden/${release.releaseDate}/en.*`
             : "*Hinweis: Die folgenden Untergruppen sind ungewichtete Stichprobenzahlen ohne regionale Konfidenzintervalle. Kleine Gruppen (n = 15–35, insbesondere bei mehreren Diensten pro Organisation) weisen große Fehlerspannen (±15–20 Prozentpunkte) auf.*",
           scopeLead: op
-            ? `**Abgrenzung:** Die Kennzahl für Onlinedienste bezieht sich ausdrücklich auf **selbst gehostete Dienste unter der eigenen Domain** (gefunden bei ${intFmt(op.orgs_with_operational, locale)} von ${intFmt(hp.reachable, locale)} Organisationen mit erreichbarer Startseite), nicht auf reine Drittanbieter-SaaS-Domains (wie Microsoft 365 oder Google Workspace).`
+            ? `**Abgrenzung:** Die Kennzahl für Onlinedienste bezieht sich ausdrücklich auf **domain-gebundene Dienste unter der eigenen Domain (Eigenbetrieb und Webhosting)** (gefunden bei ${intFmt(op.orgs_with_operational, locale)} von ${intFmt(hp.reachable, locale)} Organisationen mit erreichbarer Startseite), nicht auf reine Drittanbieter-SaaS-Domains (wie Microsoft 365 oder Google Workspace).`
             : "",
           suppressedNote: `Untergruppen mit weniger als ${minCell} erreichbaren Endpunkten werden aus Anonymitätsgründen nicht separat ausgewiesen (einschließlich einzelner Dienstzeilen in Branchen-/Größentabellen unter ${minCell}).`,
           suppressedRow: (label: string) =>
@@ -278,7 +278,7 @@ export function buildPqcReleaseAiMarkdown(
           ofReachableHp: (r: string, s: string, u: string) =>
             `von ${r} erreichbaren Startseiten (${s} in der Stichprobe, ${u} nicht erreichbar)`,
           ofReachableOp: (r: string, o: string) =>
-            `von ${r} erreichbaren selbst gehosteten Onlinediensten bei ${o} Organisationen in der Stichprobe`,
+            `von ${r} erreichbaren domain-gebundenen Onlinediensten bei ${o} Organisationen in der Stichprobe`,
           weightedCi: "gewichtete Schätzung",
           clusterCi: "clusterrobuste gewichtete Schätzung",
           orgExposure: (p: string) =>
@@ -404,11 +404,11 @@ export function buildPqcReleaseAiMarkdown(
       Math.round((op.not_pqc_ready_pct - hp.not_pqc_ready_pct) * 10) / 10;
     if (isSv) {
       lines.push(
-        `- **Skillnad (digitala tjänster minus hemsidor):** ${gap >= 0 ? "+" : ""}${pct(gap, locale).replace(" %", "")} procentenheter högre andel utan hybrid ML-KEM på egenhostade digitala tjänster jämfört med hemsidor.`,
+        `- **Skillnad (digitala tjänster minus hemsidor):** ${gap >= 0 ? "+" : ""}${pct(gap, locale).replace(" %", "")} procentenheter högre andel utan hybrid ML-KEM på domänbundna digitala tjänster jämfört med hemsidor.`,
       );
     } else if (isDe) {
       lines.push(
-        `- **Abstand (Onlinedienste minus Startseiten):** ${gap >= 0 ? "+" : ""}${pct(gap, locale).replace(" %", "")} Prozentpunkte höherer Anteil ohne hybrides ML-KEM bei selbst gehosteten Onlinediensten im Vergleich zu Startseiten.`,
+        `- **Abstand (Onlinedienste minus Startseiten):** ${gap >= 0 ? "+" : ""}${pct(gap, locale).replace(" %", "")} Prozentpunkte höherer Anteil ohne hybrides ML-KEM bei domain-gebundenen Onlinediensten im Vergleich zu Startseiten.`,
       );
     } else {
       lines.push(
@@ -445,7 +445,7 @@ export function buildPqcReleaseAiMarkdown(
   if (isSv) {
     lines.push(
       sm.methodologyVersion === "v4"
-        ? "- **Om viktning (SCB-stratifierat urval):** Etablerade organisationer (≥11 anställda och offentlig sektor) översamplas inom varje län (upp till 65 % av urvalet, max 70 % per stratum) för hög precision på egenhostade driftstjänster, varefter Horvitz-Thompson- och klusterkvotsviktningen viktar tillbaka varje stratum med dess exakta urvalssannolikhet (N_h / n_h). Därför kan den viktade skattningen skilja sig från det oviktade urvalet även inom ett enskilt län."
+        ? "- **Om viktning (disproportionerligt stratifierat slumpurval):** Etablerade organisationer (≥11 anställda och offentlig sektor) översamplas inom varje län (upp till 65 % av urvalet, max 70 % per stratum) för hög precision på domänbundna driftstjänster, varefter Horvitz-Thompson- och klusterkvotsviktningen viktar tillbaka varje stratum med dess exakta urvalssannolikhet (N_h / n_h). Därför kan den viktade skattningen skilja sig från det oviktade urvalet även inom ett enskilt län."
         : "- **Om viktning i enskilda län vs. flerlänssammanslagningar:** Inom ett enskilt län är urvalet proportionellt mellan storleksgrupper (självviktande), vilket gör att den viktade punktskattningen sammanfaller med urvalssiffran medan estimatorn ger korrekta klusterrobusta konfidensintervall. I sammanslagningar över flera län (t.ex. NUTS 2/1 och hela Sverige) justerar viktningen även själva punktskattningen för länens olika urvalsgrader.",
     );
   } else if (isDe) {
@@ -634,7 +634,7 @@ export function buildPqcReleaseAiMarkdown(
   lines.push(t.caveatsTitle);
   if (isSv) {
     lines.push(
-      `- **Hur digitala tjänster hittas (urvalseffekt mot egenhostad drift):** Digitala tjänster identifieras passivt via vanliga tjänstesubdomäner under organisationens egen domän (\`vpn.*\`, \`mail.*\`, \`portal.*\`, \`login.*\`, \`api.*\` m.fl.). Organisationer som enbart använder molntjänster på tredjepartsdomäner (t.ex. Microsoft 365 eller Google Workspace utan egna subdomäner) fångas inte upp i denna kategori. Det är huvudskälet till att digitala tjänster hittas hos en delmängd av organisationerna (${op ? `${intFmt(op.orgs_with_operational, locale)} av ${intFmt(hp.reachable, locale)} med nåbar hemsida` : "en delmängd"}) — lagret mäter specifikt **egenhostade eller domänbundna tjänster**.`,
+      `- **Hur digitala tjänster hittas (urvalseffekt mot domänbundna tjänster):** Digitala tjänster identifieras passivt via vanliga tjänstesubdomäner under organisationens egen domän (\`vpn.*\`, \`mail.*\`, \`portal.*\`, \`login.*\`, \`api.*\` m.fl.). Organisationer som enbart använder molntjänster på tredjepartsdomäner (t.ex. Microsoft 365 eller Google Workspace utan egna subdomäner) fångas inte upp i denna kategori. Det är huvudskälet till att digitala tjänster hittas hos en delmängd av organisationerna (${op ? `${intFmt(op.orgs_with_operational, locale)} av ${intFmt(hp.reachable, locale)} med nåbar hemsida` : "en delmängd"}) — lagret mäter specifikt **domänbundna tjänster (egen drift och webbhotell på egen domän)**.`,
     );
     if (topCategory && topCategoryShare !== null) {
       const topLbl =
@@ -644,7 +644,7 @@ export function buildPqcReleaseAiMarkdown(
           ? ` Jämförelse: *Webbmejl & Exchange* har ${pct(webmailCat.hybrid_pqc_pct, locale)} med hybrid ML-KEM (${pct(webmailCat.legacy_tls_pct, locale)} äldre TLS ≤ 1.2), medan övriga ${intFmt(nonMailSummary.n, locale)} tjänster **exklusive webbmejl** (inloggning, portaler, API:er, VPN) har ${pct(nonMailSummary.hybridPct, locale)} med hybrid ML-KEM (${pct(nonMailSummary.legacyPct, locale)} äldre TLS ≤ 1.2).`
           : "";
       lines.push(
-        `- **Tjänstefördelning i totalen:** Totalsiffran för digitala tjänster väger samman alla upptäckta egenhostade slutpunkter. I denna region utgör *${topLbl}* den största enskilda andelen (${pct(topCategoryShare, locale)}, ${intFmt(topCategory.reachable, locale)} av ${intFmt(op!.reachable, locale)}).${exMailNote} Se respektive tjänstetyp separat i tabellen ovan.`,
+        `- **Tjänstefördelning i totalen:** Totalsiffran för digitala tjänster väger samman alla upptäckta domänbundna slutpunkter (egen drift och webbhotell på egen domän). I denna region utgör *${topLbl}* den största enskilda andelen (${pct(topCategoryShare, locale)}, ${intFmt(topCategory.reachable, locale)} av ${intFmt(op!.reachable, locale)}).${exMailNote} Se respektive tjänstetyp separat i tabellen ovan.`,
       );
     }
     lines.push(
@@ -689,7 +689,7 @@ export function buildPqcReleaseAiMarkdown(
     );
   } else {
     lines.push(
-      `- **How online services are discovered (selection toward self-hosted subdomains):** Online services are discovered passively via common service subdomains under each organization's own domain (\`vpn.*\`, \`mail.*\`, \`portal.*\`, \`login.*\`, \`api.*\`, etc.). Organizations relying purely on third-party SaaS domains (e.g., Microsoft 365 or Google Workspace without custom subdomains) are not captured in this layer. That explains why operational endpoints are observed for a subset of organizations (${op ? `${intFmt(op.orgs_with_operational, locale)} of ${intFmt(hp.reachable, locale)} with reachable homepages` : "a subset"}) — the layer specifically measures **organization-hosted subdomains**.`,
+      `- **How online services are discovered (selection toward domain-bound subdomains):** Online services are discovered passively via common service subdomains under each organization's own domain (\`vpn.*\`, \`mail.*\`, \`portal.*\`, \`login.*\`, \`api.*\`, etc.). Organizations relying purely on third-party SaaS domains (e.g., Microsoft 365 or Google Workspace without custom subdomains) are not captured in this layer. That explains why operational endpoints are observed for a subset of organizations (${op ? `${intFmt(op.orgs_with_operational, locale)} of ${intFmt(hp.reachable, locale)} with reachable homepages` : "a subset"}) — the layer specifically measures **domain-bound services (self-hosted and managed-host subdomains under the organization's own domain)**.`,
     );
     if (topCategory && topCategoryShare !== null) {
       const topLbl =

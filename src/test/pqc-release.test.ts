@@ -524,13 +524,14 @@ describe("aggregate CSV confidence alignment and AI Markdown dossiers", () => {
     expect(sthlmBrief).not.toContain("0 maskerade delgrupper");
     expect(sthlmBrief).toContain("2 maskerade delgrupper/tjänsterader");
     expect(sthlmBrief).toContain("< 15 (maskerad)");
-    expect(sthlmBrief).toContain("SCB-stratifierat urval");
+    expect(sthlmBrief).toContain("disproportionerligt stratifierat slumpurval");
+    expect(sthlmBrief).not.toContain("SCB");
     expect(sthlmBrief).toContain("Overture Maps Places (2026-11-18.0)");
     expect(sthlmBrief).toContain("54");
     expect(sthlmBrief).toContain("±15–20 procentenheter");
     expect(sthlmBrief).toContain("Teknik, industri & övriga branscher");
     expect(sthlmBrief).toContain(
-      "egenhostade tjänster på organisationens egen domän",
+      "domänbundna tjänster på organisationens egen domän (egen drift och webbhotell)",
     );
     expect(sthlmBrief).toContain("exklusive webbmejl");
     expect(sthlmBrief).toContain("53,6 %");

@@ -15,6 +15,10 @@ const CONSENT_COUNTRIES =
   "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA".split(
     ",",
   );
+// Temporary measurement test the owner asked for: until this moment nobody is asked first, so
+// tracking runs everywhere unless a visitor rejects it or sends Global Privacy Control. After it
+// the regional ask-first rule returns by itself. Keep consent-defaults.txt on the same date.
+export const ASK_FIRST_PAUSED_UNTIL = Date.parse("2026-12-23T00:00:00Z");
 let consentRegion: Promise<boolean> | undefined;
 const unsaved: Partial<Record<Purpose, Choice>> = {};
 
@@ -39,6 +43,7 @@ function askEverywhere(): boolean {
 }
 
 function isConsentRequiredRegion(): Promise<boolean> {
+  if (Date.now() < ASK_FIRST_PAUSED_UNTIL) return Promise.resolve(false);
   return (consentRegion ??= askEverywhere() ? Promise.resolve(true) : lookupConsentRegion());
 }
 

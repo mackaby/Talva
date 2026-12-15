@@ -1,6 +1,7 @@
 # Agent notes
 
 - Optional tracking uses src/lib/consent.ts per-purpose permissions; Meta Pixel is loaded only after advertising permission, sends manual PageView events on navigation, and immediately revokes on withdrawal. Keep the global CookieConsent controls in the root shell so errors and research pages retain privacy choices.
+- `ASK_FIRST_PAUSED_UNTIL` in src/lib/consent.ts (mirrored in consent-defaults.txt) is an owner-requested temporary no-ask tracking test that expires by date; explicit refusals and Global Privacy Control still win. Never extend it without the owner asking.
 - Keep the versioned consent notice and privacy page aligned with the actual recipients and events; browser-held evidence records the notice and choices without supplying tracking permission.
 
 - The site runs on TanStack Start with server rendering, so crawlers and AI fetchers get full page text and per-page metadata in the first HTML response.

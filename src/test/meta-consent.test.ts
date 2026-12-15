@@ -2,6 +2,8 @@ import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   vi.resetModules();
+  // After the temporary no-ask test has ended, so the regional rule is what these tests see.
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-10T12:00:00Z") });
   localStorage.clear();
   delete window.fbq;
   delete window._fbq;
@@ -9,7 +11,7 @@ beforeEach(() => {
   Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, value: false });
   vi.stubGlobal("fetch", vi.fn(async () => new Response(`h=${location.hostname}\nloc=SE\n`)));
 });
-afterEach(() => { vi.unstubAllGlobals(); });
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe("Meta regional advertising consent", () => {
   it("keeps Meta unloaded in Sweden before advertising acceptance", async () => {
@@ -67,6 +69,26 @@ describe("Meta regional advertising consent", () => {
     expect(await sendMetaPageView(() => true)).toBe(true);
     saveChoices({ advertising: "denied" });
     expect(await sendMetaPageView(() => true)).toBe(false);
+  });
+  it("tracks without asking during the temporary test, but still honors a refusal and Global Privacy Control", async () => {
+    const { ASK_FIRST_PAUSED_UNTIL, needsAnswer, canTrack, saveChoices } = await import("@/lib/consent");
+    vi.setSystemTime(ASK_FIRST_PAUSED_UNTIL - 1);
+    const { sendMetaPageView } = await import("@/lib/meta-pixel");
+    expect(await needsAnswer(["analytics", "advertising"])).toBe(false);
+    expect(await canTrack("analytics")).toBe(true);
+    expect(await sendMetaPageView(() => true)).toBe(true);
+    saveChoices({ advertising: "denied" });
+    expect(await sendMetaPageView(() => true)).toBe(false);
+    localStorage.clear();
+    Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, value: true });
+    expect(await canTrack("advertising")).toBe(false);
+  });
+  it("asks first again in Sweden once the temporary test has ended, in the page defaults too", async () => {
+    const { ASK_FIRST_PAUSED_UNTIL, needsAnswer } = await import("@/lib/consent");
+    vi.setSystemTime(ASK_FIRST_PAUSED_UNTIL);
+    expect(await needsAnswer(["analytics", "advertising"])).toBe(true);
+    const defaults = (await import("@/lib/consent-defaults.txt?raw")).default;
+    expect(defaults).toContain(`Date.parse("${new Date(ASK_FIRST_PAUSED_UNTIL).toISOString().replace(".000", "")}")`);
   });
   it("does not send a page that became stale during permission lookup", async () => {
     const { saveChoices } = await import("@/lib/consent");

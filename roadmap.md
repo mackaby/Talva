@@ -32,4 +32,5 @@
 - [x] Install the selected Meta Pixel for website retargeting, with separate advertising consent and a regional consent banner.
 - [x] Add permanent Cookie settings and a privacy page explaining Meta sharing and withdrawal.
 - [x] Test consent, page navigation, keyboard focus, Global Privacy Control and withdrawal on desktop/mobile.
+- [ ] Temporary: nobody is asked before tracking until 22 Dec 2026 (owner's test); the regional ask-first banner returns by itself on 23 Dec. Remove the pause code afterwards.
 - [ ] After publication, verify PageView receipt and talva.dev traffic permissions in Meta Events Manager; confirm dataset restrictions and Business Tools Terms before retargeting ads.

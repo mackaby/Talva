@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContentRouteImport } from './routes/content'
 import { Route as GlossaryRouteImport } from './routes/glossary'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as AppsIndexRouteImport } from './routes/apps/index'
 import { Route as AppsSlugRouteImport } from './routes/apps/$slug'
@@ -46,6 +47,11 @@ const ContentRoute = ContentRouteImport.update({
 const GlossaryRoute = GlossaryRouteImport.update({
   id: '/glossary',
   path: '/glossary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResearchRoute = ResearchRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/content': typeof ContentRoute
   '/glossary': typeof GlossaryRoute
+  '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
   '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/content': typeof ContentRoute
   '/glossary': typeof GlossaryRoute
+  '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
   '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/content': typeof ContentRoute
   '/glossary': typeof GlossaryRoute
+  '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
   '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/content'
     | '/glossary'
+    | '/privacy'
     | '/research'
     | '/apps/$slug'
     | '/blog/$slug'
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/content'
     | '/glossary'
+    | '/privacy'
     | '/research'
     | '/apps/$slug'
     | '/blog/$slug'
@@ -230,6 +241,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/content'
     | '/glossary'
+    | '/privacy'
     | '/research'
     | '/apps/$slug'
     | '/blog/$slug'
@@ -251,6 +263,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContentRoute: typeof ContentRoute
   GlossaryRoute: typeof GlossaryRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResearchRoute: typeof ResearchRoute
   AppsSlugRoute: typeof AppsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -295,6 +308,13 @@ declare module '@tanstack/react-router' {
       path: '/glossary'
       fullPath: '/glossary'
       preLoaderRoute: typeof GlossaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/research': {
@@ -403,6 +423,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContentRoute: ContentRoute,
   GlossaryRoute: GlossaryRoute,
+  PrivacyRoute: PrivacyRoute,
   ResearchRoute: ResearchRoute,
   AppsSlugRoute: AppsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,

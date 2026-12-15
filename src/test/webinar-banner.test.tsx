@@ -9,6 +9,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 
+// Consent behavior has its own tests; this suite isolates webinar availability.
+vi.mock("@/components/CookieConsent", () => ({ CookieConsent: () => null }));
+
 const HEADLINE = "See Talva in 30 minutes";
 const STATUS_URL = "https://sites.talva.dev/f/webinar";
 const WEBINAR_PAGE_URL = "https://sites.talva.dev/webinar/";

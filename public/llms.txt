@@ -20,6 +20,7 @@ Key facts:
 
 - [Home](https://talva.dev/): What Talva is, the problem it solves, and beta signup.
 - [About Talva](https://talva.dev/about): Definition, audience and disambiguation.
+- [Privacy and cookie choices](https://talva.dev/privacy): Website analytics, Meta retargeting, and withdrawal controls.
 - [Platform overview](https://talva.dev/platform): Build, run, evolve and use.
 - [Any agentic client](https://talva.dev/platform/agent-native): Why the client is swappable and the platform is the fixed point.
 

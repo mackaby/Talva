@@ -16,6 +16,8 @@ import { SignupProvider } from "@/components/SignupDialog";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { SiteLayout } from "@/components/SiteLayout";
+import { CookieConsent } from "@/components/CookieConsent";
+import consentDefaults from "@/lib/consent-defaults.txt?raw";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { SITE_URL, GITHUB_URL, talva } from "@/content/site";
 import appCss from "../styles.css?url";
@@ -95,6 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
       ],
       scripts: [
+        { children: consentDefaults },
         {
           type: "application/ld+json",
           children: JSON.stringify(organizationLd),
@@ -116,7 +119,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div id="talva-page">{children}</div>
+        <CookieConsent />
         <Scripts />
       </body>
     </html>

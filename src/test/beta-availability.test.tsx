@@ -9,6 +9,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 
+// Consent behavior has its own tests; this suite isolates beta availability.
+vi.mock("@/components/CookieConsent", () => ({ CookieConsent: () => null }));
+
 const BETA_STATUS_URL = "https://sites.talva.dev/f/rid_eyJ2IjoxLCJtb2RlbCI6Im1hcmtldGluZ19mb3JtIiwia2luZCI6ImVudGl0eV91dWlkX3Y3IiwidmFsdWUiOiIwMWEyNjE4YS00ZjlhLTczMDAtYjUwMC00MDA0MzgyNTQzMTUifQ";
 const BETA_LABEL = "Request beta access";
 const DIALOG_TITLE = "Join the Talva beta waitlist";

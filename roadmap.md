@@ -28,3 +28,8 @@
 - [x] Take the 6 Puerto Rico metros off the US map too, leaving the 387 in the states and DC.
 
 - [x] Replace the standalone PQC request section and scroll action with a name-and-email modal, preserving the map selection and Talva delivery.
+
+- [x] Install the selected Meta Pixel for website retargeting, with separate advertising consent and a regional consent banner.
+- [x] Add permanent Cookie settings and a privacy page explaining Meta sharing and withdrawal.
+- [x] Test consent, page navigation, keyboard focus, Global Privacy Control and withdrawal on desktop/mobile.
+- [ ] After publication, verify PageView receipt and talva.dev traffic permissions in Meta Events Manager; confirm dataset restrictions and Business Tools Terms before retargeting ads.

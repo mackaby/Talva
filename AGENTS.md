@@ -1,5 +1,8 @@
 # Agent notes
 
+- Optional tracking uses src/lib/consent.ts per-purpose permissions; Meta Pixel is loaded only after advertising permission, sends manual PageView events on navigation, and immediately revokes on withdrawal. Keep the global CookieConsent controls in the root shell so errors and research pages retain privacy choices.
+- Keep the versioned consent notice and privacy page aligned with the actual recipients and events; browser-held evidence records the notice and choices without supplying tracking permission.
+
 - The site runs on TanStack Start with server rendering, so crawlers and AI fetchers get full page text and per-page metadata in the first HTML response.
 - Site facts, apps, topics and glossary live in `src/content/`. Published guides live in `src/content/guides/` as plain Markdown with validated YAML front matter. The filename provides the slug. Guides default to `/blog/<slug>`. A pillar or platform reference can specify its section and use a dedicated route.
 - Each guide declares `status: published`, title, description, publication and updated dates, reading time, one cluster, and author IDs. Use contributor IDs from `src/content/contributors.ts` for authors and reviewers. Credit reviewers after review. Keep drafts and planning under the ignored `.lovable/project-files/` folder. Publish only approved guides in the public guide directory.

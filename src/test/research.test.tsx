@@ -12,6 +12,9 @@ import { comparisonText } from "@/components/pqc/report-copy";
 import { pqcReleases, pqcReleaseUrl, TALVA_ABOUT } from "@/lib/pqc-release";
 import { routeTree } from "@/routeTree.gen";
 
+// Consent behavior has its own tests; this suite isolates report interactions.
+vi.mock("@/components/CookieConsent", () => ({ CookieConsent: () => null }));
+
 // The D3 map requires SVG layout APIs unavailable in jsdom.
 vi.mock("@/components/pqc/PqcAreaMap", () => ({ PqcAreaMap: () => null }));
 
